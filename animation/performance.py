@@ -36,7 +36,7 @@ class Performance:
         for bone, rest, controls in self.joints.values():
             rotation = rest.copy()
             for channel, axis, gain in controls:
-                rotation @= Quaternion(axis, radians(gain * channels[channel]))
+                rotation @= Quaternion(axis, radians(gain * channels.get(channel, 0)))
             bone.rotation_quaternion = rotation
         for channel, keys in self.morphs.items():
             for key in keys:

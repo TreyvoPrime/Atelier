@@ -97,10 +97,94 @@
         ],
         -2.3
       ]
+    ],
+    "stride": [
+      [
+        "J_Bip_L_UpperLeg",
+        [
+          1,
+          0,
+          0
+        ],
+        1
+      ],
+      [
+        "J_Bip_R_UpperLeg",
+        [
+          1,
+          0,
+          0
+        ],
+        -1
+      ],
+      [
+        "J_Bip_L_UpperArm",
+        [
+          1,
+          0,
+          0
+        ],
+        -0.33
+      ],
+      [
+        "J_Bip_R_UpperArm",
+        [
+          1,
+          0,
+          0
+        ],
+        0.33
+      ]
+    ],
+    "knee_l": [
+      [
+        "J_Bip_L_LowerLeg",
+        [
+          1,
+          0,
+          0
+        ],
+        1
+      ]
+    ],
+    "knee_r": [
+      [
+        "J_Bip_R_LowerLeg",
+        [
+          1,
+          0,
+          0
+        ],
+        1
+      ]
+    ],
+    "gesture": [
+      [
+        "J_Bip_R_LowerArm",
+        [
+          1,
+          0,
+          0
+        ],
+        1
+      ],
+      [
+        "J_Bip_R_Hand",
+        [
+          0,
+          0,
+          1
+        ],
+        0.22
+      ]
     ]
   },
   "morphs": {
     "blink": "Face.M_F00_000_00_Fcl_EYE_Close",
     "smile": "Face.M_F00_000_00_Fcl_ALL_Fun"
-  }
+  },
+  "contacts": [
+    "J_Bip_L_Foot",
+    "J_Bip_R_Foot"
+  ]
 }

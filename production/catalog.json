@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "characters": {
+    "hair-study": {
+      "binding": "assets/characters/hair-study-performance.json",
+      "expressions": {
+        "neutral": 0,
+        "quiet": 0.27,
+        "smile": 0.44
+      },
+      "expression_channel": "smile"
+    }
+  },
+  "environments": {
+    "sunset-hills": "sunset",
+    "daylight-hills": "daylight",
+    "interior-study": "indoor"
+  },
+  "clips": {
+    "sunset": "animation/sunset.json",
+    "arrival": "animation/arrival.json",
+    "idle": "animation/idle.json"
+  },
+  "cameras": [
+    "hero",
+    "front",
+    "quarter",
+    "profile",
+    "full"
+  ],
+  "lights": [
+    "sunset",
+    "daylight",
+    "indoor"
+  ],
+  "defaults": {
+    "camera": "hero",
+    "lighting": "sunset",
+    "expression": "quiet",
+    "fps": 12
+  },
+  "quality": {
+    "preview": {
+      "size": [
+        384,
+        240
+      ],
+      "samples": 6
+    },
+    "final": {
+      "size": [
+        768,
+        480
+      ],
+      "samples": 24
+    }
+  }
+}

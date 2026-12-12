@@ -32,7 +32,7 @@ def render(path, asset, manifest, style, variant, camera, light, light_name, qua
     write_frame(scene, path, light, light_name)
 
 
-def write_frame(scene, path, light, light_name):
+def write_frame(scene, path, light, light_name, contacts=()):
     scene.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)
-    composite(path, light, light_name)
+    composite(path, light, light_name, contacts)

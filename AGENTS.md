@@ -11,3 +11,5 @@ Start with ARCHITECTURE.md, PROGRESS.md and the current shot or module. Update b
 - Distinguish implemented behavior, exercised behavior and outstanding art direction in each handoff. Keep Phase 1 focused on the still-image milestone.
 
 For performance work, start with PHILOSOPHY.md. Keep the approved still immutable and compare a fresh render before accepting changes to the shared scene builder. Inspect closure and reopening, the fastest head-turn frames, the hold, and adjacent frame differences. Keep shot timing and model-specific mappings in their respective data files.
+
+Keep the catalog and scene CLI usable by Gemini Hydrogen or a human operator. Keep model-specific bindings inside asset data and visual decisions in approved presets. Recheck the still and sunset benchmark before promoting experimental shading or motion changes.

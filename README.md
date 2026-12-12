@@ -9,3 +9,5 @@ A programmable cel-animation look-development lab using stock Blender 4.5 EEVEE.
 Benchmark character: **HairSample_Female**, pixiv / VRoid Studio, CC0. Atelier provides the shader, lighting, pose controls, framing and background plate. [Publisher terms](https://vroid.pixiv.help/hc/en-us/articles/4402614652569)
 
 [Sunset performance video](benchmarks/sunset-performance.mp4) · [Timecoded frame review](benchmarks/performance-sheet.jpg) · [Atelier philosophy](PHILOSOPHY.md)
+
+[Production scenes for Gemini Hydrogen](docs/production.md) · [Full-body arrival benchmark](benchmarks/arrival-performance.mp4)

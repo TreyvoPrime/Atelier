@@ -43,3 +43,7 @@ Run the preview before final from the repository root.
     .venv/Scripts/python -m production.performance build/sunset-delivery --final
 
 Use a fresh output directory each time. Review the approved still and angle matrix alongside the timecoded performance sheet.
+
+## Production scenes
+
+production.scene validates a versioned recipe using standard Python before importing Blender. The recipe selects catalog IDs for the asset, background plate, lighting, camera, expression and sequence. Preview and delivery use the same execution path. Clips are time-scaled to their assigned duration and can ease from the previous terminal pose. Asset bindings map semantic channels to bones and morphs. The full-body composer projects optional foot contacts into the background plate. The existing still lab and sunset benchmark remain reference entry points.

@@ -5,7 +5,7 @@ import random
 from PIL import Image, ImageDraw, ImageColor, ImageFilter
 
 
-def composite(path, preset, name):
+def composite(path, preset, name, contacts=()):
     with Image.open(path) as src:
         figure = src.convert("RGBA")
     w, h = figure.size
@@ -50,6 +50,14 @@ def composite(path, preset, name):
                 draw.line(curve, fill=ink, width=max(1, round(h*.0015)))
             draw.polygon([(px-.002*w,py-.03*h),(px+.002*w,py-.03*h),
                           (px+.004*w,h),(px-.004*w,h)], fill=ink)
+    if contacts:
+        ground = blend(silhouette, horizon, .20)
+        draw.polygon([(0,h*.865), (w*.58,h*.885), (w,h*.86), (w,h), (0,h)], fill=ground)
+        for x, y, altitude in contacts:
+            opacity = max(0, .42 - altitude * 2.7)
+            radius = h * (.046 + min(.02, altitude * .10))
+            draw.ellipse((x*w-radius, y*h-h*.012, x*w+radius, y*h+h*.012),
+                         fill=blend(ground, (43,30,49), opacity))
     plate = plate.filter(ImageFilter.GaussianBlur(max(0.6, h * .002)))
     plate.paste(figure, mask=figure.getchannel("A"))
     plate.save(path)

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "character": "hair-study",
+  "environment": "sunset-hills",
+  "expression": "neutral",
+  "duration": 6,
+  "sequence": [
+    {
+      "clip": "sunset",
+      "seconds": 6
+    }
+  ]
+}

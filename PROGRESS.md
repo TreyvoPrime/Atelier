@@ -30,3 +30,13 @@ Inspected the timecoded sheet including blink closure and reopening and sampled 
 The opening reads as an offscreen gaze and the turn reveals more of the far eye. The slight smile is readable in the hold. The collar keeps some baked fold contrast, and fringe occludes part of the face in the opening. Shoulder and cloth motion remain understated. The plate is fixed and has no parallax. Gaze uses authored rotations rather than arbitrary world-point tracking. Rig bindings, blink shapes and secondary motion remain verified on this character only. Next, inspect eye convergence and local hair-edge shimmer on a second rig, then author cloth controls with independent deformation where the asset supports them.
 
 Published evidence lives in benchmarks/sunset-performance.mp4 and benchmarks/performance-sheet.jpg.
+
+## Declarative production milestone
+
+Gemini Hydrogen can validate and render catalog-driven scenes through production.scene. Two recipes cover the sunset portrait and full-body arrival. The scene runner supports loaded assets, approved backdrop IDs, separate lighting and camera presets, expression presets, clip sequences, duration, timed pose blending and preview/final output.
+
+The arrival used the existing CC0 character and rig. A 384 × 240 preview exposed floating feet. Added a foreground plane cue and foot-projected soft shadows in the full-body compositor. Delivered 72 frames at 768 × 480 over six seconds and inspected the approach, gait extremes, turn and hold. The character progresses across frame, settles and changes expression. Foot locking remains absent, the walking cadence and planted turn are still stylized and stiff, and the full-body framing makes the smile subtle. Hair and clothing move through rig deformation. The shot has no terrain collision or contact physics.
+
+Thirteen tests pass, including malformed recipe and catalog timing checks. The original still and sunset artifacts remain in the repository. The first final run stopped at the idle cut because a single-key curve had been flattened while writing JSON. Restored the key-pair array and rerendered the complete sequence.
+
+Next assignment: implement and validate stance-foot locking or ingest a cleared authored walk and stop, then retest the same arrival scene. Treat object-target gaze, more varied weight shifts and independently skinned cloth as follow-up work. Keep shader experiments scoped to the existing visual baselines.
