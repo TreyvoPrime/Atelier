@@ -1,6 +1,6 @@
 # Working on Atelier
 
-Start with ARCHITECTURE.md, PROGRESS.md and the current shot or module. Update both documents when a decision, limitation or verified result changes. Keep each change small enough to judge in a still frame.
+Start with HANDOFF.md, then read ARCHITECTURE.md, PROGRESS.md and the files relevant to the current assignment. Update both documents when a decision, limitation or verified result changes. Keep each change small enough to judge in a still frame.
 
 - Build on stock Blender and documented import operators. Keep franchise-specific IDs, bind names, camera choices and style decisions in data. Keep optional render forks isolated.
 - Use persistent licensed or studio-owned meshes with intact authored UVs, rigs and expressions. Record the source revision, digest, author, rights and required credit. Never invent clearance. Keep provider binaries outside Git unless expressly cleared for redistribution.
@@ -8,8 +8,10 @@ Start with ARCHITECTURE.md, PROGRESS.md and the current shot or module. Update b
 - Preview at the intended aspect ratio. Review eyes, nose, face-shadow placement, silhouette, hair overlap, edges, clothing and headroom. Compare matrix cells with the same camera or light. Inspect final pixels at delivery scale.
 - Run the relevant tests, then the visual suite for renderer changes. Keep the last reviewed baseline in Git. Inspect changes before accepting new PNGs. A green test run alone cannot approve artwork.
 - Reuse the local caches. Keep source bytes immutable, material conversion reproducible and the reference renderer locally executable. Avoid paid dependencies, new UI and speculative animation abstractions.
-- Distinguish implemented behavior, exercised behavior and outstanding art direction in each handoff. Keep Phase 1 focused on the still-image milestone.
+- Distinguish implemented behavior, exercised behavior and outstanding art direction in each handoff.
 
 For performance work, start with PHILOSOPHY.md. Keep the approved still immutable and compare a fresh render before accepting changes to the shared scene builder. Inspect closure and reopening, the fastest head-turn frames, the hold, and adjacent frame differences. Keep shot timing and model-specific mappings in their respective data files.
 
 Keep the catalog and scene CLI usable by Gemini Hydrogen or a human operator. Keep model-specific bindings inside asset data and visual decisions in approved presets. Recheck the still and sunset benchmark before promoting experimental shading or motion changes.
+
+Gemini Hydrogen is the primary production operator. Keep scene recipes declarative, catalog-driven and model-independent. Everyday operations change scene copies and write to build/. Protect approved media, licensed asset pins, the public scene contract and shared renderer/importer behavior. Preserve artistic direction through preview-first review and targeted regression checks before promoting new baselines. Human creative direction approves changes to the established look.

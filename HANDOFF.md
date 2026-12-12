@@ -1,0 +1,45 @@
+# Atelier handoff for Gemini Hydrogen
+
+## Operate the engine
+
+From the Atelier root in PowerShell, use the existing .venv. For a fresh Windows checkout, create it with Python 3.11 and install the verified dependencies. FFmpeg with libx264 must be on PATH.
+
+```powershell
+python -m venv .venv
+.venv/Scripts/python -m pip install -r docs/windows-lock.txt
+```
+
+Copy a committed template, edit the copy, validate, preview, and inspect the preview before rendering final. Use new output directories for each render.
+
+```powershell
+New-Item -ItemType Directory -Force build | Out-Null
+Copy-Item benchmarks/scene-arrival.json build/my-scene.json
+notepad build/my-scene.json
+.venv/Scripts/python -m production.scene build/my-scene.json --validate
+.venv/Scripts/python -m production.scene build/my-scene.json --output build/my-preview --quality preview
+.venv/Scripts/python -m production.scene build/my-scene.json --output build/my-final --quality final
+```
+
+Each render writes numbered PNGs and scene.mp4. Use benchmarks/scene-sunset.json for a portrait template. The default is 12 fps. Use whole-second durations and make the sequence total equal the shot duration. See [production fields](docs/production.md) and the IDs in production/catalog.json. The licensed VRoid benchmark is fetched by its pinned SHA-256 and cached under .cache/assets.
+
+## What exists
+
+The scene CLI validates JSON before loading Blender. The catalog resolves characters, background plates, cameras, lights, expressions and clips. Asset manifests bind the persistent mesh, skeleton and morphs. The performance layer samples timed curves, eases between clip poses and applies rig controls. Stock Blender 4.5.3 EEVEE renders the cel-shaded character against a composited plate. FFmpeg assembles the output. Preview is 384 × 240 and final is 768 × 480.
+
+The approved hero still, angle matrix, six-second sunset portrait and six-second arrival are in benchmarks/. The last development session passed 13 tests and reproduced the approved still byte-for-byte.
+
+## Edit boundaries
+
+Hydrogen can create scene copies, select registered IDs, adjust timing within the schema and render to build/. For assigned development, add reviewed clips, bindings and presets as new data entries. Treat engine/, materials/, geometry/, import and licensing logic, the scene contract, asset pins and approved media as protected baselines. Change them only for an assigned engine task with focused regression evidence. Archive new outputs under a new name until reviewed.
+
+## Known limitations
+
+The arrival has no stance-foot lock or collision. Feet can slide and the planted turn is stiff. Projected contact shadows are a 2D approximation. The smile is subtle at full-body scale. Gaze uses authored rotations, the fringe can hide the near eye, and collar shadows retain some baked contrast. Backgrounds have no parallax. Hair and cloth use mapped bone motion. The pipeline has exercised one character rig. Render retries require a fresh directory.
+
+## Next development session
+
+1. Add stance-foot locking or integrate a cleared walk-and-stop clip. Compare the existing arrival under the same camera.
+2. Improve stop and turn weight transfer and validate transitions around foot contact.
+3. Add bound object-target gaze with coordinated head and eye limits.
+4. Validate the binding and expression pipeline on a second licensed or original rig.
+5. Refine projected contacts and local cloth, fringe and outline stability against the approved renders.
