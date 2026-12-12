@@ -1,1 +1,4 @@
 Segmentation assumes alpha or plain paper. Off-white details and shadows may be misclassified. Width differences are review flags only. Facial landmarks, semantic conflicts, 3D likeness, rig fitness and artistic quality require human review. Locks protect declared design fields during specification edits only. No lock enforcement inside Blender. Keep the local library with the checkout when moving machines. Existing foot slide and static backdrop limitations remain. Low free space limits long sequences.
+
+## Combined cinema checkpoint
+The villages and civic district are stylized blockouts. Repetitive facades, sparse streets, coarse trees, limited horizon coverage, rigid projected cast, partial frame-edge crop in Syren coverage. Rain only changes sky lighting. Flags stop after frame 600. No rigged interaction. Full render resume and final modes untested. Changing a plan invalidates the entire sequence cache.

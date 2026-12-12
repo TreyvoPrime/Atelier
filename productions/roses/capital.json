@@ -1,0 +1,41 @@
+{
+  "id": "capital-study",
+  "location": "radawn",
+  "pacing": "discovery",
+  "beats": [
+    {
+      "kind": "establish",
+      "purpose": "Trace the central avenue to the hall",
+      "override": {
+        "eye": [
+          3,
+          -39,
+          24
+        ],
+        "aim": [
+          0,
+          4,
+          6
+        ],
+        "lens": 28
+      }
+    },
+    {
+      "kind": "departure",
+      "purpose": "Show the height of the civic arcade",
+      "override": {
+        "eye": [
+          0,
+          -13,
+          2
+        ],
+        "aim": [
+          0,
+          7,
+          9
+        ],
+        "lens": 23
+      }
+    }
+  ]
+}

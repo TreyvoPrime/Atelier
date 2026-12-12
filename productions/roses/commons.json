@@ -1,0 +1,99 @@
+{
+  "id": "commons-study",
+  "location": "lakstin",
+  "pacing": "family",
+  "blocking": {
+    "kordian": {
+      "position": [
+        -0.85,
+        -3,
+        0.06
+      ],
+      "facing": 19
+    },
+    "syren": {
+      "position": [
+        1.25,
+        -2.5,
+        0.06
+      ],
+      "facing": -18
+    },
+    "astera": {
+      "position": [
+        0.38,
+        -2.07,
+        0.06
+      ],
+      "facing": 8
+    }
+  },
+  "beats": [
+    {
+      "kind": "establish",
+      "purpose": "Locate the family at the village well",
+      "override": {
+        "eye": [
+          -1,
+          -19,
+          14
+        ],
+        "aim": [
+          0,
+          2,
+          1
+        ],
+        "lens": 30,
+        "distance": 2
+      }
+    },
+    {
+      "kind": "orient",
+      "purpose": "Hold all three figures in the square",
+      "override": {
+        "eye": [
+          -1.3,
+          -8.5,
+          1.65
+        ],
+        "aim": [
+          0,
+          -2.6,
+          1.25
+        ],
+        "lens": 39
+      }
+    },
+    {
+      "kind": "line",
+      "subject": "syren",
+      "purpose": "Study Syren's posture",
+      "override": {
+        "eye": [
+          -1.35,
+          -3,
+          1.62
+        ],
+        "lens": 55
+      }
+    },
+    {
+      "kind": "reaction",
+      "listener": "kordian",
+      "purpose": "Hold on Kordian before cutting away",
+      "override": {
+        "eye": [
+          0.86,
+          -2,
+          1.72
+        ],
+        "lens": 65,
+        "aim": [
+          0,
+          0,
+          1.68
+        ]
+      }
+    }
+  ]
+}

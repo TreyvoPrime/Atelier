@@ -1,0 +1,181 @@
+"""Review-bound, resumable shot renders and Blender's editable video sequencer."""
+import argparse
+import json
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+
+from engine.spec import digest
+from studio.direction import validate
+from studio.world import fingerprint
+
+PRESETS = {"portable":(320,180,4), "animatic":(480,270,6), "draft":(768,432,12),
+           "720p":(1280,720,16), "1080p":(1920,1080,32)}
+
+
+def stamp(folder, plan, mode):
+    media = {cue["file"]:digest(folder/"audio"/cue["file"]) for cue in plan.get("audio", [])}
+    return fingerprint({"audio":media,"stage":digest(folder/"stage.blend"), "plan":plan, "mode":mode,
+                        "preset":PRESETS[mode]})
+
+
+def render(folder, mode, approval, selected=None, frames=None):
+    from PIL import Image
+    import bpy
+
+    plan = json.loads((folder/"plan.json").read_text())
+    validate(plan)
+    expected = stamp(folder, plan, mode)
+    if expected != approval:
+        raise ValueError("Review this exact board and stage before rendering")
+    bpy.ops.wm.open_mainfile(filepath=str(folder/"stage.blend"), use_scripts=False)
+    scene = bpy.context.scene
+    if scene["plan_revision"] != fingerprint(plan):
+        raise ValueError("Rebuild storyboard after editing the plan")
+    if selected and selected not in [s["id"] for s in plan["shots"]]:
+        raise ValueError("Unknown shot")
+    width,height,samples = PRESETS[mode]
+    scene.render.resolution_x, scene.render.resolution_y = width,height
+    scene.eevee.taa_render_samples = samples
+    scene.render.image_settings.file_format = "PNG"
+    fps = plan["fps"]
+    out = folder/mode/expected
+    out.mkdir(parents=True,exist_ok=True)
+    offset = 1
+    for shot in plan["shots"]:
+        count = round(shot["seconds"]*fps)
+        key = shot["id"]
+        if not selected or selected == key:
+            cache = out/key
+            cache.mkdir(exist_ok=True)
+            indices = list(range(count)) if frames is None else frames
+            if any(i<0 or i>=count for i in indices):
+                raise ValueError(f"Frame outside {key}")
+            missing = []
+            for i in indices:
+                path = cache/f"{i:05}.png"
+                if path.exists():
+                    try:
+                        with Image.open(path) as im:
+                            size = im.size
+                            im.verify()
+                        if size == (width,height):
+                            continue
+                    except (OSError, SyntaxError):
+                        pass
+                missing.append((i,path))
+            estimate = width*height*4*len(missing)
+            if shutil.disk_usage(out).free < estimate+256*1024**2:
+                raise OSError(f"Allow {estimate} bytes for frames plus 256 MiB reserve")
+            print(key, len(missing), "uncached frames", flush=True)
+            with TemporaryDirectory(dir=out) as tmp:
+                for i, path in missing:
+                    scene.frame_set(offset+i)
+                    scene.camera = scene.objects[key]
+                    temp = Path(tmp)/path.name
+                    scene.render.filepath = str(temp)
+                    bpy.ops.render.render(write_still=True)
+                    with Image.open(temp) as im:
+                        im.verify()
+                    temp.replace(path)
+                if frames is None:
+                    clip = Path(tmp)/"clip.mp4"
+                    subprocess.run(["ffmpeg","-v","error","-framerate",str(fps),"-i",str(cache/"%05d.png"),
+                                    "-frames:v",str(count),"-c:v","libx264","-pix_fmt","yuv420p",
+                                    "-crf","17",str(clip)],check=True)
+                    clip.replace(out/f"{key}.mp4")
+        offset += count
+    if not selected and frames is None:
+        timeline(out, plan, width, height)
+    return out
+
+
+def export_cut(out):
+    import bpy
+    target = out/"cut.mp4"
+    if target.exists():
+        raise FileExistsError(target)
+    bpy.ops.wm.open_mainfile(filepath=str(out/"edit.blend"),use_scripts=False)
+    with TemporaryDirectory(dir=out) as tmp:
+        movie = Path(tmp)/"cut.mp4"
+        bpy.context.scene.render.filepath = str(movie)
+        bpy.ops.render.render(animation=True)
+        movie.replace(target)
+    return target
+
+
+def timeline(out, plan, width, height):
+    import bpy
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    stage = bpy.context.scene
+    stage.render.resolution_x, stage.render.resolution_y = width,height
+    stage.render.resolution_percentage = 100
+    stage.render.fps = plan["fps"]
+    stage.view_settings.view_transform = "Standard"
+    strips = stage.sequence_editor_create().strips
+    cursor = 1
+    starts = {}
+    for i,shot in enumerate(plan["shots"]):
+        key = shot["id"]
+        count = round(shot["seconds"]*plan["fps"])
+        transition = shot["transition"]
+        handle = min(count//3, max(1,plan["fps"]//3))
+        if i and transition == "dissolve":
+            cursor -= min(handle, previous_count//3)
+        strip = strips.new_movie(key,str(out/f"{key}.mp4"),channel=i+1,frame_start=cursor)
+        if strip.frame_duration != count:
+            raise ValueError(f"Duration mismatch: {key}")
+        if transition in ("fade","dissolve"):
+            strip.blend_type = "ALPHA_OVER"
+            strip.blend_alpha = 0
+            strip.keyframe_insert("blend_alpha",frame=cursor)
+            strip.blend_alpha = 1
+            strip.keyframe_insert("blend_alpha",frame=cursor+handle)
+        starts[key] = cursor
+        stage.timeline_markers.new(key,frame=cursor)
+        cursor += count
+        previous_count = count
+    stage.frame_end = cursor-1
+    for i, cue in enumerate(plan.get("audio", [])):
+        start = starts[cue["shot"]] + round(cue.get("offset",0)*plan["fps"])
+        source = (out.parents[1]/"audio"/cue["file"]).resolve()
+        if not source.is_relative_to((out.parents[1]/"audio").resolve()):
+            raise ValueError("Audio must stay within the review folder")
+        if not 1 <= start <= stage.frame_end:
+            raise ValueError("Cue starts outside the cut")
+        sound = strips.new_sound(source.stem, str(source), channel=len(plan["shots"])+i+1, frame_start=start)
+        sound.volume = cue.get("gain",1)
+        sound.pan = cue.get("pan",0)
+        sound.frame_final_end = min(sound.frame_final_end, stage.frame_end+1)
+    if plan.get("audio"):
+        stage.render.ffmpeg.audio_codec = "AAC"
+    stage.render.image_settings.file_format = "FFMPEG"
+    stage.render.ffmpeg.format = "MPEG4"
+    stage.render.ffmpeg.codec = "H264"
+    stage.render.filepath = "//cut.mp4"
+    bpy.ops.wm.save_as_mainfile(filepath=str(out/"edit.blend"),compress=True,relative_remap=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("folder",type=Path)
+    parser.add_argument("--mode",choices=PRESETS,default="animatic")
+    parser.add_argument("--approved")
+    parser.add_argument("--export",action="store_true")
+    parser.add_argument("--shot")
+    parser.add_argument("--frames",type=int,nargs="+")
+    args = parser.parse_args()
+    folder = args.folder.resolve()
+    if args.export:
+        plan = json.loads((folder/"plan.json").read_text())
+        validate(plan)
+        if args.approved != stamp(folder,plan,args.mode) or args.shot or args.frames:
+            parser.error("Export requires an approved complete edit")
+        print(export_cut(folder/args.mode/args.approved))
+    elif args.approved:
+        print(render(folder,args.mode,args.approved,args.shot,args.frames))
+    else:
+        plan = json.loads((folder/"plan.json").read_text())
+        validate(plan)
+        print(stamp(folder,plan,args.mode))

@@ -1,0 +1,36 @@
+{
+  "id": "radawn",
+  "name": "Radawn",
+  "country": "Rexsomian",
+  "status": "draft",
+  "kind": "capital",
+  "economy": "civic",
+  "seed": 732,
+  "blocks": 7,
+  "rows": 3,
+  "spacing": 10,
+  "road_width": 9,
+  "curve": 0,
+  "storeys": [
+    2,
+    5
+  ],
+  "palette": {
+    "plaster": "d4bc9e",
+    "light": "f4e3bd",
+    "roof": "41627a",
+    "slate": "3c4a61",
+    "wood": "674e46",
+    "stone": "a69a88",
+    "road": "ccbda7",
+    "ground": "839069",
+    "leaf": "40694e",
+    "gold": "dca544",
+    "cloth": "872e46",
+    "glass": "283950"
+  },
+  "landmark": "Civic arcade",
+  "weather": "clear",
+  "hour": 15,
+  "locks": ["seed", "kind", "blocks", "rows", "spacing", "road_width", "curve", "storeys"]
+}

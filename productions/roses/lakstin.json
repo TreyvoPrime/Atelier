@@ -1,0 +1,36 @@
+{
+  "id": "lakstin",
+  "name": "Lakstin",
+  "country": "Rexsomian",
+  "status": "draft",
+  "kind": "village",
+  "economy": "agriculture",
+  "seed": 423,
+  "blocks": 5,
+  "rows": 1,
+  "spacing": 10,
+  "road_width": 4,
+  "curve": 2.6,
+  "storeys": [
+    1,
+    2
+  ],
+  "palette": {
+    "plaster": "e2bd87",
+    "light": "f1d9ae",
+    "roof": "934c34",
+    "slate": "655042",
+    "wood": "55352a",
+    "stone": "8a7862",
+    "road": "c39e68",
+    "ground": "868d49",
+    "leaf": "657839",
+    "gold": "dcaa54",
+    "cloth": "9c3c37",
+    "glass": "334050"
+  },
+  "landmark": "Commons well",
+  "weather": "clear",
+  "hour": 16.5,
+  "locks": ["seed", "kind", "blocks", "rows", "spacing", "road_width", "curve", "storeys"]
+}

@@ -1,1 +1,4 @@
 16 tests passed via .venv/Scripts/python -m unittest discover -s tests. Includes lock integrity, stale edit detection, history access, mask difference and worker allowlist. Actual intake and all three guide saves/reopens exercised. Kordian guide job about 1 second after intake. Sample inspection found 3 bound meshes, 119 bones, 42 face keys including Basis and zero unweighted vertices. No full production release test. Cancellation, crash recovery and job-wrapped video render need integration coverage.
+
+## Combined cinema checkpoint
+22 tests passed with .venv/Scripts/python -m unittest discover -s tests including swatches, locks, deterministic parcels, review invalidation and a 20-frame synthetic VSE export with audio verified by FFmpeg. Inspected six 480x270 panels. Last Lakstin and Radawn panels logged 0.18s and 0.46s respectively, excluding scene setup. No full sequence approved.
