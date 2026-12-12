@@ -1,0 +1,11 @@
+# Working on Atelier
+
+Start with ARCHITECTURE.md, PROGRESS.md and the current shot or module. Update both documents when a decision, limitation or verified result changes. Keep each change small enough to judge in a still frame.
+
+- Build on stock Blender and documented import operators. Keep franchise-specific IDs, bind names, camera choices and style decisions in data. Keep optional render forks isolated.
+- Use persistent licensed or studio-owned meshes with intact authored UVs, rigs and expressions. Record the source revision, digest, author, rights and required credit. Never invent clearance. Keep provider binaries outside Git unless expressly cleared for redistribution.
+- Keep earlier animation engines, text-to-video, primitive-built final characters and per-shot character generation outside the production pipeline.
+- Preview at the intended aspect ratio. Review eyes, nose, face-shadow placement, silhouette, hair overlap, edges, clothing and headroom. Compare matrix cells with the same camera or light. Inspect final pixels at delivery scale.
+- Run the relevant tests, then the visual suite for renderer changes. Keep the last reviewed baseline in Git. Inspect changes before accepting new PNGs. A green test run alone cannot approve artwork.
+- Reuse the local caches. Keep source bytes immutable, material conversion reproducible and the reference renderer locally executable. Avoid paid dependencies, new UI and speculative animation abstractions.
+- Distinguish implemented behavior, exercised behavior and outstanding art direction in each handoff. Keep Phase 1 focused on the still-image milestone.

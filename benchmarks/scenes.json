@@ -1,0 +1,54 @@
+{
+  "character": "hair-study",
+  "style": "ink",
+  "hero_preview_size": [480, 300],
+  "preview": {
+    "size": [
+      320,
+      320
+    ],
+    "samples": 8
+  },
+  "final": {
+    "size": [
+      1280,
+      800
+    ],
+    "samples": 40
+  },
+  "lens_mm": 65,
+  "shots": {
+    "front": [
+      "front",
+      "daylight"
+    ],
+    "three-quarter": [
+      "quarter",
+      "daylight"
+    ],
+    "profile": [
+      "profile",
+      "daylight"
+    ],
+    "full-body": [
+      "full",
+      "daylight"
+    ],
+    "indoor": [
+      "quarter",
+      "indoor"
+    ],
+    "daylight": [
+      "quarter",
+      "daylight"
+    ],
+    "sunset": [
+      "quarter",
+      "sunset"
+    ],
+    "hero": [
+      "hero",
+      "sunset"
+    ]
+  }
+}

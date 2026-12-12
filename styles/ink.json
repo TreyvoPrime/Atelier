@@ -1,0 +1,52 @@
+{
+  "skin_midtone": [0.96, 0.84, 0.83],
+  "face_light_extent": 0.19,
+  "face_light_bias": 0.53,
+  "face_mesh_shading": 0.07,
+  "bands": {
+    "two-tone": [
+      0.32
+    ],
+    "three-tone": [
+      0.22,
+      0.55
+    ]
+  },
+  "shadow": [
+    0.48,
+    0.42,
+    0.56
+  ],
+  "midtone": [
+    0.79,
+    0.75,
+    0.84
+  ],
+  "lit": [
+    1,
+    1,
+    1
+  ],
+  "skin_shadow": [
+    0.86,
+    0.65,
+    0.66
+  ],
+  "skin_threshold_scale": 0.7,
+  "eye_light_floor": 0.94,
+  "hair_roughness": 0.31,
+  "hair_glint": [0.036, 0.023, 0.042],
+  "hair_glint_threshold": 0.4,
+  "outline_roles": [
+    "hair",
+    "cloth"
+  ],
+  "edge_facing": 0.13,
+  "edge_color": [
+    0.3,
+    0.24,
+    0.36
+  ],
+  "view": "Standard",
+  "gamma": 1
+}

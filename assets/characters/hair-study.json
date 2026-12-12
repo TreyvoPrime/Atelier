@@ -1,0 +1,27 @@
+{
+  "id": "pixiv.hair-study.v1",
+  "version": "e16eb187100149a315ad92c3c9968f1d5baa6c7d",
+  "commercial": "permitted",
+  "redistribution": "permitted",
+  "attribution": "optional",
+  "author": "pixiv / VRoid Studio",
+  "title": "HairSample_Female",
+  "license": "CC0-1.0",
+  "terms": "https://vroid.pixiv.help/hc/en-us/articles/4402614652569",
+  "source": "https://raw.githubusercontent.com/madjin/vrm-samples/e16eb187100149a315ad92c3c9968f1d5baa6c7d/vroid/beta/HairSample_Female.vrm",
+  "sha256": "adfd242317aaabc773f31f7fff7b013979fbb5baa47e97427a78913d9cb4e979",
+  "front_degrees": 180,
+  "head": "J_Bip_C_Head",
+  "roles": {
+    "face": "*_Face_00_SKIN",
+    "skin": "*_SKIN",
+    "hair": "*_HAIR_*",
+    "eye": "*_EYE",
+    "ink": "*FaceEye*"
+  },
+  "pose": {
+    "J_Bip_L_UpperArm": -67,
+    "J_Bip_R_UpperArm": 67
+  },
+  "expression": "quiet"
+}
