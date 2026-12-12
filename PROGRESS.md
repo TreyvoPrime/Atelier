@@ -20,3 +20,13 @@ The first import exposed an unlit glTF graph and a bone-display mesh affecting b
 ## Next focused milestone
 
 Art-direct one original bust with approved turnaround, a painted facial shadow mask, deliberate hair highlights and cleaner cloth values. Run the same camera/light matrix and compare the stock shader against the artist's target. Tune the fringe and outline thickness at final delivery size. Only consider a pinned Goo Engine A/B if a specific visual requirement remains unmet. Motion consistency, other characters, VRM 1.0-specific behaviors, secondary physics and native custom shader conversion remain unverified.
+
+## Sunset performance benchmark
+
+Rendered a 384 × 240 preview before the 768 × 480 delivery. Corrected the turn direction after inspecting the preview. FFprobe confirmed six seconds, 72 frames and 12 fps. Ten tests pass. A fresh full-resolution still render matched the approved PNG byte-for-byte. The original seven-case angle and lighting matrix remains available.
+
+Inspected the timecoded sheet including blink closure and reopening and sampled the turn and smile hold. Measured every adjacent frame difference. The largest differences clustered around the intended head turn, with a maximum mean RGB change of 2.91 levels out of 255. No obvious lid penetration or silhouette pop was visible in sampled frames. A frame-wide average can miss local temporal shimmer.
+
+The opening reads as an offscreen gaze and the turn reveals more of the far eye. The slight smile is readable in the hold. The collar keeps some baked fold contrast, and fringe occludes part of the face in the opening. Shoulder and cloth motion remain understated. The plate is fixed and has no parallax. Gaze uses authored rotations rather than arbitrary world-point tracking. Rig bindings, blink shapes and secondary motion remain verified on this character only. Next, inspect eye convergence and local hair-edge shimmer on a second rig, then author cloth controls with independent deformation where the asset supports them.
+
+Published evidence lives in benchmarks/sunset-performance.mp4 and benchmarks/performance-sheet.jpg.

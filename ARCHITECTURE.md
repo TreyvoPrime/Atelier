@@ -30,3 +30,16 @@ Cache keys incorporate the manifest and sidecar hashes, expression, camera, ligh
 ## Extension points
 
 Register original work with its own manifest, rig bindings and material-role rules. Add cameras, lighting rigs and styles as JSON. Use native Blender/Rigify for authored control rigs or import baked FBX poses later. Keep paired tests for topology, bindings and appearance. A future Goo Engine experiment should load the same immutable source, camera and lighting and generate comparison images in a separate build. Its extra shader nodes require a dedicated material adapter.
+
+## Character performance
+
+The shared scene builder prepares the same EEVEE portrait rig once per shot. The still renderer uses the archived settings unchanged. The motion runner applies the sunset finish overrides only for this benchmark. The cloth uses eased band transitions and the face, eye floor, grazing edges and hair accents use restrained overrides.
+
+The animation JSON stores time/value curves with eased interpolation and optional holds. A separate character binding maps channels to pose-bone axes, gains and facial morph names. Gaze is authored eye rotation with a lead before the neck and head follow. Breathing is a low-amplitude chest rotation with head compensation. Hair and cloth follow-through use delayed rig controls. On this sample cloth movement comes from weighted sleeve and shoulder deformation. The lens creeps in by 4.5 percent against a static sunset plate. The runner evaluates each exposure at 12 fps and writes numbered PNGs and H.264.
+
+Run the preview before final from the repository root.
+
+    .venv/Scripts/python -m production.performance build/sunset-preview
+    .venv/Scripts/python -m production.performance build/sunset-delivery --final
+
+Use a fresh output directory each time. Review the approved still and angle matrix alongside the timecoded performance sheet.

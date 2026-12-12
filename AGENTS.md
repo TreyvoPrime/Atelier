@@ -9,3 +9,5 @@ Start with ARCHITECTURE.md, PROGRESS.md and the current shot or module. Update b
 - Run the relevant tests, then the visual suite for renderer changes. Keep the last reviewed baseline in Git. Inspect changes before accepting new PNGs. A green test run alone cannot approve artwork.
 - Reuse the local caches. Keep source bytes immutable, material conversion reproducible and the reference renderer locally executable. Avoid paid dependencies, new UI and speculative animation abstractions.
 - Distinguish implemented behavior, exercised behavior and outstanding art direction in each handoff. Keep Phase 1 focused on the still-image milestone.
+
+For performance work, start with PHILOSOPHY.md. Keep the approved still immutable and compare a fresh render before accepting changes to the shared scene builder. Inspect closure and reopening, the fastest head-turn frames, the hold, and adjacent frame differences. Keep shot timing and model-specific mappings in their respective data files.

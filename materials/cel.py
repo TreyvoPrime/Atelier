@@ -72,6 +72,12 @@ def shade(mat, role, style, variant, light, anchor, height, yaw):
         stop = stops.elements.new(position * factor) if i else stops.elements[0]
         floor = style["eye_light_floor"] if role in ("eye", "ink") else 0
         stop.color = (*[max(floor, c) * t for c, t in zip(color, light["tint"])], 1)
+    softness = style.get("cloth_band_softness", 0) if role == "cloth" else 0
+    if softness:
+        stops.interpolation = "EASE"
+        for index, cut in enumerate(cuts):
+            stop = stops.elements.new(cut - softness)
+            stop.color = (*[c * t for c, t in zip(colors[index], light["tint"])], 1)
     base = nodes.new("ShaderNodeMixRGB")
     base.blend_type = "MULTIPLY"
     base.inputs[0].default_value = 1

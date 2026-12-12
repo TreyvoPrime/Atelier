@@ -1,0 +1,12 @@
+{
+  "cloth_band_softness": 0.115,
+  "face_mesh_shading": 0.035,
+  "face_light_bias": 0.5,
+  "eye_light_floor": 0.97,
+  "hair_glint": [
+    0.028,
+    0.019,
+    0.034
+  ],
+  "edge_facing": 0.1
+}
