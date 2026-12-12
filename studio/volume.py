@@ -60,6 +60,41 @@ def limits(mask, y, lo=0, hi=512):
     return lo + row[0], lo + row[-1]
 
 
+def fit_head(rows, masks):
+    """Constrain the skull using the dense crown, ignoring isolated hair tips."""
+    top = rows[0, 0]
+    scale = masks[0].shape[0] / 768
+    band = rows[(rows[:, 0] >= top + 24*scale) & (rows[:, 0] <= top + 61*scale)]
+    if len(band) < 4:
+        return
+    center = np.median((band[:, 1] + band[:, 2]) / 2)
+    width = np.median(band[:, 2] - band[:, 1])
+    # A spike in one profile must not expand the entire circumference.
+    radius = min(.47 * width, 44 * scale)
+    depth = min(.5 * np.median(band[:, 4] - band[:, 3]), 1.12 * radius)
+    # Start the dome at the continuous hair mass, below fine stray strands.
+    first = next((r[0] for r in rows if r[2]-r[1] >= .36*width), top)
+    top = min(first, top+12*scale)
+    crown = top + 42 * scale
+    depth_center = np.median((band[:, 3]+band[:, 4])/2)
+    for row in rows:
+        y, a, b, c, d = row
+        t = (y - crown) / scale
+        if t >= 67:
+            break
+        fade = np.clip((67-t) / 23, 0, 1)
+        dome = np.sqrt(max(.008, 1 - (min(t, 0) / 42)**2))
+        taper = 1 - .24 * np.clip((t - 10) / 36, 0, 1)
+        half = min((b-a)/2, radius * dome * taper)
+        other = limits(masks[3], int(y))
+        opposite = (other[1]-other[0])/2 if other else (d-c)/2
+        length = min((d-c)/2, opposite+3*scale, depth*dome)
+        mid = np.clip((a+b)/2, center-2*scale, center+2*scale)
+        side_mid = np.clip((c+d)/2, depth_center-3*scale, depth_center+3*scale)
+        target = np.array([mid-half, mid+half, side_mid-length, side_mid+length])
+        row[1:] += (target-row[1:])*fade
+
+
 def sections(name, masks, part, side):
     cuts = np.array(CUTS[name])
     start, stop = {"body": (12, HEMS[name]), "arm": (cuts[0, 0], cuts[-1, 0]),
@@ -108,6 +143,23 @@ def sections(name, masks, part, side):
     rows = np.array(rows, dtype=float)
     for i in range(1, 5):
         rows[:, i] = np.convolve(np.pad(rows[:, i], 2, mode="edge"), [1/9,2/9,3/9,2/9,1/9], "valid")
+    if part == "body":
+        fit_head(rows, masks)
+        rows = rows[np.argmax(rows[:, 2]-rows[:, 1] > 9):]
+        # Blend adjacent rings to suppress silhouette chatter from hair locks.
+        for column in range(1, 5):
+            smooth = np.convolve(np.pad(rows[:, column], 4, mode="edge"),
+                                 np.hanning(9)/4, "valid")
+            weight = np.clip((rows[0, 0]+114-rows[:, 0])/24, 0, 1)
+            rows[:, column] += weight * (smooth-rows[:, column])
+        # Round off the last few pixels instead of capping a wide ring.
+        y, left, right, near, far = rows[0]
+        x, depth = (left+right)/2, (near+far)/2
+        cap = []
+        for offset, factor in ((4, .08), (3, .48), (2, .73), (1, .90)):
+            half_x, half_depth = (right-left)*factor/2, (far-near)*factor/2
+            cap.append([y-offset, x-half_x, x+half_x, depth-half_depth, depth+half_depth])
+        rows = np.vstack((cap, rows))
     return rows
 
 
@@ -125,7 +177,7 @@ def loft(name, rows, mats, part, side):
                 j = (row-1)*count+(k+1)%count
                 faces.append((i, i+count, j+count, j))
                 view = int((k+.5)*4/count+.5)%4
-                if part == "body" and y < 127 and cos(angle) > .61:
+                if part == "body" and y < rows[0, 0] + 104 and cos((k+.5)*2*pi/count) > .54:
                     view = 0
                 projections.append(view)
     faces.extend([tuple(range(count)), tuple(reversed(range(len(vertices)-count, len(vertices))))])
@@ -145,6 +197,11 @@ def loft(name, rows, mats, part, side):
             v = mesh.loops[loop].vertex_index
             x, depth, z = vertices[v]
             u = (x, depth, -x, -depth)[view]
+            if part == "body" and view == 0:
+                # Retain the front drawing across the temples as the head turns.
+                y = rows[v // count, 0]
+                fade = np.clip((rows[0, 0]+109-y)/22, 0, 1)
+                u *= 1 + .035*fade
             uv.data[loop].uv = (.5+u*.75, z/2)
     return obj
 
