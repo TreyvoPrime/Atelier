@@ -1,0 +1,10 @@
+{
+  "preset": "moonlit",
+  "transition": {
+    "frame": 100,
+    "to": {
+      "cloud": 0.3,
+      "wind": 0.7
+    }
+  }
+}

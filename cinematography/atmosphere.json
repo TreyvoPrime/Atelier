@@ -1,0 +1,53 @@
+{
+  "sunrise": {
+    "hour": 6.8,
+    "fog": 0.013,
+    "cloud": 0.25
+  },
+  "midday": {
+    "hour": 12
+  },
+  "overcast": {
+    "hour": 12,
+    "cloud": 0.92
+  },
+  "rainstorm": {
+    "hour": 14,
+    "cloud": 0.95,
+    "wet": 1,
+    "fog": 0.009,
+    "particle": "rain",
+    "wind": 3
+  },
+  "mist": {
+    "hour": 7.4,
+    "fog": 0.033,
+    "cloud": 0.3
+  },
+  "golden_hour": {
+    "hour": 17.6,
+    "cloud": 0.17,
+    "fog": 0.005
+  },
+  "moonlit": {
+    "hour": 23,
+    "cloud": 0.15
+  },
+  "winter": {
+    "hour": 10,
+    "cloud": 0.62,
+    "snow": 1,
+    "particle": "snow",
+    "wind": 0.6
+  },
+  "candlelit": {
+    "hour": 22,
+    "exposure": 0.45,
+    "interior": true
+  },
+  "silhouette": {
+    "hour": 17.7,
+    "exposure": -0.65,
+    "cloud": 0.2
+  }
+}

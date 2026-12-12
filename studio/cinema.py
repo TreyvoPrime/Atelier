@@ -126,7 +126,7 @@ def camera_for(stage, shot, offset, fps):
     return count
 
 
-def build(spec, plan, output):
+def build(spec, plan, output, base=ROOT):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     stage = bpy.context.scene
     stage.render.engine = "BLENDER_EEVEE_NEXT"
@@ -138,7 +138,11 @@ def build(spec, plan, output):
     stage.eevee.taa_render_samples = 6
     parcels = layout(spec)
     Kit(spec).build(parcels)
-    sky(spec)
+    if "atmosphere" in plan:
+        from studio.atmosphere import apply
+        apply(stage,plan["atmosphere"],base)
+    else:
+        sky(spec)
     cast(plan["blocking"])
     bpy.context.view_layer.update()
     offset = 1
@@ -196,12 +200,16 @@ def main():
     if brief.get("references"):
         spec = sample_references(spec, brief["references"], args.brief.parent)
     plan = brief if "shots" in brief else propose(brief,read("cinematography/coverage.json"))
+    if "atmosphere" in brief:
+        from studio.atmosphere import direct, resolve
+        recipe = brief["atmosphere"]
+        plan["atmosphere"] = resolve(direct(recipe) if isinstance(recipe,str) else recipe)
     plan["world"] = spec
     audit = {"continuity":validate(plan), "panels":[]}
     output = args.output.resolve()
     output.mkdir(parents=True)
     (output/"plan.json").write_text(json.dumps(plan,indent=2))
-    stage = build(spec, plan, output)
+    stage = build(spec, plan, output, args.brief.parent)
     sheet = Image.new("RGB",(960,308*((len(plan["shots"])+1)//2)),"#201f25")
     draw = ImageDraw.Draw(sheet)
     offset = 1

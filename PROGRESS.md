@@ -40,3 +40,5 @@ The arrival used the existing CC0 character and rig. A 384 × 240 preview expose
 Thirteen tests pass, including malformed recipe and catalog timing checks. The original still and sunset artifacts remain in the repository. The first final run stopped at the idle cut because a single-key curve had been flattened while writing JSON. Restored the key-pair array and rerendered the complete sequence.
 
 Next assignment: implement and validate stance-foot locking or ingest a cleared authored walk and stop, then retest the same arrival scene. Treat object-target gaze, more varied weight shifts and independently skinned cloth as follow-up work. Keep shader experiments scoped to the existing visual baselines.
+
+Atmosphere milestone added ten Eevee recipes, weather and sky effects, fixtures, timeline transitions and a standalone stage tool. Inspected Lakstin rain and fog and Radawn winter and moonlight stills. Night visibility, subtle precipitation, HDRI proof renders, physical snow and rain interactions, and OmniBook profiling remain open.
