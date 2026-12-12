@@ -1,0 +1,61 @@
+{
+  "title": "Even Roses Die",
+  "country": "Rexsomian",
+  "style": "styles/ink.json",
+  "locations": {
+    "Lakstin": "Rural farming village, weathered infrastructure and earthy colors. Direction pending review.",
+    "Radawn": "Capital with distinct districts and elaborate government architecture. Direction pending review."
+  },
+  "characters": {
+    "kordian": {
+      "name": "Kordian",
+      "age": 19,
+      "role": "Protagonist from Lakstin",
+      "personality": "Compassionate, determined, optimistic, inexperienced",
+      "motivation": "Provide for his family and save his village",
+      "arc": "Faith in authority challenged by reality",
+      "symbolism": "A rose growing in deteriorating soil",
+      "archive": "Kordian_All_References.zip",
+      "observed": {
+        "hair": "Tousled brown spikes and lifted crown lock",
+        "clothing": "Red shoulder wrap with gold edging, rolled cream sleeves, brown trousers and tall cuffed boots",
+        "accessories": "Diagonal strap, hip pouch, fingerless gloves and hanging red sash"
+      },
+      "uncertain": [
+        "Confirm asymmetrical strap routing and scarf fastening against the concept sheet."
+      ]
+    },
+    "syren": {
+      "name": "Syren",
+      "age": 45,
+      "role": "Kordian's father, farmer and carpenter",
+      "personality": "Protective, hardworking, pragmatic, stubborn and reserved",
+      "voice": "Deep, weathered, mature, restrained and caring",
+      "archive": "Syren.zip",
+      "observed": {
+        "hair": "Brown swept spikes and short beard",
+        "clothing": "Brown vest and work apron, cream rolled sleeves, burgundy drape and strapped boots",
+        "accessories": "Gloves, shoulder strap and belt-mounted tools"
+      },
+      "uncertain": [
+        "Confirm tool order and wheat motif placement."
+      ]
+    },
+    "astera": {
+      "name": "Astera",
+      "age": 42,
+      "role": "Kordian's mother, herbalist and seamstress",
+      "personality": "Compassionate, perceptive, patient, resilient and quietly courageous",
+      "voice": "Warm, mature, gentle, emotionally expressive and quietly confident",
+      "archive": "Astera.zip",
+      "observed": {
+        "hair": "Long wavy chestnut hair with pale floral ornament",
+        "clothing": "Burgundy shawl and tiered skirt, embroidered cream apron",
+        "accessories": "Belt pouches and herbs"
+      },
+      "uncertain": [
+        "Confirm ornament side and pocket placement across profiles."
+      ]
+    }
+  }
+}

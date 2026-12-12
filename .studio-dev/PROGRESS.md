@@ -1,0 +1,1 @@
+Checkpoint 1. Foundation and Blender Bridge partial. Three named profiles, 15 distinct PNGs, 14 segmented turnaround angles, one concept sheet, three reopened Blender guide libraries. Local editable specifications, lock checks, review gallery and aligned mask comparison. No masters approved. Existing renderer and approved outputs preserved. See TESTING and NEXT_STEPS.
