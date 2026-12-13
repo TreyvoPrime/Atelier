@@ -533,9 +533,22 @@ class EffectsForge:
             py = rng.uniform(-extent[1] * 0.5, extent[1] * 0.5)
             pz = rng.uniform(0.15, extent[2])
             if eff_def.family in ("petals", "leaves"):
-                s = 0.08 * eff_def.scale * rng.uniform(0.75, 1.3)
+                s = 0.065 * eff_def.scale * rng.uniform(0.7, 1.25)
                 rot = Euler((rng.uniform(0, 6.28), rng.uniform(0, 6.28), rng.uniform(0, 6.28))).to_matrix().to_4x4()
-                bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=s, matrix=Matrix.Translation((px, py, pz)) @ rot)
+                xform = Matrix.Translation((px, py, pz)) @ rot
+                # Organic curved rose-petal / leaf silhouette (no flat square quads)
+                local_pts = [
+                    (0.0, -s * 0.95, s * 0.08),
+                    (-s * 0.62, -s * 0.15, s * 0.18),
+                    (s * 0.62, -s * 0.15, s * 0.18),
+                    (-s * 0.54, s * 0.55, s * 0.05),
+                    (s * 0.54, s * 0.55, s * 0.05),
+                    (0.0, s * 1.05, -s * 0.14),
+                ]
+                p_verts = [bm.verts.new(xform @ Vector(pt)) for pt in local_pts]
+                bm.faces.new((p_verts[0], p_verts[2], p_verts[1]))
+                bm.faces.new((p_verts[1], p_verts[2], p_verts[4], p_verts[3]))
+                bm.faces.new((p_verts[3], p_verts[4], p_verts[5]))
             elif eff_def.family == "rain":
                 bmesh.ops.create_cone(bm, cap_ends=False, segments=4, radius1=0.008, radius2=0.004, depth=0.38 * eff_def.scale, matrix=Matrix.Translation((px, py, pz)))
             else:
