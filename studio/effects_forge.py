@@ -675,7 +675,7 @@ class EffectsForge:
             if not sp_list:
                 continue
             sp = sp_list[min(sp_idx, len(sp_list) - 1)]
-            bpy.ops.mesh.primitive_plane_add(size=sz, location=loc, rotation=[math.radians(a) for a in rot_deg])
+            bpy.ops.mesh.primitive_plane_add(size=sz, location=loc, rotation=[a * pi / 180.0 for a in rot_deg])
             card = bpy.context.active_object
             card.name = f"AnimeClashSprite_{idx}_{fam}"
             card.data.materials.append(get_effect_material(fam, visual_dna=self.dna, color=sp_col, sprite_path=sp, name=f"AnimeClashSpriteMat_{idx}_{fam}"))
