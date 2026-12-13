@@ -8,13 +8,26 @@ MATERIAL_CLASSES = (
     "skin",
     "hair",
     "cloth",
+    "fabric",
     "leather",
     "stone",
+    "brick",
+    "plaster",
+    "concrete",
     "wood",
+    "bark",
     "metal",
+    "ceramic",
     "glass",
     "water",
+    "soil",
+    "mud",
+    "sand",
+    "gravel",
+    "grass",
+    "foliage",
     "vegetation",
+    "snow_ice",
     "emissive",
     "procedural_custom",
 )
@@ -22,14 +35,27 @@ MATERIAL_CLASSES = (
 CLASS_KEYWORDS = (
     ("skin", ("skin", "face", "body", "flesh")),
     ("hair", ("hair", "brow", "lash", "fur")),
-    ("vegetation", ("leaf", "leaves", "vine", "bush", "grass", "clover", "fern", "pine", "moss", "flower", "petal", "foliage", "vegetation")),
-    ("water", ("water", "river", "pond", "stream", "lake", "ocean")),
+    ("snow_ice", ("snow", "ice", "frost", "glacier")),
+    ("foliage", ("leaf", "leaves", "fern", "petal", "clover", "vine", "foliage")),
+    ("grass", ("grass", "meadow", "turf", "lawn")),
+    ("vegetation", ("bush", "pine", "moss", "vegetation", "shrub")),
+    ("bark", ("bark", "trunk", "branch")),
+    ("water", ("water", "river", "pond", "stream", "lake", "ocean", "puddle")),
     ("glass", ("glass", "window", "crystal", "lens")),
-    ("metal", ("metal", "iron", "steel", "bronze", "gold", "silver", "copper", "anvil", "armor", "blade")),
+    ("ceramic", ("ceramic", "porcelain", "pottery", "terracotta", "vase", "glaze")),
+    ("metal", ("metal", "iron", "steel", "bronze", "gold", "silver", "copper", "anvil", "armor", "blade", "brass")),
     ("leather", ("leather", "strap", "boot", "belt", "saddle", "pouch")),
-    ("wood", ("wood", "bark", "timber", "log", "plank", "furniture", "oak")),
-    ("stone", ("brick", "stone", "rock", "cobble", "ruin", "plaster", "stucco", "tile", "roof", "slate", "road", "ground", "terrain", "dirt")),
-    ("cloth", ("cloth", "banner", "fabric", "awning", "tent", "dress", "cape", "shawl", "sash")),
+    ("brick", ("brick", "masonry", "kiln")),
+    ("plaster", ("plaster", "stucco", "limewash", "daub")),
+    ("concrete", ("concrete", "cement", "mortar")),
+    ("soil", ("soil", "loam", "humus", "forest_floor")),
+    ("mud", ("mud", "mire", "sludge")),
+    ("sand", ("sand", "dune", "beach")),
+    ("gravel", ("gravel", "pebble", "scree", "shingle")),
+    ("wood", ("wood", "timber", "log", "plank", "furniture", "oak", "pine_wood", "board")),
+    ("stone", ("stone", "rock", "cobble", "ruin", "tile", "roof", "slate", "flagstone", "marble", "granite")),
+    ("fabric", ("fabric", "linen", "silk", "velvet", "wool")),
+    ("cloth", ("cloth", "banner", "awning", "tent", "dress", "cape", "shawl", "sash", "tunic")),
     ("emissive", ("emissive", "glow", "neon", "flame", "candle", "lantern", "lamp", "core")),
 )
 
@@ -37,16 +63,96 @@ CLASS_DEFAULTS = {
     "skin": {"roughness": 0.62, "metallic": 0.0, "subsurface": 0.25, "specular": 0.40, "transmission": 0.0, "ior": 1.40, "noise_scale": 12.0, "noise_amp": 0.02, "ao": 0.25},
     "hair": {"roughness": 0.34, "metallic": 0.0, "subsurface": 0.05, "specular": 0.65, "transmission": 0.0, "ior": 1.45, "noise_scale": 24.0, "noise_amp": 0.04, "ao": 0.32},
     "cloth": {"roughness": 0.82, "metallic": 0.0, "subsurface": 0.05, "specular": 0.25, "transmission": 0.0, "ior": 1.45, "noise_scale": 20.0, "noise_amp": 0.05, "ao": 0.38},
+    "fabric": {"roughness": 0.84, "metallic": 0.0, "subsurface": 0.08, "specular": 0.24, "transmission": 0.0, "ior": 1.45, "noise_scale": 22.0, "noise_amp": 0.05, "ao": 0.38},
     "leather": {"roughness": 0.48, "metallic": 0.0, "subsurface": 0.0, "specular": 0.55, "transmission": 0.0, "ior": 1.48, "noise_scale": 18.0, "noise_amp": 0.07, "ao": 0.40},
     "stone": {"roughness": 0.86, "metallic": 0.0, "subsurface": 0.0, "specular": 0.32, "transmission": 0.0, "ior": 1.52, "noise_scale": 9.0, "noise_amp": 0.10, "ao": 0.48},
+    "brick": {"roughness": 0.84, "metallic": 0.0, "subsurface": 0.0, "specular": 0.30, "transmission": 0.0, "ior": 1.52, "noise_scale": 11.0, "noise_amp": 0.09, "ao": 0.50},
+    "plaster": {"roughness": 0.88, "metallic": 0.0, "subsurface": 0.0, "specular": 0.24, "transmission": 0.0, "ior": 1.48, "noise_scale": 7.0, "noise_amp": 0.06, "ao": 0.40},
+    "concrete": {"roughness": 0.85, "metallic": 0.0, "subsurface": 0.0, "specular": 0.30, "transmission": 0.0, "ior": 1.50, "noise_scale": 12.0, "noise_amp": 0.08, "ao": 0.46},
     "wood": {"roughness": 0.72, "metallic": 0.0, "subsurface": 0.0, "specular": 0.38, "transmission": 0.0, "ior": 1.48, "noise_scale": 14.0, "noise_amp": 0.09, "ao": 0.44},
+    "bark": {"roughness": 0.88, "metallic": 0.0, "subsurface": 0.0, "specular": 0.25, "transmission": 0.0, "ior": 1.48, "noise_scale": 16.0, "noise_amp": 0.11, "ao": 0.52},
     "metal": {"roughness": 0.28, "metallic": 0.92, "subsurface": 0.0, "specular": 0.75, "transmission": 0.0, "ior": 1.50, "noise_scale": 16.0, "noise_amp": 0.05, "ao": 0.42},
+    "ceramic": {"roughness": 0.26, "metallic": 0.0, "subsurface": 0.02, "specular": 0.62, "transmission": 0.0, "ior": 1.54, "noise_scale": 10.0, "noise_amp": 0.03, "ao": 0.30},
     "glass": {"roughness": 0.06, "metallic": 0.0, "subsurface": 0.0, "specular": 0.80, "transmission": 0.85, "ior": 1.52, "noise_scale": 4.0, "noise_amp": 0.01, "ao": 0.12},
     "water": {"roughness": 0.05, "metallic": 0.0, "subsurface": 0.0, "specular": 0.85, "transmission": 0.72, "ior": 1.333, "noise_scale": 7.5, "noise_amp": 0.04, "ao": 0.15},
+    "soil": {"roughness": 0.92, "metallic": 0.0, "subsurface": 0.0, "specular": 0.18, "transmission": 0.0, "ior": 1.46, "noise_scale": 10.0, "noise_amp": 0.10, "ao": 0.48},
+    "mud": {"roughness": 0.36, "metallic": 0.0, "subsurface": 0.0, "specular": 0.52, "transmission": 0.0, "ior": 1.42, "noise_scale": 8.0, "noise_amp": 0.09, "ao": 0.50},
+    "sand": {"roughness": 0.88, "metallic": 0.0, "subsurface": 0.0, "specular": 0.22, "transmission": 0.0, "ior": 1.48, "noise_scale": 22.0, "noise_amp": 0.06, "ao": 0.34},
+    "gravel": {"roughness": 0.90, "metallic": 0.0, "subsurface": 0.0, "specular": 0.26, "transmission": 0.0, "ior": 1.50, "noise_scale": 18.0, "noise_amp": 0.12, "ao": 0.52},
+    "grass": {"roughness": 0.78, "metallic": 0.0, "subsurface": 0.12, "specular": 0.24, "transmission": 0.0, "ior": 1.42, "noise_scale": 9.0, "noise_amp": 0.08, "ao": 0.36},
+    "foliage": {"roughness": 0.64, "metallic": 0.0, "subsurface": 0.22, "specular": 0.34, "transmission": 0.0, "ior": 1.42, "noise_scale": 9.0, "noise_amp": 0.09, "ao": 0.32},
     "vegetation": {"roughness": 0.68, "metallic": 0.0, "subsurface": 0.18, "specular": 0.35, "transmission": 0.0, "ior": 1.42, "noise_scale": 8.0, "noise_amp": 0.09, "ao": 0.34},
+    "snow_ice": {"roughness": 0.42, "metallic": 0.0, "subsurface": 0.28, "specular": 0.48, "transmission": 0.12, "ior": 1.31, "noise_scale": 12.0, "noise_amp": 0.05, "ao": 0.26},
     "emissive": {"roughness": 0.30, "metallic": 0.0, "subsurface": 0.0, "specular": 0.50, "transmission": 0.0, "ior": 1.45, "noise_scale": 4.0, "noise_amp": 0.02, "ao": 0.0, "emission": 3.2},
     "procedural_custom": {"roughness": 0.58, "metallic": 0.0, "subsurface": 0.0, "specular": 0.45, "transmission": 0.0, "ior": 1.45, "noise_scale": 8.0, "noise_amp": 0.07, "ao": 0.35},
 }
+
+PRODUCTION_VARIANTS = {
+    "realistic_weathered": {"shading_model": "pbr", "ao_mult": 1.0, "normal_mult": 1.0, "roughness_shift": 0.0},
+    "painterly_anime": {"shading_model": "cel", "ao_mult": 1.05, "normal_mult": 0.68, "roughness_shift": 0.08},
+    "cartoon_simplified": {"shading_model": "toon_graphic", "ao_mult": 0.78, "normal_mult": 0.35, "roughness_shift": 0.12},
+    "dark_fantasy": {"shading_model": "stylized_pbr", "ao_mult": 1.35, "normal_mult": 0.95, "roughness_shift": -0.04},
+    "archviz_clean": {"shading_model": "pbr", "ao_mult": 0.70, "normal_mult": 0.82, "roughness_shift": -0.05},
+}
+
+
+def classify_material_region(mat):
+    """Identify physical material class and confidence/uncertainty from material metadata and properties."""
+    if mat is None:
+        return {"material_class": "procedural_custom", "confidence": 0.0, "uncertain": True, "evidence": ["missing_material"]}
+    low = (mat.name or "").lower()
+    evidence = []
+    for m_cls, keywords in CLASS_KEYWORDS:
+        matched = [k for k in keywords if k in low]
+        if matched:
+            evidence.append(f"name_keyword:{matched[0]}")
+            return {"material_class": m_cls, "confidence": 0.90, "uncertain": False, "evidence": evidence}
+
+    # Check linked texture names
+    snapshot_material_source(mat)
+    img_names = " ".join(str(mat.get(k, "")) for k in ("atelier_orig_base_img", "atelier_orig_norm_img")).lower()
+    for m_cls, keywords in CLASS_KEYWORDS:
+        matched = [k for k in keywords if k in img_names]
+        if matched:
+            evidence.append(f"texture_keyword:{matched[0]}")
+            return {"material_class": m_cls, "confidence": 0.78, "uncertain": False, "evidence": evidence}
+
+    # Scalar heuristics (metallic, emission, transmission, roughness)
+    metallic = float(mat.get("atelier_orig_metallic", 0.0))
+    rough = float(mat.get("atelier_orig_roughness", 0.7))
+    emit = float(mat.get("atelier_orig_emission_strength", 0.0))
+    if emit > 0.2:
+        return {"material_class": "emissive", "confidence": 0.85, "uncertain": False, "evidence": ["high_emission"]}
+    if metallic > 0.65:
+        return {"material_class": "metal", "confidence": 0.82, "uncertain": False, "evidence": [f"metallic={metallic:.2f}"]}
+    if rough < 0.14:
+        return {"material_class": "ceramic", "confidence": 0.55, "uncertain": True, "evidence": [f"low_roughness={rough:.2f}"]}
+
+    return {"material_class": "procedural_custom", "confidence": 0.25, "uncertain": True, "evidence": ["generic_name_no_keywords"]}
+
+
+def build_material_variant(mat, variant="painterly_anime", *, profile=None, mat_class=None, quality="preview"):
+    """Create a non-destructive production-specific variant copy from a base material."""
+    if mat is None:
+        return None
+    v_key = str(variant).lower()
+    if v_key not in PRODUCTION_VARIANTS:
+        raise ValueError(f"Unknown material variant '{variant}'. Supported: {list(PRODUCTION_VARIANTS)}")
+    v_cfg = PRODUCTION_VARIANTS[v_key]
+    copy_mat = mat.copy()
+    copy_mat.name = f"{mat.name} | {v_key}"
+    cls_info = classify_material_region(mat)
+    m_cls = mat_class or mat.get("atelier_material_class") or cls_info["material_class"]
+    defaults = CLASS_DEFAULTS.get(m_cls, CLASS_DEFAULTS["procedural_custom"])
+    overrides = {
+        "shading_model": v_cfg["shading_model"],
+        "ao": max(0.0, min(0.95, defaults["ao"] * v_cfg["ao_mult"])),
+        "roughness": max(0.04, min(0.98, defaults["roughness"] + v_cfg["roughness_shift"])),
+    }
+    apply_material_profile(copy_mat, profile=profile, mat_class=m_cls, overrides=overrides, quality=quality)
+    copy_mat["atelier_material_variant"] = v_key
+    copy_mat["atelier_source_material"] = mat.name
+    return copy_mat
 
 
 def classify_material_class(name):
@@ -189,7 +295,7 @@ def _build_albedo_and_bump(nodes, link, mat, mat_class, defaults, variation):
         nmap.inputs["Strength"].default_value = 0.5
         link(ntex.outputs["Color"], nmap.inputs["Color"])
         normal_socket = nmap.outputs["Normal"]
-    elif mat_class in ("water", "stone", "wood", "leather"):
+    elif mat_class in ("water", "stone", "brick", "concrete", "plaster", "wood", "bark", "leather", "soil", "gravel", "sand"):
         tc = nodes.new("ShaderNodeTexCoord")
         tc.location = (-1040, -180)
         bnoise = nodes.new("ShaderNodeTexNoise")
@@ -330,7 +436,7 @@ def apply_material_profile(mat, profile=None, mat_class=None, overrides=None, qu
             pbr.inputs["Transmission Weight"].default_value = float(defaults["transmission"])
         if normal_socket is not None:
             link(normal_socket, pbr.inputs["Normal"])
-        if alpha_socket is not None and mat_class == "vegetation":
+        if alpha_socket is not None and mat_class in ("vegetation", "foliage", "grass"):
             link(alpha_socket, pbr.inputs["Alpha"])
             if hasattr(mat, "blend_method"):
                 mat.blend_method = "CLIP"
@@ -435,7 +541,7 @@ def apply_material_profile(mat, profile=None, mat_class=None, overrides=None, qu
         emission.location = (780, 40)
         link(color_out, emission.inputs["Color"])
 
-        if alpha_socket is not None and mat_class == "vegetation":
+        if alpha_socket is not None and mat_class in ("vegetation", "foliage", "grass"):
             clip = nodes.new("ShaderNodeMath")
             clip.operation = "GREATER_THAN"
             clip.location = (580, -180)

@@ -297,8 +297,16 @@ def cloth_motion(scene, rig, entry, wind):
         scene.collection.objects.link(target)
         target.empty_display_size = 0.01
         target.hide_select = True
+        controls = entry.get("fabric", {})
+        tuning = controls.get(name, controls.get("default", {}))
+        amplitude = tuning.get("sway", 1.0)
+        frequency = tuning.get("frequency", 1.0)
+        if not 0 <= amplitude <= 3 or not .1 <= frequency <= 4:
+            raise ValueError("Invalid garment sway or frequency")
         phase = index * 0.43
         for axis, rate, weight in ((0, 2.2, 0.041), (2, 3.1, 0.022)):
+            rate *= frequency
+            weight *= amplitude
             driver = target.driver_add("rotation_euler", axis).driver
             for var, path in (
                 ("wind", '["atmosphere_wind"]'),
@@ -345,6 +353,15 @@ def garment_physics(scene, rig, entry):
         cloth = garment.modifiers.new("Atelier fabric", "CLOTH")
         cloth.settings.vertex_group_mass = pins.name
         cloth.settings.quality = 6
+        for field, default, low, high in (
+            ("mass", .3, .01, 5), ("bending_stiffness", .5, 0, 100),
+            ("air_damping", 1, 0, 10), ("tension_stiffness", 15, 0, 1000),
+        ):
+            value = binding.get(field, default)
+            if not low <= value <= high:
+                raise ValueError(f"Invalid cloth {field}")
+            setattr(cloth.settings, field, value)
+        cloth.collision_settings.use_self_collision = binding.get("self_collision", False)
         cloth.collision_settings.use_collision = True
         cloth.collision_settings.distance_min = 0.004
         cloth.collision_settings.collision_quality = 4

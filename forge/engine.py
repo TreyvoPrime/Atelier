@@ -26,7 +26,12 @@ from studio.art_direction import resolve_profile
 from studio.graphics_engine import configure_render_engine
 from studio.lighting_director import LightingDirector
 from studio.material_studio import apply_material_profile, create_material
-from studio.pbr_library import build_pbr_material, ensure_mesh_uvs, resolve_pack_material_for_name
+from studio.pbr_library import (
+    build_pbr_material,
+    ensure_mesh_uvs,
+    get_permanent_pbr_material,
+    resolve_pack_material_for_name,
+)
 from studio.post_process import apply_post_processing
 
 
@@ -113,6 +118,7 @@ class ArchitectureForge:
             mclass = cfg.get("class", "stone")
             mat = None
             if quality != "blockout" and mclass not in ("glass", "water", "emissive"):
+                pbr_fam = cfg.get("pbr_family")
                 try:
                     pack_mat = cfg.get("pbr_material") or resolve_pack_material_for_name(
                         f"{slot} {cfg.get('name', '')}", mclass
@@ -126,7 +132,22 @@ class ArchitectureForge:
                         mat_name=mat_name,
                     )
                 except FileNotFoundError:
-                    mat = None
+                    if pbr_fam:
+                        variant_map = {
+                            "realistic_pbr": "realistic_weathered",
+                            "stylized_fantasy": "painterly_anime",
+                            "cinematic_anime": "painterly_anime",
+                            "illustrative_toon": "cartoon_simplified",
+                        }
+                        mat = get_permanent_pbr_material(
+                            pbr_fam,
+                            variant=variant_map.get(art_profile["name"], "painterly_anime"),
+                            profile=art_profile,
+                            tint=cfg.get("color"),
+                            mat_name=mat_name,
+                        )
+                    else:
+                        mat = None
             if mat is None:
                 mat = bpy.data.materials.get(mat_name)
                 if mat is None:

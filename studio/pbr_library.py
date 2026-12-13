@@ -546,3 +546,63 @@ def replace_simplistic_materials(objects=None, *, profile=None, variant="cinemat
             obj.data.materials[idx] = cache[pack_mat_name]
             replaced.append((obj.name, mat.name, pack_mat_name))
     return replaced
+
+
+PERMANENT_FAMILY_TO_SURFACE = {
+    "stone": ("flagstone", (0.50, 0.49, 0.48)),
+    "cobble": ("cobblestone", (0.44, 0.43, 0.42)),
+    "cobblestone": ("cobblestone", (0.44, 0.43, 0.42)),
+    "flagstone": ("flagstone", (0.50, 0.49, 0.48)),
+    "brick": ("brick_pavement", (0.52, 0.25, 0.18)),
+    "plaster": ("Ivory_Plaster", (0.82, 0.78, 0.70)),
+    "concrete": ("rocky_terrain", (0.54, 0.54, 0.55)),
+    "wood": ("wooden_flooring", (0.34, 0.22, 0.13)),
+    "bark": ("forest_floor", (0.26, 0.19, 0.13)),
+    "soil": ("loose_soil", (0.28, 0.20, 0.13)),
+    "mud": ("mud", (0.20, 0.15, 0.11)),
+    "sand": ("sand", (0.68, 0.59, 0.42)),
+    "gravel": ("gravel", (0.44, 0.42, 0.40)),
+    "grass": ("grass", (0.22, 0.42, 0.14)),
+    "foliage": ("moss", (0.18, 0.38, 0.12)),
+    "snow_ice": ("snow", (0.86, 0.90, 0.95)),
+    "fabric": ("Burgundy_Cloth", (0.46, 0.14, 0.15)),
+    "leather": ("Aged_Leather", (0.28, 0.16, 0.10)),
+    "metal": ("Antique_Bronze", (0.55, 0.44, 0.26)),
+}
+
+
+def get_permanent_pbr_material(family, *, variant="painterly_anime", profile=None, tint=None, mat_name=None):
+    """Build or reuse a permanent PBR material across all 22+ families and production variants."""
+    from studio.material_studio import PRODUCTION_VARIANTS, create_material
+
+    fam = (family or "stone").strip().lower().replace(" ", "_")
+    v_cfg = PRODUCTION_VARIANTS.get(variant, PRODUCTION_VARIANTS["painterly_anime"])
+    prof = resolve_profile(profile or "cinematic_anime")
+    target_name = mat_name or f"AtelierPBR_{fam}_{variant}_{prof['id']}"
+    existing = bpy.data.materials.get(target_name)
+    if existing is not None:
+        return existing
+
+    mapped, fallback_rgb = PERMANENT_FAMILY_TO_SURFACE.get(fam, (None, (0.55, 0.55, 0.55)))
+    if mapped and mapped[0].isupper():
+        try:
+            pbr_var = "pbr" if v_cfg["shading_model"] == "pbr" else "cinematic_anime"
+            mat = build_pbr_material(mapped, variant=pbr_var, profile=prof, tint=tint, mat_name=target_name)
+            mat["atelier_material_family"] = fam
+            mat["atelier_material_variant"] = variant
+            return mat
+        except FileNotFoundError:
+            pass
+    if mapped:
+        try:
+            from terrain.materials import build_ground_material
+            mat = build_ground_material(mapped, profile=prof, quality="preview", tint=tint, mat_name=target_name)
+            mat["atelier_material_family"] = fam
+            mat["atelier_material_variant"] = variant
+            return mat
+        except Exception:
+            pass
+    mat = create_material(target_name, mat_class=fam, base_color=tint or (*fallback_rgb, 1.0), profile=prof, overrides={"shading_model": v_cfg["shading_model"]})
+    mat["atelier_material_family"] = fam
+    mat["atelier_material_variant"] = variant
+    return mat

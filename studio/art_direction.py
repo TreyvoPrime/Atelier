@@ -278,6 +278,13 @@ def validate_profile(profile):
     return resolved
 
 
+def profile_to_visual_dna(profile_or_name, production_id="generic", overrides=None):
+    """Promote an Art Direction Profile into a full structured VisualDNA instance."""
+    from studio.visual_dna import build_visual_dna
+    prof = resolve_profile(profile_or_name)
+    return build_visual_dna(production_id, base_style=prof["id"], overrides=overrides)
+
+
 def profile_digest(profile):
     """Deterministic SHA-256 fingerprint of a resolved profile."""
     return hashlib.sha256(json.dumps(profile, sort_keys=True).encode("utf-8")).hexdigest()

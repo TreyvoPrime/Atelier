@@ -313,3 +313,133 @@ def generate_family_variants(base_spec, count=4, seed=42):
         })
         variants.append(clone)
     return variants
+
+
+ARCHETYPE_PRESETS = {
+    "house": {"style": "rural_timber", "category": "residential", "footprint": "rectangular", "roof_type": "gable", "width": 7.6, "length": 6.2, "floors": [2.9, 2.6], "balconies": []},
+    "cottage": {"style": "rural_timber", "category": "residential", "footprint": "l_shaped", "roof_type": "gable", "width": 6.8, "length": 5.4, "floors": [2.75], "balconies": []},
+    "townhouse": {"style": "urban_commercial", "category": "residential", "footprint": "rectangular", "roof_type": "mansard", "width": 6.4, "length": 8.4, "floors": [3.1, 2.8, 2.65], "balconies": [{"floor": 1, "wall": 0, "width": 2.8, "depth": 1.1}]},
+    "shop": {"style": "urban_commercial", "category": "commercial", "footprint": "rectangular", "roof_type": "mansard", "width": 8.4, "length": 7.0, "floors": [3.5, 2.8], "balconies": [{"floor": 1, "wall": 0, "width": 4.0, "depth": 1.2}]},
+    "tavern": {"style": "rural_timber", "category": "commercial", "footprint": "t_shaped", "roof_type": "multi_section", "width": 11.4, "length": 8.6, "floors": [3.4, 2.9], "balconies": [{"floor": 1, "wall": 0, "width": 4.8, "depth": 1.35}]},
+    "warehouse": {"style": "industrial_mill", "category": "industrial", "footprint": "rectangular", "roof_type": "gambrel", "width": 12.6, "length": 8.2, "floors": [4.2, 3.0], "balconies": []},
+    "workshop": {"style": "industrial_mill", "category": "industrial", "footprint": "l_shaped", "roof_type": "gambrel", "width": 9.8, "length": 7.4, "floors": [3.6, 2.8], "balconies": []},
+    "mansion": {"style": "ornate_fantasy", "category": "residential", "footprint": "u_shaped", "roof_type": "hip", "width": 14.5, "length": 11.0, "floors": [3.8, 3.4, 3.1], "balconies": [{"floor": 1, "wall": 0, "width": 5.2, "depth": 1.6}]},
+    "government": {"style": "civic_classical", "category": "civic", "footprint": "rectangular", "roof_type": "hip", "width": 15.0, "length": 10.5, "floors": [4.3, 3.8], "columns": True},
+    "palace": {"style": "ornate_fantasy", "category": "monumental", "footprint": "courtyard", "roof_type": "mansard", "width": 19.0, "length": 15.0, "floors": [4.6, 4.0, 3.6], "columns": True},
+    "castle": {"style": "civic_classical", "category": "military", "footprint": "square", "roof_type": "flat", "width": 14.0, "length": 14.0, "floors": [4.4, 4.0, 3.6], "wall_thickness": 0.65, "shutters": False},
+    "tower": {"style": "ornate_fantasy", "category": "military", "footprint": "polygonal", "roof_type": "spire", "width": 5.4, "length": 5.4, "floors": [3.5, 3.3, 3.1, 3.0], "roof_height": 3.8},
+    "bridge": {"style": "civic_classical", "category": "infrastructure", "footprint": "rectangular", "roof_type": "flat", "width": 12.0, "length": 4.2, "floors": [2.4], "roof_height": 0.25, "columns": True, "window_height": 1.15, "door_height": 1.9},
+    "temple": {"style": "ornate_fantasy", "category": "religious", "footprint": "t_shaped", "roof_type": "dome", "width": 13.0, "length": 16.0, "floors": [5.4], "columns": True, "roof_height": 4.2},
+    "agricultural": {"style": "rural_timber", "category": "agricultural", "footprint": "rectangular", "roof_type": "gambrel", "width": 11.0, "length": 7.2, "floors": [3.6, 2.4], "shutters": False},
+    "interior": {"style": "rural_timber", "category": "interior", "footprint": "rectangular", "roof_type": "flat", "width": 8.0, "length": 6.5, "floors": [3.4], "roof_height": 0.35},
+}
+
+_WEALTH_WEATHERING = {"humble": 0.42, "modest": 0.22, "prosperous": 0.10, "royal": 0.05}
+_AGE_WEATHERING = {"new": 0.04, "established": 0.18, "weathered": 0.42, "ancient": 0.68}
+
+
+def list_archetypes():
+    """Return sorted names of supported architectural building archetypes."""
+    return sorted(ARCHETYPE_PRESETS.keys())
+
+
+def build_archetype_spec(
+    archetype,
+    *,
+    visual_dna=None,
+    wealth="modest",
+    age="established",
+    style_override=None,
+    seed=42,
+    name=None,
+    building_id=None,
+):
+    """Build a parameterized, grammar-valid BuildingSpec for any studio architectural archetype."""
+    key = str(archetype or "house").strip().lower()
+    if key not in ARCHETYPE_PRESETS:
+        raise ValueError(f"Unsupported architectural archetype '{archetype}'. Supported: {sorted(ARCHETYPE_PRESETS)}")
+    cfg = ARCHETYPE_PRESETS[key]
+    rng = Random(seed)
+    base_style = style_override or cfg["style"]
+    spec = apply_style_to_spec({}, base_style)
+
+    # Adapt to Visual DNA proportions, palette, shading, and geometry complexity
+    scale_mul = 1.0
+    dna_palette = None
+    art_dir = spec.data["identity"].get("art_direction", "stylized_fantasy")
+    if visual_dna is not None:
+        dna_data = visual_dna.data if hasattr(visual_dna, "data") else visual_dna
+        arch_prop = dna_data.get("architectural_proportions", {})
+        scale_mul = float(arch_prop.get("story_height_m", 3.1)) / 3.1
+        dna_palette = dna_data.get("color_palette", {}).get("neutral_stone")
+        art_dir = dna_data.get("artistic_style", art_dir)
+        # Apply DNA roof overhang & detail density rules if set
+        dna_overhang = arch_prop.get("roof_overhang_m")
+        if dna_overhang is not None:
+            spec.data["architecture"]["roof_overhang"] = float(dna_overhang)
+
+    floors = [round(max(2.1, h * scale_mul), 2) for h in cfg["floors"]]
+    w = round(cfg["width"] * rng.uniform(0.94, 1.06), 2)
+    l = round(cfg["length"] * rng.uniform(0.94, 1.06), 2)
+
+    weathering = round(
+        min(0.95, (_WEALTH_WEATHERING.get(wealth, 0.22) + _AGE_WEATHERING.get(age, 0.18)) * 0.5),
+        3,
+    )
+
+    spec.data["identity"].update({
+        "id": building_id or f"{key}-{seed:04d}",
+        "name": name or f"{key.replace('_', ' ').title()} #{seed}",
+        "category": cfg["category"],
+        "subcategory": key,
+        "art_direction": art_dir,
+    })
+    spec.data["dimensions"].update({
+        "width": w,
+        "length": l,
+        "floor_count": len(floors),
+        "floor_heights": floors,
+        "wall_thickness": cfg.get("wall_thickness", 0.30 if wealth in ("prosperous", "royal") else 0.24),
+        "roof_height": cfg.get("roof_height", spec.data["dimensions"]["roof_height"]),
+    })
+    spec.data["architecture"].update({
+        "footprint": cfg["footprint"],
+        "roof_type": cfg["roof_type"],
+        "columns": cfg.get("columns", spec.data["architecture"].get("columns", False)),
+        "balconies": deepcopy(cfg.get("balconies", spec.data["architecture"].get("balconies", []))),
+    })
+    if "shutters" in cfg:
+        spec.data["architecture"]["windows"]["shutters"] = bool(cfg["shutters"])
+    if key in ("shop", "tavern", "townhouse", "workshop", "cottage", "house"):
+        spec.data["architecture"]["stairs"]["exterior"] = False
+        spec.data["architecture"]["stairs"]["enabled"] = False
+    min_floor_h = min(floors)
+    max_win_h = round(max(0.65, min_floor_h - 0.55), 2)
+    win_h = cfg.get("window_height", spec.data["architecture"]["windows"]["height"])
+    spec.data["architecture"]["windows"]["height"] = round(min(float(win_h), max_win_h), 2)
+    for door in spec.data["architecture"].get("doors", []):
+        dh = cfg.get("door_height", door["height"])
+        door["height"] = round(min(float(dh), max(1.6, floors[0] - 0.28)), 2)
+    if dna_palette is not None and key not in ("palace", "government"):
+        # Blend subtle DNA stone warmth into wall/foundation without washing all materials identical
+        wf = list(spec.data["visual"]["materials"]["foundation"]["color"])
+        spec.data["visual"]["materials"]["foundation"]["color"] = [
+            round(wf[i] * 0.65 + dna_palette[i] * 0.35, 3) for i in range(3)
+        ] + [1.0]
+
+    # Attach permanent PBR material family tags per slot
+    slot_families = {
+        "wall": "brick" if key in ("townhouse", "shop", "workshop") else ("plaster" if key in ("house", "cottage", "tavern") else "stone"),
+        "frame": "wood" if key not in ("castle", "government") else "stone",
+        "roof": "ceramic" if cfg["roof_type"] in ("gable", "mansard", "gambrel") else "stone",
+        "foundation": "stone",
+        "trim": "wood" if wealth != "royal" else "metal",
+        "door": "wood" if key != "castle" else "metal",
+    }
+    for s_name, fam in slot_families.items():
+        if s_name in spec.data["visual"]["materials"]:
+            spec.data["visual"]["materials"][s_name]["pbr_family"] = fam
+
+    spec.data["visual"]["weathering"] = weathering
+    spec.data["metadata"]["seed"] = int(seed)
+    return spec.validate()

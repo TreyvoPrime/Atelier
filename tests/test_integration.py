@@ -68,4 +68,34 @@ class IntegrationTests(unittest.TestCase):
         scene.frame_set(14)
         self.assertGreater((bone.tail - start).length, 0.0001)
         self.assertIsNone(contact_report(scene, rig, 0.002)["issue"])
+
+        # Exercise the same actor on a clear floor with a two-handed release.
+        from studio.contact_motion import bake
+
+        for obj in list(scene.objects):
+            if obj.name.startswith("Cube") and obj.location.x > 0.1:
+                bpy.data.objects.remove(obj, do_unlink=True)
+        rig.rotation_mode = "XYZ"
+        rig.rotation_euler.z = 3.14159265
+        anchor = bpy.data.objects.new("Book", None)
+        scene.collection.objects.link(anchor)
+        bpy.context.view_layer.update()
+        plan = dict(
+            frames=[1, 24],
+            travel=[0, -0.25, 0],
+            step=0.14,
+            carry=dict(
+                object="Book",
+                width=0.3,
+                hands={"L": "J_Bip_L_Hand", "R": "J_Bip_R_Hand"},
+                place_frames=[30, 38],
+                rest=[0, -0.56, 1.14],
+                offset=[0, -0.29, 1.14],
+            ),
+        )
+        self.assertLess(bake(scene, rig, plan), 0.001)
+        scene.frame_set(30)
+        position = anchor.location.copy()
+        scene.frame_set(38)
+        self.assertLess((anchor.location - position).length, 0.0001)
         bpy.ops.wm.read_factory_settings(use_empty=True)

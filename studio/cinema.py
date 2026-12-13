@@ -116,6 +116,9 @@ def cast_characters(stage, characters, spec, plan=None):
             if entry.get("cloth_motion", not entry.get("garments")):
                 cloth_motion(stage, rig, entry, weather.get("wind", .3))
             bpy.context.view_layer.update()
+        if entry.get("motion"):
+            from studio.contact_motion import bake
+            bake(stage, rig, entry["motion"])
         head_bone = rig.pose.bones[record["head"]]
         anchor = rig.matrix_world @ head_bone.head
         if integration:

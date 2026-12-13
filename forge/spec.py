@@ -14,6 +14,11 @@ CATEGORIES = {
     "monumental",
     "industrial",
     "contemporary",
+    "agricultural",
+    "infrastructure",
+    "religious",
+    "military",
+    "interior",
 }
 
 LOCKABLE_ASPECTS = {
