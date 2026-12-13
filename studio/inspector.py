@@ -244,6 +244,19 @@ def inspect_stage(scene, rendered_paths=(), quality="preview", profile=None):
         if not fx_rep["passed"]:
             blocking_defects.extend(fx_rep["blocking_defects"])
 
+    # 5d. Rigging Forge 2.0 inspection when upgraded rigs are present
+    rigged_objs = [o for o in scene.objects if o.type == "ARMATURE" and o.get("atelier_rig_standard") == "rigging_forge_2.0"]
+    if rigged_objs and quality in ("production", "final", "cinematic"):
+        from rigging.validation import inspect_rig
+        for r_obj in rigged_objs:
+            r_rep = inspect_rig(r_obj, run_pose_tests=False)
+            if not r_rep["passed"]:
+                blocking_defects.append({
+                    "check": "rigging_forge_failure",
+                    "armature": r_obj.name,
+                    "detail": r_rep["defects"],
+                })
+
     # 6. Rendered image pixel checks
     image_reports = []
     for path in rendered_paths:
