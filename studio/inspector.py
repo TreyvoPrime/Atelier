@@ -197,6 +197,23 @@ def inspect_stage(scene, rendered_paths=(), quality="preview", profile=None):
         if not char_mats:
             warnings.append({"check": "character_shading", "detail": "Production character has no shaded materials."})
 
+    if prod_chars and scene.get("atelier_integration"):
+        from studio.integration import contact_report
+        settings = json.loads(scene["atelier_integration"])["settings"]
+        if settings["enabled"]:
+            for rig in prod_chars:
+                contact = contact_report(scene, rig, settings["contact_tolerance"])
+                if contact["issue"]:
+                    warnings.append({"check": "character_contact", "detail": f"{rig.name}: {contact}"})
+                materials = {mat for obj in scene.objects
+                             if obj.type == "MESH" and obj.find_armature() == rig
+                             for mat in obj.data.materials if mat}
+                if not materials or any(not mat.get("atelier_integrated") for mat in materials):
+                    warnings.append({"check": "character_style", "detail": f"Review material bindings on {rig.name}"})
+            if not any(obj.type == "LIGHT" and not obj.hide_render and obj.data.energy > 0
+                       for obj in scene.objects):
+                warnings.append({"check": "character_light", "detail": "Check world-only character lighting"})
+
     # 6. Rendered image pixel checks
     image_reports = []
     for path in rendered_paths:

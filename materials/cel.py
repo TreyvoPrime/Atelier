@@ -5,7 +5,7 @@ from mathutils import Matrix, Vector
 from engine.spec import thresholds
 
 
-def shade(mat, role, style, variant, light, anchor, height, yaw):
+def shade(mat, role, style, variant, light, anchor, height, yaw, integration=None):
     """Keep the imported glTF base-color and alpha networks including UV transforms."""
     mat.use_nodes = True
     tree = mat.node_tree
@@ -34,7 +34,7 @@ def shade(mat, role, style, variant, light, anchor, height, yaw):
     link(diffuse.outputs[0], rgb.inputs[0])
     ramp = nodes.new("ShaderNodeValToRGB")
     illumination = rgb.outputs[0]
-    if role == "face":
+    if role == "face" and not integration:
         # A broad light plane suppresses distracting nose and lash cast shadows.
         position = nodes.new("ShaderNodeNewGeometry").outputs["Position"]
         relative = nodes.new("ShaderNodeVectorMath")
@@ -100,7 +100,7 @@ def shade(mat, role, style, variant, light, anchor, height, yaw):
         link(color, gloss.inputs[1])
         gloss.inputs[2].default_value = (*style["hair_glint"], 1)
         color = gloss.outputs[0]
-    if role in style["outline_roles"]:
+    if not integration and role in style["outline_roles"]:
         edge = nodes.new("ShaderNodeValToRGB")
         edge.color_ramp.interpolation = "CONSTANT"
         edge.color_ramp.elements[0].color = (1, 1, 1, 1)
@@ -108,10 +108,47 @@ def shade(mat, role, style, variant, light, anchor, height, yaw):
         edge.color_ramp.elements[1].color = (*style["edge_color"], 1)
         link(facing, edge.inputs[0])
         color = multiply(color, edge.outputs[0])
+    if integration:
+        # Preserve cel bands while receiving the live light color and cast shadows.
+        response = nodes.new("ShaderNodeMixRGB")
+        response.inputs[0].default_value = .78
+        response.inputs[1].default_value = (1, 1, 1, 1)
+        link(illumination, response.inputs[2])
+        color = multiply(color, response.outputs[0])
+        ao = nodes.new("ShaderNodeAmbientOcclusion")
+        ao.inputs["Distance"].default_value = min(.24, height * .09)
+        ao.samples = 4
+        contact = nodes.new("ShaderNodeMixRGB")
+        contact.inputs[0].default_value = integration["ambient_occlusion"]
+        contact.inputs[1].default_value = (1, 1, 1, 1)
+        link(ao.outputs["Color"], contact.inputs[2])
+        color = multiply(color, contact.outputs[0])
     emission = nodes.new("ShaderNodeEmission")
     link(color, emission.inputs[0])
     alpha = nodes.new("ShaderNodeMixShader")
     transfer(pbr.inputs["Alpha"], alpha.inputs[0])
     link(nodes.new("ShaderNodeBsdfTransparent").outputs[0], alpha.inputs[1])
-    link(emission.outputs[0], alpha.inputs[2])
+    surface = emission.outputs[0]
+    if integration:
+        # The original BSDF retains texture, normal and roughness connections.
+        # Its Fresnel highlights follow lights and environment reflections.
+        blend = nodes.new("ShaderNodeMixShader")
+        blend.label = "Scene reflections and indirect light"
+        blend.inputs[0].default_value = integration["physical_mix"]
+        link(surface, blend.inputs[1])
+        link(pbr.outputs[0], blend.inputs[2])
+        surface = blend.outputs[0]
+        specular = pbr.inputs["Specular IOR Level"]
+        if not specular.is_linked:
+            specular.default_value = integration["edge_reflection"]
+        if role in ("hair", "cloth"):
+            coat = pbr.inputs["Coat Weight"]
+            if not coat.is_linked:
+                coat.default_value = integration["wet"] * .45
+                for frame, wet in integration.get("wet_keys", []):
+                    coat.default_value = wet * .45
+                    coat.keyframe_insert("default_value", frame=frame)
+        mat["atelier_character_material"] = role
+        mat["atelier_integrated"] = True
+    link(surface, alpha.inputs[2])
     link(alpha.outputs[0], output.inputs["Surface"])

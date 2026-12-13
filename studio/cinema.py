@@ -60,12 +60,21 @@ def cast(blocking):
         anchor["role"] = "unrigged blocking study"
 
 
-def cast_characters(stage, characters, spec):
+def cast_characters(stage, characters, spec, plan=None):
     """Place rigged, cel-shaded production characters into the 3D environment."""
     from geometry.character import import_character
     from materials.cel import shade
     from production.assets import prepare
 
+    from studio.integration import configure, ground, settle, cloth_motion, garment_physics
+    integration = configure(stage, spec, plan or {})
+    weather = json.loads(stage.get("atelier_atmosphere", "{}"))
+    integration["wet"] = weather.get("wet", 0)
+    transition = weather.get("transition") or {}
+    if "wet" in transition.get("to", {}):
+        integration["wet_keys"] = [(1, integration["wet"]), (transition["frame"], transition["to"]["wet"])]
+    if not integration["enabled"]:
+        integration = None
     style = read("styles/ink.json") | read("animation/finish.json")
     sun_obj = next((o for o in stage.objects if o.type == "LIGHT" and not o.hide_render and o.data.type == "SUN"), None)
     if sun_obj is not None:
@@ -86,20 +95,34 @@ def cast_characters(stage, characters, spec):
         height, bottom, anchor, roles = import_character(prepare(record), record)
         rig = next(obj for obj in stage.objects if obj.type == "ARMATURE" and obj.get("atelier_id") == record["id"])
         pos = list(entry.get("position", [0, 0, 0]))
-        if abs(pos[2]) < 1e-4:
-            deps = bpy.context.evaluated_depsgraph_get()
-            ok, hit_loc, *_ = stage.ray_cast(deps, Vector((pos[0], pos[1], 10.0)), Vector((0.0, 0.0, -1.0)), distance=20.0)
-            if ok:
-                pos[2] = float(hit_loc.z)
+        if entry.get("ground", abs(pos[2]) < 1e-4):
+            floor = ground(stage, pos, integration["ground_search"] if integration else .48)
+            if floor is not None:
+                pos[2] = floor
         facing = entry.get("facing", 0)
         rig.location = (pos[0], pos[1], pos[2] - bottom)
-        rig.rotation_euler.z = radians(facing - record["front_degrees"])
+        from mathutils import Quaternion
+        bind_rotation = rig.matrix_basis.to_quaternion()
+        rig.rotation_mode = "QUATERNION"
+        rig.rotation_quaternion = Quaternion((0, 0, 1), radians(facing - record["front_degrees"])) @ bind_rotation
         bpy.context.view_layer.update()
+        if integration and entry.get("ground", abs(entry.get("position", [0, 0, 0])[2]) < 1e-4):
+            rig["foot_bindings"] = json.dumps(entry.get("feet", record.get("feet", {})))
+            rig["placement_report"] = json.dumps(settle(stage, rig, integration))
+        if integration:
+            if entry.get("garments"):
+                stage.frame_end = sum(round(shot["seconds"] * plan["fps"]) for shot in plan["shots"]) if plan and plan.get("shots") else stage.frame_end
+                garment_physics(stage, rig, entry)
+            if entry.get("cloth_motion", not entry.get("garments")):
+                cloth_motion(stage, rig, entry, weather.get("wind", .3))
+            bpy.context.view_layer.update()
         head_bone = rig.pose.bones[record["head"]]
         anchor = rig.matrix_world @ head_bone.head
+        if integration:
+            light_cfg["tint"] = [1, 1, 1]
         for mat, role in roles.items():
             mat["atelier_skip_stylize"] = True
-            shade(mat, role, style, "three-tone", light_cfg, anchor, height, facing)
+            shade(mat, role, style, "three-tone", light_cfg, anchor, height, facing, integration)
         rig["director_head"] = record["head"]
         rig["role"] = "production character"
 
@@ -270,7 +293,7 @@ def build(spec, plan, output, base=ROOT, *, quality="preview", blockout=False, p
     if plan.get("blocking"):
         cast(plan["blocking"])
     if plan.get("characters"):
-        cast_characters(stage, plan["characters"], spec)
+        cast_characters(stage, plan["characters"], spec, plan)
     bpy.context.view_layer.update()
     bind_shots(stage, plan)
     if plan.get("lighting_mode") and not blockout:
@@ -311,6 +334,11 @@ def panel(stage, shot, number, path):
         result["subjects"][obj.name] = {"headroom":round(1-max(p.y for p in points),3),
                                         "horizontal":[round(min(p.x for p in points),3),round(max(p.x for p in points),3)],
                                         "behind_camera":all(p.z<0 for p in points)}
+        if role == "production character" and points:
+            from studio.integration import light_review
+            bounds = (min(p.x for p in points), min(p.y for p in points),
+                      max(p.x for p in points), max(p.y for p in points))
+            result["subjects"][obj.name]["light_review"] = light_review(path, bounds)
     return result
 
 
@@ -332,7 +360,7 @@ def main():
     if brief.get("references"):
         spec = sample_references(spec, brief["references"], args.brief.parent)
     plan = brief if "shots" in brief else propose(brief,read("cinematography/coverage.json"))
-    for key in ("asset_recipe", "dress", "characters", "lighting_mode", "medieval_materials"):
+    for key in ("asset_recipe", "dress", "characters", "lighting_mode", "medieval_materials", "integration"):
         if key in brief:
             plan[key] = brief[key]
     profile = None

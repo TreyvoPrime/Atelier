@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "physical_mix": 0.44,
+  "ambient_occlusion": 0.32,
+  "edge_reflection": 0.22,
+  "ground_search": 0.48,
+  "contact_tolerance": 0.035
+}
