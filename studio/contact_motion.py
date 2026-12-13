@@ -140,7 +140,10 @@ def bake(scene, rig, action):
             joint.keyframe_insert("rotation_quaternion", frame=frame)
             parent = mat
 
-    errors = []
+    from math import isfinite
+    tolerance = action.get("tracking_tolerance_m", .005)
+    if not isfinite(tolerance) or tolerance <= 0:
+        raise ValueError("Expected a positive, finite motion tracking tolerance")
     poses = []
     for frame in range(start, end_frame + 1):
         phase = min(steps, (frame - start) * steps / (stop - start))
@@ -181,6 +184,7 @@ def bake(scene, rig, action):
         rig.keyframe_insert("location", frame=frame)
         for side, bone in feet.items():
             pose_chain(bone, inv @ (targets[side] - root), inv @ forward)
+        wrists = {}
         if carry:
             place = ease((frame - stop) / (land - stop))
             withdraw = ease((frame - land) / (release - land))
@@ -198,6 +202,7 @@ def bake(scene, rig, action):
                     + across * sign * 0.07 * withdraw
                 )
                 wrist.z += 0.055 * sin(pi * withdraw) + 0.035 * withdraw
+                wrists[side] = wrist.copy()
                 chain = chains[bone.name][1]
                 palm = (chain[-1].translation - chain[-2].translation).normalized()
                 rotation = (
@@ -211,13 +216,22 @@ def bake(scene, rig, action):
                     inv @ (-forward + across * sign * 0.45 - Vector((0, 0, 1))),
                     rotation,
                 )
-        poses.append((frame, targets))
-    for frame, targets in poses:
-        scene.frame_set(frame)
-        errors.extend(
-            ((rig.matrix_world @ feet[side].head) - point).length
-            for side, point in targets.items()
-        )
-    scene.frame_set(start)
-    rig["ankle_tracking_error_m"] = max(errors)
-    return max(errors)
+        poses.append((frame, targets, wrists))
+    worst = {}
+    try:
+        for frame, targets, wrists in poses:
+            scene.frame_set(frame)
+            for label, bones, goals in (("ankle", feet, targets), ("wrist", hands, wrists)):
+                for side, point in goals.items():
+                    error = ((rig.matrix_world @ bones[side].head) - point).length
+                    if not isfinite(error):
+                        raise ValueError(f"Invalid {side} {label} pose at frame {frame}")
+                    if error > worst.get(label, (-1,))[0]:
+                        worst[label] = error, frame, side
+    finally:
+        scene.frame_set(start)
+    for label, (error, frame, side) in worst.items():
+        rig[f"{label}_tracking_error_m"] = error
+        if error > tolerance:
+            raise ValueError(f"{side} {label} missed target by {error:.5f} m at frame {frame}")
+    return worst["ankle"][0]

@@ -94,6 +94,7 @@ class IntegrationTests(unittest.TestCase):
             ),
         )
         self.assertLess(bake(scene, rig, plan), 0.001)
+        self.assertLess(rig["wrist_tracking_error_m"], .001)
         scene.frame_set(30)
         position = anchor.location.copy()
         scene.frame_set(38)
