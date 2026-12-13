@@ -657,7 +657,7 @@ class EffectsForge:
             duration_sec=2.0,
             intensity=0.85,
             scale=1.1 * scale,
-            color_override=list(petal_color),
+            color=list(petal_color),
             visual_dna_style=self.dna.style,
             seed=seed,
         )
