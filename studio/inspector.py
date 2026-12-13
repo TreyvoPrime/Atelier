@@ -237,6 +237,13 @@ def inspect_stage(scene, rendered_paths=(), quality="preview", profile=None):
                         "detail": str(exc),
                     })
 
+    # 5c. Effects Forge inspection when active
+    if bpy.data.collections.get("Atelier EffectsForge"):
+        from studio.effects_forge import inspect_effects_stage
+        fx_rep = inspect_effects_stage(scene)
+        if not fx_rep["passed"]:
+            blocking_defects.extend(fx_rep["blocking_defects"])
+
     # 6. Rendered image pixel checks
     image_reports = []
     for path in rendered_paths:

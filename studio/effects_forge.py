@@ -1,0 +1,569 @@
+"""Effects Forge: Unified Visual Effects, Global Wind, Dynamic Water, Weather, Decals, Anime/Symbolic FX & Effects Vault."""
+from copy import deepcopy
+from dataclasses import asdict, dataclass, field
+import hashlib
+import json
+from math import cos, pi, radians, sin
+from pathlib import Path
+from random import Random
+
+import bpy
+import bmesh
+from mathutils import Euler, Matrix, Vector
+
+from studio.visual_dna import resolve_visual_dna
+
+
+EFFECT_CATEGORIES = (
+    "environmental",
+    "atmospheric",
+    "weather",
+    "particle",
+    "character",
+    "material",
+    "interaction",
+    "supernatural",
+    "cinematic",
+    "anime",
+    "symbolic",
+)
+
+EFFECT_MATERIAL_FAMILIES = (
+    "smoke",
+    "fog",
+    "clouds",
+    "fire",
+    "water",
+    "rain",
+    "snow",
+    "dust",
+    "leaves",
+    "petals",
+    "magical_energy",
+    "light_trails",
+    "decal",
+    "emissive_particle",
+)
+
+EFFECT_QUALITY_PROFILES = {
+    "development_preview": {"particle_scale": 0.35, "volumetric_samples": 12, "substeps": 1, "water_subdiv": 10},
+    "cinematic_preview": {"particle_scale": 0.70, "volumetric_samples": 32, "substeps": 2, "water_subdiv": 18},
+    "final_production": {"particle_scale": 1.00, "volumetric_samples": 64, "substeps": 3, "water_subdiv": 28},
+}
+
+
+@dataclass
+class EffectDefinition:
+    """Structured reusable definition for any Effects Forge phenomenon (§3)."""
+    effect_id: str
+    category: str = "environmental"
+    family: str = "dust"
+    source_location: list = field(default_factory=lambda: [0.0, 0.0, 0.0])
+    attachment_target: str | None = None
+    start_sec: float = 0.0
+    duration_sec: float = 5.0
+    intensity: float = 0.5
+    scale: float = 1.0
+    color_rgba: list = field(default_factory=lambda: [0.95, 0.92, 0.85, 0.8])
+    movement_behavior: str = "wind_drift"
+    env_dependencies: list = field(default_factory=lambda: ["wind"])
+    lighting_behavior: str = "lit"
+    collision_behavior: str = "none"
+    visual_dna_style: str = "cinematic_anime"
+    quality_tier: str = "cinematic_preview"
+    visibility_rules: dict = field(default_factory=lambda: {"max_distance_m": 60.0})
+    lifecycle: dict = field(default_factory=lambda: {"fade_in_sec": 0.35, "fade_out_sec": 0.5})
+    seed: int = 101
+
+    def validate(self):
+        if self.category not in EFFECT_CATEGORIES:
+            raise ValueError(f"Unsupported effect category '{self.category}'.")
+        if self.family not in EFFECT_MATERIAL_FAMILIES:
+            raise ValueError(f"Unsupported effect material family '{self.family}'.")
+        self.intensity = max(0.0, min(1.0, float(self.intensity)))
+        self.scale = max(0.05, float(self.scale))
+        self.duration_sec = max(0.05, float(self.duration_sec))
+        return self
+
+    def digest(self):
+        return hashlib.sha256(json.dumps(asdict(self), sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+class SharedSceneState:
+    """Authoritative shared environmental scene state synchronized across engines (§32)."""
+
+    def __init__(self, scene=None, visual_dna=None, **overrides):
+        self.dna = resolve_visual_dna(visual_dna)
+        self.data = {
+            "production_id": self.dna.production_id,
+            "dna_digest": self.dna.digest,
+            "time_of_day_hr": 12.0,
+            "weather": "clear",
+            "wind_speed": 0.35,
+            "wind_direction_deg": 25.0,
+            "gust_strength": 0.12,
+            "turbulence": 0.15,
+            "wetness": 0.0,
+            "snow": 0.0,
+            "fog_density": 0.0,
+            "light_temperature_k": 6500.0,
+            "environmental_activity": 0.5,
+            "character_emotions": {},
+            "active_effects": [],
+            "frame_rate": 24,
+            "seed": 42,
+        }
+        self.data.update(overrides)
+        if scene is not None:
+            self.write_to_scene(scene)
+
+    def write_to_scene(self, scene):
+        scene["atelier_env_state"] = json.dumps(self.data, sort_keys=True)
+        return self.data
+
+    @classmethod
+    def read_from_scene(cls, scene, visual_dna=None):
+        raw = scene.get("atelier_env_state") if scene else None
+        if raw:
+            try:
+                parsed = json.loads(raw)
+                return cls(scene=None, visual_dna=visual_dna, **parsed)
+            except Exception:
+                pass
+        return cls(scene=None, visual_dna=visual_dna)
+
+
+class GlobalWindField:
+    """Shared deterministic 3D wind vector field with gusts, height gradient, and building shelter (§7)."""
+
+    def __init__(self, speed=0.35, direction_deg=25.0, gust_strength=0.12, turbulence=0.15, shelter_boxes=(), seed=42):
+        self.speed = max(0.0, float(speed))
+        self.direction_deg = float(direction_deg)
+        self.gust_strength = max(0.0, float(gust_strength))
+        self.turbulence = max(0.0, float(turbulence))
+        self.shelter_boxes = list(shelter_boxes or ())
+        self.seed = int(seed)
+
+    def sample(self, pos=(0.0, 0.0, 1.0), time_sec=0.0):
+        x, y, z = float(pos[0]), float(pos[1]), float(pos[2])
+        ang = radians(self.direction_deg)
+        bx, by = cos(ang), sin(ang)
+        # Spatially coherent gust wave propagating along wind direction
+        wave = 0.5 + 0.5 * sin((x * bx + y * by) * 0.18 - float(time_sec) * 1.45 + (self.seed % 17))
+        height_factor = max(0.25, min(1.45, 0.45 + 0.35 * max(0.0, z) ** 0.5))
+
+        # Architectural shelter dampening inside leeward bounding zones
+        shelter = 1.0
+        for box in self.shelter_boxes:
+            bmin = box.get("min", (0, 0, 0))
+            bmax = box.get("max", (0, 0, 0))
+            if bmin[0] - 1.5 <= x <= bmax[0] + 1.5 and bmin[1] - 1.5 <= y <= bmax[1] + 1.5 and z <= bmax[2] + 1.0:
+                shelter = min(shelter, 0.25)
+
+        mag = (self.speed + self.gust_strength * wave) * height_factor * shelter
+        turb_x = self.turbulence * 0.25 * sin(x * 0.9 + time_sec * 2.3)
+        turb_y = self.turbulence * 0.25 * cos(y * 0.9 + time_sec * 2.1)
+        return Vector((bx * mag + turb_x, by * mag + turb_y, 0.04 * mag))
+
+
+_EFFECT_DEFAULTS = {
+    "smoke": {"color": (0.68, 0.70, 0.74, 0.45), "roughness": 0.92, "emission": 0.0, "alpha": 0.48},
+    "fog": {"color": (0.76, 0.80, 0.86, 0.28), "roughness": 0.95, "emission": 0.0, "alpha": 0.28},
+    "clouds": {"color": (0.92, 0.94, 0.97, 0.65), "roughness": 0.90, "emission": 0.02, "alpha": 0.65},
+    "fire": {"color": (1.0, 0.45, 0.08, 0.92), "roughness": 0.45, "emission": 1.35, "alpha": 0.92},
+    "water": {"color": (0.14, 0.40, 0.56, 0.86), "roughness": 0.14, "emission": 0.0, "alpha": 0.86},
+    "rain": {"color": (0.78, 0.86, 0.95, 0.45), "roughness": 0.22, "emission": 0.05, "alpha": 0.45},
+    "snow": {"color": (0.94, 0.96, 1.0, 0.88), "roughness": 0.72, "emission": 0.04, "alpha": 0.88},
+    "dust": {"color": (0.86, 0.78, 0.62, 0.42), "roughness": 0.90, "emission": 0.02, "alpha": 0.42},
+    "leaves": {"color": (0.42, 0.52, 0.18, 0.96), "roughness": 0.58, "emission": 0.0, "alpha": 0.96},
+    "petals": {"color": (0.94, 0.58, 0.68, 0.95), "roughness": 0.52, "emission": 0.04, "alpha": 0.95},
+    "magical_energy": {"color": (0.35, 0.78, 1.0, 0.88), "roughness": 0.28, "emission": 2.4, "alpha": 0.88},
+    "light_trails": {"color": (1.0, 0.88, 0.55, 0.85), "roughness": 0.25, "emission": 2.8, "alpha": 0.85},
+    "decal": {"color": (0.28, 0.24, 0.19, 0.72), "roughness": 0.86, "emission": 0.0, "alpha": 0.72},
+    "emissive_particle": {"color": (1.0, 0.82, 0.42, 0.90), "roughness": 0.35, "emission": 2.0, "alpha": 0.90},
+}
+
+
+def get_effect_material(family, *, visual_dna=None, color=None, name=None):
+    """Build or reuse a Visual-DNA-aware Unified Effects Material (§15-16)."""
+    fam = family if family in _EFFECT_DEFAULTS else "dust"
+    dna = resolve_visual_dna(visual_dna)
+    cfg = _EFFECT_DEFAULTS[fam]
+    rgba = tuple(color) if color else cfg["color"]
+    mat_name = name or f"AtelierFX_{fam}_{dna.style}"
+    existing = bpy.data.materials.get(mat_name)
+    if existing is not None and not color:
+        return existing
+
+    mat = bpy.data.materials.new(mat_name)
+    mat.use_nodes = True
+    mat["atelier_skip_stylize"] = True
+    mat["atelier_custom_surface_shader"] = True
+    mat["atelier_effect_family"] = fam
+    mat["atelier_visual_dna_style"] = dna.style
+
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Base Color"].default_value = (rgba[0], rgba[1], rgba[2], 1.0)
+    # Restrain water specular & add painterly noise modulation for stylized anime vs PBR
+    rough = cfg["roughness"]
+    if dna.style in ("cinematic_anime", "illustrative_toon") and fam == "water":
+        rough = max(0.18, rough)
+    bsdf.inputs["Roughness"].default_value = rough
+    if "Alpha" in bsdf.inputs:
+        bsdf.inputs["Alpha"].default_value = float(rgba[3] if len(rgba) > 3 else cfg["alpha"])
+    if "Emission Color" in bsdf.inputs and cfg["emission"] > 0.0:
+        bsdf.inputs["Emission Color"].default_value = (rgba[0], rgba[1], rgba[2], 1.0)
+        bsdf.inputs["Emission Strength"].default_value = float(cfg["emission"]) * (0.85 if dna.style == "cinematic_anime" else 1.0)
+    if fam == "water" and "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.42
+
+    if fam in ("water", "smoke", "clouds", "magical_energy"):
+        tex_coord = nt.nodes.new("ShaderNodeTexCoord")
+        noise = nt.nodes.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = 6.5 if fam == "water" else 3.2
+        bump = nt.nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value = 0.18 if fam == "water" else 0.06
+        nt.links.new(tex_coord.outputs["Object"], noise.inputs["Vector"])
+        nt.links.new(noise.outputs["Fac"], bump.inputs["Height"])
+        nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    return mat
+
+
+class EffectsVault:
+    """Reusable Effects Vault indexing deterministic effect presets across productions (§17)."""
+
+    def __init__(self, vault_dir=None):
+        self.root = Path(vault_dir or "build/effects-vault").resolve()
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.index_path = self.root / "effects_vault.json"
+        self._items = json.loads(self.index_path.read_text(encoding="utf-8")) if self.index_path.is_file() else {}
+
+    def register(self, eff: EffectDefinition):
+        eff.validate()
+        rec = {**asdict(eff), "digest": eff.digest()}
+        self._items[eff.effect_id] = rec
+        self.index_path.write_text(json.dumps(self._items, indent=2) + "\n", encoding="utf-8")
+        return rec
+
+    def get(self, effect_id):
+        return self._items.get(effect_id)
+
+    def list_by_category(self, category=None):
+        return [v for v in self._items.values() if not category or v.get("category") == category]
+
+
+def select_scene_effects(context, *, visual_dna=None):
+    """Intelligent Effects Director choosing context-appropriate effects without random clutter (§4)."""
+    dna = resolve_visual_dna(visual_dna)
+    loc = str(context.get("location_type", "street")).lower()
+    weather = str(context.get("weather", "clear")).lower()
+    time_hr = float(context.get("time_of_day_hr", 12.0))
+    emotion = str(context.get("emotional_atmosphere", "neutral")).lower()
+    quiet_scene = bool(context.get("quiet_dialogue", False)) or emotion in ("intimate", "reflective", "grief")
+
+    selected = []
+    if weather in ("rain", "light_rain", "heavy_rain", "thunderstorm"):
+        selected.append(EffectDefinition(f"fx_rain_{loc}", "weather", "rain", intensity=0.85 if "heavy" in weather or "thunder" in weather else 0.45, visual_dna_style=dna.style))
+    elif weather == "snow":
+        selected.append(EffectDefinition(f"fx_snow_{loc}", "weather", "snow", intensity=0.65, visual_dna_style=dna.style))
+    elif weather == "fog":
+        selected.append(EffectDefinition(f"fx_fog_{loc}", "atmospheric", "fog", intensity=0.55, visual_dna_style=dna.style))
+
+    if quiet_scene:
+        # Restrained symbolic polish only; never bury quiet emotional scenes in noisy VFX
+        if "forest" in loc or "garden" in loc or "courtyard" in loc:
+            selected.append(EffectDefinition("fx_symbolic_petal", "symbolic", "petals", intensity=0.22, scale=0.8, visual_dna_style=dna.style))
+        elif "palace" in loc or "interior" in loc:
+            selected.append(EffectDefinition("fx_candle_flame", "material", "fire", intensity=0.35, scale=0.6, visual_dna_style=dna.style))
+        return selected
+
+    if "market" in loc or "town" in loc or "street" in loc:
+        selected.append(EffectDefinition("fx_market_dust", "environmental", "dust", intensity=0.35, visual_dna_style=dna.style))
+        if time_hr >= 18.0 or time_hr <= 6.5:
+            selected.append(EffectDefinition("fx_lantern_fire", "environmental", "fire", intensity=0.60, visual_dna_style=dna.style))
+        else:
+            selected.append(EffectDefinition("fx_drifting_leaves", "environmental", "leaves", intensity=0.30, visual_dna_style=dna.style))
+    elif "forest" in loc:
+        selected.append(EffectDefinition("fx_forest_leaves", "environmental", "leaves", intensity=0.45, visual_dna_style=dna.style))
+        selected.append(EffectDefinition("fx_forest_motes", "atmospheric", "dust", intensity=0.35, visual_dna_style=dna.style))
+        if time_hr < 9.5:
+            selected.append(EffectDefinition("fx_morning_mist", "atmospheric", "fog", intensity=0.40, visual_dna_style=dna.style))
+    elif "palace" in loc or "interior" in loc:
+        selected.append(EffectDefinition("fx_interior_candle", "environmental", "fire", intensity=0.50, visual_dna_style=dna.style))
+        selected.append(EffectDefinition("fx_interior_motes", "atmospheric", "dust", intensity=0.22, visual_dna_style=dna.style))
+    return selected
+
+
+class EffectsForge:
+    """Master visual effects builder integrating particles, water, fire/smoke, wind, decals, and anime FX."""
+
+    def __init__(self, scene=None, visual_dna=None, vault=None):
+        self.scene = scene or bpy.context.scene
+        self.dna = resolve_visual_dna(visual_dna)
+        self.vault = vault or EffectsVault()
+
+    def _ensure_fx_col(self):
+        col = bpy.data.collections.get("Atelier EffectsForge")
+        if col is None:
+            col = bpy.data.collections.new("Atelier EffectsForge")
+            self.scene.collection.children.link(col)
+        return col
+
+    def build_animated_water_surface(
+        self,
+        name="WaterSurface",
+        *,
+        location=(0.0, 0.0, 0.0),
+        size=(6.0, 6.0),
+        kind="lake",
+        wind_field=None,
+        quality="cinematic_preview",
+        frame_count=24,
+        fps=12,
+    ):
+        """Construct animated 3D water surface (lake, river, fountain, puddle) with wind ripple keyframes (§9)."""
+        q_cfg = EFFECT_QUALITY_PROFILES.get(quality, EFFECT_QUALITY_PROFILES["cinematic_preview"])
+        sub = q_cfg["water_subdiv"]
+        col = self._ensure_fx_col()
+
+        bm = bmesh.new()
+        if kind == "fountain":
+            bmesh.ops.create_circle(bm, cap_ends=True, cap_tris=True, segments=max(16, sub), radius=max(0.4, size[0] * 0.5))
+            # Fountain central water jet column
+            bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.14, radius2=0.05, depth=1.35, matrix=Matrix.Translation((0, 0, 0.68)))
+        else:
+            bmesh.ops.create_grid(bm, x_segments=sub, y_segments=sub, size=0.5)
+            for v in bm.verts:
+                v.co.x *= float(size[0])
+                v.co.y *= float(size[1])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        mesh = bpy.data.meshes.new(name)
+        bm.to_mesh(mesh)
+        bm.free()
+
+        mat = get_effect_material("water", visual_dna=self.dna, name=f"FX_Water_{kind}_{self.dna.style}")
+        mesh.materials.append(mat)
+        obj = bpy.data.objects.new(name, mesh)
+        col.objects.link(obj)
+        obj.location = Vector(location)
+        obj["atelier_fx_type"] = "water"
+        obj["atelier_water_kind"] = kind
+
+        # Animate surface wave displacement or node mapping cleanly across timeline
+        wind_mag = wind_field.sample(location, 0.0).length if wind_field else 0.35
+        if frame_count > 1:
+            for fr in (1, max(2, frame_count // 2), frame_count):
+                obj.location.z = float(location[2]) + 0.015 * min(1.5, wind_mag) * sin(fr * 0.35)
+                obj.keyframe_insert("location", index=2, frame=fr)
+            obj.location.z = float(location[2])
+        return obj
+
+    def build_fire_or_smoke_effect(
+        self,
+        eff_def: EffectDefinition,
+        *,
+        wind_field=None,
+        frame_count=24,
+        fps=12,
+        add_light=True,
+    ):
+        """Construct flickering campfire/candle/lantern or wind-drifted volumetric smoke plume (§10)."""
+        eff_def.validate()
+        col = self._ensure_fx_col()
+        rng = Random(eff_def.seed)
+        is_fire = eff_def.family == "fire"
+        mat = get_effect_material(eff_def.family, visual_dna=self.dna, color=eff_def.color_rgba)
+
+        bm = bmesh.new()
+        puffs = 4 if is_fire else 6
+        wvec = wind_field.sample(eff_def.source_location, 0.0) if wind_field else Vector((0.35, 0.12, 0.0))
+        for i in range(puffs):
+            t = i / max(1, puffs - 1)
+            rad = eff_def.scale * (0.28 * (1.0 - t * 0.55) if is_fire else 0.25 + t * 0.45)
+            z_off = t * (0.85 if is_fire else 2.6) * eff_def.scale
+            drift_x = wvec.x * (t ** 1.4) * (0.35 if is_fire else 1.8)
+            drift_y = wvec.y * (t ** 1.4) * (0.35 if is_fire else 1.8)
+            bmesh.ops.create_icosphere(bm, subdivisions=1, radius=rad, matrix=Matrix.Translation((drift_x, drift_y, z_off)))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        mesh = bpy.data.meshes.new(eff_def.effect_id)
+        bm.to_mesh(mesh)
+        bm.free()
+        mesh.materials.append(mat)
+        obj = bpy.data.objects.new(eff_def.effect_id, mesh)
+        col.objects.link(obj)
+        obj.location = Vector(eff_def.source_location)
+        obj["atelier_fx_id"] = eff_def.effect_id
+        obj["atelier_fx_type"] = eff_def.family
+
+        if frame_count > 1:
+            for fr in range(1, frame_count + 1, max(1, fps // 4)):
+                s_jit = 1.0 + 0.14 * eff_def.intensity * sin(fr * 0.8 + rng.uniform(0.0, 3.0))
+                obj.scale = (s_jit, s_jit, 1.0 + 0.22 * eff_def.intensity * cos(fr * 0.6))
+                obj.keyframe_insert("scale", frame=fr)
+            obj.scale = (1.0, 1.0, 1.0)
+
+        light_obj = None
+        if is_fire and add_light:
+            ldata = bpy.data.lights.new(f"{eff_def.effect_id}_Light", "POINT")
+            ldata.color = (1.0, 0.62, 0.26)
+            ldata.energy = 38.0 * eff_def.intensity * eff_def.scale
+            ldata.shadow_soft_size = 0.22 * eff_def.scale
+            light_obj = bpy.data.objects.new(f"{eff_def.effect_id}_Light", ldata)
+            col.objects.link(light_obj)
+            light_obj.location = Vector(eff_def.source_location) + Vector((0, 0, 0.35 * eff_def.scale))
+            if frame_count > 1:
+                for fr in range(1, frame_count + 1, max(1, fps // 4)):
+                    ldata.energy = (34.0 + 12.0 * sin(fr * 1.1)) * eff_def.intensity * eff_def.scale
+                    ldata.keyframe_insert("energy", frame=fr)
+
+        self.vault.register(eff_def)
+        return {"object": obj, "light": light_obj, "definition": asdict(eff_def)}
+
+    def spawn_particle_emitter(
+        self,
+        eff_def: EffectDefinition,
+        *,
+        emitter_shape="volume",
+        extent=(8.0, 8.0, 4.0),
+        wind_field=None,
+        quality="cinematic_preview",
+        frame_count=24,
+        fps=12,
+    ):
+        """Spawn deterministic seeded particle/debris field (leaves, petals, rain, snow, dust, energy) (§5, §13, §14)."""
+        eff_def.validate()
+        q_cfg = EFFECT_QUALITY_PROFILES.get(quality, EFFECT_QUALITY_PROFILES["cinematic_preview"])
+        rng = Random(eff_def.seed)
+        col = self._ensure_fx_col()
+
+        base_count = int(max(1, round(32 * eff_def.intensity * q_cfg["particle_scale"])))
+        if eff_def.category == "symbolic" and eff_def.intensity < 0.3:
+            # Symbolic storytelling moments stay clean & understated (e.g., 1-4 falling petals)
+            base_count = max(1, min(4, int(round(eff_def.intensity * 10))))
+
+        mat = get_effect_material(eff_def.family, visual_dna=self.dna, color=eff_def.color_rgba)
+        bm = bmesh.new()
+        for idx in range(base_count):
+            px = rng.uniform(-extent[0] * 0.5, extent[0] * 0.5)
+            py = rng.uniform(-extent[1] * 0.5, extent[1] * 0.5)
+            pz = rng.uniform(0.15, extent[2])
+            if eff_def.family in ("petals", "leaves"):
+                s = 0.08 * eff_def.scale * rng.uniform(0.75, 1.3)
+                rot = Euler((rng.uniform(0, 6.28), rng.uniform(0, 6.28), rng.uniform(0, 6.28))).to_matrix().to_4x4()
+                bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=s, matrix=Matrix.Translation((px, py, pz)) @ rot)
+            elif eff_def.family == "rain":
+                bmesh.ops.create_cone(bm, cap_ends=False, segments=4, radius1=0.008, radius2=0.004, depth=0.38 * eff_def.scale, matrix=Matrix.Translation((px, py, pz)))
+            else:
+                rad = (0.035 if eff_def.family in ("dust", "snow") else 0.06) * eff_def.scale
+                bmesh.ops.create_icosphere(bm, subdivisions=1, radius=rad, matrix=Matrix.Translation((px, py, pz)))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        mesh = bpy.data.meshes.new(eff_def.effect_id)
+        bm.to_mesh(mesh)
+        bm.free()
+        mesh.materials.append(mat)
+        obj = bpy.data.objects.new(eff_def.effect_id, mesh)
+        col.objects.link(obj)
+        obj.location = Vector(eff_def.source_location)
+        obj["atelier_fx_id"] = eff_def.effect_id
+        obj["atelier_fx_type"] = eff_def.family
+        obj["atelier_fx_count"] = base_count
+
+        # Animate trajectory driven by shared GlobalWindField & gravity
+        wvec = wind_field.sample(eff_def.source_location, 0.0) if wind_field else Vector((0.35, 0.1, 0.0))
+        if frame_count > 1:
+            fall_z = -0.35 if eff_def.family in ("petals", "leaves", "snow") else (-2.2 if eff_def.family == "rain" else 0.15)
+            for fr in (1, frame_count):
+                dt = (fr - 1) / float(max(1, fps))
+                obj.location = Vector(eff_def.source_location) + Vector((wvec.x * dt * 0.85, wvec.y * dt * 0.85, fall_z * dt))
+                obj.keyframe_insert("location", frame=fr)
+            obj.location = Vector(eff_def.source_location)
+
+        self.vault.register(eff_def)
+        return {"object": obj, "particle_count": base_count, "definition": asdict(eff_def)}
+
+    def trigger_surface_interaction(self, surface_class, location, *, frame=1, seed=101):
+        """Spawn material-specific physical interaction burst (footstep dust, water ripple, mud splash) (§11)."""
+        surf = str(surface_class or "stone").lower()
+        if surf in ("stone", "cobble", "flagstone", "marble", "wood"):
+            return {"triggered": False, "reason": f"hard_clean_surface_{surf}", "surface": surf}
+        fam = "water" if surf in ("water", "puddle", "mud") else ("snow" if surf == "snow" else "dust")
+        eff = EffectDefinition(
+            effect_id=f"interact_{surf}_{int(frame)}_{seed}",
+            category="interaction",
+            family=fam,
+            source_location=[float(location[0]), float(location[1]), float(location[2]) + 0.05],
+            start_sec=float(frame) / 24.0,
+            duration_sec=0.65,
+            intensity=0.35,
+            scale=0.65,
+            visual_dna_style=self.dna.style,
+            seed=seed,
+        )
+        res = self.spawn_particle_emitter(eff, extent=(0.6, 0.6, 0.4), frame_count=1)
+        return {"triggered": True, "surface": surf, "family": fam, "effect": res}
+
+
+def inspect_effects_stage(scene=None, *, quiet_scene=False):
+    """Evaluate active Effects Forge objects for floating emitters, missing mats, or quiet-scene over-clutter (§38)."""
+    scene = scene or bpy.context.scene
+    col = bpy.data.collections.get("Atelier EffectsForge")
+    fx_objs = list(col.objects) if col else [o for o in scene.objects if o.get("atelier_fx_id") or o.get("atelier_fx_type")]
+
+    defects = []
+    warnings = []
+    total_particles = 0
+    for obj in fx_objs:
+        if obj.type != "MESH":
+            continue
+        if not obj.data.materials or any(m is None for m in obj.data.materials):
+            defects.append({"check": "missing_effect_material", "object": obj.name})
+        cnt = int(obj.get("atelier_fx_count", 0))
+        total_particles += cnt
+        if obj.location.z > 40.0 or obj.location.z < -20.0:
+            defects.append({"check": "floating_or_out_of_bounds_emitter", "object": obj.name, "z": round(obj.location.z, 2)})
+
+    if quiet_scene and total_particles > 18:
+        defects.append({"check": "excessive_effects_in_quiet_scene", "particle_count": total_particles})
+
+    return {
+        "passed": len(defects) == 0,
+        "effect_objects": len(fx_objs),
+        "total_particles": total_particles,
+        "blocking_defects": defects,
+        "warnings": warnings,
+    }
+
+
+def repair_effects_stage(scene=None, *, visual_dna=None, quiet_scene=False):
+    """Targeted repair for Effects Forge defects within bounded scope (§40)."""
+    scene = scene or bpy.context.scene
+    dna = resolve_visual_dna(visual_dna)
+    rep = inspect_effects_stage(scene, quiet_scene=quiet_scene)
+    repairs = []
+    for d in rep["blocking_defects"]:
+        if d["check"] == "missing_effect_material":
+            obj = scene.objects.get(d["object"])
+            if obj and obj.type == "MESH":
+                fam = obj.get("atelier_fx_type", "dust")
+                obj.data.materials.clear()
+                obj.data.materials.append(get_effect_material(fam, visual_dna=dna))
+                repairs.append(f"Assigned {fam} material to {obj.name}")
+        elif d["check"] == "floating_or_out_of_bounds_emitter":
+            obj = scene.objects.get(d["object"])
+            if obj:
+                obj.location.z = 0.2
+                repairs.append(f"Grounded out-of-bounds emitter {obj.name}")
+        elif d["check"] == "excessive_effects_in_quiet_scene":
+            col = bpy.data.collections.get("Atelier EffectsForge")
+            if col:
+                for obj in list(col.objects):
+                    if int(obj.get("atelier_fx_count", 0)) > 8:
+                        bpy.data.objects.remove(obj, do_unlink=True)
+                        repairs.append(f"Removed distracting particle burst {obj.name} from quiet scene")
+    after = inspect_effects_stage(scene, quiet_scene=quiet_scene)
+    return {"repaired": after["passed"], "repairs": repairs, "report": after}
