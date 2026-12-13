@@ -5,6 +5,14 @@ import bpy
 import bmesh
 from mathutils import Vector
 
+from forge.geometry_2d import (
+    ensure_ccw,
+    polygon_area,
+    polygon_offset,
+    solve_wavefront_hip_roof,
+    triangulate_polygon_2d,
+)
+
 
 def _assign_box_uvs(bm, scale=0.5):
     uv_layer = bm.loops.layers.uv.verify()
@@ -110,7 +118,8 @@ def build_foundation(spec, footprint, materials, collection, terrain_info=None, 
     max_ground = terrain_info["max_z"] if terrain_info else 0.0
     base_depth = float(dims["foundation_depth"])
     z_bottom = min_ground - 0.35
-    z_top = max(max_ground + 0.15, base_depth)
+    # Ground-relative top elevation prevents giant pedestals on negative-elevation valleys
+    z_top = max_ground + max(0.15, min(0.65, base_depth * 0.35))
 
     mat_found = materials["foundation"]
     mat_wood = materials["frame"]
@@ -149,11 +158,12 @@ def build_foundation(spec, footprint, materials, collection, terrain_info=None, 
     return objs, z_top
 
 
-def _wall_with_openings_bmesh(seg_len, thick, z0, z1, openings, mat_wall=0):
-    """Build a solid pierced wall segment in local wall coords (u in [0, seg_len], v in [-thick/2, thick/2], z in [z0, z1])."""
+def _wall_with_openings_bmesh(seg_len, thick, z0, z1, openings, mat_wall=0, u_start=0.0, u_end=None):
+    """Build a solid pierced wall segment in local wall coords (u in [u_start, u_end], v in [-thick/2, thick/2], z in [z0, z1])."""
     bm = bmesh.new()
-    hv = thick * 0.5
-    u_cuts = sorted({0.0, seg_len} | {o["u0"] for o in openings} | {o["u1"] for o in openings})
+    end_u = seg_len if u_end is None else float(u_end)
+    start_u = float(u_start)
+    u_cuts = sorted({start_u, end_u} | {o["u0"] for o in openings} | {o["u1"] for o in openings})
     z_cuts = sorted({z0, z1} | {o["z0"] for o in openings} | {o["z1"] for o in openings})
 
     def is_open(uc, zc):
@@ -332,7 +342,11 @@ def build_walls_and_openings(spec, footprint, materials, collections, base_z, qu
                         "cfg": win_cfg,
                     })
 
-            bm_wall = _wall_with_openings_bmesh(seg_len, thick, z_cursor, z_cursor + fh, wall_openings)
+            # Pinwheel corner miter closes corner joints cleanly without notches or Z-fighting on convex corners
+            has_room = (not wall_openings or min(o["u0"] for o in wall_openings) > thick * 0.6) and seg_len > thick * 2.4
+            u_s = thick * 0.48 if has_room else 0.0
+            u_e = seg_len + (thick * 0.48 if seg_len > thick * 2.4 else 0.0)
+            bm_wall = _wall_with_openings_bmesh(seg_len, thick, z_cursor, z_cursor + fh, wall_openings, u_start=u_s, u_end=u_e)
             wall_obj = _finalize_bmesh(
                 bm_wall,
                 f"Wall_F{f_idx:02d}_E{w_idx:02d}",
@@ -387,13 +401,87 @@ def build_walls_and_openings(spec, footprint, materials, collections, base_z, qu
     return all_objs, z_cursor, floor_metadata, openings_metadata
 
 
+def build_interior_walls(blueprint, materials, collection):
+    """Build deterministic interior partition walls & doorways inside the validated floor envelope (§3)."""
+    bp_data = blueprint.data if hasattr(blueprint, "data") else blueprint
+    partitions = bp_data.get("interior_walls", [])
+    elevs = bp_data.get("floor_elevations", [])
+    if not partitions or not elevs:
+        return []
+    wall_mat = materials["wall"]
+    frame_mat = materials["frame"]
+    built = []
+    for part in partitions:
+        f_idx = min(len(elevs) - 1, max(0, int(part.get("floor", 0))))
+        z0 = float(elevs[f_idx]["z_bottom"])
+        z1 = float(elevs[f_idx]["z_top"])
+        sx, sy = part["start"]
+        ex, ey = part["end"]
+        delta = Vector((ex - sx, ey - sy, 0.0))
+        seg_len = delta.length
+        if seg_len < 0.4:
+            continue
+        yaw = atan2(delta.y, delta.x)
+        thick = float(part.get("thickness", 0.16))
+        door = part.get("doorway")
+        openings = []
+        if door and seg_len > float(door.get("width", 1.0)) + 0.5:
+            dw = float(door["width"])
+            dh = min(z1 - z0 - 0.25, float(door.get("height", 2.05)))
+            uc = seg_len * float(door.get("u_frac", 0.5))
+            openings.append({"kind": "door", "u0": uc - dw * 0.5, "u1": uc + dw * 0.5, "z0": z0, "z1": z0 + dh})
+        bm = _wall_with_openings_bmesh(seg_len, thick, z0, z1, openings, mat_wall=0)
+        if door and openings:
+            op = openings[0]
+            _create_box_part(bm, (0.5 * (op["u0"] + op["u1"]), 0.0, op["z1"] + 0.04), (op["u1"] - op["u0"] + 0.08, thick + 0.04, 0.08), 1)
+        obj = _finalize_bmesh(
+            bm,
+            f"InteriorWall_{part.get('id', f_idx)}",
+            collection,
+            [wall_mat, frame_mat],
+            location=(sx, sy, 0.0),
+            rotation_z=yaw,
+            role="interior_wall",
+        )
+        built.append(obj)
+    return built
+
+
+def _extrude_poly_prism_into_bm(bm, outer_pts, z_bot, z_top, mat_side=0, mat_cap=0, hole_pts=None):
+    """Triangulate & extrude an arbitrary 2D polygon directly into an existing BMesh."""
+    outer = ensure_ccw(outer_pts)
+    tris = triangulate_polygon_2d(outer, [hole_pts] if hole_pts else ())
+    for tri in tris:
+        vb = [bm.verts.new((p[0], p[1], z_bot)) for p in reversed(tri)]
+        vt = [bm.verts.new((p[0], p[1], z_top)) for p in tri]
+        f0 = bm.faces.new(vb)
+        f0.material_index = mat_cap
+        f1 = bm.faces.new(vt)
+        f1.material_index = mat_cap
+    loops = [outer] + ([list(reversed(ensure_ccw(hole_pts)))] if hole_pts else [])
+    for ring in loops:
+        m = len(ring)
+        for i in range(m):
+            j = (i + 1) % m
+            v0 = bm.verts.new((ring[i][0], ring[i][1], z_bot))
+            v1 = bm.verts.new((ring[j][0], ring[j][1], z_bot))
+            v2 = bm.verts.new((ring[j][0], ring[j][1], z_top))
+            v3 = bm.verts.new((ring[i][0], ring[i][1], z_top))
+            f = bm.faces.new((v0, v1, v2, v3))
+            f.material_index = mat_side
+
+
 def build_roof(spec, footprint, materials, collection, top_z, quality="production"):
-    """Build procedural roof (gable, hip, gambrel, mansard, flat, shed, curved, dome, tower, multi_section)."""
+    """Build mathematically complete roof derived strictly from enclosed footprint boundaries (§4)."""
     arch = spec.data["architecture"]
     dims = spec.data["dimensions"]
     rtype = arch.get("roof_type", "gable")
     bounds = footprint["bounds"]
-    pts = footprint["points"]
+    pts = ensure_ccw(footprint["points"])
+    fp_kind = footprint.get("kind", "rectangular")
+    hole = footprint.get("inner_hole")
+    wings = footprint.get("wings") or []
+
     overhang = float(arch.get("roof_overhang", 0.45))
     eave_t = float(arch.get("eave_thickness", 0.14))
     pitch_deg = float(dims.get("roof_pitch_deg", 34.0))
@@ -401,7 +489,7 @@ def build_roof(spec, footprint, materials, collection, top_z, quality="productio
     l = bounds["length"]
     cx = 0.5 * (bounds["min_x"] + bounds["max_x"])
     cy = 0.5 * (bounds["min_y"] + bounds["max_y"])
-    roof_h = max(0.8, min(float(dims.get("roof_height", 2.6)), 0.5 * min(w, l) * tan(radians(max(12.0, min(68.0, pitch_deg))) ) + 0.8))
+    roof_h = max(0.8, min(float(dims.get("roof_height", 2.6)), 0.5 * min(w, l) * tan(radians(max(12.0, min(68.0, pitch_deg)))) + 0.8))
 
     mat_roof = materials["roof"]
     mat_trim = materials["trim"]
@@ -414,10 +502,11 @@ def build_roof(spec, footprint, materials, collection, top_z, quality="productio
     warnings = []
     hx, hy = w * 0.5 + overhang, l * 0.5 + overhang
 
-    def _add_gable_block(bx, by, bw, bl, bh, ridge_along_y=True):
+    def _add_gable_block(bx, by, bw, bl, bh, ridge_along_y=True, inset_overhang=True):
         rhx, rhy = bw * 0.5, bl * 0.5
+        ov = overhang if inset_overhang else 0.0
+        gt = float(dims["wall_thickness"])
         if ridge_along_y:
-            # Ridge runs along Y axis (x = bx)
             b_fl = bm.verts.new((bx - rhx, by - rhy, top_z))
             b_fr = bm.verts.new((bx + rhx, by - rhy, top_z))
             b_br = bm.verts.new((bx + rhx, by + rhy, top_z))
@@ -430,41 +519,25 @@ def build_roof(spec, footprint, materials, collection, top_z, quality="productio
             t_bl = bm.verts.new((bx - rhx, by + rhy, top_z + eave_t))
             tr_f = bm.verts.new((bx, by - rhy, top_z + bh + eave_t))
             tr_b = bm.verts.new((bx, by + rhy, top_z + bh + eave_t))
-
-            # Roof slopes (top & underside)
             for verts, m_i in (
-                ([t_fl, tr_f, tr_b, t_bl], 0),
-                ([t_fr, t_br, tr_b, tr_f], 0),
-                ([b_fl, b_bl, r_b, r_f], 1),
-                ([b_fr, r_f, r_b, b_br], 1),
-                ([b_fl, t_fl, t_bl, b_bl], 1),
-                ([b_fr, b_br, t_br, t_fr], 1),
-                ([b_fl, r_f, t_fl], 1),
-                ([t_fl, r_f, tr_f], 1),
-                ([r_f, b_fr, t_fr], 1),
-                ([r_f, t_fr, tr_f], 1),
-                ([b_bl, t_bl, r_b], 1),
-                ([t_bl, tr_b, r_b], 1),
-                ([r_b, t_br, b_br], 1),
-                ([r_b, tr_b, t_br], 1),
+                ([t_fl, tr_f, tr_b, t_bl], 0), ([t_fr, t_br, tr_b, tr_f], 0),
+                ([b_fl, b_bl, r_b, r_f], 1), ([b_fr, r_f, r_b, b_br], 1),
+                ([b_fl, t_fl, t_bl, b_bl], 1), ([b_fr, b_br, t_br, t_fr], 1),
+                ([b_fl, r_f, t_fl], 1), ([t_fl, r_f, tr_f], 1),
+                ([r_f, b_fr, t_fr], 1), ([r_f, t_fr, tr_f], 1),
+                ([b_bl, t_bl, r_b], 1), ([t_bl, tr_b, r_b], 1),
+                ([r_b, t_br, b_br], 1), ([r_b, tr_b, t_br], 1),
             ):
                 f = bm.faces.new(verts)
                 f.material_index = m_i
-
-            # Solid wall gable triangles inset inside overhang
-            gx = rhx - overhang
-            gy = rhy - overhang
-            gt = float(dims["wall_thickness"])
+            gx, gy = max(0.3, rhx - ov), max(0.3, rhy - ov)
             for end_y in (by - gy + gt * 0.5, by + gy - gt * 0.5):
-                g_l = bm.verts.new((bx - gx, end_y - gt * 0.5, top_z))
-                g_r = bm.verts.new((bx + gx, end_y - gt * 0.5, top_z))
-                g_p = bm.verts.new((bx, end_y - gt * 0.5, top_z + bh))
-                g_l2 = bm.verts.new((bx - gx, end_y + gt * 0.5, top_z))
-                g_r2 = bm.verts.new((bx + gx, end_y + gt * 0.5, top_z))
-                g_p2 = bm.verts.new((bx, end_y + gt * 0.5, top_z + bh))
+                g_l, g_r, g_p = bm.verts.new((bx - gx, end_y - gt * 0.5, top_z)), bm.verts.new((bx + gx, end_y - gt * 0.5, top_z)), bm.verts.new((bx, end_y - gt * 0.5, top_z + bh))
+                g_l2, g_r2, g_p2 = bm.verts.new((bx - gx, end_y + gt * 0.5, top_z)), bm.verts.new((bx + gx, end_y + gt * 0.5, top_z)), bm.verts.new((bx, end_y + gt * 0.5, top_z + bh))
                 for fv in ([g_l, g_r, g_p], [g_r2, g_l2, g_p2], [g_l, g_p, g_p2, g_l2], [g_r, g_r2, g_p2, g_p], [g_l, g_l2, g_r2, g_r]):
                     f = bm.faces.new(fv)
                     f.material_index = 2
+            _create_box_part(bm, (bx, by, top_z + bh + eave_t + 0.04), (0.20, bl + 0.2, 0.16), 1)
         else:
             b_fl = bm.verts.new((bx - rhx, by - rhy, top_z))
             b_fr = bm.verts.new((bx + rhx, by - rhy, top_z))
@@ -472,155 +545,237 @@ def build_roof(spec, footprint, materials, collection, top_z, quality="productio
             b_bl = bm.verts.new((bx - rhx, by + rhy, top_z))
             r_l = bm.verts.new((bx - rhx, by, top_z + bh))
             r_r = bm.verts.new((bx + rhx, by, top_z + bh))
+            t_fl = bm.verts.new((bx - rhx, by - rhy, top_z + eave_t))
+            t_fr = bm.verts.new((bx + rhx, by - rhy, top_z + eave_t))
+            t_br = bm.verts.new((bx + rhx, by + rhy, top_z + eave_t))
+            t_bl = bm.verts.new((bx - rhx, by + rhy, top_z + eave_t))
+            tr_l = bm.verts.new((bx - rhx, by, top_z + bh + eave_t))
+            tr_r = bm.verts.new((bx + rhx, by, top_z + bh + eave_t))
             for fv, m_i in (
-                ([b_fl, b_fr, r_r, r_l], 0),
-                ([b_br, b_bl, r_l, r_r], 0),
-                ([b_fl, r_l, b_bl], 2),
-                ([b_fr, b_br, r_r], 2),
+                ([t_fl, t_fr, tr_r, tr_l], 0), ([t_br, t_bl, tr_l, tr_r], 0),
+                ([b_fl, b_fr, r_r, r_l], 1), ([b_br, b_bl, r_l, r_r], 1),
+                ([b_fl, t_fl, t_fr, b_fr], 1), ([b_br, t_br, t_bl, b_bl], 1),
+                ([b_fl, r_l, t_fl], 1), ([t_fl, r_l, tr_l], 1), ([b_bl, t_bl, r_l], 1), ([t_bl, tr_l, r_l], 1),
+                ([b_fr, t_fr, r_r], 1), ([t_fr, tr_r, r_r], 1), ([b_br, r_r, t_br], 1), ([r_r, tr_r, t_br], 1),
             ):
                 f = bm.faces.new(fv)
                 f.material_index = m_i
-
-        # Ridge beam
-        if ridge_along_y:
-            _create_box_part(bm, (bx, by, top_z + bh + eave_t + 0.04), (0.20, bl + 0.2, 0.16), 1)
-        else:
+            gx, gy = max(0.3, rhx - ov), max(0.3, rhy - ov)
+            for end_x in (bx - gx + gt * 0.5, bx + gx - gt * 0.5):
+                g_f, g_b, g_p = bm.verts.new((end_x - gt * 0.5, by - gy, top_z)), bm.verts.new((end_x - gt * 0.5, by + gy, top_z)), bm.verts.new((end_x - gt * 0.5, by, top_z + bh))
+                g_f2, g_b2, g_p2 = bm.verts.new((end_x + gt * 0.5, by - gy, top_z)), bm.verts.new((end_x + gt * 0.5, by + gy, top_z)), bm.verts.new((end_x + gt * 0.5, by, top_z + bh))
+                for fv in ([g_f, g_p, g_b], [g_b2, g_p2, g_f2], [g_f, g_f2, g_p2, g_p], [g_b, g_p, g_p2, g_b2], [g_f, g_b, g_b2, g_f2]):
+                    f = bm.faces.new(fv)
+                    f.material_index = 2
             _create_box_part(bm, (bx, by, top_z + bh + eave_t + 0.04), (bw + 0.2, 0.20, 0.16), 1)
 
-    if rtype == "multi_section" or (rtype == "gable" and footprint.get("wings")):
-        if footprint.get("wings"):
-            for wing in footprint["wings"]:
-                wx, wy = wing["center"]
-                ww, wl = wing["width"] + overhang * 2.0, wing["length"] + overhang * 2.0
-                _add_gable_block(wx, wy, ww, wl, roof_h * 0.9, ridge_along_y=(wl >= ww))
-        else:
-            _add_gable_block(cx, cy, w + overhang * 2.0, l + overhang * 2.0, roof_h, ridge_along_y=(l >= w))
-    elif rtype == "gable":
-        _add_gable_block(cx, cy, w + overhang * 2.0, l + overhang * 2.0, roof_h, ridge_along_y=(l >= w))
-    elif rtype == "hip":
-        # Hip roof over bounding footprint
-        ridge_len = max(0.4, abs(l - w) * 0.8)
-        if l >= w:
-            p0 = (cx, cy - ridge_len * 0.5, top_z + roof_h)
-            p1 = (cx, cy + ridge_len * 0.5, top_z + roof_h)
-            c_pts = [(cx - hx, cy - hy, top_z), (cx + hx, cy - hy, top_z), (cx + hx, cy + hy, top_z), (cx - hx, cy + hy, top_z)]
+    def _add_rect_block_by_type(bx, by, bw, bl, bh, kind_type, add_ov=True):
+        rhx = bw * 0.5 + (overhang if add_ov else 0.0)
+        rhy = bl * 0.5 + (overhang if add_ov else 0.0)
+        if kind_type in ("gable", "multi_section"):
+            _add_gable_block(bx, by, rhx * 2.0, rhy * 2.0, bh, ridge_along_y=(rhy >= rhx), inset_overhang=add_ov)
+        elif kind_type == "hip":
+            ridge_len = max(0.35, abs(rhy - rhx) * 1.4)
+            c_pts = [(bx - rhx, by - rhy, top_z), (bx + rhx, by - rhy, top_z), (bx + rhx, by + rhy, top_z), (bx - rhx, by + rhy, top_z)]
             v = [bm.verts.new(p) for p in c_pts]
-            vr0, vr1 = bm.verts.new(p0), bm.verts.new(p1)
-            for fv in ([v[0], v[1], vr0], [v[1], v[2], vr1, vr0], [v[2], v[3], vr1], [v[3], v[0], vr0, vr1], [v[3], v[2], v[1], v[0]]):
+            if rhy >= rhx:
+                vr0 = bm.verts.new((bx, by - ridge_len * 0.5, top_z + bh))
+                vr1 = bm.verts.new((bx, by + ridge_len * 0.5, top_z + bh))
+                pairs = ([v[0], v[1], vr0], [v[1], v[2], vr1, vr0], [v[2], v[3], vr1], [v[3], v[0], vr0, vr1], [v[3], v[2], v[1], v[0]])
+            else:
+                vr0 = bm.verts.new((bx - ridge_len * 0.5, by, top_z + bh))
+                vr1 = bm.verts.new((bx + ridge_len * 0.5, by, top_z + bh))
+                pairs = ([v[0], v[1], vr1, vr0], [v[1], v[2], vr1], [v[2], v[3], vr0, vr1], [v[3], v[0], vr0], [v[3], v[2], v[1], v[0]])
+            for fv in pairs:
                 f = bm.faces.new(fv)
                 f.material_index = 0
-        else:
-            p0 = (cx - ridge_len * 0.5, cy, top_z + roof_h)
-            p1 = (cx + ridge_len * 0.5, cy, top_z + roof_h)
-            c_pts = [(cx - hx, cy - hy, top_z), (cx + hx, cy - hy, top_z), (cx + hx, cy + hy, top_z), (cx - hx, cy + hy, top_z)]
-            v = [bm.verts.new(p) for p in c_pts]
-            vr0, vr1 = bm.verts.new(p0), bm.verts.new(p1)
-            for fv in ([v[0], v[1], vr1, vr0], [v[1], v[2], vr1], [v[2], v[3], vr0, vr1], [v[3], v[0], vr0], [v[3], v[2], v[1], v[0]]):
-                f = bm.faces.new(fv)
+            _create_box_part(bm, (bx, by, top_z - 0.04), (rhx * 2.01, rhy * 2.01, 0.10), 1)
+        elif kind_type in ("mansard", "gambrel"):
+            mid_z = top_z + bh * (0.62 if kind_type == "mansard" else 0.55)
+            inset = 0.65 if kind_type == "mansard" else 0.52
+            v_bot = [bm.verts.new(p) for p in ((bx - rhx, by - rhy, top_z), (bx + rhx, by - rhy, top_z), (bx + rhx, by + rhy, top_z), (bx - rhx, by + rhy, top_z))]
+            mx, my = max(0.5, rhx * inset), max(0.5, rhy * inset)
+            v_mid = [bm.verts.new(p) for p in ((bx - mx, by - my, mid_z), (bx + mx, by - my, mid_z), (bx + mx, by + my, mid_z), (bx - mx, by + my, mid_z))]
+            for i in range(4):
+                j = (i + 1) % 4
+                f = bm.faces.new([v_bot[i], v_bot[j], v_mid[j], v_mid[i]])
                 f.material_index = 0
-        _create_box_part(bm, (cx, cy, top_z - 0.04), (hx * 2.02, hy * 2.02, 0.10), 1)
-    elif rtype in ("mansard", "gambrel"):
-        # Lower steep skirt + upper shallow cap
-        mid_z = top_z + roof_h * (0.62 if rtype == "mansard" else 0.55)
-        inset = 0.65 if rtype == "mansard" else 0.52
-        v_bot = [bm.verts.new(p) for p in ((cx - hx, cy - hy, top_z), (cx + hx, cy - hy, top_z), (cx + hx, cy + hy, top_z), (cx - hx, cy + hy, top_z))]
-        mx, my = max(0.6, hx * inset), max(0.6, hy * inset)
-        v_mid = [bm.verts.new(p) for p in ((cx - mx, cy - my, mid_z), (cx + mx, cy - my, mid_z), (cx + mx, cy + my, mid_z), (cx - mx, cy + my, mid_z))]
-        for i in range(4):
-            j = (i + 1) % 4
-            f = bm.faces.new([v_bot[i], v_bot[j], v_mid[j], v_mid[i]])
-            f.material_index = 0
-        if rtype == "mansard":
-            f_top = bm.faces.new(v_mid)
-            f_top.material_index = 0
-            # Decorative mansard parapet trim
-            _create_box_part(bm, (cx, cy, mid_z + 0.06), (mx * 2.04, my * 2.04, 0.12), 1)
-        else:
-            r0 = bm.verts.new((cx, cy - my, top_z + roof_h))
-            r1 = bm.verts.new((cx, cy + my, top_z + roof_h))
-            for fv in ([v_mid[0], r0, r1, v_mid[3]], [v_mid[1], v_mid[2], r1, r0], [v_mid[0], v_mid[1], r0], [v_mid[2], v_mid[3], r1]):
+            if kind_type == "mansard":
+                f_top = bm.faces.new(v_mid)
+                f_top.material_index = 0
+                _create_box_part(bm, (bx, by, mid_z + 0.06), (mx * 2.04, my * 2.04, 0.12), 1)
+            else:
+                r0, r1 = bm.verts.new((bx, by - my, top_z + bh)), bm.verts.new((bx, by + my, top_z + bh))
+                for fv in ([v_mid[0], r0, r1, v_mid[3]], [v_mid[1], v_mid[2], r1, r0], [v_mid[0], v_mid[1], r0], [v_mid[2], v_mid[3], r1]):
+                    f = bm.faces.new(fv)
+                    f.material_index = 0
+            _create_box_part(bm, (bx, by, top_z - 0.04), (rhx * 2.01, rhy * 2.01, 0.10), 1)
+        elif kind_type == "flat":
+            _create_box_part(bm, (bx, by, top_z + 0.14), (rhx * 2.0, rhy * 2.0, 0.28), 0)
+            p_h, p_t = 0.45, 0.22
+            _create_box_part(bm, (bx, by - rhy + p_t * 0.5, top_z + 0.28 + p_h * 0.5), (rhx * 2.0, p_t, p_h), 1)
+            _create_box_part(bm, (bx, by + rhy - p_t * 0.5, top_z + 0.28 + p_h * 0.5), (rhx * 2.0, p_t, p_h), 1)
+            _create_box_part(bm, (bx - rhx + p_t * 0.5, by, top_z + 0.28 + p_h * 0.5), (p_t, rhy * 2.0, p_h), 1)
+            _create_box_part(bm, (bx + rhx - p_t * 0.5, by, top_z + 0.28 + p_h * 0.5), (p_t, rhy * 2.0, p_h), 1)
+        elif kind_type == "shed":
+            v = [
+                bm.verts.new((bx - rhx, by - rhy, top_z)),
+                bm.verts.new((bx + rhx, by - rhy, top_z)),
+                bm.verts.new((bx + rhx, by + rhy, top_z + bh * 0.65)),
+                bm.verts.new((bx - rhx, by + rhy, top_z + bh * 0.65)),
+            ]
+            vt = [bm.verts.new((co.co.x, co.co.y, co.co.z + eave_t + 0.06)) for co in v]
+            for fv, m_i in (([vt[0], vt[1], vt[2], vt[3]], 0), ([v[3], v[2], v[1], v[0]], 1), ([v[0], v[1], vt[1], vt[0]], 1), ([v[1], v[2], vt[2], vt[1]], 2), ([v[2], v[3], vt[3], vt[2]], 1), ([v[3], v[0], vt[0], vt[3]], 2)):
                 f = bm.faces.new(fv)
+                f.material_index = m_i
+        elif kind_type == "curved":
+            segs = 10
+            ov_c = overhang if add_ov else 0.0
+            gt_c = float(dims["wall_thickness"])
+            for i in range(segs):
+                a0, a1 = pi * i / segs, pi * (i + 1) / segs
+                x0, z0 = bx - rhx * cos(a0), top_z + bh * sin(a0)
+                x1, z1 = bx - rhx * cos(a1), top_z + bh * sin(a1)
+                f = bm.faces.new([bm.verts.new((x0, by - rhy, z0)), bm.verts.new((x1, by - rhy, z1)), bm.verts.new((x1, by + rhy, z1)), bm.verts.new((x0, by + rhy, z0))])
                 f.material_index = 0
-        _create_box_part(bm, (cx, cy, top_z - 0.04), (hx * 2.02, hy * 2.02, 0.10), 1)
-    elif rtype == "flat":
-        # Modern flat roof slab + perimeter parapet walls
-        _create_box_part(bm, (cx, cy, top_z + 0.14), (hx * 2.0, hy * 2.0, 0.28), 0)
-        p_h = 0.55
-        p_t = 0.24
-        _create_box_part(bm, (cx, cy - hy + p_t * 0.5, top_z + 0.28 + p_h * 0.5), (hx * 2.0, p_t, p_h), 1)
-        _create_box_part(bm, (cx, cy + hy - p_t * 0.5, top_z + 0.28 + p_h * 0.5), (hx * 2.0, p_t, p_h), 1)
-        _create_box_part(bm, (cx - hx + p_t * 0.5, cy, top_z + 0.28 + p_h * 0.5), (p_t, hy * 2.0, p_h), 1)
-        _create_box_part(bm, (cx + hx - p_t * 0.5, cy, top_z + 0.28 + p_h * 0.5), (p_t, hy * 2.0, p_h), 1)
-    elif rtype == "shed":
-        # Single-slope shed roof tilting from +Y high to -Y low
-        v = [
-            bm.verts.new((cx - hx, cy - hy, top_z)),
-            bm.verts.new((cx + hx, cy - hy, top_z)),
-            bm.verts.new((cx + hx, cy + hy, top_z + roof_h * 0.65)),
-            bm.verts.new((cx - hx, cy + hy, top_z + roof_h * 0.65)),
-        ]
-        vt = [bm.verts.new((co.co.x, co.co.y, co.co.z + eave_t + 0.06)) for co in v]
-        for fv, m_i in (
-            ([vt[0], vt[1], vt[2], vt[3]], 0),
-            ([v[3], v[2], v[1], v[0]], 1),
-            ([v[0], v[1], vt[1], vt[0]], 1),
-            ([v[1], v[2], vt[2], vt[1]], 2),
-            ([v[2], v[3], vt[3], vt[2]], 1),
-            ([v[3], v[0], vt[0], vt[3]], 2),
-        ):
-            f = bm.faces.new(fv)
-            f.material_index = m_i
-    elif rtype == "curved":
-        # Barrel vault curved roof
-        segs = 10
-        for i in range(segs):
-            a0 = pi * i / segs
-            a1 = pi * (i + 1) / segs
-            x0, z0 = cx - hx * cos(a0), top_z + roof_h * sin(a0)
-            x1, z1 = cx - hx * cos(a1), top_z + roof_h * sin(a1)
-            v0 = bm.verts.new((x0, cy - hy, z0))
-            v1 = bm.verts.new((x1, cy - hy, z1))
-            v2 = bm.verts.new((x1, cy + hy, z1))
-            v3 = bm.verts.new((x0, cy + hy, z0))
-            f = bm.faces.new([v0, v1, v2, v3])
-            f.material_index = 0
-        _create_box_part(bm, (cx, cy, top_z - 0.04), (hx * 2.02, hy * 2.02, 0.12), 1)
-    elif rtype in ("dome", "tower"):
-        from mathutils import Matrix
-        if footprint["kind"] == "courtyard":
-            warnings.append("Courtyard footprint with dome/tower roof requires a solid center support; using perimeter hip cap fallback.")
-        # Drum + dome or conical spire
-        drum_r = min(w, l) * 0.44
-        drum_h = 0.85 if rtype == "dome" else roof_h * 0.55
-        bmesh.ops.create_cone(bm, cap_ends=True, segments=20, radius1=drum_r, radius2=drum_r, depth=drum_h, matrix=Matrix.Translation((cx, cy, top_z + drum_h * 0.5)))
-        for f in bm.faces:
-            f.material_index = 2
-        if rtype == "dome":
-            dome_base_z = top_z + drum_h
-            res_sph = bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=drum_r * 1.02, matrix=Matrix.Translation((cx, cy, dome_base_z)))
-            low_verts = [v for v in res_sph["verts"] if v.co.z < dome_base_z - 0.05]
-            if low_verts:
-                bmesh.ops.delete(bm, geom=low_verts, context="VERTS")
-        else:
-            spire_h = roof_h * 1.35
-            bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=drum_r * 1.15, radius2=0.04, depth=spire_h, matrix=Matrix.Translation((cx, cy, top_z + drum_h + spire_h * 0.5)))
-        # Finial spire
-        _create_box_part(bm, (cx, cy, top_z + drum_h + (drum_r if rtype == "dome" else roof_h * 1.35) + 0.35), (0.12, 0.12, 0.8), 4)
-        # Base roof deck over outer footprint
-        _create_box_part(bm, (cx, cy, top_z + 0.08), (hx * 2.0, hy * 2.0, 0.16), 0)
-    else:
-        raise ValueError(f"Unsupported roof type: {rtype}")
+                # Solid vertical semicircular gable end-wall infills inside overhang
+                gx_0, gx_1 = bx - max(0.2, rhx - ov_c) * cos(a0), bx - max(0.2, rhx - ov_c) * cos(a1)
+                gz_0, gz_1 = top_z + bh * sin(a0), top_z + bh * sin(a1)
+                for end_y in (by - rhy + ov_c + gt_c * 0.25, by + rhy - ov_c - gt_c * 0.25):
+                    vc = bm.verts.new((bx, end_y, top_z))
+                    va = bm.verts.new((gx_0, end_y, gz_0))
+                    vb = bm.verts.new((gx_1, end_y, gz_1))
+                    if abs(gx_1 - gx_0) + abs(gz_1 - gz_0) > 1e-4:
+                        tri_f = bm.faces.new([vc, va, vb] if end_y < by else [vc, vb, va])
+                        tri_f.material_index = 2
+            _create_box_part(bm, (bx, by, top_z - 0.04), (rhx * 2.01, rhy * 2.01, 0.12), 1)
 
-    # Chimney (seated through roof)
+    def _add_polygon_roof(kind_type):
+        eave_poly = polygon_offset(pts, overhang)
+        if kind_type in ("hip", "gable", "multi_section"):
+            # Straight-skeleton / wavefront hip solver ensures 100% polygonal enclosure with zero gaps
+            facets = solve_wavefront_hip_roof(pts, pitch_deg=pitch_deg, overhang=overhang)
+            for fc in facets:
+                verts = [bm.verts.new((p[0], p[1], top_z + p[2])) for p in fc]
+                f = bm.faces.new(verts)
+                f.material_index = 0
+            # Sealed eave soffit plane under roof perimeter
+            for tri in triangulate_polygon_2d(eave_poly):
+                f_bot = bm.faces.new([bm.verts.new((p[0], p[1], top_z - 0.02)) for p in reversed(tri)])
+                f_bot.material_index = 1
+        elif kind_type == "flat":
+            _extrude_poly_prism_into_bm(bm, eave_poly, top_z, top_z + 0.28, mat_side=1, mat_cap=0)
+            inner_parapet = polygon_offset(eave_poly, -0.22)
+            if polygon_area(inner_parapet) > 0.5:
+                _extrude_poly_prism_into_bm(bm, eave_poly, top_z + 0.28, top_z + 0.72, mat_side=1, mat_cap=1, hole_pts=inner_parapet)
+        elif kind_type in ("mansard", "gambrel"):
+            in_poly = polygon_offset(eave_poly, -min(w, l) * 0.22)
+            if len(in_poly) == len(eave_poly) and polygon_area(in_poly) > 0.6:
+                mid_z = top_z + roof_h * 0.65
+                m_cnt = len(eave_poly)
+                vb = [bm.verts.new((p[0], p[1], top_z)) for p in eave_poly]
+                vm = [bm.verts.new((p[0], p[1], mid_z)) for p in in_poly]
+                for i in range(m_cnt):
+                    j = (i + 1) % m_cnt
+                    f = bm.faces.new([vb[i], vb[j], vm[j], vm[i]])
+                    f.material_index = 0
+                for tri in triangulate_polygon_2d(in_poly):
+                    f_t = bm.faces.new([bm.verts.new((p[0], p[1], mid_z)) for p in tri])
+                    f_t.material_index = 0
+                for tri in triangulate_polygon_2d(eave_poly):
+                    f_b = bm.faces.new([bm.verts.new((p[0], p[1], top_z - 0.02)) for p in reversed(tri)])
+                    f_b.material_index = 1
+            else:
+                _add_polygon_roof("hip")
+        elif kind_type == "shed":
+            # Tilted polygonal shed slab aligned across Y span
+            ymin, ymax = min(p[1] for p in eave_poly), max(p[1] for p in eave_poly)
+            yspan = max(0.5, ymax - ymin)
+            tris = triangulate_polygon_2d(eave_poly)
+            for tri in tris:
+                vb = [bm.verts.new((p[0], p[1], top_z + ((p[1] - ymin) / yspan) * roof_h * 0.6)) for p in reversed(tri)]
+                vt = [bm.verts.new((p[0], p[1], top_z + ((p[1] - ymin) / yspan) * roof_h * 0.6 + eave_t)) for p in tri]
+                bm.faces.new(vb).material_index = 1
+                bm.faces.new(vt).material_index = 0
+            for i in range(len(eave_poly)):
+                j = (i + 1) % len(eave_poly)
+                z0_a = top_z + ((eave_poly[i][1] - ymin) / yspan) * roof_h * 0.6
+                z0_b = top_z + ((eave_poly[j][1] - ymin) / yspan) * roof_h * 0.6
+                v0, v1, v2, v3 = bm.verts.new((eave_poly[i][0], eave_poly[i][1], z0_a)), bm.verts.new((eave_poly[j][0], eave_poly[j][1], z0_b)), bm.verts.new((eave_poly[j][0], eave_poly[j][1], z0_b + eave_t)), bm.verts.new((eave_poly[i][0], eave_poly[i][1], z0_a + eave_t))
+                bm.faces.new([v0, v1, v2, v3]).material_index = 1
+        else:
+            _add_rect_block_by_type(cx, cy, w, l, roof_h, kind_type, add_ov=True)
+
+    # Dispatch strictly by footprint geometry class
+    if rtype in ("dome", "tower", "spire"):
+        from mathutils import Matrix
+        if fp_kind == "courtyard":
+            warnings.append("Courtyard footprint with dome/tower roof falls back to courtyard ring hip roof.")
+            rtype_use = "hip"
+        else:
+            rtype_use = None
+            drum_r = min(w, l) * 0.44
+            drum_h = 0.85 if rtype == "dome" else roof_h * 0.55
+            bmesh.ops.create_cone(bm, cap_ends=True, segments=20, radius1=drum_r, radius2=drum_r, depth=drum_h, matrix=Matrix.Translation((cx, cy, top_z + drum_h * 0.5)))
+            for f in bm.faces:
+                f.material_index = 2
+            if rtype == "dome":
+                dome_base_z = top_z + drum_h
+                res_sph = bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=drum_r * 1.02, matrix=Matrix.Translation((cx, cy, dome_base_z)))
+                low_verts = [v for v in res_sph["verts"] if v.co.z < dome_base_z - 0.05]
+                if low_verts:
+                    bmesh.ops.delete(bm, geom=low_verts, context="VERTS")
+            else:
+                spire_h = roof_h * 1.35
+                bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=drum_r * 1.15, radius2=0.04, depth=spire_h, matrix=Matrix.Translation((cx, cy, top_z + drum_h + spire_h * 0.5)))
+            _create_box_part(bm, (cx, cy, top_z + drum_h + (drum_r if rtype == "dome" else roof_h * 1.35) + 0.35), (0.12, 0.12, 0.8), 4)
+            _extrude_poly_prism_into_bm(bm, polygon_offset(pts, overhang), top_z, top_z + 0.18, mat_side=1, mat_cap=0)
+    else:
+        rtype_use = rtype
+
+    if rtype_use is not None:
+        if fp_kind == "courtyard" and hole is not None:
+            # 4 enclosed courtyard perimeter bars leaving open sky over central hole
+            xs_h = [p[0] for p in hole]
+            ys_h = [p[1] for p in hole]
+            ihx0, ihx1 = min(xs_h), max(xs_h)
+            ihy0, ihy1 = min(ys_h), max(ys_h)
+            ox0, ox1 = bounds["min_x"] - overhang, bounds["max_x"] + overhang
+            oy0, oy1 = bounds["min_y"] - overhang, bounds["max_y"] + overhang
+            bar_kind = "hip" if rtype_use in ("dome", "tower", "curved") else rtype_use
+            # Front/Back horizontal wing bars & Left/Right side bars framing the open courtyard
+            bars = [
+                (0.5 * (ox0 + ox1), 0.5 * (oy0 + ihy0), ox1 - ox0, ihy0 - oy0),
+                (0.5 * (ox0 + ox1), 0.5 * (ihy1 + oy1), ox1 - ox0, oy1 - ihy1),
+                (0.5 * (ox0 + ihx0), 0.5 * (oy0 + oy1), ihx0 - ox0, oy1 - oy0),
+                (0.5 * (ihx1 + ox1), 0.5 * (oy0 + oy1), ox1 - ihx1, oy1 - oy0),
+            ]
+            for bx, by, bw_b, bl_b in bars:
+                if bw_b > 0.3 and bl_b > 0.3:
+                    _add_rect_block_by_type(bx, by, bw_b, bl_b, roof_h * 0.85, bar_kind, add_ov=False)
+        elif wings:
+            # Build exact wing-by-wing roof blocks covering every L/U/T wing + overhang cleanly
+            w_kind = "gable" if rtype_use == "multi_section" else rtype_use
+            for wing in wings:
+                wx, wy = wing["center"]
+                _add_rect_block_by_type(wx, wy, wing["width"], wing["length"], roof_h * 0.92, w_kind, add_ov=True)
+        elif fp_kind in ("circular", "polygonal", "asymmetrical", "custom_polygon"):
+            _add_polygon_roof(rtype_use)
+        else:
+            _add_rect_block_by_type(cx, cy, w, l, roof_h, rtype_use, add_ov=True)
+
+    # Chimney seated securely inside enclosed footprint (never hovering off convex corner!)
     details_cfg = arch.get("details", {})
     if details_cfg.get("chimney") and rtype not in ("flat", "dome") and quality != "blockout":
-        ch_x = cx + w * 0.26
-        ch_y = cy + l * 0.20
+        if wings:
+            ch_x, ch_y = wings[0]["center"]
+        else:
+            ch_x, ch_y = cx + w * 0.22, cy + l * 0.16
         ch_h = roof_h + 1.15
-        _create_box_part(bm, (ch_x, ch_y, top_z + ch_h * 0.5 - 0.2), (0.65, 0.65, ch_h), 3)
-        _create_box_part(bm, (ch_x, ch_y, top_z + ch_h - 0.15), (0.82, 0.82, 0.18), 1)
+        _create_box_part(bm, (ch_x, ch_y, top_z + ch_h * 0.5 - 0.2), (0.62, 0.62, ch_h), 3)
+        _create_box_part(bm, (ch_x, ch_y, top_z + ch_h - 0.15), (0.80, 0.80, 0.18), 1)
 
-    # Optional turret tower attached to corner
+    # Optional authorized corner turret extension
     if arch.get("tower"):
         t_cfg = arch["tower"]
         tr = float(t_cfg.get("radius", 1.45))
@@ -630,8 +785,7 @@ def build_roof(spec, footprint, materials, collection, top_z, quality="productio
         bmesh.ops.create_cone(bm, cap_ends=True, segments=14, radius1=tr, radius2=tr * 0.96, depth=th, matrix=Matrix.Translation((tx, ty, th * 0.5)))
         bmesh.ops.create_cone(bm, cap_ends=True, segments=14, radius1=tr * 1.22, radius2=0.05, depth=tr * 2.1, matrix=Matrix.Translation((tx, ty, th + tr * 1.05)))
 
-    # Roof tile/shingle ribs at production/cinematic tier
-    if quality in ("production", "cinematic") and rtype in ("gable", "hip", "shed") and details_cfg.get("roof_trim", True):
+    if quality in ("production", "cinematic") and rtype in ("gable", "hip", "shed") and fp_kind in ("rectangular", "square") and details_cfg.get("roof_trim", True):
         steps = 4 if quality == "production" else 6
         for i in range(1, steps):
             frac = i / steps
@@ -648,6 +802,7 @@ def build_roof(spec, footprint, materials, collection, top_z, quality="productio
         smooth=(rtype in ("curved", "dome")),
         role="roof",
     )
+    roof_obj["atelier_roof_role"] = "primary"
     return [roof_obj], warnings
 
 
@@ -806,10 +961,27 @@ def build_details(spec, footprint, materials, collection, base_z, top_z, quality
             _create_box_part(bm, (px, py, zc), (0.24, 0.24, total_h), 0)
 
     if details.get("braces", True) and quality in ("production", "cinematic"):
-        # Add subtle bracket corbels under roof eaves on front & back
-        for px in (bounds["min_x"] + 0.5, 0.0, bounds["max_x"] - 0.5):
-            for py in (bounds["min_y"] - 0.14, bounds["max_y"] + 0.14):
-                _create_box_part(bm, (px, py, top_z - 0.18), (0.14, 0.26, 0.28), 0)
+        # Attach eave bracket corbels strictly along actual perimeter wall segments (never bounding box corners)
+        n_pts = len(pts)
+        for i in range(n_pts):
+            p0 = Vector((pts[i][0], pts[i][1], 0.0))
+            p1 = Vector((pts[(i + 1) % n_pts][0], pts[(i + 1) % n_pts][1], 0.0))
+            d = p1 - p0
+            if d.length < 1.6:
+                continue
+            t = d.normalized()
+            out = Vector((t.y, -t.x, 0.0)).normalized()
+            ang = atan2(d.y, d.x)
+            ca, sa = cos(ang), sin(ang)
+            mid = (p0 + p1) * 0.5 + out * (dims["wall_thickness"] * 0.5 + 0.08)
+            verts = []
+            for zz in (top_z - 0.30, top_z - 0.04):
+                for lv in (-0.11, 0.11):
+                    for lu in (-0.07, 0.07):
+                        verts.append(bm.verts.new((mid.x + lu * ca - lv * sa, mid.y + lu * sa + lv * ca, zz)))
+            for fidx in ((0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)):
+                f = bm.faces.new([verts[k] for k in fidx])
+                f.material_index = 0
 
     # Civic / Monumental Columns
     if arch.get("columns"):

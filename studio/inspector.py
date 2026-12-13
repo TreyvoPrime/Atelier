@@ -214,6 +214,29 @@ def inspect_stage(scene, rendered_paths=(), quality="preview", profile=None):
                        for obj in scene.objects):
                 warnings.append({"check": "character_light", "detail": "Check world-only character lighting"})
 
+    # 5b. SIACE Architectural Structural Gate (prevents incomplete roofs or floating building components in final renders)
+    if quality in ("production", "final", "cinematic"):
+        bld_cols = [c for c in bpy.data.collections if c.get("atelier_building_spec")]
+        if bld_cols:
+            from forge.spec import BuildingSpec
+            from forge.building_inspector import inspect_building_siace
+            for bcol in bld_cols:
+                try:
+                    spec_obj = BuildingSpec(json.loads(bcol["atelier_building_spec"]))
+                    s_rep = inspect_building_siace(spec_obj, bcol, quality=quality)
+                    if not s_rep["passed"]:
+                        blocking_defects.append({
+                            "check": "siace_structural_failure",
+                            "collection": bcol.name,
+                            "detail": s_rep["blocking_defects"][:4],
+                        })
+                except Exception as exc:
+                    blocking_defects.append({
+                        "check": "siace_structural_failure",
+                        "collection": bcol.name,
+                        "detail": str(exc),
+                    })
+
     # 6. Rendered image pixel checks
     image_reports = []
     for path in rendered_paths:

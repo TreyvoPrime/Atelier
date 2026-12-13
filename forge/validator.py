@@ -165,6 +165,8 @@ def auto_repair(root_collection, terrain_contract=None):
         bm.free()
 
         if obj.get("atelier_forge_role") == "foundation" and terrain_contract is not None:
+            if any(tag in obj.name for tag in ("Upper", "Cap", "Deck")):
+                continue
             pts = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
             min_z = min(p.z for p in pts)
             target_min = terrain_contract["min_z"] - 0.1

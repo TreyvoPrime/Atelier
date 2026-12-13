@@ -5,9 +5,12 @@ from pathlib import Path
 
 import bpy
 
+from forge.blueprint import BuildingBlueprint, StructuralDependencyGraph, ai_intent_to_blueprint
+from forge.building_inspector import inspect_building_siace, repair_building_siace
 from forge.components import (
     build_details,
     build_foundation,
+    build_interior_walls,
     build_roof,
     build_stairs_and_balconies,
     build_walls_and_openings,
@@ -202,8 +205,15 @@ class ArchitectureForge:
                 open_cols.append(_ensure_collection(f"{col_name} | Floor_{idx:02d} | Openings", fl_col))
 
             materials = self._build_materials(spec, art_profile, q)
-            _, base_z = build_foundation(spec, fp, materials, found_col, terrain_info=terrain_contract, quality=q)
-            _, top_z, floor_meta, openings_meta = build_walls_and_openings(
+            bp = BuildingBlueprint(spec, terrain_info=terrain_contract)
+            dep_graph = StructuralDependencyGraph(bp.digest())
+
+            found_objs, base_z = build_foundation(spec, fp, materials, found_col, terrain_info=terrain_contract, quality=q)
+            found_ids = [fo.name for fo in found_objs]
+            for fo in found_objs:
+                dep_graph.register(fo.name, "foundation", supporting_ids=["terrain"])
+
+            wall_open_objs, top_z, floor_meta, openings_meta = build_walls_and_openings(
                 spec,
                 fp,
                 materials,
@@ -211,8 +221,59 @@ class ArchitectureForge:
                 base_z,
                 quality=q,
             )
-            _, roof_warnings = build_roof(spec, fp, materials, roof_col, top_z, quality=q)
-            _, stair_meta = build_stairs_and_balconies(
+            walls_by_floor = {}
+            wall_by_key = {}
+            slabs_by_floor = {}
+            def _trailing_int(s):
+                base = s.split(".")[0]
+                tok = base.split("_")[-1]
+                return int(tok) if tok.isdigit() else 0
+
+            def _floor_edge_tokens(s):
+                parts = s.split(".")[0].split("_")
+                f_i = int(parts[1][1:]) if len(parts) > 1 and parts[1].startswith("F") and parts[1][1:].isdigit() else 0
+                e_i = int(parts[2][1:]) if len(parts) > 2 and parts[2].startswith("E") and parts[2][1:].isdigit() else 0
+                return f_i, e_i
+
+            for wo in wall_open_objs:
+                role = str(wo.get("atelier_forge_role", "wall"))
+                if role == "floor_slab":
+                    f_num = _trailing_int(wo.name)
+                    slabs_by_floor[f_num] = wo.name
+                elif role == "wall":
+                    f_num, e_num = _floor_edge_tokens(wo.name)
+                    walls_by_floor.setdefault(f_num, []).append(wo.name)
+                    wall_by_key[(f_num, e_num)] = wo.name
+
+            for wo in wall_open_objs:
+                role = str(wo.get("atelier_forge_role", "wall"))
+                if role == "floor_slab":
+                    f_num = _trailing_int(wo.name)
+                    sups = found_ids if f_num == 0 else walls_by_floor.get(f_num - 1, found_ids)
+                elif role == "wall":
+                    f_num, _ = _floor_edge_tokens(wo.name)
+                    sups = found_ids if f_num == 0 else ([slabs_by_floor[f_num]] if f_num in slabs_by_floor else []) + walls_by_floor.get(f_num - 1, [])
+                else:
+                    f_num, e_num = _floor_edge_tokens(wo.name)
+                    w_name = wall_by_key.get((f_num, e_num))
+                    sups = [w_name] if w_name else walls_by_floor.get(f_num, found_ids)
+                dep_graph.register(wo.name, role, supporting_ids=sups)
+
+            if floor_cols:
+                int_objs = build_interior_walls(bp, materials, floor_cols[0])
+                f0_sups = found_ids + ([slabs_by_floor[0]] if 0 in slabs_by_floor else [])
+                for io in int_objs:
+                    dep_graph.register(io.name, "interior_wall", supporting_ids=f0_sups)
+
+            top_floor_idx = max(walls_by_floor.keys(), default=0)
+            top_walls = walls_by_floor.get(top_floor_idx, [])
+            roof_objs, roof_warnings = build_roof(spec, fp, materials, roof_col, top_z, quality=q)
+            for ro in roof_objs:
+                dep_graph.register(ro.name, "roof", supporting_ids=top_walls or found_ids)
+
+            all_slabs = list(slabs_by_floor.values())
+            all_walls = [w for lst in walls_by_floor.values() for w in lst]
+            sb_objs, stair_meta = build_stairs_and_balconies(
                 spec,
                 fp,
                 materials,
@@ -220,10 +281,23 @@ class ArchitectureForge:
                 base_z,
                 quality=q,
             )
-            build_details(spec, fp, materials, det_col, base_z, top_z, quality=q)
+            for so in sb_objs:
+                srole = str(so.get("atelier_forge_role", "stairs"))
+                dep_graph.register(
+                    so.name,
+                    srole,
+                    supporting_ids=(all_walls + all_slabs) if srole == "balcony" else (all_slabs + found_ids + all_walls),
+                    is_intentional_overhang=(srole == "balcony"),
+                )
+
+            det_objs = build_details(spec, fp, materials, det_col, base_z, top_z, quality=q)
+            roof_ids = [ro.name for ro in roof_objs]
+            for do in det_objs:
+                dep_graph.register(do.name, "details", supporting_ids=all_walls + found_ids + roof_ids)
 
             # Position building at origin & orientation_deg via parent anchor or object transform
             ox, oy = origin
+            bp.data["local_coordinate_system"]["origin"] = [float(ox), float(oy), 0.0]
             yaw = radians(spec.data["dimensions"].get("orientation_deg", 0.0))
             for obj in root.all_objects:
                 if obj.type == "MESH":
@@ -233,11 +307,14 @@ class ArchitectureForge:
                     obj.location.x += ox
                     obj.location.y += oy
 
+            bpy.context.view_layer.update()
             interior_contract = export_interior_contract(spec, fp, floor_meta, openings_meta, stair_meta)
             settlement_contract = export_settlement_metadata(spec, fp, openings_meta, terrain_contract=terrain_contract)
 
-            # Persist serialized spec & hierarchy inside Blender scene metadata
+            # Persist serialized spec, blueprint & dependency DAG inside Blender scene metadata
             root["atelier_building_spec"] = spec.to_json()
+            root["atelier_blueprint_digest"] = bp.digest()
+            root["atelier_dependency_graph"] = json.dumps(dep_graph.to_dict())
             root["atelier_hierarchy"] = json.dumps(DependencyGraph.export_hierarchy(spec))
 
             self.spec = spec
@@ -253,12 +330,28 @@ class ArchitectureForge:
             self._base_z = base_z
             self._top_z = top_z
 
+            siace_res = repair_building_siace(
+                bp,
+                root,
+                materials,
+                dependency_graph=dep_graph,
+                terrain_contract=terrain_contract,
+                quality=q,
+                max_retries=2,
+            )
+            siace_report = siace_res["report"]
+
             validation = validate_building(spec, root, terrain_contract=terrain_contract, quality=q)
+            validation["siace"] = siace_report
+            validation["siace_repairs"] = siace_res["repairs"]
+            validation["passed"] = validation["passed"] and siace_report["passed"]
             validation["roof_warnings"] = roof_warnings
             validation["preserved_protected_components"] = protected
             spec.data["metadata"]["validation_status"] = "passed" if validation["passed"] else "failed"
             return {
                 "spec": spec,
+                "blueprint": bp,
+                "dependency_graph": dep_graph,
                 "collection": root.name,
                 "footprint": fp,
                 "terrain_contract": terrain_contract,
@@ -269,6 +362,14 @@ class ArchitectureForge:
         except Exception:
             self.spec = prev_spec
             raise
+
+    def compile_blueprint(self, blueprint_or_intent, *, terrain=None, origin=(0.0, 0.0), quality="production", visual_dna=None, note="compile_blueprint"):
+        """Deterministic 14-step SIACE Construction Compiler entry point from Blueprint or AI intent (§3)."""
+        if isinstance(blueprint_or_intent, BuildingBlueprint):
+            bp = blueprint_or_intent
+        else:
+            bp = ai_intent_to_blueprint(blueprint_or_intent, visual_dna=visual_dna)
+        return self.generate(bp.spec, terrain=terrain, origin=origin, quality=quality, note=note)
 
     def update(self, new_spec, terrain=None, unlock=(), note="selective_update"):
         """Selectively regenerate only components affected by parameter changes while respecting locks."""

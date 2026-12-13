@@ -30,13 +30,31 @@ ROLE_HINTS = (
 )
 
 SOCKET_COMPATIBILITY = {
-    "foundation_top": {"wall_bottom", "floor_bottom", "column_bottom", "door_threshold"},
-    "wall_top": {"wall_bottom", "roof_eave", "balcony_anchor", "chimney_mount"},
+    "foundation_top": {"wall_bottom", "floor_bottom", "column_bottom", "door_threshold", "staircase_base"},
+    "wall_top": {"wall_bottom", "roof_eave", "balcony_anchor", "chimney_mount", "beam_end"},
     "wall_left": {"wall_right", "corner_join"},
     "wall_right": {"wall_left", "corner_join"},
+    "wall_corner": {"wall_corner", "column_bottom", "beam_end"},
+    "wall_extension": {"wall_left", "wall_right"},
     "opening_frame": {"door_threshold", "window_sill"},
     "roof_eave": {"chimney_mount", "dormer_base", "ornament_mount"},
-    "exterior_mount": {"balcony_anchor", "ornament_mount", "beam_end"},
+    "floor_top": {"staircase_base", "wall_bottom", "balcony_anchor"},
+    "exterior_mount": {"balcony_anchor", "ornament_mount", "beam_end", "staircase_base"},
+}
+
+STANDARD_SOCKET_SCHEMA = {
+    "wall_corner": {"normal": [1, 0, 0], "max_gap_m": 0.05},
+    "wall_extension": {"normal": [1, 0, 0], "max_gap_m": 0.05},
+    "roof_connection": {"normal": [0, 0, 1], "max_gap_m": 0.08},
+    "floor_connection": {"normal": [0, 0, 1], "max_gap_m": 0.06},
+    "foundation": {"normal": [0, 0, 1], "max_gap_m": 0.06},
+    "window": {"normal": [0, -1, 0], "max_gap_m": 0.04},
+    "door": {"normal": [0, -1, 0], "max_gap_m": 0.04},
+    "beam": {"normal": [0, 0, 1], "max_gap_m": 0.08},
+    "column": {"normal": [0, 0, 1], "max_gap_m": 0.06},
+    "balcony": {"normal": [0, -1, 0], "max_gap_m": 0.08},
+    "staircase": {"normal": [0, 0, 1], "max_gap_m": 0.12},
+    "decoration": {"normal": [0, 0, 1], "max_gap_m": 0.12},
 }
 
 
