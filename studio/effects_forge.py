@@ -274,7 +274,16 @@ def get_effect_material(family, *, visual_dna=None, color=None, name=None, sprit
         nt.links.new(tex.outputs["Color"], mix_col.inputs[7])
         nt.links.new(mix_col.outputs[2], bsdf.inputs["Base Color"])
         if "Alpha" in bsdf.inputs:
-            nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
+            if cfg["emission"] > 0.0:
+                rgb_to_bw = nt.nodes.new("ShaderNodeRGBToBW")
+                max_alpha = nt.nodes.new("ShaderNodeMath")
+                max_alpha.operation = "MAXIMUM"
+                nt.links.new(tex.outputs["Color"], rgb_to_bw.inputs["Color"])
+                nt.links.new(tex.outputs["Alpha"], max_alpha.inputs[0])
+                nt.links.new(rgb_to_bw.outputs["Val"], max_alpha.inputs[1])
+                nt.links.new(max_alpha.outputs["Value"], bsdf.inputs["Alpha"])
+            else:
+                nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
         if "Emission Color" in bsdf.inputs and cfg["emission"] > 0.0:
             nt.links.new(mix_col.outputs[2], bsdf.inputs["Emission Color"])
         if hasattr(mat, "blend_method"):
