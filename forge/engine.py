@@ -26,6 +26,7 @@ from studio.art_direction import resolve_profile
 from studio.graphics_engine import configure_render_engine
 from studio.lighting_director import LightingDirector
 from studio.material_studio import apply_material_profile, create_material
+from studio.pbr_library import build_pbr_material, ensure_mesh_uvs, resolve_pack_material_for_name
 from studio.post_process import apply_post_processing
 
 
@@ -109,18 +110,36 @@ class ArchitectureForge:
         bid = spec.data["identity"]["id"]
         for slot, cfg in mat_specs.items():
             mat_name = f"{bid} | {cfg.get('name', slot)}"
-            mat = bpy.data.materials.get(mat_name)
+            mclass = cfg.get("class", "stone")
+            mat = None
+            if quality != "blockout" and mclass not in ("glass", "water", "emissive"):
+                try:
+                    pack_mat = cfg.get("pbr_material") or resolve_pack_material_for_name(
+                        f"{slot} {cfg.get('name', '')}", mclass
+                    )
+                    variant = "pbr" if art_profile["name"] == "realistic_pbr" else "cinematic_anime"
+                    mat = build_pbr_material(
+                        pack_mat,
+                        variant=variant,
+                        profile=art_profile,
+                        tint=cfg.get("color"),
+                        mat_name=mat_name,
+                    )
+                except FileNotFoundError:
+                    mat = None
             if mat is None:
-                mat = create_material(
-                    mat_name,
-                    mat_class=cfg.get("class", "stone"),
-                    base_color=cfg.get("color", [0.6, 0.6, 0.6, 1.0]),
-                    profile=art_profile,
-                )
-            else:
-                mat.diffuse_color = tuple(cfg.get("color", [0.6, 0.6, 0.6, 1.0]))
-                mat["atelier_orig_color"] = list(mat.diffuse_color[:4])
-                apply_material_profile(mat, profile=art_profile, mat_class=cfg.get("class", "stone"), quality=render_q)
+                mat = bpy.data.materials.get(mat_name)
+                if mat is None:
+                    mat = create_material(
+                        mat_name,
+                        mat_class=mclass,
+                        base_color=cfg.get("color", [0.6, 0.6, 0.6, 1.0]),
+                        profile=art_profile,
+                    )
+                else:
+                    mat.diffuse_color = tuple(cfg.get("color", [0.6, 0.6, 0.6, 1.0]))
+                    mat["atelier_orig_color"] = list(mat.diffuse_color[:4])
+                    apply_material_profile(mat, profile=art_profile, mat_class=mclass, quality=render_q)
             if quality == "blockout":
                 mat.use_nodes = False
                 mat["atelier_stylized"] = False
@@ -187,6 +206,7 @@ class ArchitectureForge:
             yaw = radians(spec.data["dimensions"].get("orientation_deg", 0.0))
             for obj in root.all_objects:
                 if obj.type == "MESH":
+                    ensure_mesh_uvs(obj)
                     _apply_architectural_modifiers(obj, q)
                 if obj.parent is None and (ox != 0.0 or oy != 0.0):
                     obj.location.x += ox

@@ -1,5 +1,4 @@
 """Non-destructive modular Quaternius asset pipeline for Even Roses Die."""
-import hashlib
 import json
 import os
 from math import cos, radians, sin
@@ -7,11 +6,10 @@ from pathlib import Path
 
 import bpy
 
+from engine.spec import digest
 from geometry.importers import load_objects
+from studio.asset_inventory import inventory, resolve_model
 from studio.shading import build_texture_index, relink_images, stylize_material
-
-
-SUPPORTED_EXTS = {".fbx", ".gltf", ".glb", ".obj"}
 
 
 def resolve_asset_root():
@@ -65,20 +63,19 @@ def add_assets(scene, recipe, base, *, stylize=True, quality="preview", wind_str
         raise ValueError("Asset recipe must be beside the cinematic brief")
     entries = json.loads(source.read_text(encoding="utf-8"))["assets"]
 
+    records = list(inventory(root))
+    paths = [resolve_model(root, entry["file"], records) for entry in entries]
+    digests = {path: digest(path) for path in dict.fromkeys(paths)}
     collection = bpy.data.collections.new("Even Roses Die | modular assets")
     scene.collection.children.link(collection)
 
-    texture_index = build_texture_index(root)
+    texture_index = build_texture_index(root, paths=(root / path for path, kind in records if kind == "image"))
     manifest = []
     imported_cache = {}
     relinked_total = 0
     missing_all = []
 
-    for entry in entries:
-        path = (root / entry["file"]).resolve()
-        if not path.is_relative_to(root) or path.suffix.lower() not in SUPPORTED_EXTS or not path.is_file():
-            raise ValueError(f"Missing or invalid asset: {entry['file']}")
-
+    for entry, path in zip(entries, paths):
         anchor = bpy.data.objects.new(entry.get("name", path.stem), None)
         collection.objects.link(anchor)
         anchor.location = entry["position"]
@@ -86,19 +83,16 @@ def add_assets(scene, recipe, base, *, stylize=True, quality="preview", wind_str
         scale = entry.get("scale", 1)
         anchor.scale = tuple(scale) if isinstance(scale, (list, tuple)) else (scale, scale, scale)
 
-        cache_key = str(path)
+        cache_key = (path, entry.get("refine", True), entry.get("bevel", False),
+                     entry.get("bevel_width", .015), entry.get("bevel_segments", 2))
         if cache_key in imported_cache:
-            # Instance shared mesh data for repeated modular assets.
-            objects = []
-            for template in imported_cache[cache_key]:
-                dup = bpy.data.objects.new(f"{anchor.name}_{template.name}", template.data)
-                dup.location = template.location.copy()
-                dup.rotation_euler = template.rotation_euler.copy()
-                dup.scale = template.scale.copy()
+            # Preserve parent chains, local transforms and modifiers while sharing mesh data.
+            copies = {template: template.copy() for template in imported_cache[cache_key]}
+            for template, dup in copies.items():
                 collection.objects.link(dup)
-                dup.parent = anchor
-                objects.append(dup)
+                dup.parent = copies.get(template.parent, anchor)
         else:
+            before_images = set(bpy.data.images)
             objects = load_objects(path)
             for obj in objects:
                 for parent in list(obj.users_collection):
@@ -108,9 +102,10 @@ def add_assets(scene, recipe, base, *, stylize=True, quality="preview", wind_str
                     obj.parent = anchor
                 if entry.get("refine", True):
                     _apply_geometry_refinement(obj, entry)
-            imported_cache[cache_key] = [obj for obj in objects if obj.type == "MESH"]
+            imported_cache[cache_key] = objects
 
-            relink = relink_images(texture_index, extra_dirs=(path.parent, path.parent.parent / "Textures"))
+            relink = relink_images(texture_index, extra_dirs=(path.parent / "Textures", path.parent.parent / "Textures", path.parent),
+                                   images=[img for img in bpy.data.images if img not in before_images])
             relinked_total += relink["relinked"]
             missing_all.extend(relink["missing"])
 
@@ -122,14 +117,15 @@ def add_assets(scene, recipe, base, *, stylize=True, quality="preview", wind_str
 
         _apply_wind_sway(anchor, entry, wind_strength, frame_count, fps)
 
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        anchor["source_relative"] = entry["file"]
-        anchor["source_sha256"] = digest
+        asset_digest = digests[path]
+        relative = path.relative_to(root).as_posix()
+        anchor["source_relative"] = relative
+        anchor["source_sha256"] = asset_digest
         anchor["atelier_asset"] = True
         manifest.append({
             "name": anchor.name,
-            "file": entry["file"],
-            "sha256": digest,
+            "file": relative,
+            "sha256": asset_digest,
             "relinked_textures": relinked_total,
         })
 

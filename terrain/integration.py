@@ -131,3 +131,101 @@ def export_lighting_metadata(heightfield, hydro_res, veg_stats, spec):
         "water_bodies": len(hydro_res.get("rivers", [])) + len(hydro_res.get("lakes", [])),
         "vegetation_count": veg_stats.get("placed", 0),
     }
+
+
+def integrate_architecture_grounding(
+    placements,
+    heightfield,
+    coords,
+    collection,
+    *,
+    art_profile="cinematic_anime",
+    quality="production",
+    weather=None,
+):
+    """Build buried stone foundation aprons, entrance steps, and perimeter grime decals for buildings."""
+    if not placements or collection is None:
+        return {"integrated": 0, "objects": []}
+
+    import bpy
+    import bmesh
+    from terrain.decals import place_ground_decals
+    from terrain.materials import build_ground_material
+
+    stone_mat = build_ground_material(
+        "flagstone",
+        profile=art_profile,
+        quality="draft" if quality == "draft" else "preview",
+        weather=weather,
+        mat_name=f"ArchGrounding_{art_profile}",
+        use_uv=False,
+        scale_mult=1.2,
+    )
+
+    objs = []
+    decal_specs = []
+    for idx, bld in enumerate(placements):
+        ox, oy = bld.get("origin", bld.get("location", (0.0, 0.0)))[:2]
+        bw = max(2.0, float(bld.get("width", 8.0)))
+        bl = max(2.0, float(bld.get("length", 6.0)))
+        corners = [
+            (ox - bw * 0.55, oy - bl * 0.55),
+            (ox + bw * 0.55, oy - bl * 0.55),
+            (ox - bw * 0.55, oy + bl * 0.55),
+            (ox + bw * 0.55, oy + bl * 0.55),
+        ]
+        zs = [coords.sample_height_and_normal(heightfield, x, y)[0] for x, y in corners]
+        z_top = max(zs) + float(bld.get("plinth_top_offset", 0.08))
+        z_bot = min(zs) - 0.65
+
+        # Buried foundation plinth apron so corners never float on slopes
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0)
+        for v in bm.verts:
+            v.co.x *= (bw + 0.45)
+            v.co.y *= (bl + 0.45)
+            v.co.z = z_bot if v.co.z < 0.0 else z_top
+        mesh = bpy.data.meshes.new(f"ArchApron_{idx:02d}_Mesh")
+        bm.to_mesh(mesh)
+        bm.free()
+        mesh.materials.append(stone_mat)
+        apron = bpy.data.objects.new(f"ArchApron_{idx:02d}", mesh)
+        apron.location = (ox, oy, 0.0)
+        apron["atelier_arch_grounding"] = bld.get("id", f"building_{idx}")
+        collection.objects.link(apron)
+        objs.append(apron)
+
+        # Front entrance stone steps (-Y facing doorway unless entrance_side set)
+        front_y = oy - bl * 0.5 - 0.48
+        step_bm = bmesh.new()
+        for step_i, (sy_off, sz_top) in enumerate(((0.18, z_top - 0.02), (-0.18, z_top - 0.14))):
+            sub = bmesh.new()
+            bmesh.ops.create_cube(sub, size=1.0)
+            for v in sub.verts:
+                v.co.x = ox + v.co.x * 2.2
+                v.co.y = front_y + sy_off + v.co.y * 0.42
+                v.co.z = (z_bot) if v.co.z < 0.0 else sz_top
+            for vert in sub.verts:
+                step_bm.verts.new(vert.co)
+            step_bm.verts.ensure_lookup_table()
+            base = len(step_bm.verts) - 8
+            for f in sub.faces:
+                step_bm.faces.new([step_bm.verts[base + vv.index] for vv in f.verts])
+            sub.free()
+        s_mesh = bpy.data.meshes.new(f"ArchSteps_{idx:02d}_Mesh")
+        step_bm.to_mesh(s_mesh)
+        step_bm.free()
+        s_mesh.materials.append(stone_mat)
+        steps = bpy.data.objects.new(f"ArchSteps_{idx:02d}", s_mesh)
+        steps["atelier_arch_grounding"] = bld.get("id", f"building_{idx}")
+        collection.objects.link(steps)
+        objs.append(steps)
+
+        if quality in ("production", "cinematic"):
+            decal_specs.append({"type": "dirt_stain", "x": ox, "y": oy - bl * 0.5 - 0.8, "width": bw + 1.4, "length": 1.6})
+            decal_specs.append({"type": "moss", "x": ox - bw * 0.5 - 0.4, "y": oy, "width": 1.4, "length": bl + 0.8})
+
+    if decal_specs:
+        objs.extend(place_ground_decals(decal_specs, coords=coords, heightfield=heightfield, collection=collection, quality=quality, profile=art_profile))
+
+    return {"integrated": len(placements), "objects": objs}

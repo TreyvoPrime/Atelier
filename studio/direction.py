@@ -1,5 +1,6 @@
 """Deterministic beat coverage, timing and continuity advice."""
 import re
+from copy import deepcopy
 from math import atan2, degrees, dist, isfinite
 
 PACING = {"reflection": 1.45, "family": 1.2, "discovery": 1.1, "suspense": .84,
@@ -34,6 +35,9 @@ def propose(scene, library):
         shots.append(shot)
     plan = {"scene":scene["id"], "location":scene["location"], "blocking":scene.get("blocking",{}),
             "audio":scene.get("audio", []), "shots":shots, "fps":scene.get("fps", 12)}
+    for field in ("characters", "production", "asset_versions", "lighting_mode", "performance"):
+        if field in scene:
+            plan[field] = deepcopy(scene[field])
     validate(plan)
     return plan
 
@@ -42,6 +46,11 @@ def validate(plan):
     ids = set()
     if not plan["shots"] or plan["fps"] not in (12,24):
         raise ValueError("Expected non-empty coverage at 12 or 24 fps")
+    subjects = set(plan.get("blocking", {}))
+    for character in plan.get("characters", []):
+        if character["id"] in subjects:
+            raise ValueError("Ambiguous character ID")
+        subjects.add(character["id"])
     warnings = []
     previous = None
     for shot in plan["shots"]:
@@ -49,7 +58,7 @@ def validate(plan):
         if key in ids or not key.isascii() or not key.replace("-", "").isalnum():
             raise ValueError("Use distinct alphanumeric shot IDs with optional hyphens")
         ids.add(key)
-        if shot["subject"] and shot["subject"] not in plan["blocking"]:
+        if shot["subject"] and shot["subject"] not in subjects:
             raise ValueError("Unknown subject")
         if not .25 <= shot["seconds"] <= 60 or not 12 <= shot["lens"] <= 200:
             raise ValueError("Shot duration or lens outside supported range")
@@ -57,6 +66,23 @@ def validate(plan):
             raise ValueError("Unsupported movement")
         if shot["transition"] not in ("cut", "dissolve", "fade"):
             raise ValueError("Unsupported transition")
+        if shot.get("projection", "PERSP") not in ("PERSP", "ORTHO"):
+            raise ValueError("Invalid projection")
+        near, far = shot.get("near", .1), shot.get("far", 1000)
+        if not .001 <= near < far <= 1e12:
+            raise ValueError("Invalid clipping range")
+        for field, low, high in (("sensor",1,100), ("ortho_scale",.001,1e5),
+                                 ("aperture",.1,128), ("focus",.001,1e6),
+                                 ("shift",-10,10), ("shift_y",-10,10)):
+            if field in shot and not low <= shot[field] <= high:
+                raise ValueError(f"Invalid {field}")
+        for field in ("roll", "distance", "focus_shift"):
+            if not isfinite(shot.get(field, 0)):
+                raise ValueError(f"Invalid {field}")
+        if shot.get("anchor", "root") not in ("root","head") or (
+                shot.get("anchor") == "head" and shot["subject"] not in
+                {c["id"] for c in plan.get("characters", [])}):
+            raise ValueError("Head tracking requires a rigged subject")
         eye, aim = shot["eye"], shot["aim"]
         if any(len(p)!=3 or not all(isfinite(c) for c in p) for p in (eye,aim)) or dist(eye,aim)<.1:
             raise ValueError("Invalid camera coordinates")
@@ -77,3 +103,51 @@ def validate(plan):
         if not (0 <= cue.get("gain",1) <= 2 and -1 <= cue.get("pan",0) <= 1 and isfinite(cue.get("offset",0))):
             raise ValueError("Invalid audio mix")
     return warnings
+
+
+def shot_ranges(plan):
+    """Inclusive Blender frames derived from the existing edit order."""
+    start = 1
+    for shot in plan["shots"]:
+        end = start + round(shot["seconds"] * plan["fps"]) - 1
+        yield shot, start, end
+        start = end + 1
+
+
+def revise(plan, key, *, changes=None, duplicate=None, index=None):
+    """Return a draft copy. Cue ownership stays with the original shot."""
+    from studio.world import fingerprint
+    validate(plan)
+    draft = deepcopy(plan)
+    shots = draft["shots"]
+    source = next((s for s in shots if s["id"] == key), None)
+    if source is None or "id" in (changes or {}):
+        raise ValueError("Unknown shot or attempted ID change")
+    shot = source
+    if duplicate is not None:
+        shot = deepcopy(source)
+        shot["id"] = duplicate
+        shots.insert(shots.index(source)+1, shot)
+    shot.update(deepcopy(changes or {}))
+    shot["revision"] = 1 if duplicate is not None else next(
+        s.get("revision", 1) for s in plan["shots"] if s["id"] == key) + 1
+    shot["status"] = draft["status"] = "draft"
+    if index is not None:
+        if not 0 <= index < len(shots):
+            raise ValueError("Invalid shot position")
+        shots.remove(shot)
+        shots.insert(index, shot)
+    draft.setdefault("history", []).append({"parent": fingerprint(plan), "source": key,
+                                            "shot": shot["id"], "revision": shot["revision"]})
+    validate(draft)
+    return draft
+
+
+def shot_camera(scene, key):
+    """Resolve persistent camera metadata, retaining legacy stage compatibility."""
+    matches = [obj for obj in scene.objects if obj.type == "CAMERA" and obj.get("shot_id") == key]
+    if not matches and "director_version" not in scene:
+        return scene.objects[key]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one camera for {key}")
+    return matches[0]

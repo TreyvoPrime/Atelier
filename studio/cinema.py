@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw
 
 from engine.spec import ROOT, read, asset_record
 from studio.architecture import Kit, linear
-from studio.direction import propose, validate
+from studio.direction import propose, validate, shot_camera, shot_ranges
 from studio.world import fingerprint, layout, check_locks, sample_references
 
 
@@ -85,7 +85,12 @@ def cast_characters(stage, characters, spec):
         record = asset_record(char_id)
         height, bottom, anchor, roles = import_character(prepare(record), record)
         rig = next(obj for obj in stage.objects if obj.type == "ARMATURE" and obj.get("atelier_id") == record["id"])
-        pos = entry.get("position", [0, 0, 0])
+        pos = list(entry.get("position", [0, 0, 0]))
+        if abs(pos[2]) < 1e-4:
+            deps = bpy.context.evaluated_depsgraph_get()
+            ok, hit_loc, *_ = stage.ray_cast(deps, Vector((pos[0], pos[1], 10.0)), Vector((0.0, 0.0, -1.0)), distance=20.0)
+            if ok:
+                pos[2] = float(hit_loc.z)
         facing = entry.get("facing", 0)
         rig.location = (pos[0], pos[1], pos[2] - bottom)
         rig.rotation_euler.z = radians(facing - record["front_degrees"])
@@ -95,13 +100,17 @@ def cast_characters(stage, characters, spec):
         for mat, role in roles.items():
             mat["atelier_skip_stylize"] = True
             shade(mat, role, style, "three-tone", light_cfg, anchor, height, facing)
+        rig["director_head"] = record["head"]
         rig["role"] = "production character"
 
 
-def pose(shot, stage, t):
+def pose(shot, stage, t, subject=None):
     eye, aim = Vector(shot["eye"]), Vector(shot["aim"])
     if shot["subject"]:
-        origin = stage.objects[shot["subject"]].matrix_world.translation
+        subject = subject or stage.objects[shot["subject"]]
+        origin = subject.matrix_world.translation
+        if shot.get("anchor") == "head":
+            origin = subject.matrix_world @ subject.pose.bones[subject.original["director_head"]].head
         eye += origin
         aim += origin
     t = t*t*(3-2*t)
@@ -134,6 +143,14 @@ def camera_for(stage, shot, offset, fps):
     data = bpy.data.cameras.new(shot["id"])
     obj = bpy.data.objects.new(shot["id"],data)
     stage.collection.objects.link(obj)
+    obj["shot_id"] = shot["id"]
+    obj["revision"] = shot.get("revision", 1)
+    data.type = shot.get("projection", "PERSP")
+    data.ortho_scale = shot.get("ortho_scale", 6)
+    data.clip_end = shot.get("far", 1000)
+    data.clip_start = shot.get("near", .1)
+    data.shift_y = shot.get("shift_y", 0)
+    data.show_composition_thirds = True
     data.lens = shot["lens"]
     data.sensor_width = shot.get("sensor",36)
     data.shift_x = shot.get("shift",0)
@@ -143,9 +160,20 @@ def camera_for(stage, shot, offset, fps):
     count = round(shot["seconds"]*fps)
     previous = None
     graph = bpy.context.evaluated_depsgraph_get()
+    subject = None
+    if shot["subject"]:
+        subject = next((o for o in stage.objects if o.type == "ARMATURE"
+                        and o.get("atelier_id") == shot["subject"]), None)
+        if subject is None:
+            subject = stage.objects[shot["subject"]]
+    rotation = None
     for index in range(count):
         t = index/max(1,count-1)
-        eye,aim = pose(shot,stage,t)
+        if subject is not None:
+            stage.frame_set(offset + index)
+        eye,aim = pose(shot,stage,t,subject.evaluated_get(graph) if subject is not None else None)
+        if (aim-eye).length < .001:
+            raise ValueError("Camera intersects its target")
         if previous is not None and (eye-previous).length > .000001:
             hit, _, _, _, obstacle, _ = stage.ray_cast(
                 graph, previous, (eye-previous).normalized(), distance=(eye-previous).length)
@@ -155,13 +183,35 @@ def camera_for(stage, shot, offset, fps):
         obj.location = eye
         obj.rotation_euler = (aim-eye).to_track_quat("-Z","Y").to_euler()
         obj.rotation_euler.rotate_axis("Z",radians(shot.get("roll",0)))
+        if rotation is not None:
+            obj.rotation_euler.make_compatible(rotation)
+        rotation = obj.rotation_euler.copy()
         obj.keyframe_insert("location",frame=offset+index)
         obj.keyframe_insert("rotation_euler",frame=offset+index)
-        data.dof.focus_distance = (aim-eye).length + shot.get("focus_shift",0)*t
+        focus = shot.get("focus", (aim-eye).length) + shot.get("focus_shift",0)*t
+        if focus <= 0:
+            raise ValueError("Focus distance must stay positive")
+        data.dof.focus_distance = focus
         data.dof.keyframe_insert("focus_distance",frame=offset+index)
     marker = stage.timeline_markers.new(shot["id"],frame=offset)
     marker.camera = obj
     return count
+
+
+def bind_shots(stage, plan):
+    validate(plan)
+    if any(marker.camera for marker in stage.timeline_markers):
+        raise ValueError("Bind shots on a fresh stage to preserve existing camera cuts")
+    stage["director_version"] = 2
+    stage["director_plan"] = json.dumps(plan, sort_keys=True)
+    stage.render.fps = plan["fps"]
+    for shot, start, end in shot_ranges(plan):
+        camera_for(stage, shot, start, plan["fps"])
+        camera = shot_camera(stage, shot["id"])
+        camera["start_frame"], camera["end_frame"] = start, end
+    stage.frame_end = end
+    stage.camera = shot_camera(stage, plan["shots"][0]["id"])
+    stage.frame_set(1)
 
 
 def build(spec, plan, output, base=ROOT, *, quality="preview", blockout=False, profile=None):
@@ -205,6 +255,10 @@ def build(spec, plan, output, base=ROOT, *, quality="preview", blockout=False, p
             fps=plan["fps"],
         )
         (output/"asset-sources.json").write_text(json.dumps(assets, indent=2))
+    if plan.get("medieval_materials") and not blockout:
+        from studio.medieval_materials import apply_medieval_pack
+        assignments = plan["medieval_materials"]
+        apply_medieval_pack(stage, None if assignments is True else assignments, quality=quality)
     if profile is not None and not blockout:
         from studio.material_studio import apply_profile_to_scene_materials
         apply_profile_to_scene_materials(profile, quality=quality)
@@ -218,12 +272,7 @@ def build(spec, plan, output, base=ROOT, *, quality="preview", blockout=False, p
     if plan.get("characters"):
         cast_characters(stage, plan["characters"], spec)
     bpy.context.view_layer.update()
-    offset = 1
-    for shot in plan["shots"]:
-        offset += camera_for(stage, shot, offset, plan["fps"])
-    stage.frame_end = offset-1
-    stage.camera = stage.objects[plan["shots"][0]["id"]]
-    stage.frame_set(1)
+    bind_shots(stage, plan)
     if plan.get("lighting_mode") and not blockout:
         from studio.lighting_director import LightingDirector
         LightingDirector(stage).build_rig("StageRig", mode=plan["lighting_mode"], profile=profile, camera=stage.camera)
@@ -247,7 +296,7 @@ def build(spec, plan, output, base=ROOT, *, quality="preview", blockout=False, p
 
 def panel(stage, shot, number, path):
     stage.frame_set(number)
-    stage.camera = stage.objects[shot["id"]]
+    stage.camera = shot_camera(stage, shot["id"])
     bpy.context.view_layer.update()
     stage.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)
@@ -283,7 +332,7 @@ def main():
     if brief.get("references"):
         spec = sample_references(spec, brief["references"], args.brief.parent)
     plan = brief if "shots" in brief else propose(brief,read("cinematography/coverage.json"))
-    for key in ("asset_recipe", "dress", "characters", "lighting_mode"):
+    for key in ("asset_recipe", "dress", "characters", "lighting_mode", "medieval_materials"):
         if key in brief:
             plan[key] = brief[key]
     profile = None

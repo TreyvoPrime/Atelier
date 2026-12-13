@@ -37,21 +37,21 @@ ROLE_PROFILES = {
 }
 
 
-def build_texture_index(root):
+def build_texture_index(root, paths=None):
     """Index texture files under root, preferring standard Textures/ folders."""
     root = Path(root).resolve()
     index = {}
     if not root.is_dir():
         return index
     candidates = []
-    for path in root.rglob("*"):
+    for path in (root.rglob("*") if paths is None else paths):
         if not path.is_file() or path.suffix.lower() not in IMAGE_EXTS:
             continue
-        low = str(path).lower()
+        low = path.relative_to(root).as_posix().casefold()
         # Deprioritize engine-specific flipped normal folders unless no standard one exists.
         priority = 2 if ("godot" in low or "unreal" in low) else (0 if "textures" in low else 1)
         candidates.append((priority, path))
-    candidates.sort(key=lambda item: (item[0], len(str(item[1]))))
+    candidates.sort(key=lambda item: (item[0], len(str(item[1])), str(item[1]).casefold(), str(item[1])))
     for _, path in candidates:
         index.setdefault(path.name.lower(), path)
     return index
@@ -66,24 +66,25 @@ def _clean_image_key(image):
     return name.lower()
 
 
-def relink_images(texture_index, extra_dirs=()):
+def relink_images(texture_index, extra_dirs=(), images=None):
     """Resolve missing Blender Image filepaths against texture_index and extra_dirs."""
     relinked = 0
     missing = []
-    for img in bpy.data.images:
+    for img in (bpy.data.images if images is None else images):
         if img.packed_file is not None or img.source in {"GENERATED", "VIEWER"}:
             continue
         current = Path(bpy.path.abspath(img.filepath)) if img.filepath else None
         if current and current.is_file():
             continue
         key = _clean_image_key(img)
-        target = texture_index.get(key)
+        target = None
+        for folder in extra_dirs:
+            candidate = Path(folder) / key
+            if candidate.is_file():
+                target = candidate
+                break
         if target is None:
-            for folder in extra_dirs:
-                candidate = Path(folder) / key
-                if candidate.is_file():
-                    target = candidate
-                    break
+            target = texture_index.get(key)
         if target is not None:
             img.filepath = str(target)
             img.reload()

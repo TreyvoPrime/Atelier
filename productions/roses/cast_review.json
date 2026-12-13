@@ -1,0 +1,30 @@
+[
+  {
+    "id": "kordian",
+    "name": "Kordian",
+    "role": "19. Travels from Lakstin to Radawn to seek government help for his village.",
+    "note": "Preserve the lifted lock and red wrap. Check both amber eyes under the fringe.",
+    "meshy": "01a26cb7-135c-7182-bed6-114130b6a39c"
+  },
+  {
+    "id": "rosery",
+    "name": "Rosery",
+    "role": "19. Daughter of the chief of Chalkel. Heads to Radawn after the Irenian attack and the death of her father.",
+    "note": "Working eye and shading reference. Improve blurred costume trim and test blinking."
+  },
+  {
+    "id": "syren",
+    "name": "Syren",
+    "role": "Kordian’s father.",
+    "note": "Keep the mature planes, beard and smaller eyes. Check the lids and beard edges.",
+    "meshy": "01a26cb9-3440-7443-a08b-d818d29119a5"
+  },
+  {
+    "id": "astera",
+    "name": "Astera",
+    "role": "Kordian’s mother.",
+    "note": "Preserve the floral ornament and embroidered cuffs. Check eye visibility under the fringe.",
+    "meshy": "01a26ccb-4ad4-7671-b70e-7826e570d725",
+    "source_file": "astrea.glb"
+  }
+]

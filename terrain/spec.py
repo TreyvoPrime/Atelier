@@ -92,9 +92,39 @@ DEFAULT_TERRAIN_SPEC = {
         "overhangs": [],
     },
     "roads": [],
+    "surfaces": {
+        "primary_ground": None,
+        "rock_surface": "rocky_terrain",
+        "dirt_surface": "packed_dirt",
+        "forest_floor_surface": "forest_floor",
+        "moss_surface": "moss",
+        "mud_surface": "mud",
+        "moss_strength": 0.75,
+        "height_blend_contrast": 0.42,
+    },
+    "surface_regions": [],
+    "hero_zones": [],
+    "decals": [],
+    "scatter": {
+        "enabled": True,
+        "density": 1.0,
+        "profiles": [],
+    },
+    "weather": {
+        "preset": "clear",
+        "wet": 0.0,
+        "puddle": 0.0,
+        "mud": 0.0,
+        "snow": 0.0,
+        "frost": 0.0,
+        "dry_cracks": 0.0,
+        "rain_ripples": 0.0,
+        "wind_leaves": 0.0,
+    },
     "production": {
         "art_direction": "stylized_fantasy",
         "hardware_mode": "auto",
+        "terrain_quality": "production",
         "protected_regions": [],
         "manual_overrides": {},
         "lod_distance_m": 45.0,
@@ -213,6 +243,11 @@ class TerrainSpec:
     @classmethod
     def from_file(cls, path):
         return cls(json.loads(Path(path).read_text(encoding="utf-8-sig")))
+
+    @classmethod
+    def from_preset(cls, preset_name, overrides=None):
+        from terrain.presets import get_terrain_preset_spec
+        return get_terrain_preset_spec(preset_name, overrides=overrides)
 
     def save(self, path):
         target = Path(path)

@@ -12,6 +12,7 @@ from studio.graphics_engine import configure_render_engine
 from studio.lighting_director import LightingDirector
 from studio.post_process import apply_post_processing
 from terrain.biomes import evaluate_biomes
+from terrain.decals import place_ground_decals
 from terrain.erosion import ErosionCache
 from terrain.geology import populate_geology
 from terrain.hydrology import apply_hydrology, build_water_meshes
@@ -22,16 +23,19 @@ from terrain.integration import (
     export_lighting_metadata,
     export_settlement_suitability,
     grade_building_pads,
+    integrate_architecture_grounding,
     propagate_terrain_update,
     query_ground,
 )
 from terrain.landforms import compose_landforms, compute_terrain_derivatives
 from terrain.roads import apply_roads, build_road_meshes
+from terrain.scatter import compute_canopy_mask, populate_ground_scatter
 from terrain.sculpt import LayerStack, TerrainStamp, apply_sculpt_brush
 from terrain.spec import TerrainHistory, TerrainSpec
-from terrain.surfaces import build_terrain_material, compute_surface_splatmap
-from terrain.tiling import build_tiled_terrain_meshes, resolve_hardware_profile
+from terrain.surfaces import build_terrain_material, compute_multilayer_terrain_masks, compute_surface_splatmap
+from terrain.tiling import build_tiled_terrain_meshes, resolve_hardware_profile, resolve_terrain_quality
 from terrain.vegetation import populate_vegetation
+from terrain.weather import apply_weather_to_terrain_materials
 
 
 def _protected_region_mask(shape, coords, protected_regions):
@@ -80,14 +84,19 @@ class TerrainForge:
         self.hydro_res = None
         self.roads_res = None
         self.biome_res = None
+        self.masks = None
         self.splat_rgba = None
         self.veg_stats = None
+        self.scatter_stats = None
+        self.decals_stats = None
         self.geo_stats = None
         self.root_collection = None
         self.surface_collection = None
         self.water_collection = None
         self.roads_collection = None
         self.veg_collection = None
+        self.scatter_collection = None
+        self.decals_collection = None
         self.geo_collection = None
         self.sculpt_strokes = []
         self.stamps = []
@@ -182,38 +191,28 @@ class TerrainForge:
             painted_masks=self.painted_biomes,
         )
 
-        # 8. Surface Splatmap & Material
-        splat_rgba = compute_surface_splatmap(
-            h,
-            derivs["slope_deg"],
-            hydro_res["water_mask"],
-            hydro_res["shore_mask"],
-            roads_res["road_mask"],
-            biome_res,
-            spec,
-        )
+        # 8. Collections hierarchy
         art_profile = spec.data["production"].get("art_direction", "stylized_fantasy")
-        render_q = "final" if hw["mode"] == "cinematic" else "preview"
-        terrain_mat = build_terrain_material(f"TerrainMat_{spec.data['identity']['id']}", splat_rgba, spec, art_profile=art_profile, quality=render_q)
+        q_cfg = resolve_terrain_quality(spec)
+        t_quality = q_cfg["name"]
 
-        # 9. Blender Collection Hierarchy & Tiled Terrain Meshes
         col_name = f"Terrain | {spec.data['identity']['name']}"
         root = _ensure_collection(col_name, self.scene.collection)
         surf_col = _ensure_collection(f"{col_name} | Surface", root)
         water_col = _ensure_collection(f"{col_name} | Water", root)
         roads_col = _ensure_collection(f"{col_name} | Roads", root)
         veg_col = _ensure_collection(f"{col_name} | Vegetation", root)
+        scatter_col = _ensure_collection(f"{col_name} | Scatter", root)
+        decals_col = _ensure_collection(f"{col_name} | Decals", root)
         geo_col = _ensure_collection(f"{col_name} | Geology", root)
 
-        for c in (surf_col, water_col, roads_col, veg_col, geo_col):
+        for c in (surf_col, water_col, roads_col, veg_col, scatter_col, decals_col, geo_col):
             _clear_collection(c)
 
-        tile_objs, tiles_meta = build_tiled_terrain_meshes(h, spec, terrain_mat, surf_col, camera_pos=camera_pos)
-        build_water_meshes(hydro_res, spec, water_col, art_profile)
-        build_road_meshes(roads_res, spec, roads_col, art_profile)
-
-        # 10. Vegetation & Geology
+        # 9. Vegetation & Geology (run before mask generation so tree canopies enrich fallen_leaves mask!)
         exclusions = list(pads_res["exclusion_zones"])
+        frame_count = int(spec.data["production"].get("frame_count", 1))
+        fps = int(spec.data["production"].get("fps", 24))
         veg_stats = populate_vegetation(
             h,
             derivs["slope_deg"],
@@ -226,7 +225,75 @@ class TerrainForge:
             exclusion_zones=exclusions,
             camera_pos=camera_pos,
             hardware_mode=hw["mode"],
+            frame_count=frame_count,
+            fps=fps,
         )
+        canopy_mask = compute_canopy_mask(veg_col, h, coords)
+
+        # 10. Multilayer Splat, Environmental Masks & Terrain Material
+        masks = compute_multilayer_terrain_masks(
+            h,
+            derivs["slope_deg"],
+            hydro_res["water_mask"],
+            hydro_res["shore_mask"],
+            roads_res["road_mask"],
+            biome_res,
+            spec,
+            building_placements=building_placements,
+            canopy_mask=canopy_mask,
+        )
+        splat_rgba = masks["splat_rgba"]
+        weather_cfg = spec.data.get("weather", {})
+        terrain_mat = build_terrain_material(
+            f"TerrainMat_{spec.data['identity']['id']}",
+            splat_rgba,
+            spec,
+            art_profile=art_profile,
+            quality=t_quality,
+            detail_rgba=masks["detail_rgba"],
+            layer_palette=masks["layer_palette"],
+            region_mask=masks["region_mask"],
+            weather=weather_cfg,
+        )
+
+        # 11. Tiled Terrain Meshes, Water, 3D Roads, Grounding, Scatter, Decals & Weather
+        tile_objs, tiles_meta = build_tiled_terrain_meshes(h, spec, terrain_mat, surf_col, camera_pos=camera_pos, quality=t_quality)
+        build_water_meshes(hydro_res, spec, water_col, art_profile)
+        build_road_meshes(roads_res, spec, roads_col, art_profile, quality=t_quality)
+
+        if building_placements:
+            integrate_architecture_grounding(
+                building_placements,
+                h,
+                coords,
+                decals_col,
+                art_profile=art_profile,
+                quality=t_quality,
+                weather=weather_cfg,
+            )
+
+        scatter_stats = populate_ground_scatter(
+            h,
+            derivs["slope_deg"],
+            hydro_res["water_mask"],
+            roads_res["road_mask"],
+            masks["detail_rgba"],
+            spec,
+            coords,
+            scatter_col,
+            building_placements=building_placements,
+            quality=t_quality,
+        )
+        placed_decals = place_ground_decals(
+            spec.data.get("decals", []),
+            coords=coords,
+            heightfield=h,
+            scene=self.scene,
+            collection=decals_col,
+            quality=t_quality,
+            profile=art_profile,
+        )
+        apply_weather_to_terrain_materials(weather_cfg, scene=self.scene)
         geo_stats = populate_geology(
             h,
             derivs["slope_deg"],
@@ -249,14 +316,19 @@ class TerrainForge:
         self.hydro_res = hydro_res
         self.roads_res = roads_res
         self.biome_res = biome_res
+        self.masks = masks
         self.splat_rgba = splat_rgba
         self.veg_stats = veg_stats
+        self.scatter_stats = scatter_stats
+        self.decals_stats = {"placed": len(placed_decals)}
         self.geo_stats = geo_stats
         self.root_collection = root
         self.surface_collection = surf_col
         self.water_collection = water_col
         self.roads_collection = roads_col
         self.veg_collection = veg_col
+        self.scatter_collection = scatter_col
+        self.decals_collection = decals_col
         self.geo_collection = geo_col
         self._last_height_digest = spec.heightfield_digest()
 
@@ -276,6 +348,10 @@ class TerrainForge:
             veg_collection=veg_col,
             generation_seconds=elapsed,
             quality=hw["render_tier"],
+            masks=masks,
+            scatter_collection=scatter_col,
+            decals_collection=decals_col,
+            building_placements=building_placements,
         )
 
         return {
@@ -288,6 +364,8 @@ class TerrainForge:
             "roads": roads_res["network"],
             "bridge_links": roads_res["bridge_links"],
             "vegetation": veg_stats,
+            "scatter": scatter_stats,
+            "decals": self.decals_stats,
             "geology": geo_stats,
             "building_conflicts": building_conflicts,
             "settlement_suitability": export_settlement_suitability(h, derivs["slope_deg"], hydro_res["water_mask"], roads_res["road_mask"], coords),
@@ -341,6 +419,19 @@ class TerrainForge:
         if self.spec is None or self.heightfield is None:
             raise ValueError("Generate terrain first.")
         return TerrainFieldSource(self.spec.data["identity"]["id"], self.heightfield, self.coords)
+
+    def surface_resolver(self):
+        if self.spec is None or self.heightfield is None:
+            raise ValueError("Generate terrain first.")
+        from terrain.interaction import TerrainSurfaceResolver
+        return TerrainSurfaceResolver(
+            self.scene,
+            self.heightfield,
+            self.coords,
+            water_mask=self.hydro_res.get("water_mask") if self.hydro_res else None,
+            slope_deg=self.derivatives.get("slope_deg") if self.derivatives else None,
+            masks=self.masks,
+        )
 
     def query_ground(self, x, y):
         return query_ground(self.heightfield, self.hydro_res["water_mask"], self.derivatives["slope_deg"], self.coords, x, y)

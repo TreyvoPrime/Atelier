@@ -1,0 +1,59 @@
+{
+  "assets": [
+    {
+      "name": "Arcade shopfront",
+      "file": "Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/FBX/Wall_Plaster_Door_RoundInset.fbx",
+      "position": [
+        4.6,
+        4.2,
+        0.09
+      ],
+      "rotation": -25,
+      "scale": 1.25
+    },
+    {
+      "name": "Arcade upper facade",
+      "file": "Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/FBX/Wall_Plaster_Window_Wide_Round.fbx",
+      "position": [
+        4.6,
+        4.2,
+        3.83
+      ],
+      "rotation": -25,
+      "scale": 1.25
+    },
+    {
+      "name": "Arcade balcony",
+      "file": "Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/FBX/Balcony_Cross_Straight.fbx",
+      "position": [
+        4.3,
+        3.7,
+        3.83
+      ],
+      "rotation": -25,
+      "scale": 1.25
+    },
+    {
+      "name": "Market apples",
+      "file": "Fantasy Props MegaKit[Standard]/Exports/FBX/Barrel_Apples.fbx",
+      "position": [
+        2.5,
+        -2.2,
+        0
+      ],
+      "rotation": 35,
+      "scale": 0.85
+    },
+    {
+      "name": "Market wagon",
+      "file": "Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/FBX/Prop_Wagon.fbx",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": 90,
+      "scale": 1.2
+    }
+  ]
+}

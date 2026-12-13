@@ -337,6 +337,12 @@ def apply(scene, recipe, base):
             for frame,state in endpoints:
                 key(bump.inputs["Strength"],state["wet"]*.25,frame)
 
+    try:
+        from terrain.weather import apply_atmosphere_weather
+        apply_atmosphere_weather(scene, settings, endpoints)
+    except Exception:
+        pass
+
     def wind_driver(curve, expression):
         driver = curve.driver
         variable = driver.variables.new()

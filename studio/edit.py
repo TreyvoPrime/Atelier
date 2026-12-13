@@ -7,7 +7,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from engine.spec import digest
-from studio.direction import validate
+from studio.direction import validate, shot_camera
 from studio.world import fingerprint
 
 PRESETS = {"portable":(320,180,4), "animatic":(480,270,6), "draft":(768,432,12),
@@ -72,7 +72,7 @@ def render(folder, mode, approval, selected=None, frames=None):
             with TemporaryDirectory(dir=out) as tmp:
                 for i, path in missing:
                     scene.frame_set(offset+i)
-                    scene.camera = scene.objects[key]
+                    scene.camera = shot_camera(scene, key)
                     temp = Path(tmp)/path.name
                     scene.render.filepath = str(temp)
                     bpy.ops.render.render(write_still=True)

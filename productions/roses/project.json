@@ -43,6 +43,7 @@
     },
     "astera": {
       "name": "Astera",
+      "aliases": ["Astrea", "Starler"],
       "age": 42,
       "role": "Kordian's mother, herbalist and seamstress",
       "personality": "Compassionate, perceptive, patient, resilient and quietly courageous",

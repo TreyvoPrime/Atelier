@@ -21,7 +21,24 @@ class Kit:
         self.materials = {}
         self.meshes = {}
         self.groups = {}
+        rural = spec.get("kind") == "village"
         for key, color in spec["palette"].items():
+            if stylized and key in ("ground", "road"):
+                try:
+                    from terrain.materials import build_ground_material
+                    surf = "grass" if key == "ground" else ("packed_dirt" if rural else "cobblestone")
+                    mat = build_ground_material(
+                        surf,
+                        profile="cinematic_anime",
+                        quality="preview" if quality in ("draft", "preview") else "production",
+                        mat_name=f"Kit_{spec.get('id', 'set')}_{key}",
+                        use_uv=False,
+                    )
+                    mat.diffuse_color = (*linear(color), 1)
+                    self.materials[key] = mat
+                    continue
+                except Exception:
+                    pass
             mat = bpy.data.materials.new(key)
             mat.diffuse_color = (*linear(color),1)
             mat.roughness = .93
@@ -60,6 +77,14 @@ class Kit:
                                       radius2=0 if shape=="spire" else .5, depth=1)
             bm.to_mesh(mesh)
             bm.free()
+            if self.stylized and paint in ("ground", "road", "stone") and not mesh.uv_layers:
+                uv_layer = mesh.uv_layers.new(name="AtelierUV")
+                for poly in mesh.polygons:
+                    axis = max(range(3), key=lambda i: abs(poly.normal[i]))
+                    u_i, v_i = ((1, 2), (0, 2), (0, 1))[axis]
+                    for li in poly.loop_indices:
+                        co = mesh.vertices[mesh.loops[li].vertex_index].co
+                        uv_layer.data[li].uv = (co[u_i], co[v_i])
             if self.stylized and hasattr(mesh, "polygons"):
                 for poly in mesh.polygons:
                     poly.use_smooth = shape in ("leaf", "round", "spire")
@@ -171,21 +196,76 @@ class Kit:
                 self.piece("Frame",(0,y,1.6),(.17,.2,3.2),"wood")
             self.piece("Well shelter",(0,0,3.05),(2.5,2.6,.95),"roof","roof")
 
+    def _build_contoured_meadow(self, spec, rural, rng):
+        """Replace flat plane meadow with contoured rolling countryside terrain, leveled along village lots."""
+        bm = bmesh.new()
+        n = 84
+        span = 340.0
+        half = span * 0.5
+        seed_off = float(spec.get("seed", 423) % 97) * 0.37
+        verts = []
+        for iy in range(n + 1):
+            y = -half + (iy / n) * span
+            road_cx = road(spec, y)
+            clear_half = 18.0 + (0.0 if rural else 8.0)
+            row = []
+            for ix in range(n + 1):
+                x = -half + (ix / n) * span
+                dx = max(0.0, abs(x - road_cx) - clear_half)
+                edge_t = min(1.0, dx / 26.0)
+                edge_t = edge_t * edge_t * (3.0 - 2.0 * edge_t)
+                hills = (
+                    3.2 * sin(x * 0.032 + seed_off) * cos(y * 0.028 - seed_off)
+                    + 5.5 * (0.5 + 0.5 * sin(x * 0.017 - y * 0.015 + seed_off))
+                    + 1.6 * sin(x * 0.075 + y * 0.065)
+                )
+                z = (hills * edge_t) if dx > 0.0 else -0.025
+                row.append(bm.verts.new((x, y, z)))
+            verts.append(row)
+
+        uv_layer = bm.loops.layers.uv.verify()
+        for iy in range(n):
+            for ix in range(n):
+                v00, v10 = verts[iy][ix], verts[iy][ix + 1]
+                v11, v01 = verts[iy + 1][ix + 1], verts[iy + 1][ix]
+                f = bm.faces.new([v00, v10, v11, v01])
+                f.smooth = True
+                for lp in f.loops:
+                    lp[uv_layer].uv = (lp.vert.co.x, lp.vert.co.y)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        me = bpy.data.meshes.new("Kit_Meadow_Terrain")
+        bm.to_mesh(me)
+        bm.free()
+        me.materials.append(self.materials["ground"])
+        obj = bpy.data.objects.new("Meadow", me)
+        obj["atelier_ground_surface"] = "grass"
+        self.collection.objects.link(obj)
+        return obj
+
     def build(self, layout, skip_orchard=False):
         spec = self.spec
         extent = layout["extent"]
         rural = spec["kind"] == "village"
         rng = Random(spec["seed"])
-        self.piece("Meadow",(0,0,-.25),(340,340,.5),"ground")
+        if self.stylized:
+            self._build_contoured_meadow(spec, rural, rng)
+        else:
+            self.piece("Meadow",(0,0,-.25),(340,340,.5),"ground")
         for offset in range(1-spec["rows"],spec["rows"]):
             for y in range(-extent,extent,2):
-                self.path("Avenue",(road(spec,y)+offset*13,y),(road(spec,y+2)+offset*13,y+2),
-                          spec["road_width"] if offset == 0 else 3.2)
+                rw = spec["road_width"] if offset == 0 else 3.2
+                self.path("Avenue",(road(spec,y)+offset*13,y),(road(spec,y+2)+offset*13,y+2), rw, z=0.02 if self.stylized else 0.016)
+                if self.stylized and rural and offset == 0 and abs(y) % 6 == 0:
+                    # Curb stones / dirt shoulder transition along Lakstin track
+                    for sgn in (-1, 1):
+                        vx = road(spec, y) + sgn * (rw * 0.5 + 0.35)
+                        self.piece("RoadsideVerge", (vx, y + 0.5, 0.015), (0.55, 2.2, 0.05), "road", yaw=rng.uniform(-0.1, 0.1))
         for i in range(-spec["blocks"],spec["blocks"]+1):
             if i%4 == 0:
                 y = i*spec["spacing"]
                 self.path("Cross street",(-13*spec["rows"],y),(13*spec["rows"],y),4,.03)
-        self.piece("Square",(0,0,.028),(14 if rural else 28,11,.058),"road")
+        sq = self.piece("Square",(0,0,.028),(14 if rural else 28,11,.058),"road")
+        sq["atelier_ground_surface"] = "packed_dirt" if rural else "cobblestone"
         for lot in layout["lots"]:
             self.house(lot)
         self.landmark()
@@ -220,7 +300,25 @@ class Kit:
                 for j in range(3):
                     self.piece("Crown",(x+cos(j*2),y+sin(j*2),h*.78+j*.45),
                                (h*.69,h*.63,h*.67),"leaf" if j<2 else "ground","leaf")
-        if rural:
+        if rural and self.stylized:
+            self.group("Cropland")
+            try:
+                from terrain.materials import build_ground_material
+                farm_mat = build_ground_material("agricultural_field", profile="cinematic_anime", quality="preview", mat_name=f"Kit_{spec.get('id','v')}_field")
+            except Exception:
+                farm_mat = self.materials["road"]
+            for side in (-1, 1):
+                for plot_y in (-22.0, 22.0):
+                    p_obj = self.piece("AgriculturalField", (side * 38.0, plot_y, 0.04), (24.0, 32.0, 0.10), "road")
+                    p_obj.data = p_obj.data.copy()
+                    p_obj.data.materials.clear()
+                    p_obj.data.materials.append(farm_mat)
+                    p_obj["atelier_ground_surface"] = "agricultural_field"
+                for y in range(-36, 37, 3):
+                    self.piece("Post",(side*11,y,.56),(.16,.16,1.12),"wood")
+                    if y%40 and y < 36:
+                        self.piece("Fence",(side*11,y+1.5,.7),(.11,3,.16),"wood")
+        elif rural:
             self.group("Cropland")
             for side in (-1,1):
                 for i in range(34):

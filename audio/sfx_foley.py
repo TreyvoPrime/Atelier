@@ -28,9 +28,23 @@ SFX_CATEGORIES = (
 
 SURFACE_FOLEY_PARAMS = {
     "wood": {"low_hz": 165.0, "crunch_hz": 1200.0, "crunch_mix": 0.25, "dur_s": 0.16},
+    "wooden_flooring": {"low_hz": 165.0, "crunch_hz": 1200.0, "crunch_mix": 0.25, "dur_s": 0.16},
     "stone": {"low_hz": 240.0, "crunch_hz": 2800.0, "crunch_mix": 0.35, "dur_s": 0.13},
+    "cobblestone": {"low_hz": 260.0, "crunch_hz": 3100.0, "crunch_mix": 0.38, "dur_s": 0.12},
+    "flagstone": {"low_hz": 235.0, "crunch_hz": 2650.0, "crunch_mix": 0.32, "dur_s": 0.13},
+    "marble_flooring": {"low_hz": 320.0, "crunch_hz": 3400.0, "crunch_mix": 0.24, "dur_s": 0.11},
+    "brick_pavement": {"low_hz": 245.0, "crunch_hz": 2900.0, "crunch_mix": 0.36, "dur_s": 0.13},
     "grass": {"low_hz": 110.0, "crunch_hz": 4200.0, "crunch_mix": 0.72, "dur_s": 0.21},
+    "moss": {"low_hz": 90.0, "crunch_hz": 2400.0, "crunch_mix": 0.50, "dur_s": 0.18},
+    "forest_floor": {"low_hz": 105.0, "crunch_hz": 4600.0, "crunch_mix": 0.85, "dur_s": 0.24},
     "gravel": {"low_hz": 180.0, "crunch_hz": 3600.0, "crunch_mix": 0.85, "dur_s": 0.22},
+    "rocky_terrain": {"low_hz": 210.0, "crunch_hz": 3200.0, "crunch_mix": 0.62, "dur_s": 0.16},
+    "packed_dirt": {"low_hz": 145.0, "crunch_hz": 2200.0, "crunch_mix": 0.55, "dur_s": 0.16},
+    "loose_soil": {"low_hz": 120.0, "crunch_hz": 2600.0, "crunch_mix": 0.72, "dur_s": 0.20},
+    "agricultural_field": {"low_hz": 115.0, "crunch_hz": 2900.0, "crunch_mix": 0.74, "dur_s": 0.20},
+    "mud": {"low_hz": 135.0, "crunch_hz": 1400.0, "crunch_mix": 0.84, "dur_s": 0.26},
+    "sand": {"low_hz": 100.0, "crunch_hz": 4400.0, "crunch_mix": 0.82, "dur_s": 0.22},
+    "snow": {"low_hz": 125.0, "crunch_hz": 4800.0, "crunch_mix": 0.90, "dur_s": 0.25},
     "metal": {"low_hz": 460.0, "crunch_hz": 3200.0, "crunch_mix": 0.40, "dur_s": 0.24},
     "water": {"low_hz": 280.0, "crunch_hz": 1900.0, "crunch_mix": 0.78, "dur_s": 0.28},
     "carpet": {"low_hz": 95.0, "crunch_hz": 900.0, "crunch_mix": 0.45, "dur_s": 0.15},
@@ -199,3 +213,19 @@ class FoleyEngine:
             })
         self.generated_clips = clips
         return clips
+
+
+def synthesize_footstep_sequence(footstep_events, duration_s, sample_rate=48000, seed=101):
+    """Mix terrain-aware footstep events onto a clean stereo PCM buffer."""
+    sr = int(sample_rate)
+    total_n = max(sr, int(round(float(duration_s) * sr)))
+    buf = np.zeros((total_n, 2), dtype=np.float32)
+    for idx, ev in enumerate(footstep_events or ()):
+        surf = ev.get("surface", "stone")
+        t_s = max(0.0, float(ev.get("time_s", 0.0)))
+        pcm, _ = synthesize_sfx("footstep", None, surface=surf, seed=seed + idx * 13, sample_rate=sr)
+        i0 = int(round(t_s * sr))
+        i1 = min(total_n, i0 + len(pcm))
+        if i1 > i0:
+            buf[i0:i1] += pcm[: i1 - i0]
+    return np.clip(buf, -0.98, 0.98), sr

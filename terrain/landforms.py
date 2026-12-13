@@ -25,6 +25,13 @@ LANDFORM_TYPES = (
     "river_valley",
     "terraces",
     "crater",
+    "depression",
+    "sloped_street",
+    "raised_sidewalk",
+    "terraced_landscape",
+    "riverbank",
+    "agricultural_land",
+    "coastal_settlement",
     "custom",
 )
 
@@ -169,10 +176,46 @@ def generate_landform_field(cfg, gx, gy, width, length, seed=404):
         falloff = np.clip(1.0 - dist * dist, -0.45, 1.0)
         detail = _sample_noise_field(gx, gy, freq, "hybrid", octaves, warp=0.35, seed=seed)
         h = (falloff * (0.45 + 0.55 * detail)) * amp
-    elif kind == "terraces":
+    elif kind in ("terraces", "terraced_landscape"):
         levels = max(3, int(cfg.get("levels", 6)))
         base = _sample_noise_field(gx, gy, freq, "fractal", octaves, seed=seed)
         h = (np.floor(base * levels) / levels + (base * levels % 1.0) ** 3 / levels) * amp
+    elif kind == "depression":
+        rad = max(3.0, float(cfg.get("radius", span * 0.25)))
+        dist = np.sqrt(rx * rx + ry * ry) / rad
+        bowl = -np.exp(-(dist ** 2) * 1.4)
+        rim = np.exp(-((dist - 1.15) ** 2) / 0.14) * 0.12
+        h = (bowl + rim) * amp
+    elif kind == "sloped_street":
+        angle = radians(float(cfg.get("angle_deg", 0.0)))
+        proj = (rx * cos(angle) + ry * sin(angle)) / max(4.0, span * 0.5)
+        perp = np.abs(-rx * sin(angle) + ry * cos(angle))
+        street_w = max(2.0, float(cfg.get("street_width", 8.0)) * 0.5)
+        crown = (1.0 - np.clip(perp / street_w, 0.0, 1.0) ** 2) * 0.05
+        h = np.clip(proj, -1.0, 1.0) * amp + crown
+    elif kind == "raised_sidewalk":
+        curb = float(cfg.get("curb_height", max(0.14, abs(amp))))
+        micro = (_sample_noise_field(gx, gy, freq * 2.0, "fractal", 2, seed=seed) - 0.5) * 0.03
+        h = np.full_like(gx, curb) + micro
+    elif kind == "riverbank":
+        angle = radians(float(cfg.get("angle_deg", 0.0)))
+        perp = np.abs(-rx * sin(angle) + ry * cos(angle))
+        bank_w = max(3.0, float(cfg.get("bank_width", span * 0.16)))
+        terrace = np.tanh((perp - bank_w * 0.6) / max(1.5, bank_w * 0.22)) * 0.5 + 0.5
+        ripple = _sample_noise_field(gx, gy, freq * 2.2, "fractal", 3, seed=seed) * 0.12
+        h = (terrace - 0.35 + ripple) * amp
+    elif kind == "agricultural_land":
+        angle = radians(float(cfg.get("angle_deg", 12.0)))
+        across = -rx * sin(angle) + ry * cos(angle)
+        furrow_f = float(cfg.get("furrow_freq", 1.8))
+        furrows = (np.sin(across * furrow_f) * 0.5 + 0.5) * 0.08
+        swell = _sample_noise_field(gx, gy, freq * 0.85, "fractal", 3, seed=seed) * amp
+        h = swell + furrows
+    elif kind == "coastal_settlement":
+        shore = np.clip((gx + width * 0.15) / (width * 0.45), -1.0, 1.0)
+        shelf = np.tanh(shore * 2.6) * 0.5 + 0.35
+        micro = _sample_noise_field(gx, gy, freq * 1.4, "fractal", 3, seed=seed) * 0.14
+        h = (shelf + micro) * amp
     else:
         # Custom mathematical heightmap or fractal
         h = _sample_noise_field(gx, gy, freq, "fractal", octaves, seed=seed) * amp
