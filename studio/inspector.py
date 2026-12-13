@@ -18,6 +18,10 @@ def inspect_camera_path_obstructions(scene, sample_step=6, clearance_m=0.45):
     orig_frame = scene.frame_current
     frames = set(range(int(scene.frame_start), int(scene.frame_end) + 1, max(1, int(sample_step))))
     frames.add(int(scene.frame_end))
+    # The active camera changes on marker cuts. A short shot may fit entirely
+    # between regular samples, so evaluate the full edited trajectory.
+    if any(marker.camera for marker in scene.timeline_markers):
+        frames.update(range(scene.frame_start, scene.frame_end + 1))
     if cam.animation_data and cam.animation_data.action:
         for fc in cam.animation_data.action.fcurves:
             for kp in fc.keyframe_points:
@@ -45,6 +49,7 @@ def inspect_camera_path_obstructions(scene, sample_step=6, clearance_m=0.45):
         for fr in sorted(frames):
             scene.frame_set(fr)
             deps = bpy.context.evaluated_depsgraph_get()
+            cam = scene.camera
             eye = cam.matrix_world.translation
             fwd = (cam.matrix_world.to_3x3() @ Vector((0.0, 0.0, -1.0))).normalized()
             hit, loc, norm, _idx, hit_obj, _mw = scene.ray_cast(deps, eye, fwd, distance=clearance_m)
@@ -414,11 +419,15 @@ def inspect_stage(scene, rendered_paths=(), quality="preview", profile=None):
                 "check": "underexposure",
                 "detail": f"{rep['file']} appears underexposed (luma_mean={rep['luma_mean']}, black={rep['clipped_black_ratio']*100:.1f}%).",
             })
-            if (rep["luma_mean"] < 0.045 or rep["clipped_black_ratio"] > 0.72) and quality in ("production", "final", "cinematic"):
+            if rep["clipped_black_ratio"] > .995 or (
+                    (rep["luma_mean"] < 0.045 or rep["clipped_black_ratio"] > 0.72)
+                    and quality in ("production", "final", "cinematic")):
                 blocking_defects.append({
                     "check": "severe_underexposure",
                     "detail": f"{rep['file']} is severely underexposed/black (luma_mean={rep['luma_mean']}, black={rep['clipped_black_ratio']*100:.1f}%).",
                 })
+        if rep["clipped_white_ratio"] > .995:
+            blocking_defects.append({"check": "blank_white_frame", "detail": rep["file"]})
         if rep["luma_mean"] > 0.88 or rep["clipped_white_ratio"] > 0.35:
             warnings.append({
                 "check": "overexposure",

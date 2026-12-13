@@ -92,3 +92,12 @@ ECIS contact revision supersedes the initial penetration result. Both soles meas
 
 
 Production Engine 2.0 execution reliability. A two-shot Radawn preview in build/engine2-radawn passed inspection, yielded an animatic review token and correctly failed the 1080p delivery check. Nineteen focused tests passed including four rejection and invalidation tests and Blender timeline export. Open work includes the separate scene queue, character and environment qualification, full dependency tracking, rendered performance analysis and six cinematic benchmarks. Creator approval remains required before rebuilding Even Roses Die Part 01.
+
+## December 13 • Production Engine / The Letter
+
+Built the non-canonical 480-frame review cut with private actor revisions, the three requested cached ElevenLabs takes and modular scenery. The capital, market and woodland each have 96-frame motion studies. The dialogue, walk and 13-second continuity cuts are extracts from the tavern render. The six studies are review material.
+
+- Qualified 42 distinct FBX components across the four sets. The tavern has 658 placements. The local production copies retain source materials, rig inputs and asset digests.
+- Corrected marker-camera inspection, blank preview rejection, armature rotation, chair direction, letter pivot and capital mist. The verified grip proxy improved from 76 mm to 0.18 mm peak separation.
+- The final technical check found no camera obstruction or missing image. The five named test modules in docs/letter.md exercise the supporting gates. Artistic review remains blocked for facial performance, finger contact, seat and garment behavior. Full district continuity and city-wide art direction are still in development.
+- See docs/letter.md and build/letter/index.html. Do not promote this as a finished episode or an approved benchmark.

@@ -1,0 +1,12 @@
+[
+  {
+    "sha256": "95377f9bfd15068b7dd9cc7e6ac1cf4ee6f68a234d131d670398651055bd7bad",
+    "role": "Kordian",
+    "file": "Meshy_AI_KordianCharacter_20261212_image-to-3d-texture.glb"
+  },
+  {
+    "sha256": "29c48fb2a157d763335da28ef28ff68584d1769b68d95357fecd0ebd4aed649c",
+    "role": "Rosery",
+    "file": "Meshy_Assets/rosery_rigged.glb"
+  }
+]

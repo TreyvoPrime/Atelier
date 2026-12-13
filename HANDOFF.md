@@ -43,3 +43,7 @@ The arrival has no stance-foot lock or collision. Feet can slide and the planted
 3. Add bound object-target gaze with coordinated head and eye limits.
 4. Validate the binding and expression pipeline on a second licensed or original rig.
 5. Refine projected contacts and local cloth, fringe and outline stability against the approved renders.
+
+## The Letter • December 13
+
+See [reproduction steps and limitations](docs/letter.md). The working copy uses the creator's private library. Start from build/letter/stage.blend or the numbered checkpoints. Use the contact sheet, inspection, sequence diagnostics and technical review together. Keep this non-canonical study out of Part 01 and preserve creator review before promotion.

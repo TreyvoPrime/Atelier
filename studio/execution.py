@@ -31,8 +31,8 @@ def evidence(folder, plan):
 def blockers(report):
     issues = [item["check"] for item in report["blocking_defects"]]
     if (
-        report["passed"] is not True
-        or report["technical_validation"]["passed"] is not True
+        report["technical_validation"]["passed"] is not True
+        or (report["passed"] is not True and not issues)
     ):
         issues.append("technical_validation")
     return issues
