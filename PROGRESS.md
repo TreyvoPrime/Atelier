@@ -101,3 +101,7 @@ Built the non-canonical 480-frame review cut with private actor revisions, the t
 - Corrected marker-camera inspection, blank preview rejection, armature rotation, chair direction, letter pivot and capital mist. The verified grip proxy improved from 76 mm to 0.18 mm peak separation.
 - The final technical check found no camera obstruction or missing image. The five named test modules in docs/letter.md exercise the supporting gates. Artistic review remains blocked for facial performance, finger contact, seat and garment behavior. Full district continuity and city-wide art direction are still in development.
 - See docs/letter.md and build/letter/index.html. Do not promote this as a finished episode or an approved benchmark.
+
+## Performance score v1 checkpoint
+
+33 targeted tests passed. Executed a two-actor plan on a pinned copy, rendered five matched samples, a 34-frame nonverbal clip and a 96-frame reference-guided Radawn market study. No new voice requests. Mesh contact, phonetic timing, world continuity and real cross-model studies remain open. See docs/performance-score.md.

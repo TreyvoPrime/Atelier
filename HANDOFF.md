@@ -47,3 +47,7 @@ The arrival has no stance-foot lock or collision. Feet can slide and the planted
 ## The Letter • December 13
 
 See [reproduction steps and limitations](docs/letter.md). The working copy uses the creator's private library. Start from build/letter/stage.blend or the numbered checkpoints. Use the contact sheet, inspection, sequence diagnostics and technical review together. Keep this non-canonical study out of Part 01 and preserve creator review before promotion.
+
+## Performance score v1
+
+Use docs/performance-score.md for the cached-stage compiler, limitations, reproduction steps and latest checkpoint. The original movie is pinned and backed up. Keep the new clips review-only. The capital study is separate from the original Radawn draft.

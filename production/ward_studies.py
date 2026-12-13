@@ -8,6 +8,7 @@ import bpy
 from mathutils import Vector
 
 from engine.spec import digest
+from production.living_capital import PLAN, streets
 from production.radawn_exterior import District
 from studio.character_importer import import_rigged_glb
 from studio.cinema import bind_shots, sky
@@ -18,6 +19,7 @@ from studio.shading import stylize_material
 
 OUT = Path("build/letter").resolve()
 STUDIES = {
+    "capital": PLAN["camera"],
     "crown": ((1.4, -32, 15.5), (0, 30, 14.8), 28, 4),
     "market": ((0.6, -7, 1.53), (-0.34, 1.8, 1.42), 31, 4),
     "grove": ((0.68, -2.35, 0.64), (0, 0, 0.39), 54, 4),
@@ -27,7 +29,7 @@ STUDIES = {
 def extras(name, s, folder):
     root = resolve_asset_root() / "Meshy_Assets"
     records = []
-    if name == "market":
+    if name in ("market", "capital"):
         for i, (asset, x, y, a) in enumerate(
             [
                 ("baker_rigged", -2.54, 2.12, 0),
@@ -37,6 +39,14 @@ def extras(name, s, folder):
                 ("young_boy_walking", 0.84, 3.1, -65),
             ]
         ):
+            if name == "capital":
+                x, y, a = [
+                    (-3.55, 0, -20),
+                    (-2.75, 10, -20),
+                    (-1.4, 1, 80),
+                    (3.7, 4, -90),
+                    (2, 11, -75),
+                ][i]
             path = root / (asset + ".glb")
             alt = import_rigged_glb(
                 path,
@@ -106,7 +116,7 @@ def build(name):
     s.render.resolution_percentage = 100
     s.view_settings.look = "AgX - Medium High Contrast"
     s.eevee.taa_render_samples = 6
-    spec = getattr(District(41), name)()
+    spec = streets() if name == "capital" else getattr(District(41), name)()
     assemble(s, spec, folder)
     extras(name, s, folder)
     for o in s.objects:
@@ -114,6 +124,40 @@ def build(name):
             _apply_wind_sway(o, {"name": o.name}, 0.65, 96, 24)
     for mat in bpy.data.materials:
         if mat.users:
+            if name == "capital" and mat.use_nodes:
+                palette = PLAN["palette"]
+                tint = next(
+                    (
+                        palette[key]
+                        for prefix, key in [
+                            ("MI_Banner", "awning"),
+                            ("MI_UnevenBrick", "limestone"),
+                            ("MI_RoundTiles.002", "slate"),
+                        ]
+                        if mat.name.startswith(prefix)
+                    ),
+                    None,
+                )
+                if tint:
+                    tree = mat.node_tree
+                    shader = next(
+                        (n for n in tree.nodes if n.type == "BSDF_PRINCIPLED"), None
+                    )
+                    if shader:
+                        color = shader.inputs["Base Color"]
+                        if color.is_linked:
+                            mix = tree.nodes.new("ShaderNodeMixRGB")
+                            mix.blend_type = (
+                                "MULTIPLY" if "Banner" in mat.name else "MIX"
+                            )
+                            mix.inputs[0].default_value = (
+                                0.98 if "Banner" in mat.name else 0.47
+                            )
+                            mix.inputs[2].default_value = (*tint, 1)
+                            tree.links.new(color.links[0].from_socket, mix.inputs[1])
+                            tree.links.new(mix.outputs[0], color)
+                        else:
+                            color.default_value = (*tint, 1)
             stylize_material(mat, quality="final")
     sky({"hour": 15, "weather": "clear"})
     s.objects["Sun"].rotation_euler = (
@@ -121,7 +165,12 @@ def build(name):
     )
 
     s.world.mist_settings.start = 5
-    if name == "crown":
+    if name == "capital":
+        s.objects["Sun"].rotation_euler = (
+            Vector(PLAN["sun"]).to_track_quat("-Z", "Y").to_euler()
+        )
+        (folder / "districts.json").write_text(json.dumps(PLAN, indent=2))
+    if name in ("crown", "capital"):
         # Use depth from the active camera rather than an infinite volume.
         s.view_layers[0].use_pass_mist = True
         s.world.mist_settings.start = 15
@@ -134,7 +183,7 @@ def build(name):
         mix = tree.nodes.new("CompositorNodeMixRGB")
         strength = tree.nodes.new("CompositorNodeMath")
         strength.operation = "MULTIPLY"
-        strength.inputs[1].default_value = 0.39
+        strength.inputs[1].default_value = 0.21 if name == "capital" else 0.39
         tree.links.new(source.outputs["Mist"], strength.inputs[0])
         tree.links.new(strength.outputs[0], mix.inputs[0])
         tree.links.new(source.outputs["Image"], mix.inputs[1])
@@ -150,7 +199,7 @@ def build(name):
         "lens": lens,
         "seconds": t,
         "movement": "push",
-        "distance": {"crown": 2, "market": 0.6, "grove": 0.22}[name],
+        "distance": {"capital": 0.52, "crown": 2, "market": 0.6, "grove": 0.22}[name],
     }
     if name == "grove":
         shot["aperture"] = 4.5
@@ -162,6 +211,8 @@ def render(name):
     folder = OUT / name
     bpy.ops.wm.open_mainfile(filepath=str(folder / "stage.blend"))
     s = bpy.context.scene
+    if name == "capital":
+        s.render.resolution_percentage = 40
     paths = []
     for f in (1, 48, 96):
         s.frame_set(f)

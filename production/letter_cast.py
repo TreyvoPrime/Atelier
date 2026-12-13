@@ -1,14 +1,15 @@
 import json
-from math import cos, pi, radians, sin
 
 import bpy
-from mathutils import Matrix, Quaternion, Vector
+from mathutils import Matrix
 
 from engine.spec import digest
 from production.letter import OUT
 from rigging.portrait_skin import bind
-from studio.contact_motion import ease, solve
 from studio.rose_assets import resolve_asset_root
+from studio.table_performance import rotate
+
+__all__ = ["act", "load", "rotate"]
 
 
 def load():
@@ -86,116 +87,15 @@ def load():
     return [(kr, k), (rr, r)]
 
 
-def rotate(p, q, f):
-    rest = p.bone.matrix_local.to_quaternion()
-    p.rotation_mode = "QUATERNION"
-    p.rotation_quaternion = rest.inverted() @ q @ rest
-    p.keyframe_insert("rotation_quaternion", frame=f)
-
-
-def reach(rig, names, target, pole, f, hand=None):
-    bones = [rig.pose.bones[n] for n in names]
-    chain = [p.bone.matrix_local for p in bones]
-    a, b, c = [m.translation for m in chain]
-    length = (a - b).length + (b - c).length
-    delta = Vector(target) - a
-    end = a + delta.normalized() * min(length - 0.001, delta.length)
-    result = solve(chain, end, Vector(pole))
-    parent = Quaternion()
-    for i, (p, m, orig) in enumerate(zip(bones, result, chain)):
-        rot = m.to_quaternion() @ orig.to_quaternion().inverted()
-        if i == 2 and hand:
-            rot = (p.bone.tail_local - p.bone.head_local).rotation_difference(
-                Vector(hand)
-            )
-        rotate(p, parent.inverted() @ rot, f)
-        parent = rot
-
-
 def act(rig, ros):
-    rig.rotation_mode = "XYZ"
-    rig.rotation_euler.z = radians(-76 if ros else 76)
-    for f in range(1, 481, 2):
-        t = f / 24
-        seated = 1 if ros else ease((f - 95) / 33)
-        progress = min(1, (f - 1) / 88)
-        phase = progress * 8 * pi
-        walk = 0 if ros else min(1, (1 - progress) * 10)
-        drop = (0.393 if ros else 0.462) * seated
-        rig.location = (
-            0.82 if ros else -0.82 - 2.38 * (1 - progress),
-            0,
-            -drop + 0.004 * sin(t * 3) + 0.025 * walk * sin(phase) ** 2,
-        )
-        if not ros:
-            rig.rotation_euler.z = radians(90 - 14 * ease((f - 82) / 24))
-            rig.keyframe_insert("rotation_euler", frame=f)
-        rig.keyframe_insert("location", frame=f)
-        look = (
-            (ease((f - 135) / 25) - ease((f - 178) / 23) + ease((f - 411) / 34))
-            if ros
-            else (ease((f - 308) / 21) - ease((f - 345) / 23))
-        )
-        rotate(
-            rig.pose.bones["spine.005" if ros else "head"],
-            Quaternion(
-                (0, 0, 1), (-0.15 if ros else 0.12) + (0.47 * look if not ros else 0)
-            )
-            @ Quaternion(
-                (1, 0, 0), (0.22 * look - 0.09 if ros else 0.093) + 0.027 * sin(t * 3)
-            ),
-            f,
-        )
-        for side, d in [(".L", 1), (".R", -1)]:
-            step = d * walk
-            stride = ((phase / (2 * pi)) + (0 if d == 1 else 0.5)) % 1
-            swing = stride < 0.5
-            forward = (
-                0.15 - 0.30 * ease(stride * 2)
-                if swing
-                else -0.15 + 0.30 * (stride - 0.5) * 2
-            ) * walk
-            lift = 0.12 * walk * sin(2 * pi * stride) if swing else 0
-            ankle = (
-                d * (0.075 if ros else 0.12),
-                -0.035 - 0.36 * seated + forward,
-                (0.127 if ros else 0.105)
-                + drop
-                + lift
-                - 0.004 * sin(t * 3)
-                - 0.025 * walk * sin(phase) ** 2,
-            )
-            reach(
-                rig, [n + side for n in ("thigh", "shin", "foot")], ankle, (0, -1, 0), f
-            )
-            amount = (
-                (
-                    ease((f - 221) / 55)
-                    if ros
-                    else ease((f - 102) / 40) - ease((f - 165) / 30)
-                )
-                if d == (-1 if not ros else 1)
-                else 0
-            )
-            dist = 0.09 + seated * 0.23 + 0.115 * amount
-            target = (
-                d * (0.225 - 0.115 * amount),
-                -dist
-                + (0.12 * step * cos(phase) if d == 1 else 0)
-                + 0.007 * sin(2 * t + d) * seated * (1 - amount),
-                (0.99 if ros else 1.04)
-                + seated * 0.192
-                + (0.024 if ros else 0.016) * amount
-                + 0.055 * sin(pi * amount),
-            )
-            reach(
-                rig,
-                [n + side for n in ("upper_arm", "forearm", "hand")],
-                target,
-                (d * 0.36, 0.75, -1),
-                f,
-                (0, -1, -0.18) if seated else (0, -0.25, -1),
-            )
+    from production.letter_score import load
+    from studio.table_performance import perform
+
+    score, bindings = load()
+    name = rig["lead"]
+    perform(
+        rig, bindings["actors"][name], [c for c in score.cues if c.actor == name], score
+    )
 
 
 if __name__ == "__main__":

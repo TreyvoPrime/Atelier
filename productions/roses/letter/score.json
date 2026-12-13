@@ -1,0 +1,151 @@
+{
+  "version": "atelier.performance/1",
+  "fps": 24,
+  "frames": 480,
+  "actions": [
+    {
+      "actor": "Kordian",
+      "action": "speak",
+      "start": 128,
+      "end": 173,
+      "target": "line0",
+      "strength": 1
+    },
+    {
+      "actor": "Rosery",
+      "action": "speak",
+      "start": 203,
+      "end": 278,
+      "target": "line1",
+      "strength": 1
+    },
+    {
+      "actor": "Kordian",
+      "action": "speak",
+      "start": 339,
+      "end": 370,
+      "target": "line2",
+      "strength": 1
+    },
+    {
+      "actor": "Kordian",
+      "action": "walk",
+      "start": 1,
+      "end": 89,
+      "target": "chair",
+      "strength": 1
+    },
+    {
+      "actor": "Kordian",
+      "action": "sit",
+      "start": 95,
+      "end": 128,
+      "target": "chair",
+      "strength": 1
+    },
+    {
+      "actor": "Kordian",
+      "action": "grasp",
+      "start": 1,
+      "end": 92,
+      "target": "letter",
+      "strength": 1
+    },
+    {
+      "actor": "Kordian",
+      "action": "place",
+      "start": 93,
+      "end": 143,
+      "target": "letter",
+      "strength": 1
+    },
+    {
+      "actor": "Kordian",
+      "action": "reach",
+      "start": 102,
+      "end": 195,
+      "target": "letter",
+      "strength": 1
+    },
+    {
+      "actor": "Rosery",
+      "action": "reach",
+      "start": 221,
+      "end": 470,
+      "target": "letter",
+      "strength": 1
+    },
+    {
+      "actor": "Rosery",
+      "action": "look",
+      "start": 135,
+      "end": 201,
+      "target": "letter",
+      "strength": 1
+    },
+    {
+      "actor": "Rosery",
+      "action": "look",
+      "start": 411,
+      "end": 480,
+      "target": "letter",
+      "strength": 1
+    },
+    {
+      "actor": "Kordian",
+      "action": "look",
+      "start": 308,
+      "end": 368,
+      "target": "window",
+      "strength": 1
+    },
+    {
+      "actor": "Rosery",
+      "action": "listen",
+      "start": 120,
+      "end": 189,
+      "target": "Kordian",
+      "strength": 0.72
+    },
+    {
+      "actor": "Kordian",
+      "action": "listen",
+      "start": 204,
+      "end": 291,
+      "target": "Rosery",
+      "strength": 0.65
+    },
+    {
+      "actor": "Rosery",
+      "action": "listen",
+      "start": 338,
+      "end": 396,
+      "target": "Kordian",
+      "strength": 0.8
+    },
+    {
+      "actor": "Rosery",
+      "action": "express",
+      "start": 183,
+      "end": 234,
+      "target": "doubt",
+      "strength": 0.86
+    },
+    {
+      "actor": "Rosery",
+      "action": "express",
+      "start": 235,
+      "end": 314,
+      "target": "concern",
+      "strength": 1
+    },
+    {
+      "actor": "Kordian",
+      "action": "express",
+      "start": 300,
+      "end": 409,
+      "target": "weary",
+      "strength": 0.85
+    }
+  ]
+}

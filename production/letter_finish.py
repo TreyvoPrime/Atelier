@@ -2,14 +2,12 @@ import json
 import math
 
 import bpy
-from mathutils import Vector
 
 from engine.spec import digest
 from production.letter import OUT
 from production.letter_audio import LINES
 from rigging.dialogue import fit
 from studio.character_importer import import_rigged_glb
-from studio.contact_motion import ease
 from studio.rose_assets import resolve_asset_root
 
 
@@ -65,21 +63,23 @@ def letter(s, rig):
 
 
 def grip(s, rig, paper):
-    for f in range(1, 144):
-        s.frame_set(f)
-        tip = rig.matrix_world @ rig.pose.bones["hand.R"].tail
-        t = ease((f - 93) / 25)
-        paper.rotation_euler = (0, 1.38 * (1 - t), -0.19)
-        pivot = paper.rotation_euler.to_matrix() @ Vector((-0.084, 0.009, 0.004))
-        paper.location = tip - pivot
-        # Rotate around the grip. Ensure the lower corner clears the table.
-        floor = 0.762 + 0.116 * abs(math.sin(paper.rotation_euler.y))
-        if paper.location.x > -0.59:
-            paper.location.z = max(floor, paper.location.z)
-        if f >= 133:
-            paper.location.z += (0.762 - paper.location.z) * ease((f - 133) / 10)
-        for key in ("location", "rotation_euler"):
-            paper.keyframe_insert(key, frame=f)
+    from production.letter_score import load
+    from studio.performance_layers import attach
+
+    score, profile = load()
+    grasp = next(c for c in score.cues if c.action == "grasp")
+    place = next(c for c in score.cues if c.action == "place")
+    actor = profile["actors"][grasp.actor]
+    attach(
+        s,
+        rig,
+        paper,
+        "hand." + actor["hand"],
+        profile["objects"][grasp.target],
+        grasp,
+        place,
+    )
+    s.frame_set(place.end)
     return list(paper.location)
 
 

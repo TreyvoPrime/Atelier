@@ -33,6 +33,18 @@ def frames():
     paths = [folder / f"shot_{i:04d}.png" for i in range(1, 481)]
     report = inspect_sequence(paths, (1920, 1080), cuts=(97, 193, 313, 409))
     write_record(OUT / "sequence.json", report)
+    from director.comparison import corrections
+
+    shots = {
+        "arrival": (1, 96),
+        "letter": (97, 192),
+        "answer": (193, 312),
+        "reaction": (313, 408),
+        "silence": (409, 480),
+    }
+    attempts = OUT / "revision-counts.json"
+    counts = json.loads(attempts.read_text()) if attempts.exists() else {}
+    write_record(OUT / "corrections.json", corrections(report["issues"], shots, counts))
     if any(
         issue in ("wrong_dimensions", "unreadable_frame", "blank_frame")
         for _, issue in report["issues"]

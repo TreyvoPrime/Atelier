@@ -97,3 +97,7 @@ The complete timeline records hashes of the Blender edit and source movies. Expo
 studio.kit_stage validates finite metre placements, material slots, texture availability and UV presence. It uses studio.rose_assets and links repeated mesh data through base-centred anchors. Pinned actor revisions live in productions/roses/letter/models.json. rigging.portrait_skin requires a frontal stance and a supplied joint map. rigging.dialogue fits landmark controls and delegates recorded speech to rigging.performance_rig. studio.performance_review supplies reusable provenance, joint motion, timing, prop, stance and rendered-frame checks. studio.inspector follows marker camera cuts across the timeline and rejects entirely clipped images even during preview.
 
 The Letter uses production recipes to assemble those modules with studio.cinema, studio.contact_motion, studio.shading, audio.core and studio.execution. No alternate renderer or automatic artistic approval path is introduced. The [operator notes](docs/letter.md) describe build checkpoints and authoring limitations.
+
+## Operator intent
+
+director.score validates typed actions against production-owned bindings. studio.table_performance and studio.performance_layers execute calibrated poses and deformations. production.letter_score is the first cached-stage adapter. director.comparison checks benchmark input equivalence and routes per-shot defects for bounded review. See docs/performance-score.md for scope and constraints.

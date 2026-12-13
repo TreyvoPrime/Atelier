@@ -1,0 +1,185 @@
+{
+  "fps": 24,
+  "frames": 480,
+  "assets": {
+    "stage.blend": "373f85edf7327e842fdfa7a85f88d3a2b6f30b40638f4e8b729ae2d05c4b64c9",
+    "mix.wav": "c222e0d9409239073e5598c2e97af58bdff7071d21ebaee042ffe03d0d76699c",
+    "The-Letter-review.mp4": "ed1c58504e08971939dbf44e6bba7fc11d3a99f32ebd5eb7ab271e7bbfe2ca19",
+    "line0.wav": "17ce721ebe03e4b830d93e9ce4d5679b342afa4c5c1d7f6bb5fe4e66d67c52f2",
+    "line1.wav": "07f7be863e89c6df64045f79a8109839f62568767d1d55402a4cb786c7d9ab87",
+    "line2.wav": "6477304c7aa0e1822dc1aedc14e341febf2f39a821a3dae11ce677f7ae886629",
+    "tracks.json": "b07dc1589ccd56df23508d1bc4e0667b82bd511c23128db1ed2216f9949edb8e",
+    "speech.json": "27acd4012e5b0ce8093a88db52158394468dfe388c2300372c8101eb704a4482"
+  },
+  "actors": {
+    "Kordian": {
+      "head": "head",
+      "seat": [
+        -0.82,
+        0,
+        0
+      ],
+      "hand": "R",
+      "landmarks": [
+        1.723,
+        0.037,
+        -0.058
+      ],
+      "voice": "lyFUu1b6weGmo4oJRF7Z",
+      "gaze": {
+        "Rosery": [
+          0,
+          0
+        ],
+        "letter": [
+          0,
+          0.24
+        ],
+        "window": [
+          0.47,
+          -0.045
+        ]
+      },
+      "targets": {
+        "reach": [
+          "letter"
+        ],
+        "speak": [
+          "line0",
+          "line2"
+        ],
+        "express": [
+          "concern",
+          "doubt",
+          "weary"
+        ],
+        "listen": [
+          "Rosery"
+        ],
+        "look": [
+          "letter",
+          "window"
+        ],
+        "walk": [
+          "chair"
+        ],
+        "sit": [
+          "chair"
+        ],
+        "grasp": [
+          "letter"
+        ],
+        "place": [
+          "letter"
+        ]
+      },
+      "approach": 2.38
+    },
+    "Rosery": {
+      "head": "spine.005",
+      "seat": [
+        0.82,
+        0,
+        0
+      ],
+      "hand": "L",
+      "landmarks": [
+        1.5,
+        0.037,
+        -0.116
+      ],
+      "voice": "dl915e9vcvcAKKitx7ig",
+      "gaze": {
+        "Kordian": [
+          0,
+          0
+        ],
+        "letter": [
+          0,
+          0.24
+        ],
+        "window": [
+          0.47,
+          -0.045
+        ]
+      },
+      "targets": {
+        "reach": [
+          "letter"
+        ],
+        "speak": [
+          "line1"
+        ],
+        "express": [
+          "concern",
+          "doubt",
+          "weary"
+        ],
+        "listen": [
+          "Kordian"
+        ],
+        "look": [
+          "letter",
+          "window"
+        ]
+      }
+    }
+  },
+  "takes": {
+    "line0": {
+      "actor": "Kordian",
+      "start": 128,
+      "end": 173,
+      "file": "line0.wav",
+      "text": "They told me to come back tomorrow."
+    },
+    "line1": {
+      "actor": "Rosery",
+      "start": 203,
+      "end": 278,
+      "file": "line1.wav",
+      "text": "Tomorrow? That's what they told you yesterday."
+    },
+    "line2": {
+      "actor": "Kordian",
+      "start": 339,
+      "end": 370,
+      "file": "line2.wav",
+      "text": "I don't know what else to do."
+    }
+  },
+  "objects": {
+    "letter": {
+      "name": "Linen paper",
+      "offset": [
+        -0.084,
+        0.009,
+        0.004
+      ],
+      "surface": 0.76,
+      "near_edge": -0.59,
+      "pitch": 1.38,
+      "yaw": -0.19
+    }
+  },
+  "style": {
+    "lighting": {
+      "Bounce": 88,
+      "Windows": 490
+    },
+    "expressions": {
+      "concern": [
+        0.006,
+        -0.002
+      ],
+      "doubt": [
+        0.004,
+        0.002
+      ],
+      "weary": [
+        -0.002,
+        -0.005
+      ]
+    }
+  }
+}
