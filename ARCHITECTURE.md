@@ -85,3 +85,9 @@ See [docs/storyforge_architecture.md](docs/storyforge_architecture.md) for the u
 
 ## Director Forge — Central Cinematic Intelligence
 See [docs/director_forge.md](docs/director_forge.md) for capability discovery, genre `ProductionDirectionProfile` presets, script/knowledge analysis, `SceneIntentManifest` + `EmotionalBeat` planning & 7-tier conflict arbitration ([director/core.py](director/core.py)), plus rig-aware `direct_scene_acting`, `CameraCandidateEvaluator` with J/L-cuts, `apply_artistic_restraint`, multi-part boundaries, `DirectionMemory`, `review_against_intent` & `director_workbench_snapshot` ([director/orchestrator.py](director/orchestrator.py)).
+
+### Production Engine 2.0 execution milestone
+
+Studio cinema writes review.json after the existing inspector runs. The review binds the plan, stage, audit, inspection, board and every shot panel. Studio edit checks this evidence before issuing a token and again on export. A failed inspection requires correction. An eligible board still needs creator review. Delivery presets require a final-quality board. Rebuild older boards with studio.cinema before requesting a token. Use python -m studio.edit FOLDER --mode animatic to check preview eligibility. Pass the reviewed token with --approved for rendering.
+
+The complete timeline records hashes of the Blender edit and source movies. Export checks the hashes and probes the temporary video for expected frames, frame rate, dimensions and requested audio before publishing. Standalone timeline helpers and the independent production.scene queue remain separate paths.

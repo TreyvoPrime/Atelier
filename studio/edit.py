@@ -9,14 +9,19 @@ from tempfile import TemporaryDirectory
 from engine.spec import digest
 from studio.direction import validate, shot_camera
 from studio.world import fingerprint
+from studio.execution import require_review, require_edit, edit_evidence, write_record
 
 PRESETS = {"portable":(320,180,4), "animatic":(480,270,6), "draft":(768,432,12),
            "720p":(1280,720,16), "1080p":(1920,1080,32)}
 
 
 def stamp(folder, plan, mode):
+    review = None
+    if plan.get("shots"):
+        validate(plan)
+        review = require_review(folder, plan, mode)
     media = {cue["file"]:digest(folder/"audio"/cue["file"]) for cue in plan.get("audio", [])}
-    return fingerprint({"audio":media,"stage":digest(folder/"stage.blend"), "plan":plan, "mode":mode,
+    return fingerprint({"review":review,"audio":media,"stage":digest(folder/"stage.blend"), "plan":plan, "mode":mode,
                         "preset":PRESETS[mode]})
 
 
@@ -37,6 +42,7 @@ def render(folder, mode, approval, selected=None, frames=None):
         raise ValueError("Unknown shot")
     width,height,samples = PRESETS[mode]
     scene.render.resolution_x, scene.render.resolution_y = width,height
+    scene.render.resolution_percentage = 100
     scene.eevee.taa_render_samples = samples
     scene.render.image_settings.file_format = "PNG"
     fps = plan["fps"]
@@ -77,6 +83,8 @@ def render(folder, mode, approval, selected=None, frames=None):
                     scene.render.filepath = str(temp)
                     bpy.ops.render.render(write_still=True)
                     with Image.open(temp) as im:
+                        if im.size != (width, height):
+                            raise ValueError(f"Unexpected render dimensions for {key} frame {i}")
                         im.verify()
                     temp.replace(path)
                 if frames is None:
@@ -88,11 +96,18 @@ def render(folder, mode, approval, selected=None, frames=None):
         offset += count
     if not selected and frames is None:
         timeline(out, plan, width, height)
+        write_record(out/"render.json", dict(approval=expected, files=edit_evidence(out, plan)))
     return out
 
 
 def export_cut(out):
     import bpy
+    folder = out.parents[1]
+    if (folder/"plan.json").is_file():
+        plan = json.loads((folder/"plan.json").read_text())
+        if out.name != stamp(folder, plan, out.parent.name):
+            raise ValueError("Export requires the current reviewed production revision")
+        require_edit(out, plan, out.name)
     target = out/"cut.mp4"
     if target.exists():
         raise FileExistsError(target)
@@ -101,6 +116,20 @@ def export_cut(out):
         movie = Path(tmp)/"cut.mp4"
         bpy.context.scene.render.filepath = str(movie)
         bpy.ops.render.render(animation=True)
+        from fractions import Fraction
+        scene = bpy.context.scene
+        streams = json.loads(subprocess.check_output([
+            "ffprobe", "-v", "error", "-show_streams", "-of", "json", str(movie)
+        ], timeout=30))["streams"]
+        video = next((stream for stream in streams if stream["codec_type"] == "video"), None)
+        if not video or int(video.get("nb_frames", 0)) != scene.frame_end-scene.frame_start+1:
+            raise ValueError("Export frame count mismatch")
+        if (video["width"], video["height"]) != (scene.render.resolution_x, scene.render.resolution_y):
+            raise ValueError("Export resolution mismatch")
+        if Fraction(video["avg_frame_rate"]) != scene.render.fps:
+            raise ValueError("Export frame rate mismatch")
+        if scene.render.ffmpeg.audio_codec != "NONE" and not any(s["codec_type"] == "audio" for s in streams):
+            raise ValueError("Export missing audio")
         movie.replace(target)
     return target
 
@@ -172,7 +201,8 @@ if __name__ == "__main__":
         validate(plan)
         if args.approved != stamp(folder,plan,args.mode) or args.shot or args.frames:
             parser.error("Export requires an approved complete edit")
-        print(export_cut(folder/args.mode/args.approved))
+        out = folder/args.mode/args.approved
+        print(export_cut(out))
     elif args.approved:
         print(render(folder,args.mode,args.approved,args.shot,args.frames))
     else:

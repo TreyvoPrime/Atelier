@@ -402,6 +402,8 @@ def main():
     from studio.inspector import inspect_stage
     inspection = inspect_stage(stage, rendered_paths, quality=args.quality, profile=profile)
     (output/"inspection.json").write_text(json.dumps(inspection,indent=2))
+    from studio.execution import record_board
+    record_board(output, plan, inspection, args.blockout)
     print("Draft",fingerprint(plan), "passed=" + str(inspection["passed"]))
 
 
