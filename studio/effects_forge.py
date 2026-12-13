@@ -599,7 +599,7 @@ class EffectsForge:
         seed=77,
     ):
         """Build a stylized anime clash burst: 3D slash arcs, shockwave ring, swirling petals/embers, and cel-ramped Kenney sprites."""
-        col = self._ensure_collection()
+        col = self._ensure_fx_col()
         packs = discover_particle_sprite_packs()
         cx, cy, cz = float(center[0]), float(center[1]), float(center[2])
         created = []
