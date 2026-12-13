@@ -256,11 +256,11 @@ class SupernaturalCreatureDirector:
 
 @dataclass
 class PostDeliveryConfig:
-    """Format-specific delivery profile (honoring production FPS, resolution & stems) (§17)."""
+    """Primary cinematic landscape delivery profile (1920x1080 16:9 @ 24fps); portrait optional."""
 
-    profile_name: str = "instagram_part"
-    width: int = 1080
-    height: int = 1920
+    profile_name: str = "widescreen_episode"
+    width: int = 1920
+    height: int = 1080
     fps: int = 24
     visual_dna_style: str = "cinematic_anime"
     stems: dict = field(default_factory=lambda: {"dialogue": "", "music": "", "sfx": "", "ambience": ""})

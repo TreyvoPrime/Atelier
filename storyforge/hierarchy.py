@@ -56,13 +56,13 @@ class SceneSpec:
 
 @dataclass
 class PartSpec:
-    """Short-form distribution slice (e.g. 2-3 min Instagram part) sharing series/episode canon (§1)."""
+    """Distribution slice (episode part) inheriting full series/episode canon; 16:9 widescreen primary, vertical optional."""
     part_id: str
     part_number: int
     scenes: list = field(default_factory=list)
     hook_note: str = ""
     ending_note: str = ""
-    delivery_format: str = "vertical_social"
+    delivery_format: str = "widescreen_episode"
 
     def duration_sec(self):
         return round(sum(sh.duration_sec for sc in self.scenes for sh in sc.shots), 3)

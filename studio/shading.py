@@ -37,8 +37,8 @@ ROLE_PROFILES = {
 }
 
 
-def build_texture_index(root, paths=None):
-    """Index texture files under root, preferring standard Textures/ folders."""
+def build_texture_index(root, paths=None, include_inactive=False):
+    """Index texture files under root, preferring standard Textures/ folders and excluding revoked Slavic packs."""
     root = Path(root).resolve()
     index = {}
     if not root.is_dir():
@@ -48,6 +48,8 @@ def build_texture_index(root, paths=None):
         if not path.is_file() or path.suffix.lower() not in IMAGE_EXTS:
             continue
         low = path.relative_to(root).as_posix().casefold()
+        if not include_inactive and "slavic" in low:
+            continue
         # Deprioritize engine-specific flipped normal folders unless no standard one exists.
         priority = 2 if ("godot" in low or "unreal" in low) else (0 if "textures" in low else 1)
         candidates.append((priority, path))
@@ -118,8 +120,76 @@ def _find_image_input(socket):
     return None
 
 
-def stylize_material(mat, role=None, shadow_tint=None, quality="preview", force=False):
-    """Convert a material to a coherent anime-inspired cel shader while preserving authored maps."""
+def _has_authored_pbr_graph(nodes, pbr):
+    """Detect whether Principled BSDF carries authored PBR maps or multi-node procedural shaders worth preserving."""
+    if pbr is None:
+        return False
+    for sock_name in ("Normal", "Roughness", "Metallic", "Emission Color", "Bump"):
+        inp = pbr.inputs.get(sock_name)
+        if inp and inp.is_linked:
+            return True
+    base_inp = pbr.inputs.get("Base Color")
+    if base_inp and base_inp.is_linked:
+        src_node = base_inp.links[0].from_node
+        # Preserve multi-node chains / Mix / ValToRGB / SeparateColor even on procedural materials
+        if src_node.type not in ("TEX_IMAGE",):
+            return True
+    return len(nodes) > 4
+
+
+def _preserve_pbr_enhance(mat, pbr, role, profile, quality="preview"):
+    """Non-destructively inject subtle AO depth and calibrate specular/roughness while keeping all PBR maps intact."""
+    tree = mat.node_tree
+    nodes = tree.nodes
+    link = tree.links.new
+
+    has_ao = any(n.type == "AMBIENT_OCCLUSION" for n in nodes)
+    base_inp = pbr.inputs.get("Base Color")
+    if base_inp is not None and not has_ao:
+        ao = nodes.new("ShaderNodeAmbientOcclusion")
+        ao.location = (-420, -240)
+        ao.samples = 4 if quality == "preview" else 8
+        ao.inputs["Distance"].default_value = 0.55
+
+        ao_mix = nodes.new("ShaderNodeMix")
+        ao_mix.data_type = "RGBA"
+        ao_mix.blend_type = "MULTIPLY"
+        ao_mix.location = (-180, 120)
+        ao_mix.inputs["Factor"].default_value = min(0.38, float(profile.get("ao", 0.36)))
+        if base_inp.is_linked:
+            src_sock = base_inp.links[0].from_socket
+            link(src_sock, ao_mix.inputs[6])
+        else:
+            ao_mix.inputs[6].default_value = tuple(base_inp.default_value)
+        link(ao.outputs["Color"], ao_mix.inputs[7])
+        link(ao_mix.outputs[2], base_inp)
+
+    r_inp = pbr.inputs.get("Roughness")
+    if r_inp is not None and role != "metal":
+        if r_inp.is_linked:
+            src_r = r_inp.links[0].from_socket
+            if r_inp.links[0].from_node.type != "MAP_RANGE":
+                rm = nodes.new("ShaderNodeMapRange")
+                rm.clamp = True
+                rm.inputs["To Min"].default_value = 0.38 if role in ("glass", "roof") else 0.52
+                rm.inputs["To Max"].default_value = 0.94
+                link(src_r, rm.inputs["Value"])
+                link(rm.outputs["Result"], r_inp)
+        else:
+            min_r = 0.22 if role == "glass" else (0.48 if role == "wood" else 0.62)
+            r_inp.default_value = max(min_r, float(r_inp.default_value))
+
+    if "Specular IOR Level" in pbr.inputs and role not in ("metal", "glass"):
+        pbr.inputs["Specular IOR Level"].default_value = min(0.38, float(pbr.inputs["Specular IOR Level"].default_value))
+
+    mat["atelier_stylized"] = True
+    mat["atelier_role"] = role
+    mat["atelier_material_mode"] = "pbr_preserved"
+    return mat
+
+
+def stylize_material(mat, role=None, shadow_tint=None, quality="preview", force=False, preserve_pbr=True):
+    """Non-destructively enhance authored PBR materials or convert bare diffuse surfaces to anime cel shaders."""
     if mat is None or (mat.get("atelier_stylized") and not force):
         return mat
     role = role or classify_role(mat.name)
@@ -133,6 +203,9 @@ def stylize_material(mat, role=None, shadow_tint=None, quality="preview", force=
     link = tree.links.new
 
     pbr = next((n for n in nodes if n.type == "BSDF_PRINCIPLED"), None) if had_nodes else None
+    if preserve_pbr and not force and had_nodes and _has_authored_pbr_graph(nodes, pbr):
+        return _preserve_pbr_enhance(mat, pbr, role, profile, quality=quality)
+
     base_color_val = tuple(mat.diffuse_color)
     base_tex_img = None
     normal_tex_img = None

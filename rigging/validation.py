@@ -200,10 +200,11 @@ def repair_rig(armature, meshes=None, *, max_attempts=2, manifest=None):
         rep_w = repair_skin_weights(meshes, armature, max_influences=4)
         actions.append({"attempt": attempt + 1, "weight_repair": rep_w})
 
-        # Fix vertical root grounding offset if needed
+        # Fix vertical root grounding offset only for origin-grounded unparented armatures (preserve elevated scene placement)
         min_z = cur["metrics"]["ground_offset_z"]
-        if abs(min_z) > 0.05:
-            target = armature.parent or armature
+        target = armature.parent or armature
+        is_elevated_placement = armature.parent is not None and abs(target.location.z) > 0.25
+        if abs(min_z) > 0.05 and not is_elevated_placement:
             target.location.z -= min_z
             bpy.context.view_layer.update()
             actions.append({"attempt": attempt + 1, "ground_shift_z": round(-min_z, 4)})

@@ -3,7 +3,85 @@ import json
 from pathlib import Path
 
 import bpy
+from mathutils import Vector
 from PIL import Image
+
+
+_REVOKED_PACK_TOKENS = ("slavic", "slavica", "ea_prop_stand_sheet", "ea03_")
+
+
+def inspect_camera_path_obstructions(scene, sample_step=6, clearance_m=0.45):
+    """Step through active timeline & camera keyframes to detect lens/geometry intersections."""
+    cam = getattr(scene, "camera", None)
+    if cam is None:
+        return []
+    orig_frame = scene.frame_current
+    frames = set(range(int(scene.frame_start), int(scene.frame_end) + 1, max(1, int(sample_step))))
+    frames.add(int(scene.frame_end))
+    if cam.animation_data and cam.animation_data.action:
+        for fc in cam.animation_data.action.fcurves:
+            for kp in fc.keyframe_points:
+                fr = int(round(kp.co.x))
+                if scene.frame_start <= fr <= scene.frame_end:
+                    frames.add(fr)
+    for con in cam.constraints:
+        tgt = getattr(con, "target", None)
+        if tgt and tgt.animation_data and tgt.animation_data.action:
+            for fc in tgt.animation_data.action.fcurves:
+                for kp in fc.keyframe_points:
+                    fr = int(round(kp.co.x))
+                    if scene.frame_start <= fr <= scene.frame_end:
+                        frames.add(fr)
+
+    obstructions = []
+    solid_checks = [
+        o for o in scene.objects
+        if o.type == "MESH" and not o.hide_render and not o.get("atelier_skip_cam_check")
+        and o.data and len(o.data.polygons) > 0
+        and not any(c.hide_render for c in o.users_collection)
+        and "atmosphere" not in o.name.lower() and "particle" not in o.name.lower()
+    ]
+    try:
+        for fr in sorted(frames):
+            scene.frame_set(fr)
+            deps = bpy.context.evaluated_depsgraph_get()
+            eye = cam.matrix_world.translation
+            fwd = (cam.matrix_world.to_3x3() @ Vector((0.0, 0.0, -1.0))).normalized()
+            hit, loc, norm, _idx, hit_obj, _mw = scene.ray_cast(deps, eye, fwd, distance=clearance_m)
+            if hit and hit_obj is not None and not hit_obj.get("atelier_skip_cam_check") and "atmosphere" not in hit_obj.name.lower():
+                obstructions.append({
+                    "frame": fr,
+                    "object": hit_obj.name,
+                    "distance_m": round((loc - eye).length, 3),
+                    "reason": "forward_lens_clearance_hit",
+                })
+                continue
+            # Also detect if lens lies inside any non-flat solid mesh bounds (e.g. stall, wall, building)
+            for o in solid_checks:
+                pts = [o.matrix_world @ Vector(c) for c in o.bound_box]
+                xs, ys, zs = [p.x for p in pts], [p.y for p in pts], [p.z for p in pts]
+                dx, dy, dz = max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs)
+                if min(dx, dy, dz) >= 0.45 and max(dx, dy, dz) < 40.0:
+                    if (min(xs) + 0.06 < eye.x < max(xs) - 0.06
+                            and min(ys) + 0.06 < eye.y < max(ys) - 0.06
+                            and min(zs) + 0.06 < eye.z < max(zs) - 0.06):
+                        try:
+                            in_hit, _il, in_n, _ii = o.ray_cast(
+                                o.matrix_world.inverted() @ eye, Vector((0, 0, 1)), depsgraph=deps
+                            )
+                        except RuntimeError:
+                            continue
+                        if in_hit and in_n.dot(Vector((0, 0, 1))) > 0.05:
+                            obstructions.append({
+                                "frame": fr,
+                                "object": o.name,
+                                "distance_m": 0.0,
+                                "reason": "camera_inside_solid_mesh",
+                            })
+                            break
+    finally:
+        scene.frame_set(orig_frame)
+    return obstructions
 
 
 def inspect_rendered_image(image_path):
@@ -257,6 +335,62 @@ def inspect_stage(scene, rendered_paths=(), quality="preview", profile=None):
                     "detail": r_rep["defects"],
                 })
 
+    # 5e. Camera path obstruction & unrigged principal character motion gates (§7, §8, §10)
+    cam_obstructions = []
+    unrigged_moving_principals = []
+    revoked_assets = []
+    if quality in ("production", "final", "cinematic"):
+        cam_obstructions = inspect_camera_path_obstructions(scene)
+        if cam_obstructions:
+            blocking_defects.append({
+                "check": "camera_obstruction",
+                "detail": f"{len(cam_obstructions)} frame(s) obstructed (first at f={cam_obstructions[0]['frame']} by {cam_obstructions[0]['object']} @ {cam_obstructions[0]['distance_m']}m)",
+            })
+
+        char_tokens = ("char_", "principal", "actor", "doyle", "vendor", "officer", "rosery", "kordian", "astera")
+        for obj in scene.objects:
+            if obj.hide_render:
+                continue
+            low = obj.name.lower()
+            is_char_root = obj.get("role") in ("character", "principal", "production character", "unrigged blocking study") or any(low.startswith(t) or f"_{t}" in low for t in char_tokens)
+            if is_char_root:
+                has_armature = obj.type == "ARMATURE" or any(c.type == "ARMATURE" for c in obj.children_recursive) or any(m.type == "ARMATURE" for m in getattr(obj, "modifiers", ()))
+                has_loc_anim = bool(obj.animation_data and (obj.animation_data.action or obj.animation_data.nla_tracks))
+                if not has_armature and has_loc_anim:
+                    unrigged_moving_principals.append(obj.name)
+        if unrigged_moving_principals:
+            blocking_defects.append({
+                "check": "unrigged_principal_motion",
+                "detail": f"Static unrigged principal mesh(es) translated without skeletal rig: {unrigged_moving_principals}",
+            })
+
+        # Flag revoked Slavic World assets unless explicitly opted in
+        for o in scene.objects:
+            if any(tok in o.name.lower() for tok in _REVOKED_PACK_TOKENS):
+                revoked_assets.append(o.name)
+                break
+        if not revoked_assets:
+            for img in bpy.data.images:
+                p_str = f"{img.name} {bpy.path.abspath(img.filepath or '')}".lower()
+                if any(tok in p_str for tok in _REVOKED_PACK_TOKENS):
+                    revoked_assets.append(img.name)
+                    break
+        if revoked_assets:
+            blocking_defects.append({
+                "check": "deprecated_pack_dependency",
+                "detail": f"Revoked Slavic World asset detected in active stage: {revoked_assets}",
+            })
+
+    # Aspect ratio sanity check: warn if portrait unless explicitly opted in
+    rx, ry = int(scene.render.resolution_x), int(scene.render.resolution_y)
+    deliv_raw = scene.get("atelier_delivery_profile", "")
+    is_portrait_opt_in = "vertical" in deliv_raw.lower() or "instagram" in deliv_raw.lower()
+    if ry > rx and not is_portrait_opt_in and quality in ("production", "final", "cinematic"):
+        warnings.append({
+            "check": "unintended_portrait_aspect",
+            "detail": f"Render resolution {rx}x{ry} is portrait without explicit vertical/social opt-in.",
+        })
+
     # 6. Rendered image pixel checks
     image_reports = []
     for path in rendered_paths:
@@ -280,6 +414,11 @@ def inspect_stage(scene, rendered_paths=(), quality="preview", profile=None):
                 "check": "underexposure",
                 "detail": f"{rep['file']} appears underexposed (luma_mean={rep['luma_mean']}, black={rep['clipped_black_ratio']*100:.1f}%).",
             })
+            if (rep["luma_mean"] < 0.045 or rep["clipped_black_ratio"] > 0.72) and quality in ("production", "final", "cinematic"):
+                blocking_defects.append({
+                    "check": "severe_underexposure",
+                    "detail": f"{rep['file']} is severely underexposed/black (luma_mean={rep['luma_mean']}, black={rep['clipped_black_ratio']*100:.1f}%).",
+                })
         if rep["luma_mean"] > 0.88 or rep["clipped_white_ratio"] > 0.35:
             warnings.append({
                 "check": "overexposure",
@@ -291,6 +430,19 @@ def inspect_stage(scene, rendered_paths=(), quality="preview", profile=None):
         "quality_tier": quality,
         "engine": scene.render.engine,
         "view_transform": scene.view_settings.view_transform,
+        "technical_validation": {
+            "passed": len(blocking_defects) == 0,
+            "resolution": [rx, ry],
+            "aspect": "landscape" if rx >= ry else "portrait",
+            "fps": int(scene.render.fps),
+            "camera_obstructions": cam_obstructions[:8],
+            "unrigged_moving_principals": unrigged_moving_principals,
+            "revoked_assets": revoked_assets,
+        },
+        "artistic_review": {
+            "requires_creator_approval": True,
+            "note": "Technical pass does not certify artistic quality; creator must inspect rendered video frames.",
+        },
         "metrics": {
             "mesh_objects": len(meshes),
             "environment_materials": len(env_mats),

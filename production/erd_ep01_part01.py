@@ -40,7 +40,7 @@ from studio.shading import build_texture_index, relink_images, stylize_material
 
 
 ERD_ROOT = Path(r"C:\Users\trey2\Desktop\Even Roses Die")
-SLAVIC_DIR = ERD_ROOT / "SlavicWorldFree_Godot_2026-10-21" / "SlavicWorldFree"
+# Slavic World is permanently revoked as an active production asset pack (kept inactive on disk only).
 MESHY_DIR = ERD_ROOT / "Meshy_Assets"
 BUILD_DIR = Path(r"C:\Users\trey2\Atelier\build\erd-ep01-part01")
 VOICE_MANIFEST_PATH = BUILD_DIR / "audio" / "part01_voice_manifest.json"
@@ -747,7 +747,12 @@ def _render_mp4(scene, out_mp4, master_wav, *, width=540, height=960, samples=8,
 
 
 def produce_part01(*, tier="preview_animatic"):
-    """Execute Iteration 1/2/3 pipeline + manifests + validation report."""
+    """Archived v1 builder — rejected per 16:9 quality overhaul; do not run Slavic World pipeline."""
+    raise RuntimeError(
+        "production.erd_ep01_part01 v1 (Slavic World / 9:16) has been archived under "
+        "build/rejected-benchmarks/erd-ep01-part01-v1/. Approve the 16:9 benchmarks first "
+        "(see production.erd_quality_showcase_10s)."
+    )
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
     voice_manifest = json.loads(VOICE_MANIFEST_PATH.read_text(encoding="utf-8"))
     audio_tl = json.loads(AUDIO_TIMELINE_PATH.read_text(encoding="utf-8"))

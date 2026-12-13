@@ -124,6 +124,8 @@ def _discover_cached(roots_key):
         img_records = []
         mod_records = []
         for rel_path, kind in records:
+            if "slavic" in rel_path.as_posix().casefold():
+                continue
             if kind == "image":
                 img_records.append((_is_preferred_path(rel_path.as_posix()), len(str(rel_path)), rel_path))
             elif kind == "model":

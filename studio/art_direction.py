@@ -98,6 +98,14 @@ DEFAULT_PROFILE = {
     "quality_defaults": {
         "tier": "preview",
     },
+    "delivery": {
+        "profile_name": "widescreen_episode",
+        "width": 1920,
+        "height": 1080,
+        "fps": 24,
+        "aspect": "16:9",
+        "captions_mandatory": False,
+    },
 }
 
 BUILTIN_PRESETS = {

@@ -30,6 +30,9 @@ class ModularKitLibrary:
         self.file_index = {}
         for ext in (".fbx", ".glb", ".gltf"):
             for p in self.asset_root.rglob(f"*{ext}"):
+                # Slavic World is revoked from active production libraries (preserved inactive on disk only)
+                if "slavic" in str(p).lower():
+                    continue
                 key = p.name.lower()
                 # Prefer FBX for modular Village/Fantasy/Nature/Ruins kits
                 if key not in self.file_index or ext == ".fbx":
