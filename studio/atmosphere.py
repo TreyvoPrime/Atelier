@@ -13,6 +13,25 @@ DEFAULT = dict(hour=12, cloud=.08, fog=0, wet=0, snow=0, wind=.3,
 RANGES = dict(hour=(0,24), cloud=(0,1), fog=(0,.15), wet=(0,1), snow=(0,1),
               wind=(-8,8), exposure=(-4,4), temperature=(2500,9500), moon=(0,1))
 PARTICLES = {"none", "rain", "snow", "dust", "leaves", "petals"}
+QUALITY = {"draft": (12, 96), "preview": (24, 384), "detail": (64, 1200),
+           "production": (48, 864), "cinematic": (96, 1800)}
+
+
+def spatial_settings(values):
+    for name, default, low, high in (
+        ("origin", (0, 0, 0), -100000, 100000),
+        ("fog_extent", (120, 120, 12.2), .1, 10000),
+        ("particle_extent", (26, 24, 16), .1, 1000),
+    ):
+        components = values.get(name, default)
+        if (not isinstance(components, (list, tuple)) or len(components) != 3
+                or any(type(v) not in (int, float) or not low <= v <= high for v in components)):
+            raise ValueError(f"Invalid {name}")
+    for name, low, high in (("seed", 0, 2**32-1), ("particle_count", 0, 5000)):
+        if name in values and (type(values[name]) is not int or not low <= values[name] <= high):
+            raise ValueError(f"Invalid {name}")
+    if type(values.get("layered_fog", False)) is not bool:
+        raise ValueError("Invalid layered_fog")
 
 
 def direct(text):
@@ -45,7 +64,8 @@ def resolve(recipe):
     preset = values.pop("preset", None)
     if preset:
         values = {**read("cinematography/atmosphere.json")[preset], **values}
-    unknown = values.keys() - DEFAULT.keys() - {"fixtures","transition","hdri","origin"}
+    unknown = values.keys() - DEFAULT.keys() - {"fixtures","transition","hdri","origin","fog_extent","particle_extent",
+                                                       "seed","particle_count","layered_fog"}
     if unknown:
         raise ValueError(f"Unknown atmosphere fields: {sorted(unknown)}")
     result = {**DEFAULT, **values}
@@ -53,8 +73,9 @@ def resolve(recipe):
         value = result[key]
         if type(value) not in (float,int) or not isfinite(value) or not low <= value <= high:
             raise ValueError(f"Invalid atmosphere value for {key}")
-    if result["particle"] not in PARTICLES or result["quality"] not in ("preview","detail"):
+    if result["particle"] not in PARTICLES or result["quality"] not in QUALITY:
         raise ValueError("Invalid particle or quality")
+    spatial_settings(result)
     return result
 
 
@@ -73,11 +94,12 @@ def apply(scene, recipe, base):
         if type(end) is not int or end <= 1 or changes.keys() - RANGES.keys():
             raise ValueError("Transition needs an end frame and numeric atmosphere changes")
         endpoints.append((end,resolve({**settings,**changes})))
-    group = bpy.data.collections.new("Atelier Atmosphere")
-    scene.collection.children.link(group)
     if scene.render.engine != "BLENDER_EEVEE_NEXT":
         raise ValueError("The atmosphere layer requires an Eevee stage")
-    scene.eevee.volumetric_samples = 24 if settings["quality"] == "preview" else 64
+    group = bpy.data.collections.new("Atelier Atmosphere")
+    scene.collection.children.link(group)
+    volume_samples, default_particle_count = QUALITY[settings["quality"]]
+    scene.eevee.volumetric_samples = volume_samples
     scene["atelier_atmosphere"] = json.dumps(settings)
     for obj in scene.objects:
         if obj.type == "LIGHT" and obj.name == "Sun":
@@ -198,14 +220,40 @@ def apply(scene, recipe, base):
         return object_(name,mesh,location)
 
     fog = material("Atmospheric scattering")
+    fog.node_tree.nodes.remove(fog.node_tree.nodes["Principled BSDF"])
     volume = fog.node_tree.nodes.new("ShaderNodeVolumePrincipled")
     volume.inputs["Anisotropy"].default_value = .38
     volume.inputs["Emission Color"].default_value = (.49,.64,.84,1)
     fog.node_tree.links.new(volume.outputs[0],fog.node_tree.nodes["Material Output"].inputs["Volume"])
-    if any(value["fog"] for _,value in endpoints):
-        mesh_object("Low atmosphere",[(x,y,z) for z in (-.2,12) for x,y in
-                    [(-60,-60),(60,-60),(60,60),(-60,60)]],
-                    [(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],fog,origin)
+    density = volume.inputs["Density"]
+    if settings.get("layered_fog", False):
+        nodes, links = fog.node_tree.nodes, fog.node_tree.links
+        coords = nodes.new("ShaderNodeTexCoord").outputs["Generated"]
+        height = nodes.new("ShaderNodeSeparateXYZ")
+        links.new(coords, height.inputs[0])
+        falloff = nodes.new("ShaderNodeMapRange")
+        falloff.inputs["To Min"].default_value = 1.0
+        falloff.inputs["To Max"].default_value = 0.0
+        links.new(height.outputs["Z"], falloff.inputs["Value"])
+        texture = nodes.new("ShaderNodeTexNoise")
+        texture.inputs["Scale"].default_value = 4.0
+        links.new(coords, texture.inputs["Vector"])
+        strata = nodes.new("ShaderNodeMath")
+        strata.operation = "MULTIPLY"
+        links.new(falloff.outputs[0], strata.inputs[0])
+        links.new(texture.outputs["Fac"], strata.inputs[1])
+        strength = nodes.new("ShaderNodeMath")
+        strength.operation = "MULTIPLY"
+        links.new(strata.outputs[0], strength.inputs[0])
+        links.new(strength.outputs[0], density)
+        density = strength.inputs[1]
+    if any(value["fog"] for _, value in endpoints):
+        w, d, h = settings.get("fog_extent", (120, 120, 12.2))
+        verts = [(x*w/2, y*d/2, z) for z in (-.2, h-.2)
+                 for x, y in [(-1,-1), (1,-1), (1,1), (-1,1)]]
+        mesh_object("Low atmosphere", verts,
+                    [(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],
+                    fog, origin)
 
     surfaces = []
     for name in ("ground","road","roof","slate","stone","leaf","wood"):
@@ -260,7 +308,7 @@ def apply(scene, recipe, base):
         key(edge.inputs[1],.83-.45*state["cloud"],frame)
         key(ambient.inputs[0],(*linear("a4b9d4" if day>0 else "36466e"),1),frame)
         key(ambient.inputs[1],.32+.55*max(0,day),frame)
-        key(volume.inputs["Density"],state["fog"],frame)
+        key(density,state["fog"],frame)
         key(volume.inputs["Emission Strength"],state["fog"]*.12,frame)
         key(grade.inputs["Exposure"],state["exposure"],frame)
         for shader,color,name in surfaces:
@@ -309,7 +357,7 @@ def apply(scene, recipe, base):
 
     particle = settings["particle"]
     if particle != "none":
-        rng = Random(711)
+        rng = Random(settings.get("seed", 711))
         mat = material(particle.title())
         shader = mat.node_tree.nodes["Principled BSDF"]
         color = {"rain":(.47,.63,.79),"snow":(.92,.97,1),"dust":(.65,.48,.29),
@@ -319,19 +367,34 @@ def apply(scene, recipe, base):
         shader.inputs["Emission Strength"].default_value = .55 if particle == "rain" else .25
         width,height,speed = {"rain":(.023,.38,10),"snow":(.032,.048,1.1),
                             "dust":(.012,.02,.25),"petals":(.045,.06,.65),"leaves":(.063,.1,1.4)}[particle]
-        count = 390 if settings["quality"] == "preview" else 1200
-        for band in range(8):
-            verts,faces = [],[]
-            for _ in range(count//8):
-                x,y,z = rng.uniform(-13,13),rng.uniform(-11,13),rng.uniform(0,1.8)
+        count = settings.get("particle_count", default_particle_count)
+        bands = min(count, 24)
+        range_x, range_y, height_span = settings.get("particle_extent", (26, 24, 16))
+        seconds_per_frame = scene.render.fps_base / scene.render.fps
+        field_low = origin.z + height * 1.45
+        for band in range(bands):
+            verts, faces = [], []
+            for _ in range(count // bands + (band < count % bands)):
+                x = rng.uniform(-range_x/2, range_x/2)
+                y = rng.uniform(-range_y/2, range_y/2)
+                scale = rng.uniform(.57, 1.4)
+                angle = rng.uniform(0, 2*pi)
+                ax, ay = cos(angle)*width*scale, sin(angle)*width*scale
+                tilt = height * rng.uniform(-.19, .19)
+                h = height * scale
                 i = len(verts)
-                verts.extend([(x,y-width,z),(x+width,y,z+height),(x,y+width,z),
-                              (x-width,y,z-height)])
-                faces.append((i,i+1,i+2,i+3))
-            obj = mesh_object(f"{particle} band {band}",verts,faces,mat,origin)
-            driver = obj.driver_add("location",2).driver
-            driver.expression = f"{origin.z} + 16 - ((frame*{speed/scene.render.fps}+{2*band}) % 16)"
-            wind_driver(obj.driver_add("location",0),f"{origin.x} + wind*.42*sin(frame*.085+{band})")
+                verts.extend([(x-ax, y-ay, tilt), (x+tilt, y, h),
+                              (x+ax, y+ay, -tilt), (x-tilt, y, -h)])
+                faces.append((i, i+1, i+2, i+3))
+            obj = mesh_object(f"{particle} band {band}", verts, faces, mat, origin)
+            rate = speed * seconds_per_frame * rng.uniform(.7, 1.3)
+            phase = height_span * (band + rng.random()) / bands
+            driver = obj.driver_add("location", 2).driver
+            driver.expression = f"{field_low} + ({phase} - (frame-1)*{rate}) % {height_span}"
+            drift = rng.uniform(.18, .57)
+            rate = seconds_per_frame * rng.uniform(.45, 1.2)
+            wind_driver(obj.driver_add("location",0),
+                        f"{origin.x} + wind*{drift}*sin((frame-1)*{rate}+{phase})")
     scene.frame_set(scene.frame_current)
 
 

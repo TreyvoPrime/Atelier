@@ -30,3 +30,38 @@ class AtmosphereTests(unittest.TestCase):
                     self.assertTrue(scene.objects.get("Atmosphere Key"))
         finally:
             bpy.ops.wm.read_factory_settings(use_empty=True)
+
+    def test_seeded_particle_field_and_local_fog(self):
+        import bpy
+        for recipe in ({"particle_extent": [1, 0, 2]}, {"seed": True},
+                       {"particle_count": -1}, {"layered_fog": "yes"}):
+            with self.assertRaises(ValueError):
+                resolve(recipe)
+
+        def sample():
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+            scene = bpy.context.scene
+            scene.render.engine = "BLENDER_EEVEE_NEXT"
+            recipe = dict(quality="draft", particle="petals", particle_count=29,
+                          particle_extent=[4, 7, 2], seed=13, origin=[1, 2, 3],
+                          fog=.025, fog_extent=[4, 5, 6], layered_fog=True)
+            apply(scene, recipe, Path("."))
+            bands = sorted((obj for obj in scene.objects if obj.name.startswith("petals band")),
+                           key=lambda obj: obj.name)
+            self.assertEqual(sum(len(obj.data.polygons) for obj in bands), 29)
+            self.assertEqual(tuple(scene.objects["Low atmosphere"].dimensions), (4, 5, 6))
+            fog = scene.objects["Low atmosphere"].active_material.node_tree
+            self.assertFalse(fog.nodes["Material Output"].inputs["Surface"].is_linked)
+            self.assertTrue(fog.nodes["Material Output"].inputs["Volume"].is_linked)
+            scene.frame_set(3)
+            early = [obj.location.z for obj in bands]
+            scene.frame_set(30)
+            later = [obj.location.z for obj in bands]
+            self.assertNotEqual(early, later)
+            self.assertTrue(all(3 < z < 5.09 for z in early + later))
+            return later
+
+        try:
+            self.assertEqual(sample(), sample())
+        finally:
+            bpy.ops.wm.read_factory_settings(use_empty=True)
