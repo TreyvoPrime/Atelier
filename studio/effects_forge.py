@@ -266,13 +266,34 @@ def get_effect_material(family, *, visual_dna=None, color=None, name=None, sprit
         img = bpy.data.images.load(str(sprite_path), check_existing=True)
         tex = nt.nodes.new("ShaderNodeTexImage")
         tex.image = img
-        mix_col = nt.nodes.new("ShaderNodeMix")
-        mix_col.data_type = "RGBA"
-        mix_col.blend_type = "MULTIPLY"
-        mix_col.inputs["Factor"].default_value = 1.0
-        mix_col.inputs[6].default_value = (rgba[0], rgba[1], rgba[2], 1.0)
-        nt.links.new(tex.outputs["Color"], mix_col.inputs[7])
-        nt.links.new(mix_col.outputs[2], bsdf.inputs["Base Color"])
+        if dna.style in ("cinematic_anime", "illustrative_toon") and fam in (
+            "fire", "smoke", "magical_energy", "emissive_particle", "light_trails"
+        ):
+            # Anime cel-stepped color ramp: outer dark/saturated rim -> main hue -> bright core
+            bw_col = nt.nodes.new("ShaderNodeRGBToBW")
+            ramp = nt.nodes.new("ShaderNodeValToRGB")
+            ramp.color_ramp.interpolation = "EASE"
+            els = ramp.color_ramp.elements
+            els[0].position = 0.08
+            els[0].color = (rgba[0] * 0.28, rgba[1] * 0.22, rgba[2] * 0.26, 1.0)
+            els[1].position = 0.85
+            els[1].color = (min(1.0, rgba[0] * 1.15 + 0.18), min(1.0, rgba[1] * 1.15 + 0.12), min(1.0, rgba[2] * 1.15 + 0.12), 1.0)
+            mid = ramp.color_ramp.elements.new(0.42)
+            mid.color = (rgba[0], rgba[1], rgba[2], 1.0)
+            nt.links.new(tex.outputs["Color"], bw_col.inputs["Color"])
+            nt.links.new(bw_col.outputs["Val"], ramp.inputs["Fac"])
+            color_out = ramp.outputs["Color"]
+            mat["atelier_anime_cel_ramp"] = True
+        else:
+            mix_col = nt.nodes.new("ShaderNodeMix")
+            mix_col.data_type = "RGBA"
+            mix_col.blend_type = "MULTIPLY"
+            mix_col.inputs["Factor"].default_value = 1.0
+            mix_col.inputs[6].default_value = (rgba[0], rgba[1], rgba[2], 1.0)
+            nt.links.new(tex.outputs["Color"], mix_col.inputs[7])
+            color_out = mix_col.outputs[2]
+
+        nt.links.new(color_out, bsdf.inputs["Base Color"])
         if "Alpha" in bsdf.inputs:
             if cfg["emission"] > 0.0:
                 rgb_to_bw = nt.nodes.new("ShaderNodeRGBToBW")
@@ -285,7 +306,7 @@ def get_effect_material(family, *, visual_dna=None, color=None, name=None, sprit
             else:
                 nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
         if "Emission Color" in bsdf.inputs and cfg["emission"] > 0.0:
-            nt.links.new(mix_col.outputs[2], bsdf.inputs["Emission Color"])
+            nt.links.new(color_out, bsdf.inputs["Emission Color"])
         if hasattr(mat, "blend_method"):
             mat.blend_method = "BLEND"
         mat["atelier_sprite_path"] = str(sprite_path)
@@ -565,6 +586,104 @@ class EffectsForge:
         )
         res = self.spawn_particle_emitter(eff, extent=(0.6, 0.6, 0.4), frame_count=1)
         return {"triggered": True, "surface": surf, "family": fam, "effect": res}
+
+    def build_anime_clash_vfx(
+        self,
+        center=(0.0, 0.0, 1.15),
+        *,
+        left_color=(0.35, 0.78, 1.0, 1.0),
+        right_color=(0.88, 0.22, 0.28, 1.0),
+        accent_color=(1.0, 0.84, 0.45, 1.0),
+        petal_color=(0.82, 0.14, 0.24, 1.0),
+        scale=1.0,
+        seed=77,
+    ):
+        """Build a stylized anime clash burst: 3D slash arcs, shockwave ring, swirling petals/embers, and cel-ramped Kenney sprites."""
+        col = self._ensure_collection()
+        packs = discover_particle_sprite_packs()
+        cx, cy, cz = float(center[0]), float(center[1]), float(center[2])
+        created = []
+
+        # 1. Dual 3D swept anime slash arcs
+        for side_idx, (yaw_sign, col_rgba) in enumerate(((-1, left_color), (1, right_color))):
+            curve_data = bpy.data.curves.new(f"AnimeSlashArc_{side_idx}", type="CURVE")
+            curve_data.dimensions = "3D"
+            curve_data.bevel_depth = 0.032 * scale
+            curve_data.bevel_resolution = 2
+            spline = curve_data.splines.new("BEZIER")
+            spline.bezier_points.add(2)
+            pts = [
+                (cx + yaw_sign * 1.15 * scale, cy - 0.18 * scale, cz - 0.55 * scale, 0.25),
+                (cx + yaw_sign * 0.12 * scale, cy - 0.35 * scale, cz + 0.05 * scale, 1.0),
+                (cx - yaw_sign * 0.65 * scale, cy + 0.10 * scale, cz + 0.72 * scale, 0.15),
+            ]
+            for i, (px, py, pz, rad) in enumerate(pts):
+                bp = spline.bezier_points[i]
+                bp.co = (px, py, pz)
+                bp.radius = rad
+                bp.handle_left_type = "AUTO"
+                bp.handle_right_type = "AUTO"
+            arc_obj = bpy.data.objects.new(f"AnimeSlashArc_{side_idx}", curve_data)
+            col.objects.link(arc_obj)
+            arc_mat = get_effect_material("light_trails", visual_dna=self.dna, color=col_rgba, name=f"AnimeSlashMat_{side_idx}")
+            arc_obj.data.materials.append(arc_mat)
+            arc_obj["atelier_fx_id"] = arc_obj.name
+            arc_obj["atelier_fx_type"] = "light_trails"
+            created.append(arc_obj)
+
+        # 2. Ground shockwave ring (subtle, glowing)
+        bpy.ops.mesh.primitive_torus_add(
+            major_radius=1.35 * scale,
+            minor_radius=0.022 * scale,
+            major_segments=48,
+            minor_segments=8,
+            location=(cx, cy, 0.02),
+        )
+        ring = bpy.context.active_object
+        ring.name = "AnimeClashShockwave"
+        ring.scale = (1.0, 1.0, 0.25)
+        ring.data.materials.append(get_effect_material("emissive_particle", visual_dna=self.dna, color=accent_color, name="AnimeShockwaveMat"))
+        ring["atelier_fx_id"] = ring.name
+        ring["atelier_fx_type"] = "emissive_particle"
+        created.append(ring)
+
+        # 3. Swirling petals & ember sparks
+        petal_def = EffectDefinition(
+            effect_id="anime_clash_petals",
+            category="symbolic",
+            family="petals",
+            source_location=[cx, cy, cz],
+            start_sec=0.0,
+            duration_sec=2.0,
+            intensity=0.85,
+            scale=1.1 * scale,
+            color_override=list(petal_color),
+            visual_dna_style=self.dna.style,
+            seed=seed,
+        )
+        created.append(self.spawn_particle_emitter(petal_def, extent=(2.8 * scale, 1.6 * scale, 1.8 * scale), frame_count=1)["object"])
+
+        # 4. Cel-ramped Kenney sprite layers (only if pack is present)
+        sprite_specs = [
+            ("magical_energy", 0, (cx, cy - 0.06 * scale, cz), 1.85 * scale, accent_color, (90, 0, 0)),
+            ("fire", 2, (cx + 0.16 * scale, cy - 0.14 * scale, cz), 1.65 * scale, right_color, (90, 16, 0)),
+            ("emissive_particle", 0, (cx, cy - 0.22 * scale, cz), 1.55 * scale, accent_color, (90, -10, 0)),
+            ("smoke", 0, (cx - 0.35 * scale, cy + 0.25 * scale, 0.45 * scale), 2.1 * scale, (0.45, 0.48, 0.62, 0.65), (90, 0, 0)),
+        ]
+        for idx, (fam, sp_idx, loc, sz, sp_col, rot_deg) in enumerate(sprite_specs):
+            sp_list = packs.get(fam, [])
+            if not sp_list:
+                continue
+            sp = sp_list[min(sp_idx, len(sp_list) - 1)]
+            bpy.ops.mesh.primitive_plane_add(size=sz, location=loc, rotation=[math.radians(a) for a in rot_deg])
+            card = bpy.context.active_object
+            card.name = f"AnimeClashSprite_{idx}_{fam}"
+            card.data.materials.append(get_effect_material(fam, visual_dna=self.dna, color=sp_col, sprite_path=sp, name=f"AnimeClashSpriteMat_{idx}_{fam}"))
+            card["atelier_fx_id"] = card.name
+            card["atelier_fx_type"] = fam
+            created.append(card)
+
+        return {"objects": created, "center": [cx, cy, cz], "visual_dna_style": self.dna.style}
 
 
 def inspect_effects_stage(scene=None, *, quiet_scene=False):
