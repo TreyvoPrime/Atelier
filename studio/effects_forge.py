@@ -183,8 +183,38 @@ _EFFECT_DEFAULTS = {
     "emissive_particle": {"color": (1.0, 0.82, 0.42, 0.90), "roughness": 0.35, "emission": 2.0, "alpha": 0.90},
 }
 
+_SPRITE_FAMILY_PREFIXES = {
+    "fire": ("flame_", "fire_"),
+    "smoke": ("smoke_",),
+    "dust": ("dirt_",),
+    "magical_energy": ("magic_", "twirl_"),
+    "emissive_particle": ("spark_", "star_", "flare_", "light_"),
+    "light_trails": ("trace_", "slash_", "light_"),
+    "decal": ("scorch_", "dirt_"),
+}
 
-def get_effect_material(family, *, visual_dna=None, color=None, name=None):
+
+def discover_particle_sprite_packs(search_roots=None):
+    """Discover transparent PNG particle sprite packs (e.g. Kenney Particle Pack) by effect family."""
+    roots = list(search_roots or [
+        Path(r"C:\Users\trey2\Desktop\Even Roses Die\kenney_particle-pack\PNG (Transparent)"),
+        Path(r"C:\Users\trey2\Atelier\assets\particles"),
+    ])
+    by_family = {fam: [] for fam in _SPRITE_FAMILY_PREFIXES}
+    for root in roots:
+        p = Path(root)
+        if not p.exists():
+            continue
+        for png in sorted(p.glob("*.png")):
+            low = png.name.lower()
+            for fam, prefixes in _SPRITE_FAMILY_PREFIXES.items():
+                if any(low.startswith(pref) for pref in prefixes):
+                    by_family[fam].append(str(png))
+                    break
+    return {k: v for k, v in by_family.items() if v}
+
+
+def get_effect_material(family, *, visual_dna=None, color=None, name=None, sprite_path=None):
     """Build or reuse a Visual-DNA-aware Unified Effects Material (§15-16)."""
     fam = family if family in _EFFECT_DEFAULTS else "dust"
     dna = resolve_visual_dna(visual_dna)
@@ -192,7 +222,7 @@ def get_effect_material(family, *, visual_dna=None, color=None, name=None):
     rgba = tuple(color) if color else cfg["color"]
     mat_name = name or f"AtelierFX_{fam}_{dna.style}"
     existing = bpy.data.materials.get(mat_name)
-    if existing is not None and not color:
+    if existing is not None and not color and not sprite_path:
         return existing
 
     mat = bpy.data.materials.new(mat_name)
@@ -231,6 +261,26 @@ def get_effect_material(family, *, visual_dna=None, color=None, name=None):
         nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    if sprite_path and Path(sprite_path).exists():
+        img = bpy.data.images.load(str(sprite_path), check_existing=True)
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = img
+        mix_col = nt.nodes.new("ShaderNodeMix")
+        mix_col.data_type = "RGBA"
+        mix_col.blend_type = "MULTIPLY"
+        mix_col.inputs["Factor"].default_value = 1.0
+        mix_col.inputs[6].default_value = (rgba[0], rgba[1], rgba[2], 1.0)
+        nt.links.new(tex.outputs["Color"], mix_col.inputs[7])
+        nt.links.new(mix_col.outputs[2], bsdf.inputs["Base Color"])
+        if "Alpha" in bsdf.inputs:
+            nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
+        if "Emission Color" in bsdf.inputs and cfg["emission"] > 0.0:
+            nt.links.new(mix_col.outputs[2], bsdf.inputs["Emission Color"])
+        if hasattr(mat, "blend_method"):
+            mat.blend_method = "BLEND"
+        mat["atelier_sprite_path"] = str(sprite_path)
+
     return mat
 
 
