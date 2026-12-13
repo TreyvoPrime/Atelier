@@ -1,0 +1,10 @@
+{
+  "id": "lakstin-modular-study",
+  "location": "lakstin",
+  "pacing": "discovery",
+  "asset_recipe": "lakstin-assets.json",
+  "atmosphere": "overcast with drifting fog and gentle wind",
+  "beats": [
+    {"kind": "establish", "purpose": "Review modular village and natural depth", "override": {"eye": [0, -20, 6], "aim": [0, 1, 2], "lens": 35}}
+  ]
+}

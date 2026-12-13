@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "id": "stylized_fantasy",
+  "name": "Stylized Medieval Fantasy",
+  "rendering_style": "stylized_fantasy",
+  "engine": "BLENDER_EEVEE_NEXT",
+  "character_shading": {
+    "model": "cel",
+    "shadow_bands": 3,
+    "skin_shadow_tint": [
+      0.86,
+      0.65,
+      0.66
+    ],
+    "hair_highlight": true,
+    "eye_light_floor": 0.94
+  },
+  "environment_shading": {
+    "model": "stylized_pbr",
+    "ao_strength": 0.46,
+    "normal_strength": 0.42,
+    "procedural_variation": 0.1
+  },
+  "material_conventions": {
+    "default_roughness": 0.68,
+    "specular_style": "stepped",
+    "foliage_translucency": 0.2
+  },
+  "lighting_preferences": {
+    "key_fill_ratio": 3.4,
+    "rim_strength": 0.65,
+    "key_azimuth_deg": 40.0,
+    "key_elevation_deg": 36.0,
+    "prefer_practical_lights": false,
+    "indirect_bounce": 0.35
+  },
+  "color_palette": {
+    "shadow_tint": [
+      0.46,
+      0.45,
+      0.6
+    ],
+    "highlight_tint": [
+      1.0,
+      0.96,
+      0.88
+    ],
+    "fog_color": [
+      0.7,
+      0.74,
+      0.8
+    ],
+    "accent_colors": [
+      "#934c34",
+      "#dcaa54",
+      "#657839"
+    ]
+  },
+  "outline_behavior": {
+    "mode": "selective",
+    "roles": [
+      "stone",
+      "wood",
+      "metal",
+      "prop"
+    ],
+    "edge_facing": 0.09,
+    "edge_color": [
+      0.28,
+      0.25,
+      0.34
+    ]
+  },
+  "shadow_characteristics": {
+    "softness_deg": 3.0,
+    "resolution_scale": 1.0,
+    "contact_ao_distance": 0.55
+  },
+  "atmosphere": {
+    "fog_density": 0.006,
+    "mist_start": 18.0,
+    "mist_depth": 110.0,
+    "mist_intensity": 0.16,
+    "volumetrics": true
+  },
+  "color_management": {
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.1,
+    "gamma": 1.0
+  },
+  "post_processing": {
+    "contrast": 1.02,
+    "saturation": 1.05,
+    "white_balance_temp": 6500,
+    "lift": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "gamma": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "gain": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bloom_strength": 0.03,
+    "bloom_threshold": 1.3,
+    "dof_enabled": true,
+    "motion_blur": false
+  },
+  "quality_defaults": {
+    "tier": "preview"
+  }
+}

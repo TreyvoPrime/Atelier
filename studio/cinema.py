@@ -9,7 +9,7 @@ from mathutils import Vector, Euler
 from bpy_extras.object_utils import world_to_camera_view
 from PIL import Image, ImageDraw
 
-from engine.spec import ROOT, read
+from engine.spec import ROOT, read, asset_record
 from studio.architecture import Kit, linear
 from studio.direction import propose, validate
 from studio.world import fingerprint, layout, check_locks, sample_references
@@ -58,6 +58,44 @@ def cast(blocking):
             obj.parent = anchor
             obj.location.z -= floor
         anchor["role"] = "unrigged blocking study"
+
+
+def cast_characters(stage, characters, spec):
+    """Place rigged, cel-shaded production characters into the 3D environment."""
+    from geometry.character import import_character
+    from materials.cel import shade
+    from production.assets import prepare
+
+    style = read("styles/ink.json") | read("animation/finish.json")
+    sun_obj = next((o for o in stage.objects if o.type == "LIGHT" and not o.hide_render and o.data.type == "SUN"), None)
+    if sun_obj is not None:
+        sun_dir = (sun_obj.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized()
+        light_dir = [sun_dir.x, sun_dir.y, sun_dir.z]
+        sun_col = tuple(sun_obj.data.color)
+    else:
+        light_dir = [0.6, -0.5, 0.7]
+        sun_col = (1.0, 0.96, 0.92)
+    light_cfg = {
+        "direction": light_dir,
+        "tint": [0.88 + 0.12 * sun_col[0], 0.88 + 0.12 * sun_col[1], 0.88 + 0.12 * sun_col[2]],
+    }
+
+    for entry in characters:
+        char_id = entry["id"]
+        record = asset_record(char_id)
+        height, bottom, anchor, roles = import_character(prepare(record), record)
+        rig = next(obj for obj in stage.objects if obj.type == "ARMATURE" and obj.get("atelier_id") == record["id"])
+        pos = entry.get("position", [0, 0, 0])
+        facing = entry.get("facing", 0)
+        rig.location = (pos[0], pos[1], pos[2] - bottom)
+        rig.rotation_euler.z = radians(facing - record["front_degrees"])
+        bpy.context.view_layer.update()
+        head_bone = rig.pose.bones[record["head"]]
+        anchor = rig.matrix_world @ head_bone.head
+        for mat, role in roles.items():
+            mat["atelier_skip_stylize"] = True
+            shade(mat, role, style, "three-tone", light_cfg, anchor, height, facing)
+        rig["role"] = "production character"
 
 
 def pose(shot, stage, t):
@@ -126,24 +164,59 @@ def camera_for(stage, shot, offset, fps):
     return count
 
 
-def build(spec, plan, output, base=ROOT):
+def build(spec, plan, output, base=ROOT, *, quality="preview", blockout=False, profile=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     stage = bpy.context.scene
-    stage.render.engine = "BLENDER_EEVEE_NEXT"
-    stage.view_settings.view_transform = "AgX"
-    stage.view_settings.look = "AgX - Medium High Contrast"
+    if profile is not None and not blockout:
+        from studio.graphics_engine import configure_render_engine
+        configure_render_engine(stage, profile, tier=quality)
+    else:
+        stage.render.engine = "BLENDER_EEVEE_NEXT"
+        stage.view_settings.view_transform = "AgX"
+        stage.view_settings.look = "AgX - Medium High Contrast" if not blockout else "None"
+        if quality == "final":
+            stage.render.resolution_x, stage.render.resolution_y = 1280, 720
+            stage.eevee.taa_render_samples = 32
+        else:
+            stage.render.resolution_x, stage.render.resolution_y = 480, 270
+            stage.eevee.taa_render_samples = 6
     stage.render.fps = plan["fps"]
-    stage.render.resolution_x, stage.render.resolution_y = 480,270
     stage.render.resolution_percentage = 100
-    stage.eevee.taa_render_samples = 6
     parcels = layout(spec)
-    Kit(spec).build(parcels)
+    use_dressing = bool(plan.get("dress")) and not blockout
+    Kit(spec, stylized=not blockout, quality=quality).build(parcels, skip_orchard=use_dressing)
+    if use_dressing:
+        from studio.dressing import dress_settlement
+        dressing_stats = dress_settlement(stage, spec, parcels, quality=quality, stylize=True)
+        (output / "dressing.json").write_text(json.dumps(dressing_stats, indent=2))
+    if plan.get("asset_recipe"):
+        from studio.rose_assets import add_assets
+        atm = plan.get("atmosphere", {}) if isinstance(plan.get("atmosphere"), dict) else {}
+        wind_strength = atm.get("wind", 0.35) if not blockout else 0.0
+        total_frames = sum(round(s["seconds"] * plan["fps"]) for s in plan["shots"])
+        assets = add_assets(
+            stage,
+            plan["asset_recipe"],
+            base,
+            stylize=not blockout,
+            quality=quality,
+            wind_strength=wind_strength,
+            frame_count=total_frames,
+            fps=plan["fps"],
+        )
+        (output/"asset-sources.json").write_text(json.dumps(assets, indent=2))
+    if profile is not None and not blockout:
+        from studio.material_studio import apply_profile_to_scene_materials
+        apply_profile_to_scene_materials(profile, quality=quality)
     if "atmosphere" in plan:
         from studio.atmosphere import apply
         apply(stage,plan["atmosphere"],base)
     else:
         sky(spec)
-    cast(plan["blocking"])
+    if plan.get("blocking"):
+        cast(plan["blocking"])
+    if plan.get("characters"):
+        cast_characters(stage, plan["characters"], spec)
     bpy.context.view_layer.update()
     offset = 1
     for shot in plan["shots"]:
@@ -151,6 +224,12 @@ def build(spec, plan, output, base=ROOT):
     stage.frame_end = offset-1
     stage.camera = stage.objects[plan["shots"][0]["id"]]
     stage.frame_set(1)
+    if plan.get("lighting_mode") and not blockout:
+        from studio.lighting_director import LightingDirector
+        LightingDirector(stage).build_rig("StageRig", mode=plan["lighting_mode"], profile=profile, camera=stage.camera)
+    if profile is not None and not blockout:
+        from studio.post_process import apply_post_processing
+        apply_post_processing(stage, profile, camera=stage.camera)
     stage["world_revision"] = parcels["source"]
     stage["plan_revision"] = fingerprint(plan)
     stage["location"] = spec["id"]
@@ -174,10 +253,12 @@ def panel(stage, shot, number, path):
     bpy.ops.render.render(write_still=True)
     result = {"shot":shot["id"], "frame":number, "subjects":{}}
     for obj in stage.objects:
-        if obj.get("role") != "unrigged blocking study":
+        role = obj.get("role")
+        if role not in ("unrigged blocking study", "production character"):
             continue
+        children = [c for c in obj.children if c.type == "MESH"] or [obj]
         points = [world_to_camera_view(stage,stage.camera,child.matrix_world @ Vector(corner))
-                  for child in obj.children for corner in child.bound_box]
+                  for child in children for corner in child.bound_box]
         result["subjects"][obj.name] = {"headroom":round(1-max(p.y for p in points),3),
                                         "horizontal":[round(min(p.x for p in points),3),round(max(p.x for p in points),3)],
                                         "behind_camera":all(p.z<0 for p in points)}
@@ -188,6 +269,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("brief",type=Path)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--quality", choices=("preview", "final"), default="preview")
+    parser.add_argument("--blockout", action="store_true")
     args = parser.parse_args()
     brief = json.loads(args.brief.read_text(encoding="utf-8-sig"))
     if brief["location"] not in ("lakstin","radawn"):
@@ -200,6 +283,13 @@ def main():
     if brief.get("references"):
         spec = sample_references(spec, brief["references"], args.brief.parent)
     plan = brief if "shots" in brief else propose(brief,read("cinematography/coverage.json"))
+    for key in ("asset_recipe", "dress", "characters", "lighting_mode"):
+        if key in brief:
+            plan[key] = brief[key]
+    profile = None
+    if brief.get("art_direction"):
+        from studio.art_direction import resolve_profile
+        profile = resolve_profile(brief["art_direction"], base_dir=args.brief.parent)
     if "atmosphere" in brief:
         from studio.atmosphere import direct, resolve
         recipe = brief["atmosphere"]
@@ -209,22 +299,30 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True)
     (output/"plan.json").write_text(json.dumps(plan,indent=2))
-    stage = build(spec, plan, output, args.brief.parent)
-    sheet = Image.new("RGB",(960,308*((len(plan["shots"])+1)//2)),"#201f25")
+    stage = build(spec, plan, output, args.brief.parent, quality=args.quality, blockout=args.blockout, profile=profile)
+    tile_w = stage.render.resolution_x
+    tile_h = stage.render.resolution_y
+    footer = 38
+    sheet = Image.new("RGB",(tile_w*2,(tile_h+footer)*((len(plan["shots"])+1)//2)),"#201f25")
     draw = ImageDraw.Draw(sheet)
     offset = 1
+    rendered_paths = []
     for index, shot in enumerate(plan["shots"]):
         count = round(shot["seconds"]*plan["fps"])
         path = output/(shot["id"]+".png")
+        rendered_paths.append(path)
         audit["panels"].append(panel(stage,shot,offset+count//2,path))
-        x, y = index%2*480, index//2*308
+        x, y = index%2*tile_w, index//2*(tile_h+footer)
         with Image.open(path) as im:
             sheet.paste(im,(x,y))
-        draw.text((x+10,y+276),f"{shot['id']}  /  {shot['seconds']}s   {shot['purpose']}",fill="white")
+        draw.text((x+10,y+tile_h+6),f"{shot['id']}  /  {shot['seconds']}s   {shot['purpose']}",fill="white")
         offset += count
     sheet.save(output/"board.jpg",quality=94)
     (output/"audit.json").write_text(json.dumps(audit,indent=2))
-    print("Draft",fingerprint(plan))
+    from studio.inspector import inspect_stage
+    inspection = inspect_stage(stage, rendered_paths, quality=args.quality, profile=profile)
+    (output/"inspection.json").write_text(json.dumps(inspection,indent=2))
+    print("Draft",fingerprint(plan), "passed=" + str(inspection["passed"]))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+{
+  "assets": [
+    {"file": "Stylized Nature MegaKit[Standard]/FBX/CommonTree_2.fbx", "name": "Village tree west", "position": [-10, -10, 0], "rotation": 28, "scale": 1.25},
+    {"file": "Stylized Nature MegaKit[Standard]/FBX/CommonTree_3.fbx", "name": "Village tree east", "position": [12, 4, 0], "rotation": 145, "scale": 1.4},
+    {"file": "Stylized Nature MegaKit[Standard]/FBX/Bush_Common_Flowers.fbx", "name": "Wildflowers west", "position": [-6, -7, 0], "rotation": 40},
+    {"file": "Stylized Nature MegaKit[Standard]/FBX/Bush_Common.fbx", "name": "Roadside shrub", "position": [7, -10, 0], "rotation": 135},
+    {"file": "Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/FBX/Wall_Plaster_Window_Wide_Round.fbx", "name": "Modular village wall study", "position": [-9, 6, 0], "rotation": 90}
+  ]
+}

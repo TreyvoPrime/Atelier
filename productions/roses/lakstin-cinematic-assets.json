@@ -1,0 +1,16 @@
+{
+  "assets": [
+    {"file": "Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/FBX/Wall_Plaster_Window_Wide_Round.fbx", "name": "Cottage Facade West", "position": [-8.2, -1.5, 0], "rotation": 90, "scale": 1.0, "bevel": true},
+    {"file": "Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/FBX/Wall_Plaster_Door_RoundInset.fbx", "name": "Cottage Entry West", "position": [-8.2, -4.5, 0], "rotation": 90, "scale": 1.0, "bevel": true},
+    {"file": "Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/FBX/Wall_Plaster_WoodGrid.fbx", "name": "Cottage Upper West", "position": [-8.2, -1.5, 3.0], "rotation": 90, "scale": 1.0, "bevel": true},
+    {"file": "Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/FBX/Roof_Dormer_RoundTile.fbx", "name": "Cottage Dormer West", "position": [-8.0, -2.5, 5.6], "rotation": 90, "scale": 1.0, "bevel": true},
+    {"file": "Medieval Village MegaKit[Standard]/Medieval Village MegaKit[Standard]/FBX/Balcony_Cross_Straight.fbx", "name": "Cottage Balcony", "position": [-7.4, -1.5, 3.0], "rotation": 90, "scale": 1.0, "bevel": true},
+    {"file": "Stylized Nature MegaKit[Standard]/FBX/CommonTree_2.fbx", "name": "Commons Oak West", "position": [-10.5, -9.5, 0], "rotation": 28, "scale": 1.25},
+    {"file": "Stylized Nature MegaKit[Standard]/FBX/CommonTree_3.fbx", "name": "Commons Oak East", "position": [11.5, 4.5, 0], "rotation": 145, "scale": 1.35},
+    {"file": "Stylized Nature MegaKit[Standard]/FBX/Bush_Common_Flowers.fbx", "name": "Commons Wildflowers West", "position": [-5.6, -5.8, 0], "rotation": 40, "scale": 1.1},
+    {"file": "Stylized Nature MegaKit[Standard]/FBX/Bush_Common.fbx", "name": "Roadside Shrub East", "position": [5.8, -7.2, 0], "rotation": 135, "scale": 1.05},
+    {"file": "Stylized Nature MegaKit[Standard]/FBX/Flower_3_Group.fbx", "name": "Threshold Flowers", "position": [-3.2, -4.2, 0], "rotation": 18, "scale": 0.42},
+    {"file": "Fantasy Props MegaKit[Standard]/Exports/FBX/Banner_1.fbx", "name": "Guild Banner West", "position": [-4.4, -0.8, 0], "rotation": 15, "scale": 1.15},
+    {"file": "Fantasy Props MegaKit[Standard]/Exports/FBX/Barrel_Apples.fbx", "name": "Harvest Barrel", "position": [-4.9, -2.6, 0], "rotation": -25, "scale": 1.05}
+  ]
+}

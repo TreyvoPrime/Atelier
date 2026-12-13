@@ -5,6 +5,7 @@ from random import Random
 import bpy
 import bmesh
 
+from studio.shading import stylize_material
 from studio.world import road
 
 
@@ -13,8 +14,10 @@ def linear(hex_color):
 
 
 class Kit:
-    def __init__(self, spec):
+    def __init__(self, spec, stylized=True, quality="preview"):
         self.spec = spec
+        self.stylized = stylized
+        self.quality = quality
         self.materials = {}
         self.meshes = {}
         self.groups = {}
@@ -22,6 +25,8 @@ class Kit:
             mat = bpy.data.materials.new(key)
             mat.diffuse_color = (*linear(color),1)
             mat.roughness = .93
+            if stylized:
+                stylize_material(mat, role=key if key != "light" else "plaster", quality=quality)
             self.materials[key] = mat
         self.group("Land")
 
@@ -39,6 +44,8 @@ class Kit:
             bm = bmesh.new()
             if shape == "box":
                 bmesh.ops.create_cube(bm, size=1)
+                if self.stylized:
+                    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.018, segments=1, affect="EDGES")
             elif shape == "leaf":
                 bmesh.ops.create_icosphere(bm, subdivisions=2, radius=.5)
             elif shape == "roof":
@@ -46,11 +53,16 @@ class Kit:
                             for x,z in ((-.5,-.5),(.5,-.5),(0,.5))]
                 for face in ((0,1,2),(3,5,4),(0,3,4,1),(1,4,5,2),(2,5,3,0)):
                     bm.faces.new([vertices[i] for i in face])
+                if self.stylized:
+                    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.012, segments=1, affect="EDGES")
             else:
-                bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=.5,
+                bmesh.ops.create_cone(bm, cap_ends=True, segments=14 if self.stylized else 10, radius1=.5,
                                       radius2=0 if shape=="spire" else .5, depth=1)
             bm.to_mesh(mesh)
             bm.free()
+            if self.stylized and hasattr(mesh, "polygons"):
+                for poly in mesh.polygons:
+                    poly.use_smooth = shape in ("leaf", "round", "spire")
             mesh.materials.append(self.materials[paint])
             self.meshes[key] = mesh
         obj = bpy.data.objects.new(name,self.meshes[key])
@@ -159,7 +171,7 @@ class Kit:
                 self.piece("Frame",(0,y,1.6),(.17,.2,3.2),"wood")
             self.piece("Well shelter",(0,0,3.05),(2.5,2.6,.95),"roof","roof")
 
-    def build(self, layout):
+    def build(self, layout, skip_orchard=False):
         spec = self.spec
         extent = layout["extent"]
         rural = spec["kind"] == "village"
@@ -197,16 +209,17 @@ class Kit:
             distance = rng.uniform(98,132)
             self.piece("Hills",(distance*cos(t),distance*sin(t),-3),
                        (rng.uniform(36,75),55,rng.uniform(26,62)),"leaf" if i%3 else "ground","leaf")
-        self.group("Orchard" if rural else "Promenade")
-        edge = spec["rows"]*13
-        for i in range(80):
-            x = rng.choice([-1,1])*rng.uniform(edge,edge+15)
-            y = rng.uniform(-extent,extent)
-            h = rng.uniform(3,7)
-            self.piece("Trunk",(x,y,h*.33),(.39,.39,h*.66),"wood","round")
-            for j in range(3):
-                self.piece("Crown",(x+cos(j*2),y+sin(j*2),h*.78+j*.45),
-                           (h*.69,h*.63,h*.67),"leaf" if j<2 else "ground","leaf")
+        if not skip_orchard:
+            self.group("Orchard" if rural else "Promenade")
+            edge = spec["rows"]*13
+            for i in range(80):
+                x = rng.choice([-1,1])*rng.uniform(edge,edge+15)
+                y = rng.uniform(-extent,extent)
+                h = rng.uniform(3,7)
+                self.piece("Trunk",(x,y,h*.33),(.39,.39,h*.66),"wood","round")
+                for j in range(3):
+                    self.piece("Crown",(x+cos(j*2),y+sin(j*2),h*.78+j*.45),
+                               (h*.69,h*.63,h*.67),"leaf" if j<2 else "ground","leaf")
         if rural:
             self.group("Cropland")
             for side in (-1,1):

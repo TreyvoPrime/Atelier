@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "id": "scifi_modern",
+  "name": "Modern & Sci-Fi Clean Specular",
+  "rendering_style": "scifi_modern",
+  "engine": "BLENDER_EEVEE_NEXT",
+  "character_shading": {
+    "model": "stylized_pbr",
+    "shadow_bands": 3,
+    "skin_shadow_tint": [
+      0.86,
+      0.65,
+      0.66
+    ],
+    "hair_highlight": true,
+    "eye_light_floor": 0.94
+  },
+  "environment_shading": {
+    "model": "pbr",
+    "ao_strength": 0.34,
+    "normal_strength": 0.6,
+    "procedural_variation": 0.06
+  },
+  "material_conventions": {
+    "default_roughness": 0.32,
+    "specular_style": "physical",
+    "foliage_translucency": 0.1
+  },
+  "lighting_preferences": {
+    "key_fill_ratio": 4.0,
+    "rim_strength": 0.85,
+    "key_azimuth_deg": 50.0,
+    "key_elevation_deg": 28.0,
+    "prefer_practical_lights": true,
+    "indirect_bounce": 0.4
+  },
+  "color_palette": {
+    "shadow_tint": [
+      0.4,
+      0.48,
+      0.64
+    ],
+    "highlight_tint": [
+      0.94,
+      0.98,
+      1.0
+    ],
+    "fog_color": [
+      0.35,
+      0.45,
+      0.58
+    ],
+    "accent_colors": [
+      "#2490d2",
+      "#eef4fa",
+      "#1c2430"
+    ]
+  },
+  "outline_behavior": {
+    "mode": "none",
+    "roles": [],
+    "edge_facing": 0.0,
+    "edge_color": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "shadow_characteristics": {
+    "softness_deg": 3.0,
+    "resolution_scale": 1.0,
+    "contact_ao_distance": 0.55
+  },
+  "atmosphere": {
+    "fog_density": 0.006,
+    "mist_start": 18.0,
+    "mist_depth": 110.0,
+    "mist_intensity": 0.16,
+    "volumetrics": true
+  },
+  "color_management": {
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.1,
+    "gamma": 1.0
+  },
+  "post_processing": {
+    "contrast": 1.02,
+    "saturation": 1.05,
+    "white_balance_temp": 6500,
+    "lift": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "gamma": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "gain": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bloom_strength": 0.06,
+    "bloom_threshold": 1.05,
+    "dof_enabled": true,
+    "motion_blur": false
+  },
+  "quality_defaults": {
+    "tier": "preview"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "id": "dramatic_noir",
+  "name": "Dramatic High-Contrast Cinema",
+  "rendering_style": "dramatic_noir",
+  "engine": "BLENDER_EEVEE_NEXT",
+  "character_shading": {
+    "model": "stylized_pbr",
+    "shadow_bands": 3,
+    "skin_shadow_tint": [
+      0.86,
+      0.65,
+      0.66
+    ],
+    "hair_highlight": true,
+    "eye_light_floor": 0.94
+  },
+  "environment_shading": {
+    "model": "stylized_pbr",
+    "ao_strength": 0.62,
+    "normal_strength": 0.55,
+    "procedural_variation": 0.12
+  },
+  "material_conventions": {
+    "default_roughness": 0.72,
+    "specular_style": "stepped",
+    "foliage_translucency": 0.16
+  },
+  "lighting_preferences": {
+    "key_fill_ratio": 7.5,
+    "rim_strength": 0.95,
+    "key_azimuth_deg": 62.0,
+    "key_elevation_deg": 24.0,
+    "prefer_practical_lights": true,
+    "indirect_bounce": 0.18
+  },
+  "color_palette": {
+    "shadow_tint": [
+      0.32,
+      0.35,
+      0.48
+    ],
+    "highlight_tint": [
+      0.96,
+      0.97,
+      1.0
+    ],
+    "fog_color": [
+      0.22,
+      0.25,
+      0.32
+    ],
+    "accent_colors": [
+      "#262a34",
+      "#c88a4b",
+      "#5c2727"
+    ]
+  },
+  "outline_behavior": {
+    "mode": "selective",
+    "roles": [
+      "stone",
+      "metal",
+      "prop"
+    ],
+    "edge_facing": 0.1,
+    "edge_color": [
+      0.12,
+      0.12,
+      0.18
+    ]
+  },
+  "shadow_characteristics": {
+    "softness_deg": 3.0,
+    "resolution_scale": 1.0,
+    "contact_ao_distance": 0.55
+  },
+  "atmosphere": {
+    "fog_density": 0.015,
+    "mist_start": 10.0,
+    "mist_depth": 65.0,
+    "mist_intensity": 0.28,
+    "volumetrics": true
+  },
+  "color_management": {
+    "view_transform": "AgX",
+    "look": "AgX - High Contrast",
+    "exposure": -0.25,
+    "gamma": 1.0
+  },
+  "post_processing": {
+    "contrast": 1.12,
+    "saturation": 0.82,
+    "white_balance_temp": 6500,
+    "lift": [
+      0.94,
+      0.96,
+      1.02
+    ],
+    "gamma": [
+      0.96,
+      0.98,
+      1.02
+    ],
+    "gain": [
+      1.04,
+      1.02,
+      0.98
+    ],
+    "bloom_strength": 0.05,
+    "bloom_threshold": 1.1,
+    "dof_enabled": true,
+    "motion_blur": false
+  },
+  "quality_defaults": {
+    "tier": "preview"
+  }
+}

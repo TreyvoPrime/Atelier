@@ -1,0 +1,43 @@
+{
+  "id": "lakstin-cinematic-demo",
+  "location": "lakstin",
+  "pacing": "discovery",
+  "dress": true,
+  "asset_recipe": "lakstin-cinematic-assets.json",
+  "atmosphere": {
+    "preset": "golden_hour",
+    "fog": 0.008,
+    "wind": 0.45,
+    "particle": "leaves",
+    "exposure": 0.35
+  },
+  "characters": [
+    {
+      "id": "hair-study",
+      "position": [-1.8, -3.5, 0],
+      "facing": 35
+    }
+  ],
+  "beats": [
+    {
+      "kind": "establish",
+      "purpose": "Lakstin village commons with Quaternius architecture, vegetation, and character",
+      "override": {
+        "eye": [1.2, -16.5, 3.6],
+        "aim": [-1.2, -1.0, 1.8],
+        "lens": 35,
+        "aperture": 5.6
+      }
+    },
+    {
+      "kind": "reaction",
+      "purpose": "Production character integrated beside Quaternius cottage and wildflowers",
+      "override": {
+        "eye": [-0.35, -6.2, 1.48],
+        "aim": [-2.2, -3.1, 1.25],
+        "lens": 50,
+        "aperture": 4.0
+      }
+    }
+  ]
+}
