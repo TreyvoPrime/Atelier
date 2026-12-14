@@ -99,3 +99,7 @@ Incremental Core queue and measured Virtuoso runs; explicit optional device/enco
 ## Project AUREL — experimental anime look
 
 See docs/project-aurel.md. Opt-in matched still comparisons with explicit material roles, optional authored face threshold maps and selective Freestyle contours. Five pure-Python tests passed; native Blender and visual qualification remain outstanding. No baseline or final renderer changed. Keep Accelerator token and cost targets in force.
+
+## AUREL 2 — cinematic look review
+
+See docs/project-aurel-2.md. Opt-in head-relative face light, authored hair mask, pigment, light mood gains, mist compositing, native bounded scattering, expression corrective blending, exposure authoring and stationary-mask flicker repair. Five isolated math/NumPy tests passed. Blender adapters and visual comparisons remain unqualified; preserve existing production and Accelerator targets.

@@ -44,7 +44,7 @@ def apply(scene,recipe):
     return len(bindings)
 
 
-def compare(stage,recipe,output,frames):
+def compare(stage,recipe,output,frames,extension=None):
     import bpy
     from PIL import Image,ImageDraw
     stage=Path(stage).resolve(strict=True); output=Path(output).resolve(); validate_recipe(recipe)
@@ -55,21 +55,25 @@ def compare(stage,recipe,output,frames):
         bpy.ops.wm.open_mainfile(filepath=str(stage),use_scripts=False); scene=bpy.context.scene
         if scene.render.engine!='BLENDER_EEVEE_NEXT' or scene.render.use_multiview or scene.render.use_border or scene.render.image_settings.color_depth!='8': raise ValueError('Expected Eevee 8-bit full-frame single-view stage')
         if any(not scene.frame_start<=f<=scene.frame_end for f in frames): raise ValueError('Frame outside stage')
-        if variant=='anime': apply(scene,recipe)
+        if variant=='anime':
+            apply(scene,recipe)
+            if extension is not None: extension.prepare(scene)
         scene.render.image_settings.file_format='PNG'; scene.render.use_file_extension=True
         for f in frames:
             scene.frame_set(f)
             if scene.camera is None: raise ValueError('No active camera')
+            extra=extension.frame(scene,f) if variant=='anime' and extension is not None else {}
             path=output/f'{variant}-{f:06}.png'; scene.render.filepath=str(path); t=time.monotonic(); bpy.ops.render.render(write_still=True)
             elapsed=time.monotonic()-t
             with Image.open(path) as im: size=im.size; im.verify()
-            report.append({'variant':variant,'frame':f,'camera':scene.camera.name,'size':size,'seconds':elapsed,'sha256':hash_file(path)})
+            report.append({'variant':variant,'frame':f,'camera':scene.camera.name,'size':size,'seconds':elapsed,'sha256':hash_file(path),'extension':extra})
     for f in frames:
         a,b=[r for r in report if r['frame']==f]
         if a['size']!=b['size'] or a['camera']!=b['camera']: raise ValueError('A/B raster or camera mismatch')
         with Image.open(output/f'baseline-{f:06}.png') as left, Image.open(output/f'anime-{f:06}.png') as right:
             w,h=left.size; board=Image.new('RGB',(w*2,h+30),(24,24,28)); board.paste(left.convert('RGB'),(0,30)); board.paste(right.convert('RGB'),(w,30)); d=ImageDraw.Draw(board); d.text((10,8),'BASELINE',fill='white'); d.text((w+10,8),'ANIME CANDIDATE',fill='white'); board.save(output/f'compare-{f:06}.png')
     result={'state':'unapproved_look_review','source_sha256':recipe['stage_sha256'],'renders':report,'limitations':['Static authored face light yaw; separate recipes for different lighting/head orientations','Manual visual review at delivery raster required','Outline performance and alpha edges require testing'],'delivery_approved':False}
+    if extension is not None: result['extension']=extension.report
     (output/'review.json').write_text(json.dumps(result,indent=2),encoding='utf8'); return result
 
 
