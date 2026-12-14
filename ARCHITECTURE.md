@@ -101,3 +101,8 @@ The Letter uses production recipes to assemble those modules with studio.cinema,
 ## Operator intent
 
 director.score validates typed actions against production-owned bindings. studio.table_performance and studio.performance_layers execute calibrated poses and deformations. production.letter_score is the first cached-stage adapter. director.comparison checks benchmark input equivalence and routes per-shot defects for bounded review. See docs/performance-score.md for scope and constraints.
+
+
+## Experimental contact-aware locomotion timing
+
+`studio/motion_timing.py` is a pure timing layer used by the optional `motion_timing` contact bake setting. `LocomotionSolver.bake_grounded_walk` exposes the existing IK solver for calibrated work-copy rigs. Legacy production paths remain unchanged. See [phase 1](docs/animation-engine-v2.md) for constraints and verification.
