@@ -139,3 +139,5 @@ Fifteen new pure Python tests passed remotely. Synthetic 12-shot experiment: 48 
 ## Architecture generation v2
 
 Six pure ward tests passed across 60 layout combinations (470 accepted parcels, 112 rejected, four roof families). Native Blender adapter and local still benchmark authored; Blender validation and visual quality pending. Legacy defaults and approved production untouched.
+
+Façade and profiled roof pure geometry tests also passed: 13 new tests total. Native Forge integration and actual rendering still require local verification.

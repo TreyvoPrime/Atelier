@@ -10,6 +10,8 @@ Opt-in extension of the existing Architecture Forge and Synapse. No approved sta
 - Synapse exposes two fixed pure planning handlers, urban_ward_plan (input scope+'.ward') and urban_ward_audit (one ward-plan dependency). No automatic rendering.
 - `production.urban_benchmark`: fresh local scene with actual generated buildings, neutral terrain/road, camera, technical report, editable blend and optional 960×540 still. It is a benchmark, not an approved environment.
 
+The optional profiled mansard and gambrel geometry uses closed two-slope meshes with a full requested ridge/crown height; gambrel ridges follow the longer dimension. Distinct roofing, trim and gable material slots are retained. These are exterior roof masses, not habitable attic interiors. Legacy roof implementations remain the default.
+
 ## Local operation
 
 From a reviewed detached checkout:
@@ -18,6 +20,7 @@ From a reviewed detached checkout:
 $py = "$HOME\Atelier\.venv\Scripts\python.exe"
 & $py -m unittest discover -s tests -p "test_urban_grammar.py" -v
 & $py -m unittest discover -s tests -p "test_facade_layout.py" -v
+& $py -m unittest discover -s tests -p "test_roof_profiles.py" -v
 & $py -m unittest discover -s tests -p "test_urban_blender.py" -v
 & $py -m production.urban_benchmark --out build/urban-ward-01 --ward market_ward --seed 42 --count 4 --quality preview --render
 ```
@@ -26,4 +29,4 @@ Use a fresh output directory. If validation fails, inspect the exception and ori
 
 ## Evidence and limitations
 
-Six new pure ward tests were executed locally by the remote author: 60 generated layout combinations across three modes and twenty seeds, 470 accepted buildings, 112 rejected parcels, four roof families, no detected overlapping reservations or incorrectly facing entrances. The numbers refer to plans, not rendered meshes. Additional facade and Blender adapter tests are provided. Blender is not available remotely; the native generator and rendered benchmark remain unexecuted there. Preserve existing approval gates. No visual-quality or speed multiplier claimed. For native Forge review, check roof coverage, actual contact, window/door frames, silhouettes and material response before promoting. Validate stairs and furnished interiors separately. Later work: true modular library calibration, architectural surface detailing, terrain pad/access paths, landmarks, hierarchical skyline, district-level LOD and matched full scene comparisons.
+Thirteen pure tests passed locally by the remote author: six ward, four façade, and three roof-profile tests. Ward tests exercised 60 generated layout combinations across three modes and twenty seeds, 470 accepted buildings, 112 rejected parcels, four roof families, no detected overlapping reservations or incorrectly facing entrances. The numbers refer to plans, not rendered meshes. The roof profile tests cover both roof types in three aspect ratios, closed consistently oriented topology, positive enclosed volume and exact dimensions. These checks concern the pure roof mass, not the complete Blender assembly with details. Additional Blender adapter tests are provided. Blender is not available remotely; the native generator and rendered benchmark remain unexecuted there. Preserve existing approval gates. No visual-quality or speed multiplier claimed. For native Forge review, check roof coverage, actual contact, window/door frames, silhouettes and material response before promoting. Validate stairs and furnished interiors separately. Later work: true modular library calibration, architectural surface detailing, terrain pad/access paths, landmarks, hierarchical skyline, district-level LOD and matched full scene comparisons.

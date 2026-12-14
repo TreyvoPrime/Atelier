@@ -33,6 +33,7 @@ def make_spec(lot):
                               seed=lot['seed'],name=lot['id'],building_id=lot['id'])
     changes=spec_overrides(lot)
     changes['architecture']['windows']['layout']='rhythmic'
+    changes['architecture']['roof_geometry']='profiled'
     changes['identity']={'art_direction':'cinematic_anime'}
     # Retain existing style material definitions and choose explicit PBR families.
     changes['visual']={'materials':{'wall':{'pbr_family':lot['wall_style'],

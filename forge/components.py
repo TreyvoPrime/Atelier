@@ -594,6 +594,13 @@ def build_roof(spec, footprint, materials, collection, top_z, quality="productio
                 f = bm.faces.new(fv)
                 f.material_index = 0
             _create_box_part(bm, (bx, by, top_z - 0.04), (rhx * 2.01, rhy * 2.01, 0.10), 1)
+        elif kind_type in ("mansard", "gambrel") and arch.get("roof_geometry") == "profiled":
+            from forge.roof_profiles import profiled_roof
+            vertices, faces = profiled_roof(kind_type, 2*rhx, 2*rhy, bh)
+            verts = [bm.verts.new((bx+x, by+y, top_z+z)) for x,y,z in vertices]
+            for indices, material in faces:
+                f = bm.faces.new([verts[i] for i in indices])
+                f.material_index = material
         elif kind_type in ("mansard", "gambrel"):
             mid_z = top_z + bh * (0.62 if kind_type == "mansard" else 0.55)
             inset = 0.65 if kind_type == "mansard" else 0.52
