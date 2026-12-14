@@ -495,6 +495,37 @@ class LocomotionSolver:
         self.armature = armature
         self.profile = profile if isinstance(profile, MovementProfile) else MovementProfile.from_preset(profile or "warm_conversational")
 
+    def bake_grounded_walk(self, *, start_frame, end_frame, travel,
+                           step_m=None, clearance_m=0.068, ramp=0.15,
+                           sway_m=0.016, dip_m=0.006, max_rise_m=0.18):
+        """Bake a straight contact-aware walk on a clean, calibrated work-copy rig.
+
+        Scene support geometry and both leg bindings must already exist. Does not
+        replace approved actions or provide running/turning/upper-body acting.
+        """
+        from studio.contact_motion import bake
+
+        rig = self.armature
+        if rig.parent:
+            raise ValueError("Grounded walk requires an unparented calibrated armature")
+        data = rig.animation_data
+        if data and (data.action or any(not track.mute and len(track.strips)
+                                       for track in data.nla_tracks)):
+            raise ValueError("Use a working-copy rig without an active action or NLA")
+        scene = bpy.context.scene
+        if not scene.frame_start <= start_frame < end_frame <= scene.frame_end:
+            raise ValueError("Walk frames must be inside the scene timeline")
+        step = (self.profile.params["stride_length_m"] / 2
+                if step_m is None else step_m)
+        return bake(scene, rig, {
+            "frames": [start_frame, end_frame],
+            "travel": travel,
+            "step": step,
+            "clearance": clearance_m,
+            "max_rise": max_rise_m,
+            "motion_timing": {"ramp": ramp, "sway_m": sway_m, "dip_m": dip_m},
+        })
+
     def bake_cycle(self, *, mode="walk", start_frame=1, end_frame=24, travel=(0.0, -1.6, 0.0), terrain_sampler=None):
         """Bake grounded locomotion (walk, run, sit, idle) with terrain elevation clamping."""
         p = self.profile.params
