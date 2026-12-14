@@ -101,3 +101,23 @@ The Letter uses production recipes to assemble those modules with studio.cinema,
 ## Operator intent
 
 director.score validates typed actions against production-owned bindings. studio.table_performance and studio.performance_layers execute calibrated poses and deformations. production.letter_score is the first cached-stage adapter. director.comparison checks benchmark input equivalence and routes per-shot defects for bounded review. See docs/performance-score.md for scope and constraints.
+
+
+## Experimental contact-aware locomotion timing
+
+`studio/motion_timing.py` is a pure timing layer used by the optional `motion_timing` contact bake setting. `LocomotionSolver.bake_grounded_walk` exposes the existing IK solver for calibrated work-copy rigs. Legacy production paths remain unchanged. See [phase 1](docs/animation-engine-v2.md) for constraints and verification.
+
+
+## Experimental animation systems v2
+
+See [animation systems](docs/animation-engine-v2-systems.md). Pure gait and performance planning, explicit Blender IK/retarget/acting adapters, local pairwise preference learning and synthetic-rig diagnostics are opt-in; no approved production defaults changed.
+
+
+## Ascension planning and evidence layer (experimental)
+
+`studio.ascension` compiles explicit shot manifests into content-keyed dependency plans, generates geometric camera proposals, measures RGB preview pixels, and stores versioned operator evidence and pairwise preferences. It uses the existing performance score compiler when provided. Optional `production.ascension_camera_review` evaluates and renders cameras on a local work copy; it does not replace the production renderer. The fixed local review bridge adds pure and Blender camera jobs. See [Project Ascension](docs/project-ascension.md).
+
+
+## Core 3.0 consolidation (experimental)
+
+See [Core 3.0](docs/core-3.md). Canonical state is separated from Blender presentation by the SQLite event ledger and completion-time narrative IR. The Core runtime adapts Ascension plans to artifact-verified fixed handlers with review gates. Legacy Genesis now uses fail-closed local navigation, sampled movement state and explicit proxy/blocked/unsupported cue reports. Full IR and production-handler migration remain outstanding.

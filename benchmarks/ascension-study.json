@@ -1,0 +1,13 @@
+{
+  "version": "atelier.ascension/1", "id": "synthetic-study", "fps": 24,
+  "assets": {
+    "room": {"kind":"location", "status":"draft"},
+    "speaker": {"kind":"character", "status":"draft"}
+  },
+  "art_profile": {"id":"cinematic_anime", "note":"synthetic planning fixture; use the actual reviewed profile in production"},
+  "scenes": [{"id":"study", "location":"room", "shots":[
+    {"id":"establish", "frames":48, "intent":"Establish the room", "assets":[], "camera":{"bounds":[[-1,-1,0],[1,1,2]],"scale":"wide"}},
+    {"id":"line", "frames":72, "intent":"A quiet greeting", "assets":["speaker"], "camera":{"bounds":[[-0.25,-0.2,0.9],[0.25,0.2,1.8]],"scale":"medium"}, "dialogue":[{"speaker":"speaker","start":12,"end":36,"text":"Hello."}]}
+  ]}],
+  "silence": [[115,120]]
+}

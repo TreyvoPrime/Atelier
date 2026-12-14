@@ -107,3 +107,25 @@ Built the non-canonical 480-frame review cut with private actor revisions, the t
 ## Performance score v1 checkpoint
 
 33 targeted tests passed. Executed a two-actor plan on a pinned copy, rendered five matched samples, a 34-frame nonverbal clip and a 96-frame reference-guided Radawn market study. No new voice requests. Mesh contact, phonetic timing, world continuity and real cross-model studies remain open. See docs/performance-score.md.
+
+
+## Animation Engine 2.0 — phase 1
+
+Added opt-in smooth gait timing, swing/root easing and a guarded grounded-walk adapter. Six pure timing tests passed locally; Blender rig and render checks are pending. Existing approved media and default score paths remain unchanged. See docs/animation-engine-v2.md. No visual approval claimed.
+
+
+## Animation Engine 2.0 experimental systems
+
+Added rounded walk/run and quadruped paths, explicit retarget/acting/viseme adapters, bounded secondary-motion response, preference experiments and extended review jobs. New tests authored, not executed by remote author; local Blender evaluation and artistic review pending. No production promotion.
+
+Additional opt-in local skinned-rig render review, digest-pinned BVH/FBX/glTF import, and native cloth setup added; not yet executed or approved in Blender.
+
+
+## Project Ascension — first integrated slice
+
+Added deterministic planning, geometric camera candidates, CPU visual metrics, evidence-gated dependency readiness, immutable production knowledge, camera preference ranking and world/rig/effects/audio/budget data helpers. Ten pure Python test cases passed in the remote container; the synthetic example compiled 120 frames and 23 jobs, and the camera catalog produced 36 candidates. Blender projection and all private-rig/production review remain pending. The existing score compiler integration has not been executed in the isolated test environment. No art approval or default migration claimed.
+
+
+## Core 3.0 consolidation
+
+Fourteen pure state/runtime/navigation tests passed remotely; three Genesis integration tests authored for local verification. Added SQLite event ledger, completion-time IR, artifact-verified runtime, fail-closed local navigation and truthful Genesis/Director diagnostics. Core CLI and review jobs added. Blender and full production regression tests pending; no approved production migration or visual claim.

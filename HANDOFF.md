@@ -51,3 +51,8 @@ See [reproduction steps and limitations](docs/letter.md). The working copy uses 
 ## Performance score v1
 
 Use docs/performance-score.md for the cached-stage compiler, limitations, reproduction steps and latest checkpoint. The original movie is pinned and backed up. Keep the new clips review-only. The capital study is separate from the original Radawn draft.
+
+
+## Experimental Core 3.0 review
+
+Read docs/core-3.md before using the atelier-core-3 branch. Run the approved local review bridge in a detached checkout. Canonical event commits require explicit creator review; compiled job graphs do not imply actual Blender stage handlers are registered. Preserve existing production baselines.
