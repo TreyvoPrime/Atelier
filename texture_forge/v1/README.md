@@ -1,0 +1,11 @@
+# Texture Forge V1 — Terrain Fidelity
+
+Standalone prototype applying a material-only upgrade to the Areasona V3 village. Eight deterministic periodic 1024x1024 source materials with albedo, normal, height and roughness maps. The bake uses four (grass, dry grass, road and agricultural soil); the other four are provided as reusable material candidates. Existing macro colors are retained, with meter-space detail (4 m repeat) and blend masks from the road, field and plaza layout. Terrain faces are partitioned into 6x5 texture chunks, with exact matching sampled albedo edge pixels. Each chunk has 1024x1024 albedo, tangent-space normal and packed metallic/roughness images. Original water is unchanged.
+
+## Reproduction
+
+Use the original Areasona V3 package. Run `pip install -r requirements.txt`, then `python source/texture_forge.py /path/to/lakstin_village_v3.glb /path/to/layout.json`. The default bake is 30 tiles, with 1024 pixels per side. Then run `python source/showcase.py /path/to/lakstin_village_v3.glb` to produce equivalent before/after VTK renders. The `models/` directory must exist (create it if extracting source-only). Material files are reused on subsequent runs; remove them to regenerate with the fixed seeds. Source GLB and layout are read-only.
+
+## Validation and limits
+
+The actual bake preserves all 202248 terrain triangles and 9724 non-terrain mesh nodes and their transforms; zero difference in corresponding sampled albedo edge pixels. GLB reload succeeds. Texture density increases from 5.69x7.11 texels per metre to approximately 45.5–47.9. Validation records are from the local prototype, not Blender CI. VTK previews use albedo only; normal and roughness maps are included but shader/normal tangent behavior in Blender is untested. This is a material-baked interchange format, not a production-optimized shader system. The baked GLB is larger than the original because every chunk embeds three unique images. Future runtime tiled shader blending should reuse the detail maps rather than baking the entire valley, and may provide much higher foreground density. Height maps are delivered as textures, not displacement; the buildings, placements, river and terrain elevations are unchanged. No physical mesh detail, shadow/lighting enhancements or new plant population is introduced.
