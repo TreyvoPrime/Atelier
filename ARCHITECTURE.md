@@ -168,3 +168,7 @@ Declarative capability qualification and beat-to-Core compilation over Synapse, 
 ## Accelerator I initial checkpoint
 
 Incremental Core queue and measured Virtuoso runs; explicit optional device/encoder qualification, pinned per-session DINOv2 feature cache, accepted-minute economics and verified-camera local diagnostics. 24 isolated tests passed. Synthetic 48-job verification: 1176 to 48 reads, identical receipt hashes, 8.33x median runtime speedup. Actual GPU/NPU, model, Blender, complete repository and cost-per-accepted-minute validation pending. See docs/project-accelerator.md.
+
+## Project AUREL — experimental anime look
+
+See docs/project-aurel.md. Opt-in matched still comparisons with explicit material roles, optional authored face threshold maps and selective Freestyle contours. Five pure-Python tests passed; native Blender and visual qualification remain outstanding. No baseline or final renderer changed. Keep Accelerator token and cost targets in force.
