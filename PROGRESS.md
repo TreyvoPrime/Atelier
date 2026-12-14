@@ -143,3 +143,8 @@ See docs/reserve-rc1.md. Draft 32-shot/2940-frame timing, pinned reusable world/
 ## Accelerator V4 — Unity Graph candidate
 
 See docs/project-accelerator-v4.md. Demand-selected JSON dependency graph, exact operation deduplication, output-hash change cutoff, persistent verified local receipts, approval/new-call budgets, 13 fixed catalog operations, V3 byte replay without native evaluation, matched attempt economics and advisory test impact. 25 isolated tests passed; on 16 identical DraftWire requests over 600 synthetic boxes, median paired wall speedup 13.01x cold deduplicated / 63.02x warm, identical results (3 trials; no native or AI cost inference). Full catalog/CLI integration, private native rendering, Sona generator adapters and per-domain 5x qualification remain pending. No main promotion, paid dependencies or final-render changes.
+
+
+## Accelerator V6 — Overdrive and Lakstin preparation candidate
+
+See docs/project-accelerator-v6.md. V4-compatible bounded CPU scheduler, per-run persistent process workers, inline fallback, explicit payload admission, pinned shot-ordered asset byte staging, overlapping independent preparation, workload-specific tuning and adaptive exact DraftWire broadphase. Lakstin graph derives its original 16 lots and verifies provisional envelopes without changing the source spec. 18 new tests + 25 V4 regressions passed. Five synthetic sparse geometry trials: median 414.27x exact kernel speedup; three independent four-worker cold trials: median 0.978x, no parallel speedup claim. Full CLI registry/tuning and native Blender/GPU/NPU remain unqualified; no VRAM control or native render/audio overlap, no native scene created, no paid dependencies or main promotion.
