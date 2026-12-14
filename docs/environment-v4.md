@@ -60,3 +60,7 @@ The native command resets Blender in its separate process, builds the bounded en
 ## Outstanding research gates
 
 Native Blender integration, pixel inspection, actual material-mask validation, mesh/lighting comparison, general monumental grammars, true multi-wing roof junctions, terrain and urban growth, vegetation and activity across neighborhoods, persistent physical surface history, robust geometry-aware shelter, component instancing, rendered motion sequence, actual memory/time benchmarks, dependency-aware native rerendering, full Academy transfer and creator approval remain open. No 10x artistic or render-speed claim. Do not promote to main until the creator reviews actual evidence.
+
+## Arch bearing correction
+
+Native civic arcades now use a continuous closed arch ring rather than separated voussoirs with open joints. Its flat springing surfaces fit within the inscribed polygon of each tapered column's capital; the native assembly rejects a nonpositive bearing margin. The new pure regression checks three landmark widths, both arches, closed oriented topology and positive volume. This is geometric contact plausibility, not structural certification. The updated isolated environment suite ran 29 tests successfully; native Blender remains pending.

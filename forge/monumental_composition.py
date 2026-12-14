@@ -60,7 +60,7 @@ def compose(lot):
     for side in (-1,1):
         masses.append({'id':key+('/west' if side<0 else '/east'),'center':[side*offset,.06*d],
                        'width':wing,'depth':d*.70,'floors':[3.7,3.2],'roof':'mansard','roof_height':2.1})
-    galleries=[]; spring=2.35; radius=.16; thickness=.16; depth=1.15
+    galleries=[]; spring=2.35; radius=.16; thickness=.16; depth=.36
     for side in (-1,1):
         mid=side*(hall/2+gap/2); span=gap-.72
         galleries.append({'id':key+('/gallery-w' if side<0 else '/gallery-e'),
@@ -69,3 +69,35 @@ def compose(lot):
                           'interface':'open exterior passage; no claim of connected interior'})
     return {'id':key,'masses':masses,'galleries':galleries,'plinth':[w,d,.24],
             'scope':'separate enclosed masses and open arcades on shared platform; no roof boolean union'}
+
+
+def supported_arch(span,rise,thickness,depth,segments=24):
+    """Continuous closed elliptical arch ring with flat bearing surfaces.
+
+    Coordinate system: X across the opening, Y depth, Z above spring line.
+    The inner opening is polygonal; no certification of structural capacity.
+    """
+    # Reuse the existing profile validation, but do not use separated stones.
+    arch_segments(span,rise,thickness,depth,segments)
+    r=span/2
+    vertices=[]
+    for i in range(segments+1):
+        a=pi*i/segments
+        c,s=cos(a),sin(a) if 0<i<segments else 0.
+        vertices.extend([(r*c,-depth/2,rise*s),((r+thickness)*c,-depth/2,(rise+thickness)*s),
+                         (r*c,depth/2,rise*s),((r+thickness)*c,depth/2,(rise+thickness)*s)])
+    faces=[[0,2,3,1]]
+    for i in range(segments):
+        a=i*4; b=a+4
+        faces.extend([[a,a+1,b+1,b],[a+3,a+2,b+2,b+3],
+                      [a+1,a+3,b+3,b+1],[a+2,a,b,b+2]])
+    a=segments*4
+    faces.append([a,a+1,a+3,a+2])
+    return vertices,faces
+
+
+def bearing_margin(gallery,segments=20):
+    """Minimum radial margin of the arch foot inside the inscribed capital."""
+    from math import hypot
+    radius=gallery['column_radius']*1.35*cos(pi/segments)
+    return radius-hypot(gallery['thickness']/2,gallery['depth']/2)

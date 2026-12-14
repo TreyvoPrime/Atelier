@@ -1,6 +1,6 @@
 """Native Forge assembly for the experimental exterior civic ensemble."""
 from math import radians
-from forge.monumental_composition import compose,column,arch_segments,mesh_audit
+from forge.monumental_composition import compose,column,supported_arch,bearing_margin,mesh_audit
 
 
 def build_ensemble(lot,collection,*,quality='production'):
@@ -59,8 +59,9 @@ def build_ensemble(lot,collection,*,quality='production'):
             for side in (-1,1):
                 v,f=column(spring,g['column_radius'])
                 mesh(g['id']+'/column'+str(side),v,f,(x+side*(span/2+thick/2),y,h))
-            for i,(v,f) in enumerate(arch_segments(span,g['rise'],thick,g['depth'])):
-                mesh(g['id']+'/arch'+str(i),v,f,(x,y,h+spring))
+            if bearing_margin(g)<=0: raise ValueError('Arch foot exceeds capital')
+            v,f=supported_arch(span,g['rise'],thick,g['depth'])
+            mesh(g['id']+'/arch',v,f,(x,y,h+spring))
         bpy.context.view_layer.update()
         graph=bpy.context.evaluated_depsgraph_get()
         for obj in anchor.children_recursive:

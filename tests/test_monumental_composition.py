@@ -18,3 +18,15 @@ class MonumentTests(unittest.TestCase):
         self.assertAlmostEqual(spans[0][0],-16); self.assertAlmostEqual(spans[-1][1],16)
     def test_small_parcel(self):
         with self.assertRaises(ValueError): compose({'id':'hall','width_m':14,'depth_m':12})
+
+    def test_continuous_arch_bearing(self):
+        from forge.monumental_composition import supported_arch,bearing_margin
+        for width in (24,32,40):
+            plan=compose({'id':'hall','width_m':width,'depth_m':18})
+            for g in plan['galleries']:
+                v,f=supported_arch(g['span'],g['rise'],g['thickness'],g['depth'])
+                report=mesh_audit(v,f)
+                self.assertTrue(report['closed'] and report['oriented'])
+                self.assertGreater(report['volume'],0)
+                self.assertGreater(bearing_margin(g),0)
+                self.assertEqual(sum(p[2]==0 for p in v),8)
