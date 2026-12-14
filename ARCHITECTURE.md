@@ -201,3 +201,8 @@ See docs/project-accelerator-v3.md. Approval-pinned stage, frame and encoded sho
 ## Reserve portrait production intake
 
 See docs/reserve-migration.md. Opt-in 9:16 30-fps format, local pinned asset/audio preflight, separate review-board adapter for a prepared native stage and portrait Accelerator V3 presets. Seven isolated format/intake tests passed. Native execution, old project asset transfer, animal rig/animation qualification and real Part 9 production remain pending. Existing production approval gates and legacy format defaults preserved.
+
+
+## Sequence FX — Reserve action-cinema preparation
+
+See docs/sequence-fx.md. Shot-bounded decorative ripples, halos, glimmers and ribbons, deterministic local cue compilation, explicit budgets and pinned candidate stage bake. Seven isolated compiler tests passed. Blender adapter, creature animation, world staging and Part 9 footage remain unqualified. No final production changes or measured speedup.
