@@ -324,6 +324,10 @@ def build_walls_and_openings(spec, footprint, materials, collections, base_z, qu
                     centers = [0.6 + i * step for i in range(count)]
 
                 ww = float(win_cfg["width"])
+                if win_cfg.get("layout") == "rhythmic":
+                    from forge.facade_layout import centers as rhythmic_centers
+                    centers = rhythmic_centers(seg_len, ww, float(win_cfg["spacing"]), wall_openings,
+                                               jamb=max(.40, thick), pier=.36)
                 wh = min(fh - 0.65, float(win_cfg["height"]))
                 sill_z = z_cursor + min(fh - wh - 0.25, float(win_cfg.get("sill_height", 0.85)))
                 for uc in centers:
@@ -347,16 +351,34 @@ def build_walls_and_openings(spec, footprint, materials, collections, base_z, qu
             u_s = thick * 0.48 if has_room else 0.0
             u_e = seg_len + (thick * 0.48 if seg_len > thick * 2.4 else 0.0)
             bm_wall = _wall_with_openings_bmesh(seg_len, thick, z_cursor, z_cursor + fh, wall_openings, u_start=u_s, u_end=u_e)
+            facade_mat=wall_mat
+            if spec.data["visual"].get("surface_memory"):
+                from forge.surface_blender import facade_material
+                facade_mat=facade_material(wall_mat,spec,f_idx=f_idx,w_idx=w_idx,yaw=yaw,
+                    length=seg_len,z=z_cursor,height=fh,base_z=base_z,openings=wall_openings,quality=quality)
             wall_obj = _finalize_bmesh(
                 bm_wall,
                 f"Wall_F{f_idx:02d}_E{w_idx:02d}",
                 wall_col,
-                [wall_mat],
+                [facade_mat],
                 location=(p0.x, p0.y, 0.0),
                 rotation_z=yaw,
                 role="wall",
             )
             all_objs.append(wall_obj)
+            if quality in ("production","cinematic") and arch.get("details",{}).get("masonry_courses"):
+                from forge.environment_detail import masonry
+                blocks=masonry(seg_len,z_cursor,z_cursor+fh,wall_openings,
+                               course=.25 if quality=="cinematic" else .40,
+                               block=.52 if quality=="cinematic" else .80)
+                if blocks:
+                    detail_mesh=bmesh.new()
+                    for a,b,c,d in blocks:
+                        _create_box_part(detail_mesh,((a+b)/2,-thick/2-.009,(c+d)/2),
+                                         (b-a,.035,d-c),0)
+                    detail_obj=_finalize_bmesh(detail_mesh,f"Masonry_F{f_idx:02d}_E{w_idx:02d}",
+                        wall_col,[facade_mat],location=(p0.x,p0.y,0),rotation_z=yaw,role="wall_surface")
+                    all_objs.append(detail_obj)
 
             # Build window and door assemblies inside those actual openings
             if wall_openings:
@@ -590,6 +612,13 @@ def build_roof(spec, footprint, materials, collection, top_z, quality="productio
                 f = bm.faces.new(fv)
                 f.material_index = 0
             _create_box_part(bm, (bx, by, top_z - 0.04), (rhx * 2.01, rhy * 2.01, 0.10), 1)
+        elif kind_type in ("mansard", "gambrel") and arch.get("roof_geometry") == "profiled":
+            from forge.roof_profiles import profiled_roof
+            vertices, faces = profiled_roof(kind_type, 2*rhx, 2*rhy, bh)
+            verts = [bm.verts.new((bx+x, by+y, top_z+z)) for x,y,z in vertices]
+            for indices, material in faces:
+                f = bm.faces.new([verts[i] for i in indices])
+                f.material_index = material
         elif kind_type in ("mansard", "gambrel"):
             mid_z = top_z + bh * (0.62 if kind_type == "mansard" else 0.55)
             inset = 0.65 if kind_type == "mansard" else 0.52
