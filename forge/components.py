@@ -351,11 +351,16 @@ def build_walls_and_openings(spec, footprint, materials, collections, base_z, qu
             u_s = thick * 0.48 if has_room else 0.0
             u_e = seg_len + (thick * 0.48 if seg_len > thick * 2.4 else 0.0)
             bm_wall = _wall_with_openings_bmesh(seg_len, thick, z_cursor, z_cursor + fh, wall_openings, u_start=u_s, u_end=u_e)
+            facade_mat=wall_mat
+            if spec.data["visual"].get("surface_memory"):
+                from forge.surface_blender import facade_material
+                facade_mat=facade_material(wall_mat,spec,f_idx=f_idx,w_idx=w_idx,yaw=yaw,
+                    length=seg_len,z=z_cursor,height=fh,base_z=base_z,openings=wall_openings,quality=quality)
             wall_obj = _finalize_bmesh(
                 bm_wall,
                 f"Wall_F{f_idx:02d}_E{w_idx:02d}",
                 wall_col,
-                [wall_mat],
+                [facade_mat],
                 location=(p0.x, p0.y, 0.0),
                 rotation_z=yaw,
                 role="wall",
@@ -372,7 +377,7 @@ def build_walls_and_openings(spec, footprint, materials, collections, base_z, qu
                         _create_box_part(detail_mesh,((a+b)/2,-thick/2-.009,(c+d)/2),
                                          (b-a,.035,d-c),0)
                     detail_obj=_finalize_bmesh(detail_mesh,f"Masonry_F{f_idx:02d}_E{w_idx:02d}",
-                        wall_col,[wall_mat],location=(p0.x,p0.y,0),rotation_z=yaw,role="wall_surface")
+                        wall_col,[facade_mat],location=(p0.x,p0.y,0),rotation_z=yaw,role="wall_surface")
                     all_objs.append(detail_obj)
 
             # Build window and door assemblies inside those actual openings

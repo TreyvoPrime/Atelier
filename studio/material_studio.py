@@ -490,6 +490,7 @@ def apply_material_profile(mat, profile=None, mat_class=None, overrides=None, qu
         link(ao.outputs["Color"], ao_mix.inputs[2])
 
         lit_albedo = nodes.new("ShaderNodeMixRGB")
+        lit_albedo.label = "Atelier albedo lighting multiply"
         lit_albedo.location = (460, 80)
         lit_albedo.blend_type = "MULTIPLY"
         lit_albedo.inputs["Fac"].default_value = 1.0

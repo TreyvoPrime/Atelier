@@ -53,6 +53,8 @@ def make_spec(lot):
             weather.append(state['wear'])
         if weather: changes['visual']['weathering']=max(weather)
         changes['identity']['dependencies']=[profile['revision']]
+    if lot.get('surface_memory'):
+        changes['visual']['surface_memory']={**lot['surface_memory'],'building_yaw':lot['yaw_deg']}
     return base.clone(changes)
 
 

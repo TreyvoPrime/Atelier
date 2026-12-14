@@ -53,7 +53,9 @@ def surface_fields(spec, *, resolution=32, steps=24):
         if not all(type(v) in (int,float) and isfinite(v) for v in o) or len(o)!=4 or not (0<=o[0]<o[1]<=w and 0<=o[2]<o[3]<=h):
             raise ValueError('Invalid opening bounds')
     exposure=rain*(1-shelter)*(.35+.65*max(0.,cos((yaw-wind)*pi/180)))
-    rng=Random(int(digest(spec)[:16],16)); n=resolution
+    altitude=spec.get('height_above_ground',0.)
+    if type(altitude) not in (int,float) or not isfinite(altitude) or altitude<0: raise ValueError('Invalid ground height')
+    rng=Random(int(sha256(spec['surface_id'].encode()).hexdigest()[:16],16)); n=resolution
     wet=[0.]*(n*n); source=[]; solid=[]; texture=[rng.uniform(.7,1.) for _ in range(n)]
     for j in range(n):
         z=(j+.5)*h/n
@@ -61,7 +63,7 @@ def surface_fields(spec, *, resolution=32, steps=24):
             x=(i+.5)*w/n
             inside=any(a<=x<=b and c<=z<=d for a,b,c,d in openings)
             ledge=any(a-.1<=x<=b+.1 and 0<=c-z<=h/n*2 for a,b,c,d in openings)
-            ground=max(0.,1-z/min(h,.75))
+            ground=max(0.,1-(altitude+z)/.75)
             solid.append(not inside)
             source.append(0. if inside else clamp(exposure*(.035+.065*ledge)*texture[i]+rain*ground*.08))
     dry=.06+.12*(1-absorption)

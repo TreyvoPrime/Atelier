@@ -17,6 +17,8 @@ JOBS = (
     ("core_state_runtime", "test_core.py", 60),
     ("core_navigation", "test_core_navigation.py", 60),
     ("core_genesis", "test_core_genesis.py", 60),
+    ("surface_memory", "test_surface_memory.py", 120),
+    ("surface_blender", "test_surface_blender.py", 180),
     ("environment_v3", "test_environment_v3.py", 120),
     ("environment_detail", "test_environment_detail.py", 60),
     ("environment_landmarks", "test_environment_landmarks.py", 60),
