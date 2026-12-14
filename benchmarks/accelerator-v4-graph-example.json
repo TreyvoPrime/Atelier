@@ -1,0 +1,203 @@
+{
+  "version": "atelier.accelerator.graph/4",
+  "nodes": [
+    {
+      "id": "geometry-A",
+      "op": "draftwire_bounds",
+      "params": {
+        "vertices": {
+          "a": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "b": [
+            [
+              0.5,
+              0.5,
+              0.5
+            ],
+            [
+              1.5,
+              1.5,
+              1.5
+            ]
+          ],
+          "c": [
+            [
+              3,
+              3,
+              3
+            ],
+            [
+              4,
+              4,
+              4
+            ]
+          ]
+        }
+      },
+      "needs": {}
+    },
+    {
+      "id": "geometry-B",
+      "op": "draftwire_bounds",
+      "params": {
+        "vertices": {
+          "a": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "b": [
+            [
+              0.5,
+              0.5,
+              0.5
+            ],
+            [
+              1.5,
+              1.5,
+              1.5
+            ]
+          ],
+          "c": [
+            [
+              3,
+              3,
+              3
+            ],
+            [
+              4,
+              4,
+              4
+            ]
+          ]
+        }
+      },
+      "needs": {}
+    },
+    {
+      "id": "pairs-A",
+      "op": "project",
+      "params": {
+        "path": [
+          "pairs"
+        ]
+      },
+      "needs": {
+        "value": "geometry-A"
+      }
+    },
+    {
+      "id": "pairs-B",
+      "op": "project",
+      "params": {
+        "path": [
+          "pairs"
+        ]
+      },
+      "needs": {
+        "value": "geometry-B"
+      }
+    },
+    {
+      "id": "captions",
+      "op": "captions",
+      "params": {
+        "spec": {
+          "fps": 30,
+          "shots": [
+            {
+              "id": "example",
+              "world": "lake",
+              "frames": 90
+            }
+          ]
+        },
+        "cues": [
+          {
+            "shot": "example",
+            "track": "dialogue",
+            "start": 1,
+            "end": 61,
+            "text": "Example dialogue only."
+          }
+        ]
+      },
+      "needs": {}
+    },
+    {
+      "id": "test-map",
+      "op": "test_impact",
+      "params": {
+        "changed": [
+          "studio/draftwire.py"
+        ],
+        "mapping": {
+          "studio/draftwire.py": [
+            "test_draftwire",
+            "test_accelerator_v4_adapters"
+          ]
+        },
+        "full_suite": [
+          "test_draftwire",
+          "test_accelerator_v4_adapters",
+          "test_reserve_rc"
+        ]
+      },
+      "needs": {}
+    },
+    {
+      "id": "unrequested",
+      "op": "draftwire_bounds",
+      "params": {
+        "vertices": {
+          "unused": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "needs": {}
+    },
+    {
+      "id": "review",
+      "op": "bundle",
+      "params": {
+        "kind": "synthetic example only"
+      },
+      "needs": {
+        "geometry": "pairs-A",
+        "comparison": "pairs-B",
+        "presentation": "captions",
+        "development": "test-map"
+      }
+    }
+  ],
+  "targets": [
+    "review"
+  ]
+}

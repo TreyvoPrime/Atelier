@@ -138,3 +138,8 @@ See docs/sequence-fx.md. Shot-bounded decorative ripples, halos, glimmers and ri
 ## Reserve RC1 — Part 9 candidate
 
 See docs/reserve-rc1.md. Draft 32-shot/2940-frame timing, pinned reusable world/performance/crowd collections, boundary visibility, bounded footprint validation, SRT/ASS presentation and decorative canopy geometry. Ten isolated pure tests passed; native stage adapter syntax compiled. Native instance/FX behavior and actual production still require local qualification. No final renderer or approved media modified, no measured first-render speedup.
+
+
+## Accelerator V4 — Unity Graph candidate
+
+See docs/project-accelerator-v4.md. Demand-selected JSON dependency graph, exact operation deduplication, output-hash change cutoff, persistent verified local receipts, approval/new-call budgets, 13 fixed catalog operations, V3 byte replay without native evaluation, matched attempt economics and advisory test impact. 25 isolated tests passed; on 16 identical DraftWire requests over 600 synthetic boxes, median paired wall speedup 13.01x cold deduplicated / 63.02x warm, identical results (3 trials; no native or AI cost inference). Full catalog/CLI integration, private native rendering, Sona generator adapters and per-domain 5x qualification remain pending. No main promotion, paid dependencies or final-render changes.

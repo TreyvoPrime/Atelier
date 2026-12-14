@@ -44,3 +44,8 @@ Target at least 60% lower total input + output model tokens for matched accepted
 ## Accelerator V3 local review
 
 Use docs/project-accelerator-v3.md for approval-pinned render/encode reuse. Plan missing frames first and set an explicit new-render budget. Preserve model assets, full frame cadence, established presets and existing delivery approval. No provider calls. Treat caches as immutable local evidence, keep one operator per cache, and invalidate changed inputs. Report synthetic and native timings separately; do not infer a first-time Blender or AI token speedup from warm cache hits.
+
+
+## Accelerator V4 — unified local execution candidate
+
+For deterministic multi-operation planning use production.accelerator_v4 catalog/plan/run and explicit new-call budgets. Declare complete dependencies and exact input data; use only fixed reviewed JSON operations. Keep code and inputs immutable throughout execution. Do not route native Blender or arbitrary shell through the graph. V3 replay requires trusted complete prior receipts and unchanged pins. Compare matched outputs, separately measure cold unique, cold batch, warm, revision and accepted-task cost; require per-domain evidence and preserve full release tests. See docs/project-accelerator-v4.md. Never infer native or provider savings from geometry benchmark results. Future Sona integrations require separately reviewed adapters.
