@@ -111,3 +111,70 @@ class VirtuosoTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'recipe.json'; p.write_text('{"jobs":{},"jobs":{}}')
             with self.assertRaises(ValueError): runner.read(p)
+
+
+def planning_fixture():
+    r=fixture()
+    extra={
+        'camera':('camera_candidates',{'bounds':[[-.4,-.3,0],[.4,.3,1.8]],'scale':'wide'},[]),
+        'camera-review':('camera_diagnostics',{},['camera']),
+        'effect':('effect_envelope',{'start':1,'end':48,'attack':8,'release':8},[]),
+        'audio':('audio_windows',{'lines':[{'global_start':5,'global_end':20}],'frames':48,'silence':[[30,48]]},[]),
+        'world':('world_state',{'schedule':{'actor':[{'start':1,'end':48,'activity':'idle'}]},'frame':24},[]),
+        'rig':('rig_qualification',{'inventory':{'bones':['root','spine']},'required':{'bones':{'root':'root','torso':'spine'}}},[]),
+        'budget':('render_budget',{'plan':{'frames':48},'seconds_per_frame':2,'bytes_per_frame':1000,'free_bytes':2**32},[]),
+    }
+    for key,(cap,args,deps) in extra.items():
+        r['jobs'][key]={'capability':cap,'args':args,'deps':deps}
+        r['beats'][0]['requirements'].append({'id':key,'capability':cap,'job':key})
+    return r
+
+
+class PlanningRoutesTests(unittest.TestCase):
+    def test_all_planning_routes(self):
+        with tempfile.TemporaryDirectory() as d:
+            r=runner.execute(compile(planning_fixture()),d)
+            self.assertTrue(r['audit']['all_declared_complete'],r['run'])
+            self.assertEqual(r['audit']['receipt_count'],12)
+            self.assertFalse(r['audit']['delivery_authorized'])
+    def test_negative_gates(self):
+        r=planning_fixture()
+        r['jobs']['rig']['args']['inventory']['bones']=[]
+        r['jobs']['budget']['args']['free_bytes']=0
+        r['jobs']['camera']['args']['obstacles']=[[[-100,-100,-100],[100,100,100]]]
+        with tempfile.TemporaryDirectory() as d:
+            result=runner.execute(compile(r),d)
+            for job in ('rig','budget','camera-review'):
+                self.assertEqual(result['run']['status'][job],'failed')
+            self.assertFalse(result['audit']['all_declared_complete'])
+    def test_camera_revision_reuses_other_jobs(self):
+        a=planning_fixture(); b=deepcopy(a); b['jobs']['camera']['args']['scale']='medium'
+        self.assertEqual(set(v.revision_diff(a,b,code_revision=REV)['invalidated']),{'camera','camera-review'})
+        with tempfile.TemporaryDirectory() as d,tempfile.TemporaryDirectory() as e:
+            runner.execute(compile(a),d)
+            revised=runner.execute(compile(b),d); fresh=runner.execute(compile(b),e)
+            self.assertEqual(set(revised['run']['executed']),{'camera','camera-review'})
+            get=lambda x:{k:r['receipt']['artifact'] for k,r in x['audit']['operations'].items()}
+            self.assertEqual(get(revised),get(fresh))
+    def test_catalog_contract_and_discovery(self):
+        with patch.object(v,'find_spec',side_effect=lambda k:None if k=='bpy' else object()):
+            catalog=v.catalog('research')
+            self.assertEqual(catalog['camera_candidates']['contract']['required_args'],['bounds','scale'])
+            self.assertFalse(catalog['genesis4_preview']['runtime_available'])
+            self.assertNotIn('genesis4_preview',[r['id'] for r in v.discover('genesis4 preview native','research')])
+            self.assertIn('camera_candidates',[r['id'] for r in v.discover('camera','production')])
+    def test_mandatory_context(self):
+        cap=v.context(compile(planning_fixture()),'camera-review',budget=16000)
+        encoded=json.dumps(cap)
+        self.assertIn('job:camera',encoded); self.assertIn('cap:camera_candidates',encoded)
+        with self.assertRaises(ValueError): v.context(compile(planning_fixture()),'camera-review',budget=1)
+    def test_preflight_limits(self):
+        for job,key,val in [('camera','obstacles',[[]]*65),('audio','fps',30),('effect','end',9999999),('budget','free_bytes',-1)]:
+            r=planning_fixture(); r['jobs'][job]['args'][key]=val
+            with self.assertRaises(ValueError): compile(r)
+    def test_legacy_camera_route(self):
+        from production.synapse_departments import camera
+        bounds=[[-.4,-.3,0],[.4,.3,1.8]]
+        old={'scope':'c','inputs':{'c.bounds':bounds,'c.scale':'wide'}}
+        new={'scope':'c','inputs':{'c.camera':{'bounds':bounds,'scale':'wide'}}}
+        self.assertEqual(camera(old,{}),camera(new,{}))

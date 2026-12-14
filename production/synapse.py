@@ -7,33 +7,7 @@ from studio import synapse as s
 from studio.core_state import canonical, digest
 from studio.core_runtime import Runtime
 from studio import ascension as a
-from production.synapse_departments import HANDLERS as DEPARTMENTS
-
-
-def _input(p, name):
-    return p['inputs'][name]
-
-
-def camera(p,deps):
-    scope=p['scope']
-    return canonical(a.camera_candidates(_input(p,scope+'.bounds'),scale=_input(p,scope+'.scale'))).encode()
-
-
-def camera_diagnostics(p,deps):
-    rows=json.loads(deps[p['scope']+':camera'])
-    return canonical({'candidates':len(rows),'unblocked':sum(not r['cropped'] and r['occlusion_fraction']==0 for r in rows),
-                      'best_geometric_score':rows[0]['score'],'scope':'geometric only'}).encode()
-
-
-def effects(p,deps):
-    return canonical(a.effect_envelope(**_input(p,p['scope']+'.effect'))).encode()
-
-
-def audio(p,deps):
-    return canonical(a.audio_cues(**_input(p,p['scope']+'.audio'))).encode()
-
-
-HANDLERS={**DEPARTMENTS,'camera_candidates':camera,'camera_diagnostics':camera_diagnostics,'effect_envelope':effects,'audio_windows':audio}
+from production.synapse_departments import HANDLERS, camera, camera_diagnostics, effects, audio
 
 
 def fixture(shots=12):

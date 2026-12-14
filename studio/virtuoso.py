@@ -1,6 +1,7 @@
 """Governed recipe compiler over Core and the existing Synapse handler vocabulary."""
 from copy import deepcopy
 from importlib.util import find_spec
+from importlib.util import find_spec
 from math import isfinite
 import re
 from studio.core_state import canonical, digest
@@ -13,10 +14,36 @@ RULES = {
     'genesis4_surface': ('surface', 'surface-fields', (), 'planning'),
     'genesis4_monument': ('landmark', 'monument-plan', (), 'planning'),
     'motion_timing': ('timing', 'motion-schedule', (), 'planning'),
+    'camera_candidates': ('camera', 'camera-proposals', (), 'planning'),
+    'camera_diagnostics': (None, 'camera-diagnostic', ('camera-proposals',), 'planning'),
+    'effect_envelope': ('effect', 'effect-samples', (), 'planning'),
+    'audio_windows': ('audio', 'audio-windows', (), 'planning'),
+    'world_state': ('world', 'world-schedule', (), 'planning'),
+    'rig_qualification': ('rig', 'rig-diagnostic', (), 'planning'),
+    'render_budget': ('budget', 'budget-estimate', (), 'planning'),
     'environment_city_audit': (None, 'city-audit', ('city-plan',), 'planning'),
     'genesis4_preview': ('preview', 'native-review-zip', ('city-plan','city-audit'), 'research'),
 }
 MODES = ('production','research','engineering')
+# Shared top-level schema for validation and operator discovery. Nested Genesis
+# geometry contracts stay in Forge; other bounded data shapes are checked below.
+ARG_KEYS = {
+    'genesis4_city': (('version','city','cameras'),('fields','plazas','climate')),
+    'genesis4_surface': (('surface_id','world_revision','material_revision','substrate','width','height'),
+        ('age','maintenance','rain','shelter','finish','repair','yaw','rain_direction','openings','height_above_ground')),
+    'genesis4_monument': (('id','width_m','depth_m'),()),
+    'motion_timing': (('start','stop','steps'),('ramp',)),
+    'environment_city_audit': ((),()),
+    'genesis4_preview': ((),('haze',)),
+    'camera_candidates': (('bounds','scale'),('aspect','obstacles','axis')),
+    'camera_diagnostics': ((),()),
+    'effect_envelope': (('start','end','attack','release'),()),
+    'audio_windows': (('lines','frames'),('fps','sample_rate','silence','duck_db')),
+    'world_state': (('schedule','frame'),('fps','wind','seed')),
+    'rig_qualification': (('inventory','required'),()),
+    'render_budget': (('plan','seconds_per_frame','bytes_per_frame','free_bytes'),('reserve_bytes',)),
+}
+ASCENSION_ROUTES = {'camera_candidates','camera_diagnostics','effect_envelope','audio_windows','world_state','rig_qualification','render_budget'}
 
 
 def name(value):
@@ -39,9 +66,29 @@ def number(v,lo,hi):
         raise ValueError('Number outside permitted range')
 
 
+def sequence(value,lo,hi):
+    if type(value) is not list or not lo<=len(value)<=hi: raise ValueError('Invalid sequence length')
+
+
+def vector(value):
+    sequence(value,3,3)
+    for v in value: number(v,-100000,100000)
+
+
+def bounds(value,strict=False):
+    sequence(value,2,2)
+    for v in value: vector(v)
+    if any(a>b or (strict and a==b) for a,b in zip(*value)): raise ValueError('Invalid bounds')
+
+
+def text_value(value):
+    if not isinstance(value,str) or not value.strip() or len(value)>160: raise ValueError('Invalid text identifier')
+
+
 def validate_args(cap,a,world):
+    if cap not in ARG_KEYS: raise ValueError('Unregistered executable capability')
+    shape(a,*ARG_KEYS[cap])
     if cap=='genesis4_city':
-        shape(a,('version','city','cameras'),('fields','plazas','climate'))
         if a['version']!='atelier.environment/4' or a['city']['world_revision']!=world:
             raise ValueError('City world revision mismatch')
         if type(a['cameras']) is not list or not 1<=len(a['cameras'])<=4:
@@ -51,8 +98,6 @@ def validate_args(cap,a,world):
         for c in a['cameras']:
             w,h=c['resolution']; integer(w,16,1920); integer(h,16,1080)
     elif cap=='genesis4_surface':
-        shape(a,('surface_id','world_revision','material_revision','substrate','width','height'),
-              ('age','maintenance','rain','shelter','finish','repair','yaw','rain_direction','openings','height_above_ground'))
         if a['world_revision']!=world: raise ValueError('Surface world revision mismatch')
         number(a['width'],.1,100); number(a['height'],.1,100)
         from forge.surface_memory import SUBSTRATES
@@ -60,15 +105,60 @@ def validate_args(cap,a,world):
         for k in ('age','maintenance','rain','shelter','finish','repair'):
             if k in a: number(a[k],0,1)
     elif cap=='genesis4_monument':
-        shape(a,('id','width_m','depth_m')); name(a['id']); number(a['width_m'],24,40); number(a['depth_m'],12,40)
+        name(a['id']); number(a['width_m'],24,40); number(a['depth_m'],12,40)
     elif cap=='motion_timing':
-        shape(a,('start','stop','steps'),('ramp',)); integer(a['start'],1,100000)
+        integer(a['start'],1,100000)
         integer(a['stop'],a['start']+1,a['start']+2400); integer(a['steps'],2,400)
         number(a.get('ramp',.15),0,.49)
-    elif cap=='environment_city_audit': shape(a,())
+    elif cap in ('environment_city_audit','camera_diagnostics'): pass
     elif cap=='genesis4_preview':
-        shape(a,(),('haze',)); number(a.get('haze',0.),0,.01)
+        number(a.get('haze',0.),0,.01)
         if not world.startswith('synthetic'): raise ValueError('Native review currently restricted to synthetic worlds')
+    elif cap=='camera_candidates':
+        bounds(a['bounds'],True)
+        if a['scale'] not in ('wide','medium','close','detail'): raise ValueError('Unknown camera scale')
+        number(a.get('aspect',16/9),.5,3.)
+        sequence(a.get('obstacles',[]),0,64)
+        for box in a.get('obstacles',[]): bounds(box)
+        if a.get('axis') is not None:
+            sequence(a['axis'],2,2)
+            for v in a['axis']: vector(v)
+    elif cap=='effect_envelope':
+        integer(a['start'],1,100000); integer(a['end'],a['start']+2,a['start']+2400)
+        integer(a['attack'],1,2400); integer(a['release'],1,2400)
+        if a['attack']+a['release']>a['end']-a['start']: raise ValueError('Effect transitions exceed interval')
+    elif cap=='audio_windows':
+        integer(a['frames'],1,14400); integer(a.get('fps',24),24,24)
+        integer(a.get('sample_rate',48000),8000,192000); number(a.get('duck_db',-9),-40,0)
+        sequence(a['lines'],0,512); sequence(a.get('silence',[]),0,512)
+        for line in a['lines']:
+            shape(line,('global_start','global_end')); integer(line['global_start'],1,a['frames'])
+            integer(line['global_end'],line['global_start'],a['frames'])
+        for window in a.get('silence',[]):
+            sequence(window,2,2); integer(window[0],1,a['frames']); integer(window[1],window[0],a['frames'])
+    elif cap=='world_state':
+        integer(a['frame'],1,1000000); integer(a.get('fps',24),24,24); integer(a.get('seed',0),0,2**32-1)
+        vector(a.get('wind',[.3,0,0])); schedule=a['schedule']
+        if type(schedule) is not dict or len(schedule)>64: raise ValueError('World actor budget exceeded')
+        for actor,entries in schedule.items():
+            if not re.fullmatch(r'[a-z][a-z0-9_-]{0,63}',actor): raise ValueError('Invalid actor ID')
+            sequence(entries,0,128); previous=0
+            for e in entries:
+                shape(e,('start','end','activity')); integer(e['start'],previous+1,1000000)
+                integer(e['end'],e['start'],1000000); text_value(e['activity']); previous=e['end']
+    elif cap=='rig_qualification':
+        shape(a['inventory'],('bones',),('morphs',)); shape(a['required'],(),('bones','morphs'))
+        for k in ('bones','morphs'):
+            inventory=a['inventory'].get(k,[]); sequence(inventory,0,2048)
+            for label in inventory: text_value(label)
+            mapping=a['required'].get(k,{})
+            if type(mapping) is not dict or len(mapping)>512: raise ValueError('Invalid semantic bindings')
+            for semantic,binding in mapping.items(): text_value(semantic); text_value(binding)
+        if not any(a['required'].values()): raise ValueError('Require actual semantic bindings')
+    elif cap=='render_budget':
+        shape(a['plan'],('frames',)); integer(a['plan']['frames'],1,14400)
+        number(a['seconds_per_frame'],0,86400); number(a['bytes_per_frame'],0,2**40)
+        number(a['free_bytes'],0,2**50); number(a.get('reserve_bytes',2**30),0,2**50)
     else: raise ValueError('Unregistered executable capability')
 
 
@@ -76,12 +166,20 @@ def permitted(cap,mode):
     return cap in RULES and (RULES[cap][3]=='planning' or mode=='research')
 
 
+def available(cap):
+    if cap not in RULES: return False
+    if cap=='genesis4_preview': return find_spec('bpy') is not None and find_spec('PIL') is not None
+    return cap not in ASCENSION_ROUTES or (find_spec('numpy') is not None and find_spec('PIL') is not None)
+
+
 def catalog(mode='production'):
     from studio.synapse import CAPABILITIES
     if mode not in MODES: raise ValueError('Unknown trusted operator mode')
     return {k:{**v,'routed':k in RULES,'allowed':permitted(k,mode),
-               'contract':list(RULES[k]) if k in RULES else None,
-               'runtime_available':k in RULES and (k!='genesis4_preview' or find_spec('bpy') is not None),
+               'contract':{'input_suffix':RULES[k][0],'artifact_kind':RULES[k][1],
+                           'dependency_kinds':list(RULES[k][2]),'required_args':list(ARG_KEYS[k][0]),
+                           'optional_args':list(ARG_KEYS[k][1]),'modes':[m for m in MODES if permitted(k,m)]} if k in RULES else None,
+               'runtime_available':available(k),
                'lifecycle':'experimental-native' if k=='genesis4_preview' else 'planning-adapter' if k in RULES else 'not-qualified-in-virtuoso'}
             for k,v in CAPABILITIES.items()}
 
@@ -89,7 +187,7 @@ def catalog(mode='production'):
 def discover(query,mode='production'):
     terms=set(re.findall(r'[a-z0-9]+',query.lower())); rows=[]
     for key,row in catalog(mode).items():
-        if not row['allowed']: continue
+        if not row['allowed'] or not row['runtime_available']: continue
         hay=set(re.findall(r'[a-z0-9]+',(key+' '+canonical(row)).lower()))
         score=len(terms&hay)
         if score: rows.append({'id':key,'matches':score,**row})

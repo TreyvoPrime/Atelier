@@ -86,3 +86,5 @@ Genesis IV matched evidence gate: three additional synthetic comparison tests pa
 ## Virtuoso I first slice
 
 Five planning routes and one experimental native review adapter implemented. Fifteen isolated tests passed; surface edit reused four of five operations with matching fresh artifact hashes. Full native render and approval pending.
+
+- Virtuoso planning expansion: 12 planning routes plus the research-only native review; 22 isolated tests passed, including selective camera changes and fail-closed technical diagnostics. Full repository and Blender qualification remain local gates.

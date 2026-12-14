@@ -27,6 +27,33 @@ def budget(p, deps):
     return canonical(a.render_budget(**_args(p,'budget'))).encode()
 
 
+def camera(p,deps):
+    from studio import ascension as a
+    scope=p['scope']; inputs=p['inputs']
+    if scope+'.camera' in inputs:
+        return canonical(a.camera_candidates(**inputs[scope+'.camera'])).encode()
+    return canonical(a.camera_candidates(inputs[scope+'.bounds'],scale=inputs[scope+'.scale'])).encode()
+
+
+def camera_diagnostics(p,deps):
+    import json
+    if len(deps)!=1: raise ValueError('Require one camera proposal artifact')
+    rows=json.loads(next(iter(deps.values())))
+    if not rows: raise ValueError('No camera proposals')
+    return canonical({'candidates':len(rows),'unblocked':sum(not r['cropped'] and r['occlusion_fraction']==0 for r in rows),
+                      'best_geometric_score':rows[0]['score'],'scope':'geometric only'}).encode()
+
+
+def effects(p,deps):
+    from studio import ascension as a
+    return canonical(a.effect_envelope(**_args(p,'effect'))).encode()
+
+
+def audio(p,deps):
+    from studio import ascension as a
+    return canonical(a.audio_cues(**_args(p,'audio'))).encode()
+
+
 def urban_ward(p,deps):
     from forge.urban_grammar import plan_ward
     return canonical(plan_ward(**_args(p,'ward'))).encode()
@@ -72,5 +99,5 @@ def genesis4_monument(p,deps):
     return canonical(compose(_args(p,'landmark'))).encode()
 
 
-HANDLERS={'genesis4_city':genesis4_city,'genesis4_surface':genesis4_surface,'genesis4_monument':genesis4_monument,'environment_city_audit':environment_audit,'environment_city_plan':environment_city,'world_state':world,'rig_qualification':rig,'motion_timing':timing,'render_budget':budget,
+HANDLERS={'camera_candidates':camera,'camera_diagnostics':camera_diagnostics,'effect_envelope':effects,'audio_windows':audio,'genesis4_city':genesis4_city,'genesis4_surface':genesis4_surface,'genesis4_monument':genesis4_monument,'environment_city_audit':environment_audit,'environment_city_plan':environment_city,'world_state':world,'rig_qualification':rig,'motion_timing':timing,'render_budget':budget,
           'urban_ward_plan':urban_ward,'urban_ward_audit':urban_audit}

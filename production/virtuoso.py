@@ -43,6 +43,16 @@ def handlers():
     from production.synapse_departments import HANDLERS
     result={k:HANDLERS[k] for k in v.RULES if k!='genesis4_preview'}
     result['genesis4_preview']=native_preview
+    # Existing diagnostic handlers return informative negative results. For a
+    # governed recipe, those negative results must not release dependents.
+    def gate(handler,field):
+        def invoke(p,deps):
+            data=handler(p,deps); record=json.loads(data)
+            if not record[field]: raise ValueError('Technical planning gate failed: '+canonical(record))
+            return data
+        return invoke
+    for key,field in (('camera_diagnostics','unblocked'),('rig_qualification','ready_for_binding_review'),('render_budget','disk_ok')):
+        result[key]=gate(result[key],field)
     return result
 
 
