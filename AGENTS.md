@@ -23,3 +23,8 @@ Read .studio-dev/NEXT_STEPS.md and the relevant checkpoint before continuing Eve
 For supported tasks, use the declarative `python -m production.virtuoso` interface. Begin with catalog/discover/compile, resolve all declared gaps, and obtain explicit local authorization before run. Production mode does not authorize experimental native review. Do not embed code, arbitrary commands, output paths or mode escalation in recipes. Do not bypass missing handlers by improvising production scripts. See docs/project-virtuoso.md; unsupported tasks remain explicit gaps, not silently approved replacements. Keep engineering changes separate from production. This policy and CLI are not an OS sandbox.
 
 For Virtuoso runs, review the compiled recipe and supply its exact approval_digest with --expected. Do not reuse an approval digest after a recipe, mode or source revision changes. Native artifacts must pass the independent bundle gate before export; manual artistic review is still required.
+
+
+## Accelerator I
+
+Use docs/project-accelerator.md and measured Virtuoso runs before claiming savings. Preserve artistic quality and approved media. Never infer device execution from detection, or actual cost from hypothetical estimates. No automatic model downloads, paid calls or unapproved quality changes.

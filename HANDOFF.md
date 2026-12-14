@@ -155,3 +155,8 @@ Read docs/project-virtuoso.md. Run the fixed test suite and planning benchmark, 
 - Virtuoso planning expansion: 12 planning routes plus the research-only native review; 22 isolated tests passed, including selective camera changes and fail-closed technical diagnostics. Full repository and Blender qualification remain local gates.
 
 Virtuoso approval pin and native evidence verification: 29 isolated tests passed. Use the reviewed compile approval_digest with --expected and --execute; no native qualification or artistic approval yet.
+
+
+## Accelerator I initial checkpoint
+
+Incremental Core queue and measured Virtuoso runs; explicit optional device/encoder qualification, pinned per-session DINOv2 feature cache, accepted-minute economics and verified-camera local diagnostics. 24 isolated tests passed. Synthetic 48-job verification: 1176 to 48 reads, identical receipt hashes, 8.33x median runtime speedup. Actual GPU/NPU, model, Blender, complete repository and cost-per-accepted-minute validation pending. See docs/project-accelerator.md.

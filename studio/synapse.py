@@ -10,6 +10,7 @@ EDITABLE = {'camera', 'lighting', 'performance', 'effects', 'audio', 'environmen
 DOMAINS = EDITABLE | {'canon', 'asset', 'constraint', 'intent', 'audience', 'evidence'}
 # Only documented local adapters, never arbitrary manifest commands.
 CAPABILITIES = {
+    'accelerator_review': {'interface':'studio.accelerator_review.review_native_bundle', 'scope':'research-only local RGB diagnostics over verified native camera stills; not artistic approval'},
     'camera_candidates': {'interface':'studio.ascension.camera_candidates(**camera)', 'scope':'geometric proposals; not visual approval'},
     'effect_envelope': {'interface':'studio.ascension.effect_envelope(**effect)', 'scope':'intensity samples; not particle simulation'},
     'audio_windows': {'interface':'studio.ascension.audio_cues(**audio)', 'scope':'authored sample windows; not mixed audio'},

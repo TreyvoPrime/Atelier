@@ -22,6 +22,7 @@ RULES = {
     'render_budget': ('budget', 'budget-estimate', (), 'planning'),
     'environment_city_audit': (None, 'city-audit', ('city-plan',), 'planning'),
     'genesis4_preview': ('preview', 'native-review-zip', ('city-plan','city-audit'), 'research'),
+    'accelerator_review': (None, 'local-image-diagnostics', ('city-plan','native-review-zip'), 'research'),
 }
 MODES = ('production','research','engineering')
 # Shared top-level schema for validation and operator discovery. Nested Genesis
@@ -34,6 +35,7 @@ ARG_KEYS = {
     'motion_timing': (('start','stop','steps'),('ramp',)),
     'environment_city_audit': ((),()),
     'genesis4_preview': ((),('haze',)),
+    'accelerator_review': ((),()),
     'camera_candidates': (('bounds','scale'),('aspect','obstacles','axis')),
     'camera_diagnostics': ((),()),
     'effect_envelope': (('start','end','attack','release'),()),
@@ -109,7 +111,7 @@ def validate_args(cap,a,world):
         integer(a['start'],1,100000)
         integer(a['stop'],a['start']+1,a['start']+2400); integer(a['steps'],2,400)
         number(a.get('ramp',.15),0,.49)
-    elif cap in ('environment_city_audit','camera_diagnostics'): pass
+    elif cap in ('environment_city_audit','camera_diagnostics','accelerator_review'): pass
     elif cap=='genesis4_preview':
         number(a.get('haze',0.),0,.01)
         if not world.startswith('synthetic'): raise ValueError('Native review currently restricted to synthetic worlds')
@@ -168,6 +170,7 @@ def permitted(cap,mode):
 def available(cap):
     if cap not in RULES: return False
     if cap=='genesis4_preview': return find_spec('bpy') is not None and find_spec('PIL') is not None
+    if cap=='accelerator_review': return find_spec('PIL') is not None
     return cap not in ASCENSION_ROUTES or (find_spec('numpy') is not None and find_spec('PIL') is not None)
 
 
@@ -216,6 +219,8 @@ def compile_recipe(recipe,*,code_revision,mode='production'):
         if actual!=needed: raise ValueError('Dependency artifact contract mismatch: '+key)
         if cap=='genesis4_preview' and jobs[deps[1]]['deps']!=[deps[0]]:
             raise ValueError('Native review must depend on audit of the same city')
+        if cap=='accelerator_review' and jobs[deps[1]]['deps'][0]!=deps[0]:
+            raise ValueError('Accelerator review requires the city plan of its native bundle')
         inputs={key+'.'+suffix:deepcopy(j['args'])} if suffix else {}
         rows[key]={'deps':list(deps),'payload':{'stage':cap,'scope':key,'inputs':inputs,
                     'contract_version':'virtuoso/1','world_revision':world,'mode':mode,'artifact_kind':kind}}

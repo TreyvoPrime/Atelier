@@ -99,5 +99,12 @@ def genesis4_monument(p,deps):
     return canonical(compose(_args(p,'landmark'))).encode()
 
 
-HANDLERS={'camera_candidates':camera,'camera_diagnostics':camera_diagnostics,'effect_envelope':effects,'audio_windows':audio,'genesis4_city':genesis4_city,'genesis4_surface':genesis4_surface,'genesis4_monument':genesis4_monument,'environment_city_audit':environment_audit,'environment_city_plan':environment_city,'world_state':world,'rig_qualification':rig,'motion_timing':timing,'render_budget':budget,
+def accelerator_review(p,deps):
+    import json
+    from studio.accelerator_review import review_native_bundle
+    plan,data=deps.values()
+    return canonical(review_native_bundle(data,json.loads(plan))).encode()
+
+
+HANDLERS={'accelerator_review':accelerator_review,'camera_candidates':camera,'camera_diagnostics':camera_diagnostics,'effect_envelope':effects,'audio_windows':audio,'genesis4_city':genesis4_city,'genesis4_surface':genesis4_surface,'genesis4_monument':genesis4_monument,'environment_city_audit':environment_audit,'environment_city_plan':environment_city,'world_state':world,'rig_qualification':rig,'motion_timing':timing,'render_budget':budget,
           'urban_ward_plan':urban_ward,'urban_ward_audit':urban_audit}

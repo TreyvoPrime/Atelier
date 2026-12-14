@@ -45,3 +45,21 @@ def review_frames(frames, *, mandatory=(), limit=12):
     return {'frames':rows,'frames_scanned':len(rows),'unique_decodes':len(cached),'cache_hits':len(rows)-len(cached),
             'input_bytes':total_bytes,'selected':[r['id'] for r in rows if r['id'] in chosen],
             'scope':'RGB diagnostics and exact-content reuse only; not visual approval or freeze detection'}
+
+
+def review_native_bundle(data,plan):
+    """Inspect every verified camera in an existing native review bundle."""
+    import json
+    import zipfile
+    from production.virtuoso_evidence import verify_bundle
+    evidence=verify_bundle(data,plan)
+    with zipfile.ZipFile(BytesIO(data)) as z:
+        report=json.loads(z.read('native-report.json'))
+        files={r['camera']:r['file'] for r in report['images']}
+        ids=[c['id'] for c in plan['cameras']]
+        result=review_frames(((key,z.read(files[key])) for key in ids),mandatory=ids,limit=len(ids))
+    for row in result['frames']:
+        row['rgb_delta']=None; row['priority']=None
+    result['bundle_evidence']=evidence
+    result['scope']='verified independent camera stills; all cameras selected; no temporal or artistic approval'
+    return result

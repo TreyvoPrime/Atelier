@@ -163,3 +163,8 @@ Genesis IV native comparison reports bind plans, saved stage hashes, matching ca
 ## Virtuoso I
 
 Declarative capability qualification and beat-to-Core compilation over Synapse, fixed native research route and receipt audit. See docs/project-virtuoso.md; no alternate runtime or automatic approval.
+
+
+## Accelerator I initial checkpoint
+
+Incremental Core queue and measured Virtuoso runs; explicit optional device/encoder qualification, pinned per-session DINOv2 feature cache, accepted-minute economics and verified-camera local diagnostics. 24 isolated tests passed. Synthetic 48-job verification: 1176 to 48 reads, identical receipt hashes, 8.33x median runtime speedup. Actual GPU/NPU, model, Blender, complete repository and cost-per-accepted-minute validation pending. See docs/project-accelerator.md.
