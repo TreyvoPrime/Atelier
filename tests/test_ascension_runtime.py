@@ -53,3 +53,25 @@ class PipelineTests(unittest.TestCase):
             with self.assertRaises(ValueError):freeze(root)
             choose(root,'c',ids[0],ids[1],'test','fixture')
             self.assertEqual(grade(root)['comparisons'],1)
+    def test_canonical_coverage(self):
+        from production.ascension_screenplay import parse_screenplay
+        from production.ascension_ops import compile_project
+        script=parse_screenplay('# SHOW\n\n## Scene 1 - City\n\n**NARRATOR:**\n\n**Welcome.**')
+        beat=script['scenes'][0]['beats'][0]
+        spec={'fps':24,'aspect':16/9,'assets':{'narrator':{'revision':'pending'}},'shots':[{'id':'intro','frames':48,'assets':['narrator'],'source_beats':[beat['id']],'dialogue':[{'speaker':'narrator','source_speaker':'NARRATOR','source_beat':beat['id'],'text':'Welcome.','start':0,'end':40}]}]}
+        spec['speaker_map']={'NARRATOR':'narrator'}
+        plan=compile_project(spec,script)
+        self.assertEqual(plan['canonical_coverage']['dialogue_lines'],1)
+        self.assertEqual(plan['tasks']['assemble']['dependencies'],['intro:final'])
+        self.assertEqual(plan['unqualified_assets'],['narrator'])
+        spec['shots'][0]['dialogue'][0]['text']='Different.'
+        with self.assertRaises(ValueError):compile_project(spec,script)
+
+    def test_camera_groups(self):
+        from production.ascension_ops import groups_from_plan
+        from production.ascension import compile_plan
+        from test_ascension import fixture
+        spec=fixture();spec['shots'][0]['academy_split']='train'
+        g=groups_from_plan(compile_plan(spec))
+        self.assertEqual(g[0]['split'],'train')
+        self.assertEqual(len(g[0]['candidates']),15)
