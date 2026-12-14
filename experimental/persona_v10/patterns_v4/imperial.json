@@ -1,0 +1,17 @@
+{
+  "style": "imperial",
+  "primary": "#d2c1a4",
+  "secondary": "#393448",
+  "lining": "#5b3441",
+  "trim": "#b58a49",
+  "material": "wool",
+  "neckline": "high",
+  "sleeve": "tailored",
+  "motif": "royal",
+  "hem": 0.42,
+  "flare": 0.31,
+  "asymmetry": 0.0,
+  "folds": 0.009,
+  "cape": true,
+  "detail": "hero"
+}

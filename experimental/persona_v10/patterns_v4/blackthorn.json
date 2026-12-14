@@ -1,0 +1,17 @@
+{
+  "style": "blackthorn",
+  "primary": "#472d49",
+  "secondary": "#c2afb3",
+  "lining": "#252a36",
+  "trim": "#bd7889",
+  "material": "wool",
+  "neckline": "square",
+  "sleeve": "rolled",
+  "motif": "thorn",
+  "hem": 0.5,
+  "flare": 0.29,
+  "asymmetry": 0.14,
+  "folds": 0.009,
+  "cape": true,
+  "detail": "hero"
+}

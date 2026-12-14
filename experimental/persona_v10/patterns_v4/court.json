@@ -1,0 +1,17 @@
+{
+  "style": "court",
+  "primary": "#733849",
+  "secondary": "#e6d0b2",
+  "lining": "#4c263f",
+  "trim": "#cca666",
+  "material": "silk",
+  "neckline": "scoop",
+  "sleeve": "gathered",
+  "motif": "leaf",
+  "hem": 0.13,
+  "flare": 0.39,
+  "asymmetry": 0.03,
+  "folds": 0.014,
+  "cape": false,
+  "detail": "hero"
+}

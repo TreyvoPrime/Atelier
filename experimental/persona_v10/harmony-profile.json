@@ -1,0 +1,83 @@
+{
+  "id": "roses-harmony-1",
+  "ranges": {
+    "eye_scale": [
+      0.98,
+      1.14
+    ],
+    "eye_openness": [
+      0.8,
+      0.92
+    ],
+    "eye_spacing": [
+      0.94,
+      1.02
+    ],
+    "eye_tilt": [
+      0.025,
+      0.125
+    ],
+    "hair_sheen": [
+      0.34,
+      0.48
+    ],
+    "blush": [
+      0.18,
+      0.3
+    ],
+    "costume_detail": [
+      0.42,
+      0.58
+    ],
+    "iris_detail": [
+      0.68,
+      0.88
+    ]
+  },
+  "geometry": {
+    "eye_width_fraction": [
+      0.24,
+      0.33
+    ],
+    "eye_height_width": [
+      0.32,
+      0.49
+    ],
+    "eye_gap_width": [
+      0.32,
+      0.78
+    ],
+    "head_body_ratio": [
+      6.3,
+      7.5
+    ]
+  },
+  "preview": {
+    "shadow_floor": 0.74,
+    "shadow_skin": [
+      1.01,
+      0.92,
+      0.97
+    ],
+    "shadow_other": [
+      0.93,
+      0.93,
+      1.02
+    ],
+    "outline": [
+      43,
+      36,
+      48
+    ],
+    "background": [
+      45,
+      49,
+      60
+    ],
+    "direction": [
+      -0.3,
+      -0.8,
+      0.5
+    ]
+  }
+}
