@@ -17,6 +17,7 @@ JOBS = (
     ("core_state_runtime", "test_core.py", 60),
     ("core_navigation", "test_core_navigation.py", 60),
     ("core_genesis", "test_core_genesis.py", 60),
+    ("accelerator", "test_accelerator*.py", 120),
     ("virtuoso", "test_virtuoso.py", 120),
     ("virtuoso_evidence", "test_virtuoso_evidence.py", 60),
     ("environment_v4", "test_environment_v4.py", 60),

@@ -59,12 +59,12 @@ def handlers():
     return result
 
 
-def execute(compiled,cache,*,max_jobs=20):
+def execute(compiled,cache,*,max_jobs=20,instrument=False,priority=None):
     """Internal trusted compiler output only; CLI never accepts serialized Core plans."""
     v.integer(max_jobs,1,96)
     if compiled['gaps']: raise ValueError('Unresolved declared requirements; inspect gaps before execution')
     runtime=Runtime(cache,handlers())
-    report=runtime.run(compiled['plan'],max_jobs=max_jobs)
+    report=runtime.run(compiled['plan'],max_jobs=max_jobs,instrument=instrument,priority=priority)
     audit=v.audit(compiled,runtime)
     for job,error in report['failures'].items():
         audit['operations'][job]['status']='failed'; audit['operations'][job]['failure']=error
@@ -116,6 +116,8 @@ def main():
         if cmd=='diff': s.add_argument('candidate')
         if cmd=='run':
             s.add_argument('--execute',action='store_true'); s.add_argument('--expected',required=True,help='Digest from reviewed compile output'); s.add_argument('--max-jobs',type=int,default=20)
+            s.add_argument('--measure',action='store_true',help='Record measured job and cache telemetry')
+            s.add_argument('--prioritize',action='store_true',help='Order ready jobs by estimated downstream work; still sequential')
     a=p.parse_args(); mode=a.mode
     if a.command=='catalog': result=v.catalog(mode)
     elif a.command=='discover': result=v.discover(a.query,mode)
@@ -129,7 +131,14 @@ def main():
             if a.command=='run':
                 if not a.execute: raise ValueError('Explicit --execute required from local operator')
                 v.require_approval(c,a.expected)
-                result=execute(c,path,max_jobs=a.max_jobs)
+                priority=None
+                if a.prioritize:
+                    from studio.accelerator import priority_order
+                    priority=priority_order(c['plan'],{})
+                result=execute(c,path,max_jobs=a.max_jobs,instrument=a.measure,priority=priority)
+                if a.measure:
+                    from production.accelerator import save_observation
+                    result['measurement_path']=str(save_observation(path,result))
             else:
                 if not path.is_dir(): raise ValueError('No existing run')
                 runtime=Runtime(path,handlers()); result=v.audit(c,runtime)

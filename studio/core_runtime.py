@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+from time import perf_counter, process_time
 from studio.core_state import canonical, digest
 
 
@@ -121,26 +122,50 @@ class Runtime:
         self._atomic(self.root/'receipts'/(key+'.json'), canonical(r).encode())
         return r
 
-    def run(self, plan, *, max_jobs=20):
+    def run(self, plan, *, max_jobs=20, instrument=False, priority=None):
+        """Incremental ready queue; verify cached receipts and actual dependency reads.
+
+        Only a single trusted local operator may mutate the runtime during a run.
+        The final inspect independently verifies all eligible receipts. Measurements
+        are outside artifact identity and include failed attempts.
+        """
         if type(max_jobs) is not int or not 1 <= max_jobs <= 1000:
             raise ValueError('Invalid job budget')
-        failures = {}
-        executed = []
-        for _ in range(max_jobs):
-            status, done, keys = self.inspect(plan)
-            ready = [n for n, s in status.items() if s == 'ready' and n not in failures]
-            if not ready:
-                break
-            name = ready[0]
-            job, key = plan['jobs'][name], keys[name]
+        order=list(plan['order'] if priority is None else priority)
+        if len(order)!=len(plan['jobs']) or set(order)!=set(plan['jobs']):
+            raise ValueError('Invalid ready queue order')
+        failures, done, executed, reused, rows = {}, {}, [], [], []
+        pending=set(order); blockers=set(plan['blockers']); attempts=0
+        start=perf_counter(); cpu_start=process_time()
+        while pending:
+            name=next((n for n in order if n in pending and n not in blockers and
+                       all(d in done for d in plan['jobs'][n]['deps'])),None)
+            if name is None: break
+            pending.remove(name); job=plan['jobs'][name]; key=self._key(job,done)
+            cached=self._receipt(key,job['manual'])
+            if cached:
+                done[name]=cached; reused.append(name); continue
+            if job['manual'] or job['stage'] not in self.handlers: continue
+            if attempts>=max_jobs: continue
+            attempts+=1; t=perf_counter(); c=process_time(); size=None
             try:
                 data = self.handlers[job['stage']](job['payload'], {d: self._artifact(done[d]['artifact']) for d in job['deps']})
                 r = {'key': key, 'status': 'completed', 'artifact': self._store(data)}
                 self._atomic(self.root/'receipts'/(key+'.json'), canonical(r).encode())
-                executed.append(name)
+                done[name]=r; executed.append(name); size=len(data)
             except Exception as exc:
                 failures[name] = type(exc).__name__+': '+str(exc)
                 self._atomic(self.root/'failures'/(key+'.json'), canonical({'key': key, 'error': failures[name]}).encode())
-        status, _, _ = self.inspect(plan)
+            if instrument:
+                rows.append({'job':name,'stage':job['stage'],'execution_key':key,
+                             'status':'failed' if name in failures else 'completed',
+                             'wall_seconds':perf_counter()-t,'parent_cpu_seconds':process_time()-c,
+                             'artifact_bytes':size,'device':None,'energy_kwh':None,'external_usd':None})
+        status, verified, _ = self.inspect(plan)
         status.update({name: 'failed' for name in failures})
-        return {'status': status, 'executed': executed, 'failures': failures}
+        result={'status':status,'executed':executed,'failures':failures}
+        if instrument:
+            result['telemetry']={'wall_seconds':perf_counter()-start,'parent_cpu_seconds':process_time()-cpu_start,
+                'attempted':attempts,'reused':[n for n in reused if n in verified],'operations':rows,
+                'scope':'single-process wall and parent CPU times; excludes child CPU accounting, energy and billing'}
+        return result
