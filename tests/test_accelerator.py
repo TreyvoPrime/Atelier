@@ -32,3 +32,20 @@ class AcceleratorTests(unittest.TestCase):
         with self.assertRaises(ValueError): review_frames(frames,mandatory=['unknown'])
     def test_invalid_frame(self):
         with self.assertRaises((ValueError,OSError)): review_frames([('a',b'bad')],limit=1)
+
+
+class DeviceTests(unittest.TestCase):
+    def test_inventory(self):
+        from studio.accelerator_devices import inventory
+        r=inventory(); self.assertIn('runtimes',r); self.assertGreater(r['free_bytes'],0)
+    def test_explicit_device(self):
+        from studio.accelerator_devices import openvino_probe
+        with self.assertRaises(ValueError): openvino_probe('AUTO')
+    def test_encoder_allowlist(self):
+        from studio.accelerator_devices import encoder_probe
+        with self.assertRaises(ValueError): encoder_probe('unknown')
+    def test_software_encoder(self):
+        import shutil
+        from studio.accelerator_devices import encoder_probe
+        if not shutil.which('ffmpeg'): self.skipTest('FFmpeg unavailable')
+        r=encoder_probe('libx264'); self.assertEqual(r['frames'],24); self.assertTrue(r['qualified'])
