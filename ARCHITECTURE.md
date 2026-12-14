@@ -131,3 +131,8 @@ Synapse projects Core canon and explicit input/job relationships into task-local
 ## Experimental urban architecture v2
 
 Constraint-checked ward grammar and native Forge placement with rotated terrain sampling, parcel reservations, rhythmic facade windows and actual mesh envelope checks. Opt-in Radawn layout_version=2; legacy unchanged. Synapse planning adapters and local benchmark. See docs/architecture-generation-v2.md.
+
+
+## Genesis V3 experimental hierarchy
+
+See docs/environment-v3.md for inherited architecture profiles, connected street graphs and cross-ward reservations.

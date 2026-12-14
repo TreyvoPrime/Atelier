@@ -39,5 +39,12 @@ def urban_audit(p,deps):
     return canonical(result).encode()
 
 
-HANDLERS={'world_state':world,'rig_qualification':rig,'motion_timing':timing,'render_budget':budget,
+def environment_city(p,deps):
+    from forge.environment_v3 import city_plan,inspect_city
+    plan=city_plan(_args(p,'city'))
+    if not inspect_city(plan)['passed']: raise ValueError('City reservation audit failed')
+    return canonical(plan).encode()
+
+
+HANDLERS={'environment_city_plan':environment_city,'world_state':world,'rig_qualification':rig,'motion_timing':timing,'render_budget':budget,
           'urban_ward_plan':urban_ward,'urban_ward_audit':urban_audit}

@@ -39,6 +39,12 @@ def make_spec(lot):
     changes['visual']={'materials':{'wall':{'pbr_family':lot['wall_style'],
           'name':'UrbanBrick' if lot['wall_style']=='brick' else 'UrbanPlaster'},
           'roof':{'pbr_family':'ceramic','name':'RoofTiles'}}}
+    profile=lot.get('environment_profile')
+    if profile:
+        changes['architecture']['details']['density']=profile['ornament']
+        for key,color in profile['palette'].items():
+            changes['visual']['materials'].setdefault(key,{})['color']=color
+        changes['identity']['dependencies']=[profile['revision']]
     return base.clone(changes)
 
 

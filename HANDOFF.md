@@ -66,3 +66,8 @@ Use the project-synapse branch in a reviewed detached checkout. Read docs/projec
 ## Experimental ward generation
 
 Read docs/architecture-generation-v2.md on architecture-generation-v2. Review actual native Forge stage and diagnostics before using layout_version=2 in a private production. Do not bypass validation or reuse approved output paths.
+
+
+## Genesis V3 review
+
+Read docs/environment-v3.md and run the new tests before using experimental city plans.
