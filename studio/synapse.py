@@ -14,6 +14,8 @@ CAPABILITIES = {
     'effect_envelope': {'interface':'studio.ascension.effect_envelope(**effect)', 'scope':'intensity samples; not particle simulation'},
     'audio_windows': {'interface':'studio.ascension.audio_cues(**audio)', 'scope':'authored sample windows; not mixed audio'},
     'camera_diagnostics': {'interface':'production.synapse.camera_diagnostics', 'scope':'proposal counts and geometric scores; not rendered evidence'},
+    'urban_ward_plan': {'interface':'forge.urban_grammar.plan_ward(**ward)', 'scope':'reserved street-facing parcels and roof families; native Forge review required'},
+    'urban_ward_audit': {'interface':'forge.urban_grammar.audit(plan)', 'scope':'parcel and road clearance, not mesh inspection'},
     'world_state': {'interface':'studio.ascension.world_state(**world)', 'scope':'absolute-frame schedules and wind; not simulated crowd motion'},
     'rig_qualification': {'interface':'studio.ascension.rig_qualification(**rig)', 'scope':'explicit binding inventory checks; not skinned-mesh approval'},
     'motion_timing': {'interface':'studio.motion_timing.step_schedule(**timing)', 'scope':'step phase samples; not evaluated Blender motion'},

@@ -134,3 +134,8 @@ Fourteen pure state/runtime/navigation tests passed remotely; three Genesis inte
 ## Project Synapse v1
 
 Fifteen new pure Python tests passed remotely. Synthetic 12-shot experiment: 48 fresh jobs, 2 selective jobs, 4 coarse-read invalidations, identical final artifact hashes, 23,165-byte graph and 1,521-byte capsule payload. One run took 0.0941 s fresh and 0.00865 s selective. These are planning results, not rendered-video quality or performance. Blender projection smoke test authored but not executed remotely. Creator reported predecessor tests passed; logs not reviewed. No main promotion or private production modifications.
+
+
+## Architecture generation v2
+
+Six pure ward tests passed across 60 layout combinations (470 accepted parcels, 112 rejected, four roof families). Native Blender adapter and local still benchmark authored; Blender validation and visual quality pending. Legacy defaults and approved production untouched.

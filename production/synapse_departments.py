@@ -25,4 +25,19 @@ def budget(p, deps):
     return canonical(a.render_budget(**_args(p,'budget'))).encode()
 
 
-HANDLERS={'world_state':world,'rig_qualification':rig,'motion_timing':timing,'render_budget':budget}
+def urban_ward(p,deps):
+    from forge.urban_grammar import plan_ward
+    return canonical(plan_ward(**_args(p,'ward'))).encode()
+
+
+def urban_audit(p,deps):
+    import json
+    from forge.urban_grammar import audit
+    if len(deps)!=1: raise ValueError('Require one ward plan dependency')
+    result=audit(json.loads(next(iter(deps.values()))))
+    if not result['passed']: raise ValueError('Invalid ward envelopes')
+    return canonical(result).encode()
+
+
+HANDLERS={'world_state':world,'rig_qualification':rig,'motion_timing':timing,'render_budget':budget,
+          'urban_ward_plan':urban_ward,'urban_ward_audit':urban_audit}

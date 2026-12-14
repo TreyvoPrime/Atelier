@@ -61,3 +61,8 @@ Read docs/core-3.md before using the atelier-core-3 branch. Run the approved loc
 ## Synapse experimental review
 
 Use the project-synapse branch in a reviewed detached checkout. Read docs/project-synapse.md, run the fixed review bridge, then `python -m production.synapse benchmark --out build/synapse-benchmark-01`. The local workspace shows measured planning results. For real scenes, bind a pinned Core world snapshot and use explicit working-copy Blender observations before recording real preferences. Planning receipts do not authorize delivery.
+
+
+## Experimental ward generation
+
+Read docs/architecture-generation-v2.md on architecture-generation-v2. Review actual native Forge stage and diagnostics before using layout_version=2 in a private production. Do not bypass validation or reuse approved output paths.

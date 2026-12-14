@@ -324,6 +324,10 @@ def build_walls_and_openings(spec, footprint, materials, collections, base_z, qu
                     centers = [0.6 + i * step for i in range(count)]
 
                 ww = float(win_cfg["width"])
+                if win_cfg.get("layout") == "rhythmic":
+                    from forge.facade_layout import centers as rhythmic_centers
+                    centers = rhythmic_centers(seg_len, ww, float(win_cfg["spacing"]), wall_openings,
+                                               jamb=max(.40, thick), pier=.36)
                 wh = min(fh - 0.65, float(win_cfg["height"]))
                 sill_z = z_cursor + min(fh - wh - 0.25, float(win_cfg.get("sill_height", 0.85)))
                 for uc in centers:

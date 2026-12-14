@@ -126,3 +126,8 @@ See [Core 3.0](docs/core-3.md). Canonical state is separated from Blender presen
 ## Synapse v1 (experimental)
 
 Synapse projects Core canon and explicit input/job relationships into task-local context, constructs protected presentation alternatives and executes eight fixed planning adapters through Core's artifact runtime. Local Blender observations, paired evidence and human preference records feed the existing Ascension ranker without writing canon. See [Project Synapse](docs/project-synapse.md). Native render-pass capture, full production handlers and artistic validation remain pending.
+
+
+## Experimental urban architecture v2
+
+Constraint-checked ward grammar and native Forge placement with rotated terrain sampling, parcel reservations, rhythmic facade windows and actual mesh envelope checks. Opt-in Radawn layout_version=2; legacy unchanged. Synapse planning adapters and local benchmark. See docs/architecture-generation-v2.md.
