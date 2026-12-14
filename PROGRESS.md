@@ -143,3 +143,8 @@ See docs/reserve-rc1.md. Draft 32-shot/2940-frame timing, pinned reusable world/
 ## Project Fursona V1 (experimental)
 
 See [Fursona V1](docs/project-fursona-v1.md). Added independent canine and avian review geometry, anatomical rest-bone plans, prototype skin weights, structural audit and optional isolated Blender export. No existing production assets or catalog entries changed. Native rendering, deformation qualification and artistic approval remain open. Test suite added; execution status is not established by this commit.
+
+
+## Fursona V2 (experimental)
+
+See [Fursona V2](docs/project-fursona-v2.md). Added separate regional loft construction and CPU geometry preview for the two benchmark creatures, with named OBJ/MTL exports and structural review. V1 and approved production assets remain unchanged; native rigging, mesh fusion, animation and visual approval remain outstanding.
