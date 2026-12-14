@@ -58,7 +58,7 @@ def make_spec(lot):
     return base.clone(changes)
 
 
-def instantiate_ward(collection,plan,*,height_sampler=None,quality='preview',max_buildings=None):
+def instantiate_ward(collection,plan,*,height_sampler=None,quality='preview',max_buildings=None,quality_by_lot=None):
     import bpy
     from mathutils import Vector
     from forge.engine import ArchitectureForge
@@ -79,14 +79,16 @@ def instantiate_ward(collection,plan,*,height_sampler=None,quality='preview',max
         support=terrain_samples(lot,sampler)
         if support['relief_m']>plan['max_relief_m']:
             raise ValueError('Terrain no longer qualifies: '+lot['id'])
-        specs.append((lot,make_spec(lot),LocalTerrain(lot,sampler)))
+        tier=(quality_by_lot or {}).get(lot['id'],quality)
+        if tier not in ('blockout','preview','production','cinematic'): raise ValueError('Invalid quality tier')
+        specs.append((lot,make_spec(lot),LocalTerrain(lot,sampler),tier))
     old_objects=set(bpy.data.objects); old_collections=set(bpy.data.collections)
     built=[]
     try:
-        for lot,spec,terrain in specs:
+        for lot,spec,terrain,tier in specs:
             # Existing Forge validates geometry in building-local coordinates.
             result=ArchitectureForge(scene=bpy.context.scene).generate(
-                spec,terrain=terrain,origin=(0.,0.),quality=quality,note='urban_v2')
+                spec,terrain=terrain,origin=(0.,0.),quality=tier,note='urban_v2')
             if not result['validation']['passed']:
                 raise ValueError('Native Forge validation failed for '+lot['id']+': '+str(result['validation'])[:1200])
             col=bpy.data.collections[result['collection']]
@@ -116,7 +118,7 @@ def instantiate_ward(collection,plan,*,height_sampler=None,quality='preview',max
             if col.name in bpy.context.scene.collection.children:
                 bpy.context.scene.collection.children.unlink(col)
             built.append({'id':lot['id'],'anchor':anchor,'validation':result['validation'],
-                          'roof_type':lot['roof_type'],'collection':col.name})
+                          'roof_type':lot['roof_type'],'quality':tier,'collection':col.name})
         bpy.context.view_layer.update()
         return built
     except Exception:

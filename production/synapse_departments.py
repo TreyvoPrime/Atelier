@@ -55,5 +55,20 @@ def environment_audit(p,deps):
     return canonical(result).encode()
 
 
-HANDLERS={'environment_city_audit':environment_audit,'environment_city_plan':environment_city,'world_state':world,'rig_qualification':rig,'motion_timing':timing,'render_budget':budget,
+def genesis4_city(p,deps):
+    from forge.environment_v4 import city_v4
+    return canonical(city_v4(_args(p,'city4'))).encode()
+
+
+def genesis4_surface(p,deps):
+    from forge.surface_memory import surface_fields
+    return canonical(surface_fields(_args(p,'surface'))).encode()
+
+
+def genesis4_monument(p,deps):
+    from forge.monumental_composition import compose
+    return canonical(compose(_args(p,'landmark'))).encode()
+
+
+HANDLERS={'genesis4_city':genesis4_city,'genesis4_surface':genesis4_surface,'genesis4_monument':genesis4_monument,'environment_city_audit':environment_audit,'environment_city_plan':environment_city,'world_state':world,'rig_qualification':rig,'motion_timing':timing,'render_budget':budget,
           'urban_ward_plan':urban_ward,'urban_ward_audit':urban_audit}
