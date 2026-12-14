@@ -158,3 +158,8 @@ See [Fursona V3](docs/project-fursona-v3.md). Added cohesive implicit creature s
 ## Fursona V4 (experimental)
 
 See [Fursona V4](docs/project-fursona-v4.md). Added directional sculpted ruff and wing relief, revised anatomy, five tail plumes, vertex-color palettes and a three-band CPU preview. Four local regression tests passed; both default meshes passed connectivity and edge-incidence checks. Native rigging, visual refinement, retopology and production qualification remain open. Earlier releases and approved assets are unchanged.
+
+
+## Fursona V5 (experimental)
+
+See [Fursona V5](docs/project-fursona-v5.md). Added independent time-sampled spirit layers, emission weights, creature-local trails and particles, four intensity levels, modest sculpt refinements and CPU review previews. Six local regression tests passed; both default meshes retain one connected component and zero non-manifold edges. Wolf triangle count reduced; coarser phoenix rejected. Blender integration, rigging and production qualification remain open. Earlier releases and approved assets unchanged.
