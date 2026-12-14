@@ -1,6 +1,7 @@
 """Bake world-space foot plants and two-handed prop tracks into editable pose keys."""
 
-from math import ceil, cos, pi, sin, sqrt
+from math import ceil, cos, isfinite, pi, sin, sqrt
+from studio.motion_timing import root_progress, step_schedule, swing_lift, swing_progress
 from mathutils import Vector, Matrix
 from studio.integration import foot_bones, supports, surface_at
 
@@ -63,6 +64,16 @@ def bake(scene, rig, action):
     steps = ceil(length / stride) + 1
     if stop - start < steps * 3:
         raise ValueError("Allow at least three frames per step")
+    # Opt-in only: keep previously approved score timing byte-compatible.
+    timing = action.get("motion_timing")
+    phases = None
+    sway, dip = 0.016, 0.006
+    if timing is not None:
+        phases = step_schedule(start, stop, steps, timing.get("ramp", 0.15))
+        sway = float(timing.get("sway_m", sway))
+        dip = float(timing.get("dip_m", dip))
+        if not (isfinite(sway) and 0 <= sway <= 0.05 and isfinite(dip) and 0 <= dip <= 0.03):
+            raise ValueError("Invalid gait sway or pelvis dip")
     forward = direction.normalized()
     across = forward.cross(Vector((0, 0, 1)))
     inv = origin.inverted().to_3x3()
@@ -140,13 +151,13 @@ def bake(scene, rig, action):
             joint.keyframe_insert("rotation_quaternion", frame=frame)
             parent = mat
 
-    from math import isfinite
     tolerance = action.get("tracking_tolerance_m", .005)
     if not isfinite(tolerance) or tolerance <= 0:
         raise ValueError("Expected a positive, finite motion tracking tolerance")
     poses = []
     for frame in range(start, end_frame + 1):
-        phase = min(steps, (frame - start) * steps / (stop - start))
+        phase = (phases[min(frame, stop) - start] if phases is not None
+                 else min(steps, (frame - start) * steps / (stop - start)))
         targets = {}
         for side, bone in feet.items():
             point = origin @ chains[bone.name][1][-1].translation
@@ -154,13 +165,15 @@ def bake(scene, rig, action):
                 if phase < step:
                     break
                 t = min(1, phase - step)
-                point = point.lerp(landing, ease(t))
-                point.z += action.get("clearance", 0.068) * sin(pi * t) ** 2
+                point = point.lerp(landing, swing_progress(t) if phases is not None else ease(t))
+                clearance = action.get("clearance", 0.068)
+                point.z += (swing_lift(t, clearance) if phases is not None
+                            else clearance * sin(pi * t) ** 2)
             targets[side] = point
-        root = origin.translation + direction * max(
-            0, min(1, (phase - 0.5) / (steps - 1))
-        )
-        root += across * (0.016 * sin(pi * phase))
+        progress = (root_progress(phase, steps) if phases is not None
+                    else max(0, min(1, (phase - 0.5) / (steps - 1))))
+        root = origin.translation + direction * progress
+        root += across * (sway * sin(pi * phase))
         # Follow changes in elevation without following the swinging foot.
         rise = min(
             targets[side].z - (origin @ chains[bone.name][1][-1].translation).z
@@ -179,7 +192,7 @@ def bake(scene, rig, action):
                 + sqrt(max(0, reach**2 - delta.x**2 - delta.y**2))
                 - a.z,
             )
-        root.z -= 0.006 * cos(phase * pi) ** 2
+        root.z -= dip * cos(phase * pi) ** 2
         rig.location = root
         rig.keyframe_insert("location", frame=frame)
         for side, bone in feet.items():
