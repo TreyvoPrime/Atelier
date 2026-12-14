@@ -1,5 +1,5 @@
 """Opt-in Blender adapters for animation v2. Use reviewed work-copy rigs."""
-from math import atan2, radians
+from math import cos, sin, isfinite, radians
 import bpy
 from mathutils import Matrix, Quaternion, Vector
 from studio.motion_plan import plan, measure
@@ -42,7 +42,7 @@ def bake_gait(rig, bindings, path, *, gait="walk", start=1, stop=121,
     yaw0=Curve(path).sample(0)[2]
     q0=origin.to_quaternion()
     forward=q0@Vector((0,-1,0))
-    if forward.dot(Vector((__import__('math').sin(yaw0),-__import__('math').cos(yaw0),0)))<.96:
+    if forward.dot(Vector((sin(yaw0),-cos(yaw0),0)))<.96:
         raise ValueError("Align rig forward with initial path")
     def support(x,y):
         return ground(scene,Vector((x,y,origin.translation.z)),.45)
@@ -108,6 +108,8 @@ def bake_gait(rig, bindings, path, *, gait="walk", start=1, stop=121,
         for side,(joints,_,_) in chains.items():
             p=rig.matrix_world@joints[-1].head
             error=(p-Vector(row["feet"][side]["position"])).length
+            if not isfinite(error):
+                raise ValueError('Nonfinite evaluated foot tracking')
             maximum=max(maximum,error)
             actual[side]={"position":list(p),"contact":row["feet"][side]["contact"]}
         samples.append({"frame":row["frame"],"root":list(rig.matrix_world.translation),"feet":actual})

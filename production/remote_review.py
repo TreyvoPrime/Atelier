@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 JOBS = (
     ("timing", "test_motion_timing.py", 60),
     ("blender_walk", "test_grounded_walk_blender.py", 180),
+    ("animation_plan", "test_animation_v2.py", 60),
+    ("animation_academy", "test_animation_academy.py", 120),
+    ("blender_animation_v2", "test_animation_v2_blender.py", 240),
 )
 
 
@@ -37,6 +40,7 @@ def run(output, revision):
     env["PYTHONNOUSERSITE"] = "1"
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env["ATELIER_REVIEW_METRICS"] = str(output / "motion-metrics.json")
+    env["ATELIER_ANIMATION_V2_METRICS"] = str(output / "animation-v2-metrics.json")
     results = []
     files = []
     for name, pattern, limit in JOBS:
@@ -73,6 +77,9 @@ def run(output, revision):
             result["exit_code"] = 126
     if results[1]["exit_code"] == 0 and not metrics.is_file():
         results[1]["exit_code"] = 126
+    v2_metrics = output / "animation-v2-metrics.json"
+    if results[-1]["exit_code"] == 0 and not v2_metrics.is_file():
+        results[-1]["exit_code"] = 126
     report = {"revision": actual, "python": sys.version.split()[0],
               "jobs": results,
               "passed": all(r["exit_code"] == 0 for r in results),
@@ -82,6 +89,15 @@ def run(output, revision):
     files.append(report_path)
     if metrics.is_file():
         files.append(metrics)
+    if v2_metrics.is_file():
+        files.append(v2_metrics)
+        from production.motion_replay import write_replay
+        try:
+            replay = output / "motion-replay.html"
+            write_replay(v2_metrics, replay)
+            files.append(replay)
+        except (ValueError, OSError, KeyError, TypeError) as exc:
+            print("Replay unavailable:", exc)
     bundle = output / "review.zip"
     with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in files:

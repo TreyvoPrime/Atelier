@@ -106,3 +106,8 @@ director.score validates typed actions against production-owned bindings. studio
 ## Experimental contact-aware locomotion timing
 
 `studio/motion_timing.py` is a pure timing layer used by the optional `motion_timing` contact bake setting. `LocomotionSolver.bake_grounded_walk` exposes the existing IK solver for calibrated work-copy rigs. Legacy production paths remain unchanged. See [phase 1](docs/animation-engine-v2.md) for constraints and verification.
+
+
+## Experimental animation systems v2
+
+See [animation systems](docs/animation-engine-v2-systems.md). Pure gait and performance planning, explicit Blender IK/retarget/acting adapters, local pairwise preference learning and synthetic-rig diagnostics are opt-in; no approved production defaults changed.

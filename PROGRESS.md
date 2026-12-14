@@ -112,3 +112,8 @@ Built the non-canonical 480-frame review cut with private actor revisions, the t
 ## Animation Engine 2.0 — phase 1
 
 Added opt-in smooth gait timing, swing/root easing and a guarded grounded-walk adapter. Six pure timing tests passed locally; Blender rig and render checks are pending. Existing approved media and default score paths remain unchanged. See docs/animation-engine-v2.md. No visual approval claimed.
+
+
+## Animation Engine 2.0 experimental systems
+
+Added rounded walk/run and quadruped paths, explicit retarget/acting/viseme adapters, bounded secondary-motion response, preference experiments and extended review jobs. New tests authored, not executed by remote author; local Blender evaluation and artistic review pending. No production promotion.
