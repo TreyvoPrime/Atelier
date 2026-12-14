@@ -46,5 +46,14 @@ def environment_city(p,deps):
     return canonical(plan).encode()
 
 
-HANDLERS={'environment_city_plan':environment_city,'world_state':world,'rig_qualification':rig,'motion_timing':timing,'render_budget':budget,
+def environment_audit(p,deps):
+    import json
+    from forge.environment_v3 import inspect_city
+    if len(deps)!=1: raise ValueError('Require one city plan')
+    result=inspect_city(json.loads(next(iter(deps.values()))))
+    if not result['passed']: raise ValueError(str(result))
+    return canonical(result).encode()
+
+
+HANDLERS={'environment_city_audit':environment_audit,'environment_city_plan':environment_city,'world_state':world,'rig_qualification':rig,'motion_timing':timing,'render_budget':budget,
           'urban_ward_plan':urban_ward,'urban_ward_audit':urban_audit}

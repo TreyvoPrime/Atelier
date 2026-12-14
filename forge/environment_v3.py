@@ -90,7 +90,10 @@ def city_plan(spec, height=None):
             visited.add(k); stack.extend(adjacency[k]-visited)
     if visited!=set(nodes):
         raise ValueError('Disconnected street network')
+    from forge.environment_landmarks import reserve_landmarks
     reserved=[]; wards=[]; rejected=[]; ids=set()
+    landmarks=reserve_landmarks(spec,corridors,reserved)
+    landmark_ids={l['id'] for l in landmarks}
     for row,spine,width,clear in sorted(prepared,key=lambda x:x[0]['id']):
         profile=resolve_profile([spec['civilization'],spec.get('city_profile',{'id':spec['id']}),row.get('profile',{'id':row['id']})])
         ward=plan_ward(spine,mode=row.get('mode','market'),ward=spec['id']+'-'+row['id'],
@@ -102,7 +105,7 @@ def city_plan(spec, height=None):
                 rejected.append({'id':lot['id'],'reason':'profile constraint'}); continue
             if any(overlaps(p,q) for q in corridors+reserved):
                 rejected.append({'id':lot['id'],'reason':'cross-street reservation'}); continue
-            if lot['id'] in ids: raise ValueError('Duplicate building ID')
+            if lot['id'] in ids or lot['id'] in landmark_ids: raise ValueError('Duplicate building ID')
             ids.add(lot['id']); reserved.append(p)
             lot['environment_profile']=deepcopy(profile)
             accepted.append(lot)
@@ -111,7 +114,7 @@ def city_plan(spec, height=None):
         wards.append(ward)
     result={'version':'atelier.environment/3','id':spec['id'],'world_revision':spec['world_revision'],
             'source_revision':digest(spec),'nodes':deepcopy(nodes),'streets':deepcopy(streets),'wards':wards,
-            'rejected':rejected,'building_count':len(ids),'scope':'connected authored road graph and parcel envelopes; not mesh or terrain navigation verification'}
+            'landmarks':landmarks,'rejected':rejected,'building_count':len(ids),'scope':'connected authored road graph and parcel envelopes; not mesh or terrain navigation verification'}
     result['revision']=digest(result)
     return result
 
@@ -121,11 +124,16 @@ def inspect_city(plan):
     for row in plan['streets']:
         corridors.extend(roads([plan['nodes'][row['from']],*row.get('via',[]),plan['nodes'][row['to']]],row.get('width',5.2),row.get('clearance',1.1)))
     reserved=[]; ids=set(); defects=[]
+    landmark_ids=set()
+    for lot in plan.get('landmarks',[]):
+        p=envelope(lot,1.)
+        if lot['id'] in landmark_ids or any(overlaps(p,q) for q in corridors+reserved): defects.append([lot['id'],'landmark conflict'])
+        landmark_ids.add(lot['id']); reserved.append(p)
     for ward in plan['wards']:
         defects.extend(audit(ward)['defects'])
         for lot in ward['buildings']:
             key=lot['id']; p=envelope(lot,ward['gap_m'])
-            if key in ids: defects.append([key,'duplicate'])
+            if key in ids or key in landmark_ids: defects.append([key,'duplicate'])
             ids.add(key)
             if any(overlaps(p,q) for q in corridors): defects.append([key,'road'])
             if any(overlaps(p,q) for q in reserved): defects.append([key,'cross-ward overlap'])

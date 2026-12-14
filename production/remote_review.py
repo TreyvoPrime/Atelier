@@ -19,6 +19,7 @@ JOBS = (
     ("core_genesis", "test_core_genesis.py", 60),
     ("environment_v3", "test_environment_v3.py", 120),
     ("environment_detail", "test_environment_detail.py", 60),
+    ("environment_landmarks", "test_environment_landmarks.py", 60),
     ("urban_grammar", "test_urban_grammar.py", 60),
     ("facade_layout", "test_facade_layout.py", 60),
     ("roof_profiles", "test_roof_profiles.py", 60),

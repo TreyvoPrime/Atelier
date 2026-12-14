@@ -14,6 +14,7 @@ CAPABILITIES = {
     'effect_envelope': {'interface':'studio.ascension.effect_envelope(**effect)', 'scope':'intensity samples; not particle simulation'},
     'audio_windows': {'interface':'studio.ascension.audio_cues(**audio)', 'scope':'authored sample windows; not mixed audio'},
     'camera_diagnostics': {'interface':'production.synapse.camera_diagnostics', 'scope':'proposal counts and geometric scores; not rendered evidence'},
+    'environment_city_audit': {'interface':'forge.environment_v3.inspect_city(plan)', 'scope':'global parcel and landmark reservations'},
     'environment_city_plan': {'interface':'forge.environment_v3.city_plan(spec)', 'scope':'connected authored streets and inherited architectural constraints'},
     'urban_ward_plan': {'interface':'forge.urban_grammar.plan_ward(**ward)', 'scope':'reserved street-facing parcels and roof families; native Forge review required'},
     'urban_ward_audit': {'interface':'forge.urban_grammar.audit(plan)', 'scope':'parcel and road clearance, not mesh inspection'},
