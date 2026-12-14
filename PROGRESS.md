@@ -119,3 +119,8 @@ Added opt-in smooth gait timing, swing/root easing and a guarded grounded-walk a
 Added rounded walk/run and quadruped paths, explicit retarget/acting/viseme adapters, bounded secondary-motion response, preference experiments and extended review jobs. New tests authored, not executed by remote author; local Blender evaluation and artistic review pending. No production promotion.
 
 Additional opt-in local skinned-rig render review, digest-pinned BVH/FBX/glTF import, and native cloth setup added; not yet executed or approved in Blender.
+
+
+## Project Ascension — first integrated slice
+
+Added deterministic planning, geometric camera candidates, CPU visual metrics, evidence-gated dependency readiness, immutable production knowledge, camera preference ranking and world/rig/effects/audio/budget data helpers. Ten pure Python test cases passed in the remote container; the synthetic example compiled 120 frames and 23 jobs, and the camera catalog produced 36 candidates. Blender projection and all private-rig/production review remain pending. The existing score compiler integration has not been executed in the isolated test environment. No art approval or default migration claimed.

@@ -111,3 +111,8 @@ director.score validates typed actions against production-owned bindings. studio
 ## Experimental animation systems v2
 
 See [animation systems](docs/animation-engine-v2-systems.md). Pure gait and performance planning, explicit Blender IK/retarget/acting adapters, local pairwise preference learning and synthetic-rig diagnostics are opt-in; no approved production defaults changed.
+
+
+## Ascension planning and evidence layer (experimental)
+
+`studio.ascension` compiles explicit shot manifests into content-keyed dependency plans, generates geometric camera proposals, measures RGB preview pixels, and stores versioned operator evidence and pairwise preferences. It uses the existing performance score compiler when provided. Optional `production.ascension_camera_review` evaluates and renders cameras on a local work copy; it does not replace the production renderer. The fixed local review bridge adds pure and Blender camera jobs. See [Project Ascension](docs/project-ascension.md).
