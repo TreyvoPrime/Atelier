@@ -148,3 +148,8 @@ See [Fursona V1](docs/project-fursona-v1.md). Added independent canine and avian
 ## Fursona V2 (experimental)
 
 See [Fursona V2](docs/project-fursona-v2.md). Added separate regional loft construction and CPU geometry preview for the two benchmark creatures, with named OBJ/MTL exports and structural review. V1 and approved production assets remain unchanged; native rigging, mesh fusion, animation and visual approval remain outstanding.
+
+
+## Fursona V3 (experimental)
+
+See [Fursona V3](docs/project-fursona-v3.md). Added cohesive implicit creature sculpts, vertex-colored PLY exports, depth-buffered CPU review and local tests. V1/V2 and production assets remain untouched. Local checks pass; native Blender, rigging, motion and artistic qualification remain open.
