@@ -83,6 +83,13 @@ class CoreTests(unittest.TestCase):
             r=Runtime(d,{'make':fail}).run(p)
             self.assertEqual(r['status']['a'],'failed')
             self.assertEqual(r['status']['review'],'waiting')
+    def test_json_roundtrip(self):
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            p=json.loads(json.dumps(self.plan(),sort_keys=True))
+            r=Runtime(d,{'make':lambda p,deps:p['text'].encode()})
+            r.run(p)
+            self.assertEqual(r.inspect(p)[0]['review'],'review_required')
     def test_cycle(self):
         with self.assertRaises(ValueError):
             compile_jobs({'jobs':{'a':{'deps':['a'],'payload':{}}}},code_revision='r',world_revision=0)

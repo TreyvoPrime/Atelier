@@ -37,7 +37,7 @@ def compile_jobs(plan, *, code_revision, world_revision):
             progress = True
         if not progress:
             raise ValueError('Cyclic job graph')
-    return {'version': 'atelier.core/1', 'jobs': jobs, 'blockers': sorted(blockers)}
+    return {'version': 'atelier.core/1', 'jobs': jobs, 'order': list(jobs), 'blockers': sorted(blockers)}
 
 
 class Runtime:
@@ -91,7 +91,8 @@ class Runtime:
 
     def inspect(self, plan):
         done, status, keys = {}, {}, {}
-        for name, job in plan['jobs'].items():
+        for name in plan['order']:
+            job = plan['jobs'][name]
             if name in plan['blockers']:
                 status[name] = 'blocked'
             elif not all(d in done for d in job['deps']):
