@@ -30,6 +30,9 @@ class FullCityTests(unittest.TestCase):
     def test_protected_road(self):
         s=fixture(); s['plazas'][0]['center']=[0,40]
         with self.assertRaises(ValueError): city_v4(s)
+    def test_planning_budget(self):
+        s=fixture(); s['city']['nodes']['b']=[0,10000]
+        with self.assertRaises(ValueError): city_v4(s)
     def test_v3_baseline(self):
         p=city_plan(fixture()['city'])
         self.assertGreater(p['building_count'],40); self.assertTrue(inspect_city(p)['passed'])

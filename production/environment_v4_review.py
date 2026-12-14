@@ -30,10 +30,11 @@ def planning(spec):
 
 def native(plan,out,mode,render,haze):
     import bpy
-    from mathutils import Vector
+    from mathutils import Vector,Matrix
     from forge.urban_builder import instantiate_ward
     from forge.monumental_blender import build_ensemble
     from terrain.vegetation import build_procedural_shrub
+    from studio.art_direction import resolve_profile
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene; start=perf_counter()
     root=bpy.data.collections.new('Genesis IV review'); scene.collection.children.link(root)
@@ -82,7 +83,7 @@ def native(plan,out,mode,render,haze):
                 box(p['id']+' support',(x+side*.65,y,z+.20),(.18,.38,.4),stone)
         else:
             box(p['id'],(x,y,z+.22),(1.2,1.2,.44),stone)
-            plant=build_procedural_shrub(seed=42,profile='cinematic_anime')
+            plant=build_procedural_shrub(seed=42,profile=resolve_profile('cinematic_anime'))
             root.objects.link(plant); plant.location=(x,y,z+.44); plant.scale=(.65,.65,.65)
     bpy.ops.object.light_add(type='SUN',rotation=(radians(35),radians(-28),radians(-22)))
     bpy.context.object.data.energy=2.5
@@ -103,7 +104,10 @@ def native(plan,out,mode,render,haze):
     for c in plan['cameras']:
         bpy.ops.object.camera_add(location=c['position']); camera=bpy.context.object
         camera.name='View '+c['id']
-        camera.rotation_euler=(Vector(c['target'])-camera.location).to_track_quat('-Z','Y').to_euler()
+        forward=(Vector(c['target'])-camera.location).normalized()
+        right=forward.cross(Vector(c.get('up',[0,0,1]))).normalized()
+        up=right.cross(forward)
+        camera.rotation_euler=Matrix((right,up,-forward)).transposed().to_euler()
         camera.data.sensor_fit='HORIZONTAL'; camera.data.sensor_width=c.get('sensor_mm',36.)
         camera.data.lens=c['lens_mm']; camera.data.clip_end=1000.
         cameras.append((c,camera))

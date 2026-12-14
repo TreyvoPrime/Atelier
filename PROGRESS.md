@@ -149,3 +149,8 @@ Implemented profile inheritance, connected city planning and global parcel reser
 
 
 Genesis V3 expansion: five additional pure tests authored, native benchmark available; execution and visual review pending.
+
+
+## Genesis IV first integrated checkpoint
+
+18 new pure Python tests and 10 inherited V3 tests passed in an isolated source subset matching repository blob hashes. Synthetic fixture: 52 V3 versus 49 V4 ordinary parcels, 16 rejected, 24 preview/13 production/12 cinematic, no reservation conflicts. Native material and civic assembly tests and three-camera render harness authored; not executed remotely. No measured render/quality gain or main promotion. See docs/environment-v4.md.

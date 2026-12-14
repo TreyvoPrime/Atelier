@@ -139,3 +139,8 @@ See docs/environment-v3.md for inherited architecture profiles, connected street
 
 
 Genesis V3 expansion: opening-aware masonry, contextual pigments, monumental reservations and native rendered studies; see docs/environment-v3-expansion.md.
+
+
+## Genesis IV experimental environmental synthesis
+
+Surface fields and optional native layered facade materials, exterior civic composition, urban field selection, public spaces and sequence-stable native quality tiers extend the existing environment and Synapse contracts. See docs/environment-v4.md. Native validation and artistic review pending.

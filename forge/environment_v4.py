@@ -69,7 +69,14 @@ def city_v4(spec,height=None):
     from forge.urban_grammar import roads,rect,envelope,overlaps
     from forge.monumental_composition import compose
     if spec.get('version')!='atelier.environment/4': raise ValueError('Require Genesis V4 manifest')
-    base=deepcopy(spec['city']); plan=city_plan(base,height=height)
+    base=deepcopy(spec['city'])
+    total=segments=0
+    for road in base['streets']:
+        pts=[base['nodes'][road['from']],*road.get('via',[]),base['nodes'][road['to']]]
+        segments+=len(pts)-1
+        total+=sum(hypot(b[0]-a[0],b[1]-a[1]) for a,b in zip(pts,pts[1:]))
+    if not isfinite(total) or total>2000 or segments>256: raise ValueError('City planning budget exceeded')
+    plan=city_plan(base,height=height)
     controls=spec.get('fields',[]); cameras=spec['cameras']
     if not cameras or len(cameras)>32: raise ValueError('Require sequence camera coverage')
     if len(spec.get('plazas',[]))>32: raise ValueError('Plaza budget exceeded')

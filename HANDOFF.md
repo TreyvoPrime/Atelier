@@ -74,3 +74,8 @@ Read docs/environment-v3.md and run the new tests before using experimental city
 
 
 Review docs/environment-v3-expansion.md and run the fixed environment test suites before rendering the synthetic monumental fixture. No artistic approval yet.
+
+
+## Genesis IV local review
+
+Use a reviewed detached project-genesis-v4 checkout. Read docs/environment-v4.md, execute the fixed tests, then run the bounded synthetic three-view benchmark. Review native failures, matched images and actual triangle/render metrics before promoting. Preserve approved media and private production state.
