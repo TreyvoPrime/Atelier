@@ -168,3 +168,8 @@ See [Fursona V5](docs/project-fursona-v5.md). Added independent time-sampled spi
 ## Fursona V7 (experimental)
 
 See [Fursona V7](docs/project-fursona-v7.md). Recovered V6 source and tests; added independently layered creature anatomy, per-component geometry checks, prototype skeletal skinning, pose diagnostics, and 4K review tools. Six local tests passed. Native Blender, intersection and deformation qualification, artistic approval and production integration remain open. Earlier releases and production assets unchanged.
+
+
+## Fursona V8 — Unity candidate study (Technical Alpha)
+
+See [Fursona V8](docs/project-fursona-v8.md). Added spatially continuous skinning, review motion clips, LODs, draft shared asset manifests, recipe-based placement and an unqualified Blender adapter. Seven V8 tests passed separately; eleven previous tests reported OK before combined run timeout. Native Blender, production motion, artistic approval and actual cross-system integration remain open. Earlier releases and production assets unchanged.
