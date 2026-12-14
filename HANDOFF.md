@@ -56,3 +56,8 @@ Use docs/performance-score.md for the cached-stage compiler, limitations, reprod
 ## Experimental Core 3.0 review
 
 Read docs/core-3.md before using the atelier-core-3 branch. Run the approved local review bridge in a detached checkout. Canonical event commits require explicit creator review; compiled job graphs do not imply actual Blender stage handlers are registered. Preserve existing production baselines.
+
+
+## Synapse experimental review
+
+Use the project-synapse branch in a reviewed detached checkout. Read docs/project-synapse.md, run the fixed review bridge, then `python -m production.synapse benchmark --out build/synapse-benchmark-01`. The local workspace shows measured planning results. For real scenes, bind a pinned Core world snapshot and use explicit working-copy Blender observations before recording real preferences. Planning receipts do not authorize delivery.

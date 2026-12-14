@@ -14,6 +14,10 @@ CAPABILITIES = {
     'effect_envelope': {'interface':'studio.ascension.effect_envelope(**effect)', 'scope':'intensity samples; not particle simulation'},
     'audio_windows': {'interface':'studio.ascension.audio_cues(**audio)', 'scope':'authored sample windows; not mixed audio'},
     'camera_diagnostics': {'interface':'production.synapse.camera_diagnostics', 'scope':'proposal counts and geometric scores; not rendered evidence'},
+    'world_state': {'interface':'studio.ascension.world_state(**world)', 'scope':'absolute-frame schedules and wind; not simulated crowd motion'},
+    'rig_qualification': {'interface':'studio.ascension.rig_qualification(**rig)', 'scope':'explicit binding inventory checks; not skinned-mesh approval'},
+    'motion_timing': {'interface':'studio.motion_timing.step_schedule(**timing)', 'scope':'step phase samples; not evaluated Blender motion'},
+    'render_budget': {'interface':'studio.ascension.render_budget(**budget)', 'scope':'measured-rate workload estimate; not enforced limits'},
 }
 
 

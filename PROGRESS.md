@@ -129,3 +129,8 @@ Added deterministic planning, geometric camera candidates, CPU visual metrics, e
 ## Core 3.0 consolidation
 
 Fourteen pure state/runtime/navigation tests passed remotely; three Genesis integration tests authored for local verification. Added SQLite event ledger, completion-time IR, artifact-verified runtime, fail-closed local navigation and truthful Genesis/Director diagnostics. Core CLI and review jobs added. Blender and full production regression tests pending; no approved production migration or visual claim.
+
+
+## Project Synapse v1
+
+Fifteen new pure Python tests passed remotely. Synthetic 12-shot experiment: 48 fresh jobs, 2 selective jobs, 4 coarse-read invalidations, identical final artifact hashes, 23,165-byte graph and 1,521-byte capsule payload. One run took 0.0941 s fresh and 0.00865 s selective. These are planning results, not rendered-video quality or performance. Blender projection smoke test authored but not executed remotely. Creator reported predecessor tests passed; logs not reviewed. No main promotion or private production modifications.

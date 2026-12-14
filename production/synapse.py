@@ -7,6 +7,7 @@ from studio import synapse as s
 from studio.core_state import canonical, digest
 from studio.core_runtime import Runtime
 from studio import ascension as a
+from production.synapse_departments import HANDLERS as DEPARTMENTS
 
 
 def _input(p, name):
@@ -32,7 +33,7 @@ def audio(p,deps):
     return canonical(a.audio_cues(**_input(p,p['scope']+'.audio'))).encode()
 
 
-HANDLERS={'camera_candidates':camera,'camera_diagnostics':camera_diagnostics,'effect_envelope':effects,'audio_windows':audio}
+HANDLERS={**DEPARTMENTS,'camera_candidates':camera,'camera_diagnostics':camera_diagnostics,'effect_envelope':effects,'audio_windows':audio}
 
 
 def fixture(shots=12):

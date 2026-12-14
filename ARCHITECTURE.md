@@ -121,3 +121,8 @@ See [animation systems](docs/animation-engine-v2-systems.md). Pure gait and perf
 ## Core 3.0 consolidation (experimental)
 
 See [Core 3.0](docs/core-3.md). Canonical state is separated from Blender presentation by the SQLite event ledger and completion-time narrative IR. The Core runtime adapts Ascension plans to artifact-verified fixed handlers with review gates. Legacy Genesis now uses fail-closed local navigation, sampled movement state and explicit proxy/blocked/unsupported cue reports. Full IR and production-handler migration remain outstanding.
+
+
+## Synapse v1 (experimental)
+
+Synapse projects Core canon and explicit input/job relationships into task-local context, constructs protected presentation alternatives and executes eight fixed planning adapters through Core's artifact runtime. Local Blender observations, paired evidence and human preference records feed the existing Ascension ranker without writing canon. See [Project Synapse](docs/project-synapse.md). Native render-pass capture, full production handlers and artistic validation remain pending.
