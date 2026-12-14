@@ -226,3 +226,8 @@ See [Fursona V2](docs/project-fursona-v2.md). Added separate regional loft const
 ## Fursona V3 (experimental)
 
 See [Fursona V3](docs/project-fursona-v3.md). Added cohesive implicit creature sculpts, vertex-colored PLY exports, depth-buffered CPU review and local tests. V1/V2 and production assets remain untouched. Local checks pass; native Blender, rigging, motion and artistic qualification remain open.
+
+
+## Fursona V4 (experimental)
+
+See [Fursona V4](docs/project-fursona-v4.md). Added directional sculpted ruff and wing relief, revised anatomy, five tail plumes, vertex-color palettes and a three-band CPU preview. Four local regression tests passed; both default meshes passed connectivity and edge-incidence checks. Native rigging, visual refinement, retopology and production qualification remain open. Earlier releases and approved assets are unchanged.
