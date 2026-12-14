@@ -178,3 +178,18 @@ class PlanningRoutesTests(unittest.TestCase):
         old={'scope':'c','inputs':{'c.bounds':bounds,'c.scale':'wide'}}
         new={'scope':'c','inputs':{'c.camera':{'bounds':bounds,'scale':'wide'}}}
         self.assertEqual(camera(old,{}),camera(new,{}))
+
+
+class ApprovalTests(unittest.TestCase):
+    def test_pin_exact_recipe_mode_and_revision(self):
+        r=fixture(); a=compile(r); v.require_approval(a,a['approval_digest'])
+        b=deepcopy(r); b['beats'][0]['source']='Different reviewed intent'
+        for candidate in (compile(b),compile(r,'research'),v.compile_recipe(r,code_revision='a'*40)):
+            with self.assertRaises(ValueError): v.require_approval(candidate,a['approval_digest'])
+    def test_audit_dependency_provenance(self):
+        c=compile(fixture())
+        with tempfile.TemporaryDirectory() as d:
+            a=runner.execute(c,d)['audit']; rows=a['operations']
+            self.assertEqual(a['approval_digest'],c['approval_digest'])
+            self.assertEqual(rows['audit']['dependency_artifacts'],{'city':rows['city']['receipt']['artifact']})
+            self.assertEqual(rows['audit']['execution_key'],rows['audit']['receipt']['key'])

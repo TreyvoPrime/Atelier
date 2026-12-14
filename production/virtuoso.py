@@ -36,7 +36,10 @@ def native_preview(p,deps):
         if proc.returncode!=0: raise RuntimeError('Native review failed: '+proc.stdout[-4000:].decode('utf-8','replace'))
         if not bundle.is_file() or not 0<bundle.stat().st_size<=256*1024*1024:
             raise ValueError('Missing or oversized native artifact')
-        return bundle.read_bytes()
+        data=bundle.read_bytes()
+        from production.virtuoso_evidence import verify_bundle
+        verify_bundle(data,plan)
+        return data
 
 
 def handlers():
@@ -111,7 +114,8 @@ def main():
         if cmd in ('context','export'): s.add_argument('job')
         if cmd=='context': s.add_argument('--budget',type=int,default=16000)
         if cmd=='diff': s.add_argument('candidate')
-        if cmd=='run': s.add_argument('--execute',action='store_true'); s.add_argument('--max-jobs',type=int,default=20)
+        if cmd=='run':
+            s.add_argument('--execute',action='store_true'); s.add_argument('--expected',required=True,help='Digest from reviewed compile output'); s.add_argument('--max-jobs',type=int,default=20)
     a=p.parse_args(); mode=a.mode
     if a.command=='catalog': result=v.catalog(mode)
     elif a.command=='discover': result=v.discover(a.query,mode)
@@ -124,6 +128,7 @@ def main():
             path=cache_path(a.run_id)
             if a.command=='run':
                 if not a.execute: raise ValueError('Explicit --execute required from local operator')
+                v.require_approval(c,a.expected)
                 result=execute(c,path,max_jobs=a.max_jobs)
             else:
                 if not path.is_dir(): raise ValueError('No existing run')
@@ -131,7 +136,12 @@ def main():
                 if a.command=='export':
                     row=result['operations'][a.job]
                     if row['kind']!='native-review-zip' or row['status']!='completed': raise ValueError('No completed native review bundle')
-                    data=runtime._artifact(row['receipt']['artifact']); dest=path/(a.job+'-review.zip')
+                    data=runtime._artifact(row['receipt']['artifact'])
+                    from production.virtuoso_evidence import verify_bundle
+                    city_job=c['plan']['jobs'][a.job]['deps'][0]
+                    city_row=result['operations'][city_job]
+                    verify_bundle(data,json.loads(runtime._artifact(city_row['receipt']['artifact'])))
+                    dest=path/(a.job+'-review.zip')
                     if ':' in a.job: raise ValueError('Use a portable export job name')
                     with dest.open('xb') as f: f.write(data)
                     result={'review_bundle':str(dest),'delivery_authorized':False}

@@ -36,7 +36,10 @@ $py = "$HOME\Atelier\.venv\Scripts\python.exe"
 & $py -m production.virtuoso discover "city weathering"
 & $py -m production.virtuoso compile benchmarks/virtuoso-plan.json
 & $py -m production.virtuoso context benchmarks/virtuoso-plan.json audit
-& $py -m production.virtuoso run benchmarks/virtuoso-plan.json --run-id plan-01 --execute
+$compiled = & $py -m production.virtuoso compile benchmarks/virtuoso-plan.json | Out-String | ConvertFrom-Json
+$compiled | ConvertTo-Json -Depth 100
+# Review the compiled plan; use its approval_digest only after approval.
+& $py -m production.virtuoso run benchmarks/virtuoso-plan.json --run-id plan-01 --expected $compiled.approval_digest --execute
 & $py -m production.virtuoso inspect benchmarks/virtuoso-plan.json --run-id plan-01
 & $py -m production.virtuoso_benchmark --run-id benchmark-01 --execute
 ```
@@ -45,7 +48,10 @@ Native study only after reviewing the recipe and explicitly authorizing research
 
 ```powershell
 & $py -m production.virtuoso --mode research compile benchmarks/virtuoso-review.json
-& $py -m production.virtuoso --mode research run benchmarks/virtuoso-review.json --run-id native-01 --execute
+$native = & $py -m production.virtuoso --mode research compile benchmarks/virtuoso-review.json | Out-String | ConvertFrom-Json
+$native | ConvertTo-Json -Depth 100
+# Explicitly review and approve the exact native plan before running.
+& $py -m production.virtuoso --mode research run benchmarks/virtuoso-review.json --run-id native-01 --expected $native.approval_digest --execute
 & $py -m production.virtuoso --mode research export benchmarks/virtuoso-review.json preview --run-id native-01
 ```
 
@@ -64,3 +70,7 @@ Full repository audit, production-ready native asset/rig/loading and shot adapte
 ## Expanded planning routes
 
 Virtuoso now routes 12 planning capabilities and one research-only native review capability. Camera proposals and diagnostics, effects envelopes, authored audio windows, absolute-time world schedules, semantic rig inventory checks and measured-rate render budget estimates reuse Ascension through shared Synapse department handlers. Discovery reports explicit required/optional arguments, dependencies, allowed modes and installed-runtime availability. A negative camera, rig or disk diagnostic fails its Virtuoso job; it is not a completed approval. These are still planning artifacts, not generated dialogue, simulated animation, actual rig deformation, final rendering or artistic sign-off. Camera diagnostics and proposals have been consolidated into the department registry while retaining the legacy split-input route. The isolated Python test suite passed 22 tests including all 12 planning routes, negative gates, discovery, mandatory context, input limits and camera revision reuse with exact fresh artifact equality (2 of 12 operations re-executed; 10 reused). Native review remains unqualified in this environment.
+
+## Approval pin and independent bundle gate
+
+The supported run CLI now requires --expected with the approval_digest of the reviewed compile result, as well as --execute. Any change to the recipe (including beat text), mode, source revision or Core plan changes this digest. This is a content pin, not authentication or a signature. The trusted operator must actually review it. Operation audits now expose execution keys, input digests and dependency artifact hashes alongside verified Core receipts. The native parent independently checks bundle inventory, exact input plan, building identities and validations, all expected camera PNGs, image dimensions and image/stage hashes before storing a result, and repeats the check at export. No extraction is performed by the verifier. It does not prove that a report came from Blender or establish artistic quality against malicious local actors. Seven additional tests passed (29 total in the isolated Python subset); the five evidence tests deliberately use synthetic ZIP/PNG fixtures, not real scenes. Native Blender remains a local gate.

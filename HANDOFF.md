@@ -153,3 +153,5 @@ Use the new environment_v4_compare command on the same manifest in fixed/adaptiv
 Read docs/project-virtuoso.md. Run the fixed test suite and planning benchmark, then the explicitly authorized research-only native review. Report missing capabilities rather than bypassing the route. No final video or artistic approval established.
 
 - Virtuoso planning expansion: 12 planning routes plus the research-only native review; 22 isolated tests passed, including selective camera changes and fail-closed technical diagnostics. Full repository and Blender qualification remain local gates.
+
+Virtuoso approval pin and native evidence verification: 29 isolated tests passed. Use the reviewed compile approval_digest with --expected and --execute; no native qualification or artistic approval yet.

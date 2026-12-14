@@ -1,7 +1,6 @@
 """Governed recipe compiler over Core and the existing Synapse handler vocabulary."""
 from copy import deepcopy
 from importlib.util import find_spec
-from importlib.util import find_spec
 from math import isfinite
 import re
 from studio.core_state import canonical, digest
@@ -244,17 +243,27 @@ def compile_recipe(recipe,*,code_revision,mode='production'):
         if k not in closure: closure.add(k); stack.extend(rows[k]['deps'])
     if closure!=set(rows): raise ValueError('Unreferenced operations are not permitted')
     plan=compile_jobs({'jobs':rows},code_revision=code_revision,world_revision=world)
-    return {'recipe_digest':digest(recipe),'code_revision':code_revision,'world_revision':world,'mode':mode,
+    approval=digest(['virtuoso-approval/1',digest(recipe),code_revision,mode,plan])
+    return {'recipe_digest':digest(recipe),'approval_digest':approval,'code_revision':code_revision,'world_revision':world,'mode':mode,
             'plan':plan,'coverage':coverage,'gaps':[r for r in coverage if r['status']=='gap'],
             'scope':'authored requirement coverage only; does not prove screenplay completeness or artistic approval'}
 
 
+def require_approval(compiled,expected):
+    if not isinstance(expected,str) or expected!=compiled['approval_digest']:
+        raise ValueError('Approval digest mismatch; review the compiled recipe again')
+
+
 def audit(compiled,runtime):
-    plan=compiled['plan']; states,done,_=runtime.inspect(plan)
+    plan=compiled['plan']; states,done,keys=runtime.inspect(plan)
     records={k:{'capability':j['stage'],'kind':j['payload']['artifact_kind'],'job_key':j['key'],
                 'dependencies':j['deps'],'status':states[k],'receipt':done.get(k)} for k,j in plan['jobs'].items()}
+    for key,row in records.items():
+        row['execution_key']=keys.get(key)
+        row['input_digest']=digest(plan['jobs'][key]['payload'])
+        row['dependency_artifacts']={d:done[d]['artifact'] for d in row['dependencies'] if d in done}
     requirements=[{**r,'execution':states.get(r['job'],'gap')} for r in compiled['coverage']]
-    return {'recipe_digest':compiled['recipe_digest'],'code_revision':compiled['code_revision'],
+    return {'recipe_digest':compiled['recipe_digest'],'approval_digest':compiled['approval_digest'],'code_revision':compiled['code_revision'],
             'world_revision':compiled['world_revision'],'mode':compiled['mode'],'operations':records,
             'requirements':requirements,'declared_requirements':len(requirements),
             'completed_requirements':sum(r['execution']=='completed' for r in requirements),
