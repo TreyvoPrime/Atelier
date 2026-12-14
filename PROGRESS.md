@@ -163,3 +163,8 @@ See [Fursona V4](docs/project-fursona-v4.md). Added directional sculpted ruff an
 ## Fursona V5 (experimental)
 
 See [Fursona V5](docs/project-fursona-v5.md). Added independent time-sampled spirit layers, emission weights, creature-local trails and particles, four intensity levels, modest sculpt refinements and CPU review previews. Six local regression tests passed; both default meshes retain one connected component and zero non-manifold edges. Wolf triangle count reduced; coarser phoenix rejected. Blender integration, rigging and production qualification remain open. Earlier releases and approved assets unchanged.
+
+
+## Fursona V7 (experimental)
+
+See [Fursona V7](docs/project-fursona-v7.md). Recovered V6 source and tests; added independently layered creature anatomy, per-component geometry checks, prototype skeletal skinning, pose diagnostics, and 4K review tools. Six local tests passed. Native Blender, intersection and deformation qualification, artistic approval and production integration remain open. Earlier releases and production assets unchanged.
