@@ -103,3 +103,8 @@ See docs/project-aurel.md. Opt-in matched still comparisons with explicit materi
 ## AUREL 2 — cinematic look review
 
 See docs/project-aurel-2.md. Opt-in head-relative face light, authored hair mask, pigment, light mood gains, mist compositing, native bounded scattering, expression corrective blending, exposure authoring and stationary-mask flicker repair. Five isolated math/NumPy tests passed. Blender adapters and visual comparisons remain unqualified; preserve existing production and Accelerator targets.
+
+
+## DraftWire V1 — structural review
+
+See docs/project-draftwire.md. CPU SVG feature/silhouette X-ray views, world-space evaluated geometry, bounded BVH collision candidates, declared support probes and clearance lower bounds. Six isolated pure tests passed; native Blender smoke and private stage review pending. No change to final renderer, assets or approved stages; no claimed speedup yet.
