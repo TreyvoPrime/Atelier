@@ -14,6 +14,7 @@ CAPABILITIES = {
     'effect_envelope': {'interface':'studio.ascension.effect_envelope(**effect)', 'scope':'intensity samples; not particle simulation'},
     'audio_windows': {'interface':'studio.ascension.audio_cues(**audio)', 'scope':'authored sample windows; not mixed audio'},
     'camera_diagnostics': {'interface':'production.synapse.camera_diagnostics', 'scope':'proposal counts and geometric scores; not rendered evidence'},
+    'genesis4_preview': {'interface':'production.virtuoso.native_preview', 'scope':'research-only native synthetic city render bundle; local Blender qualification pending'},
     'genesis4_city': {'interface':'forge.environment_v4.city_v4(spec)', 'scope':'urban fields, public reservations and multi-camera tier selection'},
     'genesis4_surface': {'interface':'forge.surface_memory.surface_fields(spec)', 'scope':'bounded facade mask generation'},
     'genesis4_monument': {'interface':'forge.monumental_composition.compose(lot)', 'scope':'exterior civic composition'},

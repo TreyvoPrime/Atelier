@@ -1,5 +1,4 @@
 """Reviewed pure planning adapters; no arbitrary command execution or rendering."""
-from studio import ascension as a
 from studio.core_state import canonical
 from studio.motion_timing import step_schedule
 
@@ -9,10 +8,12 @@ def _args(p, suffix):
 
 
 def world(p, deps):
+    from studio import ascension as a
     return canonical(a.world_state(**_args(p,'world'))).encode()
 
 
 def rig(p, deps):
+    from studio import ascension as a
     return canonical(a.rig_qualification(**_args(p,'rig'))).encode()
 
 
@@ -22,6 +23,7 @@ def timing(p, deps):
 
 
 def budget(p, deps):
+    from studio import ascension as a
     return canonical(a.render_budget(**_args(p,'budget'))).encode()
 
 
