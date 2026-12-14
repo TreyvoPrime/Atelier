@@ -7,7 +7,7 @@ from tempfile import NamedTemporaryFile
 from engine.spec import digest
 from studio.world import fingerprint
 
-DELIVERY = {"720p", "1080p"}
+DELIVERY = {"720p", "1080p", "vertical-1080p"}
 
 
 def write_record(path, record):

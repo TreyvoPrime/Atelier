@@ -196,3 +196,8 @@ See docs/project-draftwire-v3.md. Discover candidate supports for authorized sta
 ## Accelerator V3 — resumable full-quality review
 
 See docs/project-accelerator-v3.md. Approval-pinned stage, frame and encoded shot content cache, explicit render-call budgets, interruption recovery, media integrity and pixel-signature comparison. Ten isolated tests passed including real FFmpeg. Synthetic 96-frame repeat 1.344 s to .010 s with identical cached frames/clips. Native Blender qualification, first-render acceleration and cross-stage reuse remain pending. No delivery or main promotion.
+
+
+## Reserve portrait production intake
+
+See docs/reserve-migration.md. Opt-in 9:16 30-fps format, local pinned asset/audio preflight, separate review-board adapter for a prepared native stage and portrait Accelerator V3 presets. Seven isolated format/intake tests passed. Native execution, old project asset transfer, animal rig/animation qualification and real Part 9 production remain pending. Existing production approval gates and legacy format defaults preserved.

@@ -258,6 +258,8 @@ def build(spec, plan, output, base=ROOT, *, quality="preview", blockout=False, p
             stage.eevee.taa_render_samples = 6
     stage.render.fps = plan["fps"]
     stage.render.resolution_percentage = 100
+    if plan.get("format") == "vertical-30":
+        stage.render.resolution_x, stage.render.resolution_y = (1080,1920) if quality == "final" else (270,480)
     parcels = layout(spec)
     use_dressing = bool(plan.get("dress")) and not blockout
     Kit(spec, stylized=not blockout, quality=quality).build(parcels, skip_orchard=use_dressing)

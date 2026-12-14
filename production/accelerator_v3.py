@@ -100,7 +100,7 @@ def native(folder,mode,approval,cache_root,report,runtime,dependencies=(),*,exec
     if compression is not None: scene.render.image_settings.compression=compression
     if not scene.frame_start<=1 or scene.frame_end<sum(s[2] for s in shots): raise ValueError('Shot ranges outside stage')
     root=Path(__file__).resolve().parents[1]
-    code={p:file_hash(root/p) for p in ('studio/accelerator_v3.py','production/accelerator_v3.py','studio/edit.py','studio/direction.py','studio/execution.py','studio/world.py')}
+    code={p:file_hash(root/p) for p in ('studio/accelerator_v3.py','production/accelerator_v3.py','studio/edit.py','studio/direction.py','studio/execution.py','studio/world.py','studio/production_format.py')}
     from PIL import __version__ as pillow_version
     identity={'stage':stage_hash,'approval':approval,'mode':mode,'preset':list(PRESETS[mode]),'plan':plan,
               'compression':scene.render.image_settings.compression,'dependencies':dep_hashes,'code':code,
@@ -140,7 +140,7 @@ def native(folder,mode,approval,cache_root,report,runtime,dependencies=(),*,exec
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='command',required=True)
-    a=sub.add_parser('run'); a.add_argument('folder',type=Path); a.add_argument('--mode',required=True,choices=('portable','animatic','draft','720p','1080p'))
+    a=sub.add_parser('run'); a.add_argument('folder',type=Path); a.add_argument('--mode',required=True,choices=('portable','animatic','draft','720p','1080p','vertical-preview','vertical-1080p'))
     a.add_argument('--approved',required=True); a.add_argument('--cache',type=Path,required=True); a.add_argument('--report',type=Path,required=True)
     a.add_argument('--runtime',required=True,help='Local hardware/driver identity; change whenever the environment changes')
     a.add_argument('--dependency',action='append',default=[]); a.add_argument('--compression',type=int)
