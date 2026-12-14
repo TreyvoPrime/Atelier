@@ -1,0 +1,14 @@
+{
+  "input_hashes_match": 40,
+  "instance_transforms_checked": 3025,
+  "building_geometry_and_door_hierarchy_preserved": 19,
+  "foundation_supports_pass": 19,
+  "floor_conflict_triangles": 0,
+  "min_clearance_m": 0.22499994929464684,
+  "building_footprint_overlaps": 0,
+  "vegetation_and_props_clear_of_reserved_footprints": 3005,
+  "primary_road_max_sampled_grade_deg": 8.12508178882054,
+  "entrance_path_max_sampled_grade_deg": 11.091153179351902,
+  "glb_sha256": "e454ba0c1033c6490e951f953e2392a03f7ca360a72693ad3af92077870e0161",
+  "status": "PASS"
+}

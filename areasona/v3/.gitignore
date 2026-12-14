@@ -1,0 +1,6 @@
+inputs/*.glb
+models/
+previews/
+__pycache__/
+layout.json
+textures/

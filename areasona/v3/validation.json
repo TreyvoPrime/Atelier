@@ -1,0 +1,55 @@
+{
+  "version": "3.0.0-prototype",
+  "buildings": 19,
+  "building_types": 8,
+  "placement_candidates_rejected": 3,
+  "building_footprint_overlaps": 0,
+  "foreign_entrance_path_conflicts": 0,
+  "before_floor_conflict_triangles": 1149,
+  "after_floor_conflict_triangles": 0,
+  "supported_foundations": 19,
+  "minimum_floor_clearance_m": 0.22499999999999987,
+  "door_pivots_preserved": 19,
+  "entry_ramps": 19,
+  "bridge_approach_height_error_m": [
+    0.0031898608631424352,
+    0.013786502967248149
+  ],
+  "bridge_added": true,
+  "entry_ramp_max_grade_deg": 2.6798256307485397,
+  "max_sampled_primary_road_grade_deg": 8.12508178882054,
+  "max_sampled_entrance_path_grade_deg": 11.091153179351902,
+  "terrain_horizontal_scale": 1.35,
+  "connected_entrance_layout": true,
+  "population": {
+    "tree": 90,
+    "undergrowth": 1092,
+    "crop": 1778,
+    "prop": 23,
+    "rock": 22
+  },
+  "functional_props": 23,
+  "plaza_props": 6,
+  "neighborhoods": {
+    "market": 3,
+    "mill": 1,
+    "agriculture": 4,
+    "residential": 11
+  },
+  "distinct_rounded_yaws": 19,
+  "rejected_population_or_prop_candidates": 1674,
+  "unique_meshes": 324,
+  "unique_triangles": 1233662,
+  "expanded_triangles": 12131746,
+  "glb_reload_pass": true,
+  "glb_bytes": 35227772,
+  "generation_seconds": 15,
+  "limitations": [
+    "curved lane candidate planner with authored district anchors; not unrestricted urban solver; terrain source widened 1.35x in XY",
+    "conservative 2D bounds, not general mesh collision",
+    "slope measurements are not character navigation certification",
+    "bridge alignment tested at approach points only, not swept character traversal",
+    "Blender/EEVEE and actual Persona traversal not tested",
+    "VTK renderer; no external generation credits used"
+  ]
+}
