@@ -81,3 +81,8 @@ Review docs/environment-v3-expansion.md and run the fixed environment test suite
 Use a reviewed detached project-genesis-v4 checkout. Read docs/environment-v4.md, execute the fixed tests, then run the bounded synthetic three-view benchmark. Review native failures, matched images and actual triangle/render metrics before promoting. Preserve approved media and private production state.
 
 Genesis IV matched evidence gate: three additional synthetic comparison tests passed (32 total isolated tests). Native reports now pin plan, stage and images and capture settings. Actual comparison renders still pending.
+
+
+## Virtuoso I first slice
+
+Five planning routes and one experimental native review adapter implemented. Fifteen isolated tests passed; surface edit reused four of five operations with matching fresh artifact hashes. Full native render and approval pending.

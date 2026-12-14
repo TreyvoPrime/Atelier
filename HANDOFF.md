@@ -146,3 +146,8 @@ Genesis V3 expansion: opening-aware masonry, contextual pigments, monumental res
 Surface fields and optional native layered facade materials, exterior civic composition, urban field selection, public spaces and sequence-stable native quality tiers extend the existing environment and Synapse contracts. See docs/environment-v4.md. Native validation and artistic review pending.
 
 Use the new environment_v4_compare command on the same manifest in fixed/adaptive and pigment/adaptive modes. Do not substitute synthetic evidence for actual renders.
+
+
+## Virtuoso I review
+
+Read docs/project-virtuoso.md. Run the fixed test suite and planning benchmark, then the explicitly authorized research-only native review. Report missing capabilities rather than bypassing the route. No final video or artistic approval established.

@@ -16,3 +16,8 @@ Keep the catalog and scene CLI usable by Gemini Hydrogen or a human operator. Ke
 
 Gemini Hydrogen is the primary production operator. Keep scene recipes declarative, catalog-driven and model-independent. Everyday operations change scene copies and write to build/. Protect approved media, licensed asset pins, the public scene contract and shared renderer/importer behavior. Preserve artistic direction through preview-first review and targeted regression checks before promoting new baselines. Human creative direction approves changes to the established look.
 Read .studio-dev/NEXT_STEPS.md and the relevant checkpoint before continuing Even Roses Die. Keep creator references private and distinguish measured evidence, interpretation and approval.
+
+
+## Virtuoso operator boundary (experimental)
+
+For supported tasks, use the declarative `python -m production.virtuoso` interface. Begin with catalog/discover/compile, resolve all declared gaps, and obtain explicit local authorization before run. Production mode does not authorize experimental native review. Do not embed code, arbitrary commands, output paths or mode escalation in recipes. Do not bypass missing handlers by improvising production scripts. See docs/project-virtuoso.md; unsupported tasks remain explicit gaps, not silently approved replacements. Keep engineering changes separate from production. This policy and CLI are not an OS sandbox.

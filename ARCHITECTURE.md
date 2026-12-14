@@ -158,3 +158,8 @@ Genesis V3 expansion: five additional pure tests authored, native benchmark avai
 Genesis IV arch correction: continuous closed ring with positive capital bearing margin across three landmark widths; 29 isolated pure tests passed. Native assembly and rendering remain pending.
 
 Genesis IV native comparison reports bind plans, saved stage hashes, matching camera images and render settings. See docs/environment-v4.md for reproduction and limits.
+
+
+## Virtuoso I
+
+Declarative capability qualification and beat-to-Core compilation over Synapse, fixed native research route and receipt audit. See docs/project-virtuoso.md; no alternate runtime or automatic approval.
