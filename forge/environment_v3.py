@@ -19,7 +19,7 @@ def resolve_profile(layers):
     """Explicit inheritance; lower levels can narrow but never broaden allowed sets."""
     result={}
     for layer in layers:
-        if set(layer)-{'id','allowed_roofs','allowed_walls','max_floors','palette','ornament'}:
+        if set(layer)-{'id','allowed_roofs','allowed_walls','max_floors','palette','ornament','exposure'}:
             raise ValueError('Unknown architectural profile property')
         if not layer.get('id'):
             raise ValueError('Profile identity required')
@@ -42,6 +42,10 @@ def resolve_profile(layers):
                 if key not in ('wall','roof','trim') or len(c)!=4 or not all(type(v) in (int,float) and isfinite(v) and 0<=v<=1 for v in c):
                     raise ValueError('Invalid palette')
                 result.setdefault('palette',{})[key]=list(c)
+        if 'exposure' in layer:
+            v=layer['exposure']
+            if type(v) not in (float,int) or not isfinite(v) or not 0<=v<=1: raise ValueError('Invalid exposure')
+            result['exposure']=v
         if 'ornament' in layer:
             v=layer['ornament']
             if type(v) not in (int,float) or not isfinite(v) or not 0<=v<=1:

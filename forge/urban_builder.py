@@ -42,8 +42,16 @@ def make_spec(lot):
     profile=lot.get('environment_profile')
     if profile:
         changes['architecture']['details']['density']=profile['ornament']
+        from forge.environment_detail import weather_palette
+        changes['architecture']['details']['masonry_courses']=lot['wall_style']=='brick'
+        weather=[]
         for key,color in profile['palette'].items():
-            changes['visual']['materials'].setdefault(key,{})['color']=color
+            state=weather_palette(color,age=lot['age'],exposure=profile.get('exposure',.5),
+                                  maintenance={'humble':.25,'modest':.55,'prosperous':.85}[lot['wealth']],
+                                  seed=lot['seed'])
+            changes['visual']['materials'].setdefault(key,{})['color']=state['color']
+            weather.append(state['wear'])
+        if weather: changes['visual']['weathering']=max(weather)
         changes['identity']['dependencies']=[profile['revision']]
     return base.clone(changes)
 

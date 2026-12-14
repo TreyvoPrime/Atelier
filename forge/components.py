@@ -361,6 +361,19 @@ def build_walls_and_openings(spec, footprint, materials, collections, base_z, qu
                 role="wall",
             )
             all_objs.append(wall_obj)
+            if quality in ("production","cinematic") and arch.get("details",{}).get("masonry_courses"):
+                from forge.environment_detail import masonry
+                blocks=masonry(seg_len,z_cursor,z_cursor+fh,wall_openings,
+                               course=.25 if quality=="cinematic" else .40,
+                               block=.52 if quality=="cinematic" else .80)
+                if blocks:
+                    detail_mesh=bmesh.new()
+                    for a,b,c,d in blocks:
+                        _create_box_part(detail_mesh,((a+b)/2,-thick/2-.009,(c+d)/2),
+                                         (b-a,.035,d-c),0)
+                    detail_obj=_finalize_bmesh(detail_mesh,f"Masonry_F{f_idx:02d}_E{w_idx:02d}",
+                        wall_col,[wall_mat],location=(p0.x,p0.y,0),rotation_z=yaw,role="wall_surface")
+                    all_objs.append(detail_obj)
 
             # Build window and door assemblies inside those actual openings
             if wall_openings:
