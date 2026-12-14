@@ -84,6 +84,7 @@ def _apply_asymmetric_expression(meshes, cue):
     asym = float(cue.params.get("asymmetry", 0.25))
     emotion = cue.target.lower()
     ramp = max(4, int((cue.end - cue.start) * 0.25))
+    keyed = 0
 
     for m in meshes:
         if m.type != "MESH" or not m.data.shape_keys:
@@ -108,6 +109,8 @@ def _apply_asymmetric_expression(meshes, cue):
             kb.keyframe_insert("value", frame=max(cue.start, cue.end - ramp))
             kb.value = 0.0
             kb.keyframe_insert("value", frame=cue.end)
+            keyed += 1
+    return keyed
 
 
 def _solve_hand_reach(rig, side_char, target_pos, frame):
@@ -117,7 +120,7 @@ def _solve_hand_reach(rig, side_char, target_pos, frame):
     fa = _find_bone(rig, (f"forearm.{s}", f"LeftForeArm" if s == "L" else "RightForeArm"))
     hd = _find_bone(rig, (f"hand.{s}", f"LeftHand" if s == "L" else "RightHand"))
     if not (ua and fa and hd):
-        return
+        return False
     chain = [p.bone.matrix_local for p in (ua, fa, hd)]
     a, b, c = [m.translation for m in chain]
     length = (a - b).length + (b - c).length
@@ -134,6 +137,7 @@ def _solve_hand_reach(rig, side_char, target_pos, frame):
         pb.rotation_quaternion = rest.inverted() @ (parent.inverted() @ rot) @ rest
         pb.keyframe_insert("rotation_quaternion", frame=frame)
         parent = rot
+    return True
 
 
 def execute_universal_plan(scene, plan, *, actor_objects=None, prop_objects=None, strict=True):
@@ -248,7 +252,8 @@ def execute_universal_plan(scene, plan, *, actor_objects=None, prop_objects=None
                     _rotate_bone_world_delta(eb, max(-0.35, min(0.35, g["relative_yaw_rad"])) * 0.4, g["pitch_rad"] * 0.4, 0.0, min(cue.end, cue.start + 4))
 
         elif cue.action in ("express", "react"):
-            _apply_asymmetric_expression(meshes, cue)
+            if not _apply_asymmetric_expression(meshes, cue):
+                receipt.update(status="blocked", reason="No compatible facial shape keys")
 
         elif cue.action in ("pick_up", "grasp", "transfer", "place"):
             prop_id = cue.params.get("prop") or cue.target
@@ -260,8 +265,9 @@ def execute_universal_plan(scene, plan, *, actor_objects=None, prop_objects=None
             if not hand_b:
                 receipt.update(status="blocked", reason="Missing hand bone")
                 continue
-            if hand_b:
-                _solve_hand_reach(rig, "R" if ".R" in hand_b.name or "Right" in hand_b.name else "L", prop.matrix_world.translation, min(cue.end, cue.start + 4))
+            if not _solve_hand_reach(rig, "R" if ".R" in hand_b.name or "Right" in hand_b.name else "L", prop.matrix_world.translation, min(cue.end, cue.start + 4)):
+                receipt.update(status="blocked", reason="Missing calibrated arm chain")
+                continue
             # Dynamic keyframed world attachment during hold/transfer/place without requiring pre-parented prop
             if cue.action in ("pick_up", "grasp"):
                 prop.keyframe_insert("location", frame=max(1, cue.start - 1))

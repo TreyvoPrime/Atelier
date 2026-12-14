@@ -124,3 +124,8 @@ Additional opt-in local skinned-rig render review, digest-pinned BVH/FBX/glTF im
 ## Project Ascension — first integrated slice
 
 Added deterministic planning, geometric camera candidates, CPU visual metrics, evidence-gated dependency readiness, immutable production knowledge, camera preference ranking and world/rig/effects/audio/budget data helpers. Ten pure Python test cases passed in the remote container; the synthetic example compiled 120 frames and 23 jobs, and the camera catalog produced 36 candidates. Blender projection and all private-rig/production review remain pending. The existing score compiler integration has not been executed in the isolated test environment. No art approval or default migration claimed.
+
+
+## Core 3.0 consolidation
+
+Fourteen pure state/runtime/navigation tests passed remotely; three Genesis integration tests authored for local verification. Added SQLite event ledger, completion-time IR, artifact-verified runtime, fail-closed local navigation and truthful Genesis/Director diagnostics. Core CLI and review jobs added. Blender and full production regression tests pending; no approved production migration or visual claim.

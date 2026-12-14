@@ -16,6 +16,7 @@ JOBS = (
     ("animation_academy", "test_animation_academy.py", 120),
     ("core_state_runtime", "test_core.py", 60),
     ("core_navigation", "test_core_navigation.py", 60),
+    ("core_genesis", "test_core_genesis.py", 60),
     ("ascension_core", "test_ascension.py", 60),
     ("ascension_blender_camera", "test_ascension_blender.py", 180),
     ("blender_animation_v2", "test_animation_v2_blender.py", 240),
