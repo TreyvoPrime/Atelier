@@ -146,3 +146,6 @@ Façade and profiled roof pure geometry tests also passed: 13 new tests total. N
 ## Genesis V3 first slice
 
 Implemented profile inheritance, connected city planning and global parcel reservations. Tests authored; execution and native visual validation pending.
+
+
+Genesis V3 expansion: five additional pure tests authored, native benchmark available; execution and visual review pending.

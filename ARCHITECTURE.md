@@ -136,3 +136,6 @@ Constraint-checked ward grammar and native Forge placement with rotated terrain 
 ## Genesis V3 experimental hierarchy
 
 See docs/environment-v3.md for inherited architecture profiles, connected street graphs and cross-ward reservations.
+
+
+Genesis V3 expansion: opening-aware masonry, contextual pigments, monumental reservations and native rendered studies; see docs/environment-v3-expansion.md.

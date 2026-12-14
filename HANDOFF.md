@@ -71,3 +71,6 @@ Read docs/architecture-generation-v2.md on architecture-generation-v2. Review ac
 ## Genesis V3 review
 
 Read docs/environment-v3.md and run the new tests before using experimental city plans.
+
+
+Review docs/environment-v3-expansion.md and run the fixed environment test suites before rendering the synthetic monumental fixture. No artistic approval yet.
