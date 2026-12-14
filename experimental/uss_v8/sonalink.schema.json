@@ -1,0 +1,11 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"SonaLink V1 message envelope",
+  "type":"object", "additionalProperties":false,
+  "required":["sender","receiver","kind","production","scene","capability","payload","id","correlation","version","priority"],
+  "properties":{
+    "sender":{"$ref":"#/$defs/id"}, "receiver":{"$ref":"#/$defs/id"}, "production":{"$ref":"#/$defs/id"}, "scene":{"$ref":"#/$defs/id"}, "capability":{"$ref":"#/$defs/id"}, "id":{"$ref":"#/$defs/id"}, "correlation":{"$ref":"#/$defs/id"},
+    "version":{"const":"sona.link/1"}, "priority":{"type":"integer","minimum":0,"maximum":9}, "payload":{"type":"object"},
+    "kind":{"enum":["SYSTEM_REGISTER","CAPABILITY_QUERY","CAPABILITY_RESPONSE","GENERATION_REQUEST","GENERATION_RESPONSE","CONTEXT_REQUEST","CONTEXT_RESPONSE","ASSET_AVAILABLE","DEPENDENCY_REQUEST","ASSISTANCE_REQUEST","ASSISTANCE_RESPONSE","REVISION_NOTICE","VALIDATION_RESULT","STATUS_UPDATE","ERROR_REPORT"]}
+  },"$defs":{"id":{"type":"string","minLength":1,"maxLength":256}}
+}

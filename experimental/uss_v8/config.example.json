@@ -1,0 +1,13 @@
+{
+  "production": "roses-review",
+  "scene": "courtyard-connection-study",
+  "expected_context_revision": 0,
+  "context": {"style": "cinematic stylized anime", "units": "m", "world": "Radawn", "approval": "review_only"},
+  "environment": "courtyard",
+  "adapters": {
+    "persona_vault": "/absolute/path/to/persona/build/vault/ACTUAL_RECIPE_KEY",
+    "buildsona_assets": "/absolute/path/to/buildsona/rc2/assets",
+    "fursona_bundle": "/absolute/path/to/fursona/build/v8/black_wolf",
+    "wardrobe": {"source": "/absolute/path/to/experimental/persona_v10", "pattern": "/absolute/path/to/experimental/persona_v10/patterns_v4/ember.json", "output": "/absolute/path/to/new-review-dir", "python": "/absolute/path/to/persona/python", "source_revision": "REPLACE_WITH_REVIEWED_COMMIT_SHA"}
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "id": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+  "directive": {
+    "budget": {
+      "max_calls": 7,
+      "max_instances": 32
+    },
+    "id": "radawn-fixture",
+    "jobs": {
+      "architecture": {
+        "args": {},
+        "capability": "architecture.retrieve",
+        "deps": []
+      },
+      "character": {
+        "args": {},
+        "capability": "character.retrieve",
+        "deps": []
+      },
+      "costume": {
+        "args": {},
+        "capability": "costume.retrieve",
+        "deps": [
+          "character"
+        ]
+      },
+      "creature": {
+        "args": {},
+        "capability": "creature.retrieve",
+        "deps": []
+      },
+      "scene": {
+        "args": {
+          "tree_count": 4
+        },
+        "capability": "scene.compose",
+        "deps": [
+          "terrain",
+          "architecture",
+          "vegetation",
+          "character",
+          "costume",
+          "creature"
+        ]
+      },
+      "terrain": {
+        "args": {},
+        "capability": "terrain.retrieve",
+        "deps": []
+      },
+      "vegetation": {
+        "args": {},
+        "capability": "vegetation.retrieve",
+        "deps": []
+      }
+    },
+    "objectives": [
+      "Prepare a review-only settlement proxy scene."
+    ],
+    "production": "roses-review",
+    "protected": [
+      "preserve character identity"
+    ],
+    "scene": "radawn-outskirts",
+    "schema": "uss.directive/5"
+  },
+  "gaps": [],
+  "jobs": {
+    "architecture": {
+      "args": {},
+      "capability": "architecture.retrieve",
+      "context": {},
+      "deps": [],
+      "route": {
+        "cacheable": true,
+        "capability": "architecture.retrieve",
+        "context_keys": [],
+        "kind": "asset",
+        "owner": "Buildsona",
+        "qualification": "fixture",
+        "revision": "fixture-v5",
+        "system": "Buildsona.fixture"
+      }
+    },
+    "character": {
+      "args": {},
+      "capability": "character.retrieve",
+      "context": {},
+      "deps": [],
+      "route": {
+        "cacheable": true,
+        "capability": "character.retrieve",
+        "context_keys": [],
+        "kind": "asset",
+        "owner": "Persona",
+        "qualification": "fixture",
+        "revision": "fixture-v5",
+        "system": "Persona.fixture"
+      }
+    },
+    "costume": {
+      "args": {},
+      "capability": "costume.retrieve",
+      "context": {},
+      "deps": [
+        "character"
+      ],
+      "route": {
+        "cacheable": true,
+        "capability": "costume.retrieve",
+        "context_keys": [],
+        "kind": "asset",
+        "owner": "Wardrobe",
+        "qualification": "fixture",
+        "revision": "fixture-v5",
+        "system": "Wardrobe.fixture"
+      }
+    },
+    "creature": {
+      "args": {},
+      "capability": "creature.retrieve",
+      "context": {},
+      "deps": [],
+      "route": {
+        "cacheable": true,
+        "capability": "creature.retrieve",
+        "context_keys": [],
+        "kind": "asset",
+        "owner": "Fursona",
+        "qualification": "fixture",
+        "revision": "fixture-v5",
+        "system": "Fursona.fixture"
+      }
+    },
+    "scene": {
+      "args": {
+        "tree_count": 4
+      },
+      "capability": "scene.compose",
+      "context": {
+        "style": {
+          "authority": "review_only",
+          "provenance": "synthetic review style",
+          "revision": 1,
+          "value": {
+            "palette": [
+              "#77875B",
+              "#B8AA91"
+            ]
+          }
+        }
+      },
+      "deps": [
+        "terrain",
+        "architecture",
+        "vegetation",
+        "character",
+        "costume",
+        "creature"
+      ],
+      "route": {
+        "cacheable": true,
+        "capability": "scene.compose",
+        "context_keys": [
+          "style"
+        ],
+        "kind": "scene",
+        "owner": "Areasona",
+        "qualification": "fixture",
+        "revision": "fixture-v5",
+        "system": "Areasona.fixture"
+      }
+    },
+    "terrain": {
+      "args": {},
+      "capability": "terrain.retrieve",
+      "context": {},
+      "deps": [],
+      "route": {
+        "cacheable": true,
+        "capability": "terrain.retrieve",
+        "context_keys": [],
+        "kind": "asset",
+        "owner": "Terrasona",
+        "qualification": "fixture",
+        "revision": "fixture-v5",
+        "system": "Terrasona.fixture"
+      }
+    },
+    "vegetation": {
+      "args": {},
+      "capability": "vegetation.retrieve",
+      "context": {},
+      "deps": [],
+      "route": {
+        "cacheable": true,
+        "capability": "vegetation.retrieve",
+        "context_keys": [],
+        "kind": "asset",
+        "owner": "Vegasona",
+        "qualification": "fixture",
+        "revision": "fixture-v5",
+        "system": "Vegasona.fixture"
+      }
+    }
+  },
+  "order": [
+    "architecture",
+    "character",
+    "costume",
+    "creature",
+    "terrain",
+    "vegetation",
+    "scene"
+  ],
+  "production_approved": false,
+  "schema": "uss.plan/5"
+}

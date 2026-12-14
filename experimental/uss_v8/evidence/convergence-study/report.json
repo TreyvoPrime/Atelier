@@ -1,0 +1,392 @@
+{
+  "classification": "synthetic GLB and native-format contract demonstration; no upstream generator executed",
+  "inputs_verified": 3,
+  "placements_verified": 3,
+  "geometry_node_checks": 3,
+  "native_format_scene_receipt": {
+    "owner": "Areasona",
+    "kind": "native_scene_review",
+    "source_revision": "06503284e00c21b0b06ad338706478ca798a1a66",
+    "root": "/mnt/data/uss-v7/evidence/convergence-study",
+    "files": {
+      "layout.json": "0c4d5ee131ac8eaeac26a525b9835f665aecda0cc0919348e329ff1de832c285",
+      "models/lakstin_village_v3.glb": "d80f7d1aa844460353dd78b3d28d3aa9417d097a063e3fc3d02e64914ddfd13f",
+      "inputs/house.glb": "312a979996ed1aeedf6cc3dff16442a3e7e7679f8240a54312e50d0691fa2b92",
+      "inputs/tree.glb": "320520a31d23cde621d71362ac8ef49b94ad6858018231e5807be22c0faf85a0",
+      "inputs/terrain_lakstin.glb": "d23cfaef5d14da382d043cefe2cea5f36e08a67121472a6012b968c243e6523e"
+    },
+    "metadata": {
+      "scope": [
+        "review-only",
+        "lakstin-format-study"
+      ],
+      "schema": "uss.areasona.review/1",
+      "coordinate_system": "Z-up metres",
+      "export_coordinates": "Y-up GLB metres",
+      "instances": [
+        {
+          "id": "B1",
+          "asset_id": "f7c8506568a173c060fd8182589c6fd93d033ca2f78fbc7aebca5e2627c8f866",
+          "native_asset": "house",
+          "category": "building",
+          "xyz_m": [
+            1.0,
+            2.0,
+            0.5
+          ],
+          "yaw_deg": 32.0,
+          "scale": 1.0
+        },
+        {
+          "id": "T1",
+          "asset_id": "3c09a219060304fed8a67cca75aa34642c365d42bb4fce998d6901b804eee756",
+          "native_asset": "tree",
+          "category": "tree",
+          "xyz_m": [
+            -2.0,
+            3.0,
+            0.4
+          ],
+          "yaw_deg": 15.0,
+          "scale": 0.8
+        },
+        {
+          "id": "T2",
+          "asset_id": "3c09a219060304fed8a67cca75aa34642c365d42bb4fce998d6901b804eee756",
+          "native_asset": "tree",
+          "category": "tree",
+          "xyz_m": [
+            4.0,
+            -1.0,
+            0.2
+          ],
+          "yaw_deg": -35.0,
+          "scale": 1.3
+        }
+      ],
+      "input_receipts": {
+        "house.glb": "f7c8506568a173c060fd8182589c6fd93d033ca2f78fbc7aebca5e2627c8f866",
+        "tree.glb": "3c09a219060304fed8a67cca75aa34642c365d42bb4fce998d6901b804eee756",
+        "terrain_lakstin.glb": "5736473255ba4f322075ba298dc0da09f4ad4b0424283d5bbfdc274361b548a4"
+      },
+      "unplaced_library_inputs": [
+        "terrain_lakstin.glb"
+      ],
+      "source_checkout": null,
+      "source_origin": "operator-attested",
+      "layout_sha256": "0c4d5ee131ac8eaeac26a525b9835f665aecda0cc0919348e329ff1de832c285",
+      "scene_sha256": "d80f7d1aa844460353dd78b3d28d3aa9417d097a063e3fc3d02e64914ddfd13f",
+      "geometry_node_checks": 3,
+      "limitations": [
+        "environment-only import; terrain may be graded by Areasona",
+        "unlisted generated scene geometry not independently qualified",
+        "no rig, collision, traversal, texture fidelity or cinematic qualification"
+      ]
+    },
+    "dependencies": [
+      "3c09a219060304fed8a67cca75aa34642c365d42bb4fce998d6901b804eee756",
+      "5736473255ba4f322075ba298dc0da09f4ad4b0424283d5bbfdc274361b548a4",
+      "f7c8506568a173c060fd8182589c6fd93d033ca2f78fbc7aebca5e2627c8f866"
+    ],
+    "production_approved": false,
+    "id": "3a0526186aadfb50c67ee4b16095bf9ba52454011e55bd57dda90d63ac0bd166"
+  },
+  "buildsona_directive_run": {
+    "id": "acf818f00a5f49da8cb1c664477becf8",
+    "plan": "a1ebe844d1f2fcbcad3d59670be8b8ba5d7241738cc782446118721432111d30",
+    "status": "review_complete",
+    "calls": 1,
+    "cache_hits": 0,
+    "recovered": 0,
+    "jobs": {
+      "architecture": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "c86e50a3672f494c8692432cb53950ee",
+            "key": "b5671814a04dbdfbef16b2b98bfd385dbdae26bb9074cee8c1e7ed4b504d3a8e",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "f7c8506568a173c060fd8182589c6fd93d033ca2f78fbc7aebca5e2627c8f866",
+        "source": "executed",
+        "owner": "Buildsona",
+        "qualification": "native_unqualified"
+      }
+    },
+    "production_approved": false,
+    "duration_s": 0.005668798000442621
+  },
+  "merge_review": {
+    "entries": [
+      {
+        "owner": "Buildsona",
+        "entity": "house",
+        "status": "changed",
+        "old": "05d4dae4df9efc128230bf7ae7cdac475389d6f78672bf9df3c6df3ef0423a00",
+        "new": "27c4e7cbd2778dbe920483126712b360ba8e4ba1e27eb97494a114ccd3a6f885",
+        "revalidate_dependents": true,
+        "requires_review": true
+      },
+      {
+        "owner": "Terrasona",
+        "entity": "terrain_lakstin",
+        "status": "identical",
+        "old": "0df5b7a54d892f82c87426d598f572b1358551b85de605eea6cff584c188e283",
+        "new": "0df5b7a54d892f82c87426d598f572b1358551b85de605eea6cff584c188e283",
+        "revalidate_dependents": false,
+        "requires_review": false
+      },
+      {
+        "owner": "Vegasona",
+        "entity": "tree",
+        "status": "identical",
+        "old": "12411e5395e1eaac674a905ff710e8c0f33420b368725a7bf7fb57f5a7787384",
+        "new": "12411e5395e1eaac674a905ff710e8c0f33420b368725a7bf7fb57f5a7787384",
+        "revalidate_dependents": false,
+        "requires_review": false
+      }
+    ],
+    "automatic_merge": false,
+    "production_approved": false
+  },
+  "changed_transform_rejected": "scene root transform mismatch: B1",
+  "intake_duration_s": 0.012581682999552868,
+  "production_approved": false,
+  "trace": [
+    {
+      "seq": 1,
+      "stamp": 1797291461.9659991,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "f7c8506568a173c060fd8182589c6fd93d033ca2f78fbc7aebca5e2627c8f866",
+        "owner": "Buildsona"
+      }
+    },
+    {
+      "seq": 2,
+      "stamp": 1797291461.9663317,
+      "kind": "V7_HANDOFF",
+      "body": {
+        "classification": "native-format review intake, origin unverified",
+        "entity": "house",
+        "id": "f7c8506568a173c060fd8182589c6fd93d033ca2f78fbc7aebca5e2627c8f866",
+        "owner": "Buildsona"
+      }
+    },
+    {
+      "seq": 3,
+      "stamp": 1797291461.9679863,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "3c09a219060304fed8a67cca75aa34642c365d42bb4fce998d6901b804eee756",
+        "owner": "Vegasona"
+      }
+    },
+    {
+      "seq": 4,
+      "stamp": 1797291461.9683492,
+      "kind": "V7_HANDOFF",
+      "body": {
+        "classification": "native-format review intake, origin unverified",
+        "entity": "tree",
+        "id": "3c09a219060304fed8a67cca75aa34642c365d42bb4fce998d6901b804eee756",
+        "owner": "Vegasona"
+      }
+    },
+    {
+      "seq": 5,
+      "stamp": 1797291461.970155,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "5736473255ba4f322075ba298dc0da09f4ad4b0424283d5bbfdc274361b548a4",
+        "owner": "Terrasona"
+      }
+    },
+    {
+      "seq": 6,
+      "stamp": 1797291461.9704533,
+      "kind": "V7_HANDOFF",
+      "body": {
+        "classification": "native-format review intake, origin unverified",
+        "entity": "terrain_lakstin",
+        "id": "5736473255ba4f322075ba298dc0da09f4ad4b0424283d5bbfdc274361b548a4",
+        "owner": "Terrasona"
+      }
+    },
+    {
+      "seq": 7,
+      "stamp": 1797291461.9762094,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [
+          "3c09a219060304fed8a67cca75aa34642c365d42bb4fce998d6901b804eee756",
+          "5736473255ba4f322075ba298dc0da09f4ad4b0424283d5bbfdc274361b548a4",
+          "f7c8506568a173c060fd8182589c6fd93d033ca2f78fbc7aebca5e2627c8f866"
+        ],
+        "id": "3a0526186aadfb50c67ee4b16095bf9ba52454011e55bd57dda90d63ac0bd166",
+        "owner": "Areasona"
+      }
+    },
+    {
+      "seq": 8,
+      "stamp": 1797291461.976541,
+      "kind": "V7_AREA_REVIEW",
+      "body": {
+        "geometry_node_checks": 3,
+        "id": "3a0526186aadfb50c67ee4b16095bf9ba52454011e55bd57dda90d63ac0bd166",
+        "placements": 3
+      }
+    },
+    {
+      "seq": 9,
+      "stamp": 1797291461.9789,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "architecture.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Buildsona.handoff.e4f875d1f175",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "trusted local artifact intake",
+        "status": "available",
+        "version": "handoff/1"
+      }
+    },
+    {
+      "seq": 10,
+      "stamp": 1797291461.9797652,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture"
+        ],
+        "plan": "a1ebe844d1f2fcbcad3d59670be8b8ba5d7241738cc782446118721432111d30"
+      }
+    },
+    {
+      "seq": 11,
+      "stamp": 1797291461.981445,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture"
+        ],
+        "plan": "a1ebe844d1f2fcbcad3d59670be8b8ba5d7241738cc782446118721432111d30"
+      }
+    },
+    {
+      "seq": 12,
+      "stamp": 1797291461.9822042,
+      "kind": "V6_START",
+      "body": {
+        "plan": "a1ebe844d1f2fcbcad3d59670be8b8ba5d7241738cc782446118721432111d30",
+        "run": "acf818f00a5f49da8cb1c664477becf8"
+      }
+    },
+    {
+      "seq": 13,
+      "stamp": 1797291461.9832664,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "architecture",
+        "message": "c86e50a3672f494c8692432cb53950ee",
+        "plan": "a1ebe844d1f2fcbcad3d59670be8b8ba5d7241738cc782446118721432111d30",
+        "run": "acf818f00a5f49da8cb1c664477becf8"
+      }
+    },
+    {
+      "seq": 14,
+      "stamp": 1797291461.9841738,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "architecture.retrieve",
+        "correlation": "7f54fd2a47c2451a8a7f58f617099425",
+        "id": "c86e50a3672f494c8692432cb53950ee",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": []
+        },
+        "priority": 0,
+        "production": "review-only",
+        "receiver": "Buildsona.handoff.e4f875d1f175",
+        "scene": "lakstin-format-study",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 15,
+      "stamp": 1797291461.9856474,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "f7c8506568a173c060fd8182589c6fd93d033ca2f78fbc7aebca5e2627c8f866",
+        "owner": "Buildsona"
+      }
+    },
+    {
+      "seq": 16,
+      "stamp": 1797291461.9860766,
+      "kind": "V7_HANDOFF",
+      "body": {
+        "classification": "native-format review intake, origin unverified",
+        "entity": "house",
+        "id": "f7c8506568a173c060fd8182589c6fd93d033ca2f78fbc7aebca5e2627c8f866",
+        "owner": "Buildsona"
+      }
+    },
+    {
+      "seq": 17,
+      "stamp": 1797291461.9868162,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "7f54fd2a47c2451a8a7f58f617099425",
+        "duration_s": 0.002671997000106785,
+        "receiver": "USS",
+        "request": "c86e50a3672f494c8692432cb53950ee",
+        "result": {
+          "asset_id": "f7c8506568a173c060fd8182589c6fd93d033ca2f78fbc7aebca5e2627c8f866",
+          "status": "review_complete"
+        },
+        "sender": "Buildsona.handoff.e4f875d1f175"
+      }
+    },
+    {
+      "seq": 18,
+      "stamp": 1797291461.9878953,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "architecture",
+        "plan": "a1ebe844d1f2fcbcad3d59670be8b8ba5d7241738cc782446118721432111d30",
+        "run": "acf818f00a5f49da8cb1c664477becf8",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 19,
+      "stamp": 1797291461.9889717,
+      "kind": "V6_FINISH",
+      "body": {
+        "plan": "a1ebe844d1f2fcbcad3d59670be8b8ba5d7241738cc782446118721432111d30",
+        "run": "acf818f00a5f49da8cb1c664477becf8",
+        "status": "review_complete"
+      }
+    }
+  ]
+}

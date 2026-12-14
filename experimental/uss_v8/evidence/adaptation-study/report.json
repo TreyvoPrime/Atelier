@@ -1,0 +1,4626 @@
+{
+  "classification": "synthetic seven-domain proxy assets and fixture handlers; no native generator or rendering execution",
+  "baseline": {
+    "id": "d16b0b354008466ba37150cda5e0c379",
+    "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+    "status": "review_complete",
+    "calls": 7,
+    "cache_hits": 0,
+    "recovered": 0,
+    "jobs": {
+      "architecture": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "1c8af7899bfa46309850e6f9907cd59a",
+            "key": "c42a730d3cba45d4779fa16fc271489946747946aecd717bd08df94542167f62",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+        "source": "executed",
+        "owner": "Buildsona",
+        "qualification": "fixture"
+      },
+      "character": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "482362500bac4e468833812e6810f6f9",
+            "key": "5858397014bbd4892e9d6149ed7a0b520b70ff02f4bb2cf59187e65a4df7d87d",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+        "source": "executed",
+        "owner": "Persona",
+        "qualification": "fixture"
+      },
+      "costume": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "dacd3141967746f8a370cb057d90f032",
+            "key": "e3e3d627203c612fca17e5e0b40942a923c216745f0fe76d7b1a9e1df836cbdc",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+        "source": "executed",
+        "owner": "Wardrobe",
+        "qualification": "fixture"
+      },
+      "creature": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "452c0d18fa8244f0929b17a9d56dfa59",
+            "key": "5eb0b5c93746a1770e17edc2e005bf934a124c28159ae08084629a8a330b9016",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371",
+        "source": "executed",
+        "owner": "Fursona",
+        "qualification": "fixture"
+      },
+      "terrain": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "d7dd74d01f86424c80c4c801a5819569",
+            "key": "68fc241c14cb1fa571c780aa23155cd8e4b633d834e1813205762109fadc31e7",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+        "source": "executed",
+        "owner": "Terrasona",
+        "qualification": "fixture"
+      },
+      "vegetation": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "f69e66e3012a42789fa4aa81ff61cc4f",
+            "key": "d3fa3a95b2519a7693ac2ee9dc3a18a436960973645d6845aa4452997c07b304",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3",
+        "source": "executed",
+        "owner": "Vegasona",
+        "qualification": "fixture"
+      },
+      "scene": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "b370f341c77244e8a5215863c508eee8",
+            "key": "e686deaca9cae7ffe164f406dc55e8bbb114dbb05ec1bbe56a5655b967973442",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "8b23a94a75ea3e0437530931c0d7fd64ef704a993adedc54c4d36bc0c412abc9",
+        "source": "executed",
+        "owner": "Areasona",
+        "qualification": "fixture"
+      }
+    },
+    "production_approved": false,
+    "duration_s": 0.044272373000239895
+  },
+  "warm": {
+    "id": "c10294907cd243a5b341ad0e41933c26",
+    "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+    "status": "review_complete",
+    "calls": 0,
+    "cache_hits": 7,
+    "recovered": 0,
+    "jobs": {
+      "architecture": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+        "source": "reused",
+        "owner": "Buildsona",
+        "qualification": "fixture"
+      },
+      "character": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+        "source": "reused",
+        "owner": "Persona",
+        "qualification": "fixture"
+      },
+      "costume": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+        "source": "reused",
+        "owner": "Wardrobe",
+        "qualification": "fixture"
+      },
+      "creature": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371",
+        "source": "reused",
+        "owner": "Fursona",
+        "qualification": "fixture"
+      },
+      "terrain": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+        "source": "reused",
+        "owner": "Terrasona",
+        "qualification": "fixture"
+      },
+      "vegetation": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3",
+        "source": "reused",
+        "owner": "Vegasona",
+        "qualification": "fixture"
+      },
+      "scene": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "8b23a94a75ea3e0437530931c0d7fd64ef704a993adedc54c4d36bc0c412abc9",
+        "source": "reused",
+        "owner": "Areasona",
+        "qualification": "fixture"
+      }
+    },
+    "production_approved": false,
+    "duration_s": 0.012975712999832467
+  },
+  "proposal": {
+    "id": "3918fa9e09154cafd6305f84bfcb8e03f6de520d11212002d279e7fe1ba28c53",
+    "schema": "uss.adaptation/6",
+    "baseline_run": "d16b0b354008466ba37150cda5e0c379",
+    "baseline_plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+    "baseline_scene": "8b23a94a75ea3e0437530931c0d7fd64ef704a993adedc54c4d36bc0c412abc9",
+    "candidate_plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9",
+    "scene_job": "scene",
+    "asset_job": "vegetation",
+    "asset_id": "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3",
+    "argument": "tree_count",
+    "observed_count": 4,
+    "target_count": 8,
+    "reason": "review target: eight vegetation instances",
+    "impact": {
+      "changed": [
+        "scene"
+      ],
+      "affected": [
+        "scene"
+      ],
+      "unaffected": [
+        "architecture",
+        "character",
+        "costume",
+        "creature",
+        "terrain",
+        "vegetation"
+      ],
+      "method": "declared graph plus objective and scene budget; verify receipts at execution"
+    },
+    "production_approved": false
+  },
+  "candidate": {
+    "id": "96a8103b1845448f9bdda5462fe27b0f",
+    "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9",
+    "status": "review_complete",
+    "calls": 1,
+    "cache_hits": 6,
+    "recovered": 0,
+    "jobs": {
+      "architecture": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+        "source": "reused",
+        "owner": "Buildsona",
+        "qualification": "fixture"
+      },
+      "character": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+        "source": "reused",
+        "owner": "Persona",
+        "qualification": "fixture"
+      },
+      "costume": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+        "source": "reused",
+        "owner": "Wardrobe",
+        "qualification": "fixture"
+      },
+      "creature": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371",
+        "source": "reused",
+        "owner": "Fursona",
+        "qualification": "fixture"
+      },
+      "terrain": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+        "source": "reused",
+        "owner": "Terrasona",
+        "qualification": "fixture"
+      },
+      "vegetation": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3",
+        "source": "reused",
+        "owner": "Vegasona",
+        "qualification": "fixture"
+      },
+      "scene": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "9ad375c4e7624243b68f47642ef86cc3",
+            "key": "683bb4d5dd96ace5a86b7be7f95c4265724f85b63b5d30304daaaf3f250d2b81",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "efa98f7a9c6a4f008d01c52c7bea57404d6ca55dc3e61c48ce81158d1b13d09e",
+        "source": "executed",
+        "owner": "Areasona",
+        "qualification": "fixture"
+      }
+    },
+    "production_approved": false,
+    "duration_s": 0.022581079999326903
+  },
+  "evaluation": {
+    "status": "validated_count",
+    "proposal": "3918fa9e09154cafd6305f84bfcb8e03f6de520d11212002d279e7fe1ba28c53",
+    "before": 4,
+    "target": 8,
+    "after": 8,
+    "unaffected_receipts": {
+      "architecture": true,
+      "character": true,
+      "costume": true,
+      "creature": true,
+      "terrain": true,
+      "vegetation": true
+    },
+    "production_approved": false,
+    "limitations": "instance count and receipt checks only; no artistic or native qualification"
+  },
+  "locked_candidate": {
+    "id": "bdb7524c1a8d4fcca006deac0b5fd097",
+    "plan": "da81da41f169300fe041591e57b786aed989c1db3572dfa1ae1720e49d9b7a39",
+    "status": "incomplete",
+    "calls": 1,
+    "cache_hits": 6,
+    "recovered": 0,
+    "jobs": {
+      "architecture": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+        "source": "reused",
+        "owner": "Buildsona",
+        "qualification": "fixture"
+      },
+      "character": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+        "source": "reused",
+        "owner": "Persona",
+        "qualification": "fixture"
+      },
+      "costume": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+        "source": "reused",
+        "owner": "Wardrobe",
+        "qualification": "fixture"
+      },
+      "creature": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371",
+        "source": "reused",
+        "owner": "Fursona",
+        "qualification": "fixture"
+      },
+      "terrain": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+        "source": "reused",
+        "owner": "Terrasona",
+        "qualification": "fixture"
+      },
+      "vegetation": {
+        "status": "done",
+        "attempts": [],
+        "asset_id": "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3",
+        "source": "reused",
+        "owner": "Vegasona",
+        "qualification": "fixture"
+      },
+      "scene": {
+        "status": "failed",
+        "attempts": [
+          {
+            "message": "f8a52587a58f4cfe9305e4783214f3c5",
+            "key": "fe3da9d43f595c3d80888d3c5881df960436a81d12ce6c5afb7f84b6ead29a73",
+            "outcome": "failed"
+          }
+        ],
+        "error": "protected vegetation count"
+      }
+    },
+    "production_approved": false,
+    "duration_s": 0.01684202600063145
+  },
+  "locked_evaluation": {
+    "status": "unresolved",
+    "proposal": "6a17e5269314920cec312c4311646c88ca19c642abb03c120444b5832523a598",
+    "production_approved": false
+  },
+  "interrupted": {
+    "cache_hits": 0,
+    "calls": 1,
+    "id": "ac493711f8984e2d99a1802a7a3874e2",
+    "jobs": {
+      "architecture": {
+        "attempts": [
+          {
+            "key": "c42a730d3cba45d4779fa16fc271489946747946aecd717bd08df94542167f62",
+            "message": "c82cb13206104002b02230a9d0ff2034",
+            "outcome": "started"
+          }
+        ],
+        "status": "running"
+      },
+      "character": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "costume": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "creature": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "scene": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "terrain": {
+        "attempts": [],
+        "status": "pending"
+      },
+      "vegetation": {
+        "attempts": [],
+        "status": "pending"
+      }
+    },
+    "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+    "production_approved": false,
+    "recovered": 0,
+    "status": "running"
+  },
+  "resumed": {
+    "cache_hits": 0,
+    "calls": 7,
+    "id": "ac493711f8984e2d99a1802a7a3874e2",
+    "jobs": {
+      "architecture": {
+        "attempts": [
+          {
+            "key": "c42a730d3cba45d4779fa16fc271489946747946aecd717bd08df94542167f62",
+            "message": "c82cb13206104002b02230a9d0ff2034",
+            "outcome": "recovered"
+          }
+        ],
+        "status": "done",
+        "asset_id": "67cad7be5dc5a3d35d5ee28ab03103d04cda34ca9d0830ec4ffa160fe9b88985",
+        "source": "recovered",
+        "owner": "Buildsona",
+        "qualification": "fixture"
+      },
+      "character": {
+        "attempts": [
+          {
+            "message": "28db65321afe4a09a55f3ceae5fb2fa4",
+            "key": "5858397014bbd4892e9d6149ed7a0b520b70ff02f4bb2cf59187e65a4df7d87d",
+            "outcome": "done"
+          }
+        ],
+        "status": "done",
+        "asset_id": "8f357c4976f6e91e09c7548d1fbd06b8274bd01b75cbcbfcbd34a13253d6a099",
+        "source": "executed",
+        "owner": "Persona",
+        "qualification": "fixture"
+      },
+      "costume": {
+        "attempts": [
+          {
+            "message": "7e89e35b4e3f4ce59537b0a0a7b0555a",
+            "key": "83de2132edb6b2f75a451ea7c0f550a60df510d2a1518a2847622a9b71a1615d",
+            "outcome": "done"
+          }
+        ],
+        "status": "done",
+        "asset_id": "72fe6b906c11c47d67a10fd048c1b5510ba84ce47226b7bc2f4059769ae25a66",
+        "source": "executed",
+        "owner": "Wardrobe",
+        "qualification": "fixture"
+      },
+      "creature": {
+        "attempts": [
+          {
+            "message": "e71e223f31e64c7d8049eba4b00510ba",
+            "key": "5eb0b5c93746a1770e17edc2e005bf934a124c28159ae08084629a8a330b9016",
+            "outcome": "done"
+          }
+        ],
+        "status": "done",
+        "asset_id": "9535f373b225e68056ff2a7654aac3e3c71250d69f16705c6a0870cc0da59cde",
+        "source": "executed",
+        "owner": "Fursona",
+        "qualification": "fixture"
+      },
+      "scene": {
+        "attempts": [
+          {
+            "message": "9b30b63a63ea4495ba22e613d306770d",
+            "key": "11c075b8e2b72a7b422c8b377a885d4d8c0b6263a9e74e54cb794b3a70d8ce8b",
+            "outcome": "done"
+          }
+        ],
+        "status": "done",
+        "asset_id": "ee47503302f3a2ae68dd493e6555bf1a3ffcad8b0c6a9401b0fa4442ddd2cd91",
+        "source": "executed",
+        "owner": "Areasona",
+        "qualification": "fixture"
+      },
+      "terrain": {
+        "attempts": [
+          {
+            "message": "aee288e96ded4d148c6e5e4cb8a307fe",
+            "key": "68fc241c14cb1fa571c780aa23155cd8e4b633d834e1813205762109fadc31e7",
+            "outcome": "done"
+          }
+        ],
+        "status": "done",
+        "asset_id": "5fc287f593c93da1e62a5fe503ac9bf102d39849371ac039ccff58e70097d010",
+        "source": "executed",
+        "owner": "Terrasona",
+        "qualification": "fixture"
+      },
+      "vegetation": {
+        "attempts": [
+          {
+            "message": "894d355ea82644d8be749024076a8332",
+            "key": "d3fa3a95b2519a7693ac2ee9dc3a18a436960973645d6845aa4452997c07b304",
+            "outcome": "done"
+          }
+        ],
+        "status": "done",
+        "asset_id": "03c31443e2f24f9a53f27410e97d05b48fd5914b8ebd2ae7295c6723d04a962c",
+        "source": "executed",
+        "owner": "Vegasona",
+        "qualification": "fixture"
+      }
+    },
+    "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+    "production_approved": false,
+    "recovered": 1,
+    "status": "review_complete",
+    "duration_s": 0.03284409899970342
+  },
+  "failed": {
+    "id": "332d4ac3048e4e2ab99e8368e3cc55ea",
+    "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+    "status": "incomplete",
+    "calls": 7,
+    "cache_hits": 0,
+    "recovered": 0,
+    "jobs": {
+      "architecture": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "895a032fb27541789610ca0bf6a5fa5d",
+            "key": "c42a730d3cba45d4779fa16fc271489946747946aecd717bd08df94542167f62",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "b851981c21a96c2827931916e7dbb77faccd05213cafa26adfd47c34b8f8f82a",
+        "source": "executed",
+        "owner": "Buildsona",
+        "qualification": "fixture"
+      },
+      "character": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "b8b455720e24491ea9a0caf9420a97bc",
+            "key": "5858397014bbd4892e9d6149ed7a0b520b70ff02f4bb2cf59187e65a4df7d87d",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "7d14385f1d1d59907d1e6f544f56a05c51dfc3dc42a752ec396ed0bf74e47abc",
+        "source": "executed",
+        "owner": "Persona",
+        "qualification": "fixture"
+      },
+      "costume": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "d4ca92dda5a442fd8b9d113cce5c52ae",
+            "key": "e27e00b3946b636b1ef78c321656a072e45b1e5a61c7bf036948c8084161443d",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "7bf6b419769a5b81c20021190505bd0398257365bb2e9972114a874e23b96d85",
+        "source": "executed",
+        "owner": "Wardrobe",
+        "qualification": "fixture"
+      },
+      "creature": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "0f71ca8072524c9a9c8e10cc9988f060",
+            "key": "5eb0b5c93746a1770e17edc2e005bf934a124c28159ae08084629a8a330b9016",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "af60ddebf7f50832cc9edd0beaeeef65d02bd07172825ee9833ffb08718b4f68",
+        "source": "executed",
+        "owner": "Fursona",
+        "qualification": "fixture"
+      },
+      "terrain": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "b383c49adc0445ae918ebde82acffcc0",
+            "key": "68fc241c14cb1fa571c780aa23155cd8e4b633d834e1813205762109fadc31e7",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "0cb348f8dde9c77fa044cc7c0091cfa2d24a13956cd245989fffd403eb65feaa",
+        "source": "executed",
+        "owner": "Terrasona",
+        "qualification": "fixture"
+      },
+      "vegetation": {
+        "status": "done",
+        "attempts": [
+          {
+            "message": "aff2e28d72594bcc9f364fb421033e47",
+            "key": "d3fa3a95b2519a7693ac2ee9dc3a18a436960973645d6845aa4452997c07b304",
+            "outcome": "done"
+          }
+        ],
+        "asset_id": "94aae7e338e78e11010bdd030beec4c8dd975b537c374256d91e37b833ad3561",
+        "source": "executed",
+        "owner": "Vegasona",
+        "qualification": "fixture"
+      },
+      "scene": {
+        "status": "failed",
+        "attempts": [
+          {
+            "message": "f57f1d878f81470bae2e503898f2c3a8",
+            "key": "0012fac0bf50e96202b2639c649a85a15e3c8d6a897758b4dbff6add9ef723c3",
+            "outcome": "failed"
+          }
+        ],
+        "error": "injected fixture composition failure"
+      }
+    },
+    "production_approved": false,
+    "duration_s": 0.034964096000294376
+  },
+  "retried": {
+    "cache_hits": 0,
+    "calls": 8,
+    "duration_s": 0.04732118400079344,
+    "id": "332d4ac3048e4e2ab99e8368e3cc55ea",
+    "jobs": {
+      "architecture": {
+        "asset_id": "b851981c21a96c2827931916e7dbb77faccd05213cafa26adfd47c34b8f8f82a",
+        "attempts": [
+          {
+            "key": "c42a730d3cba45d4779fa16fc271489946747946aecd717bd08df94542167f62",
+            "message": "895a032fb27541789610ca0bf6a5fa5d",
+            "outcome": "done"
+          }
+        ],
+        "owner": "Buildsona",
+        "qualification": "fixture",
+        "source": "executed",
+        "status": "done"
+      },
+      "character": {
+        "asset_id": "7d14385f1d1d59907d1e6f544f56a05c51dfc3dc42a752ec396ed0bf74e47abc",
+        "attempts": [
+          {
+            "key": "5858397014bbd4892e9d6149ed7a0b520b70ff02f4bb2cf59187e65a4df7d87d",
+            "message": "b8b455720e24491ea9a0caf9420a97bc",
+            "outcome": "done"
+          }
+        ],
+        "owner": "Persona",
+        "qualification": "fixture",
+        "source": "executed",
+        "status": "done"
+      },
+      "costume": {
+        "asset_id": "7bf6b419769a5b81c20021190505bd0398257365bb2e9972114a874e23b96d85",
+        "attempts": [
+          {
+            "key": "e27e00b3946b636b1ef78c321656a072e45b1e5a61c7bf036948c8084161443d",
+            "message": "d4ca92dda5a442fd8b9d113cce5c52ae",
+            "outcome": "done"
+          }
+        ],
+        "owner": "Wardrobe",
+        "qualification": "fixture",
+        "source": "executed",
+        "status": "done"
+      },
+      "creature": {
+        "asset_id": "af60ddebf7f50832cc9edd0beaeeef65d02bd07172825ee9833ffb08718b4f68",
+        "attempts": [
+          {
+            "key": "5eb0b5c93746a1770e17edc2e005bf934a124c28159ae08084629a8a330b9016",
+            "message": "0f71ca8072524c9a9c8e10cc9988f060",
+            "outcome": "done"
+          }
+        ],
+        "owner": "Fursona",
+        "qualification": "fixture",
+        "source": "executed",
+        "status": "done"
+      },
+      "scene": {
+        "attempts": [
+          {
+            "key": "0012fac0bf50e96202b2639c649a85a15e3c8d6a897758b4dbff6add9ef723c3",
+            "message": "f57f1d878f81470bae2e503898f2c3a8",
+            "outcome": "failed"
+          },
+          {
+            "message": "269bcc3fdfd3413a8c1a90597a84f044",
+            "key": "0012fac0bf50e96202b2639c649a85a15e3c8d6a897758b4dbff6add9ef723c3",
+            "outcome": "done"
+          }
+        ],
+        "status": "done",
+        "asset_id": "2283d000f5fa1b7ffe42be0effb0fa6024abff0bd3286f52eeb786c6b59e6508",
+        "source": "executed",
+        "owner": "Areasona",
+        "qualification": "fixture"
+      },
+      "terrain": {
+        "asset_id": "0cb348f8dde9c77fa044cc7c0091cfa2d24a13956cd245989fffd403eb65feaa",
+        "attempts": [
+          {
+            "key": "68fc241c14cb1fa571c780aa23155cd8e4b633d834e1813205762109fadc31e7",
+            "message": "b383c49adc0445ae918ebde82acffcc0",
+            "outcome": "done"
+          }
+        ],
+        "owner": "Terrasona",
+        "qualification": "fixture",
+        "source": "executed",
+        "status": "done"
+      },
+      "vegetation": {
+        "asset_id": "94aae7e338e78e11010bdd030beec4c8dd975b537c374256d91e37b833ad3561",
+        "attempts": [
+          {
+            "key": "d3fa3a95b2519a7693ac2ee9dc3a18a436960973645d6845aa4452997c07b304",
+            "message": "aff2e28d72594bcc9f364fb421033e47",
+            "outcome": "done"
+          }
+        ],
+        "owner": "Vegasona",
+        "qualification": "fixture",
+        "source": "executed",
+        "status": "done"
+      }
+    },
+    "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+    "production_approved": false,
+    "recovered": 0,
+    "status": "review_complete"
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "stamp": 1797289699.7788267,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "terrain.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Terrasona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 2,
+      "stamp": 1797289699.779453,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "architecture.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Buildsona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 3,
+      "stamp": 1797289699.780053,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "vegetation.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Vegasona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 4,
+      "stamp": 1797289699.7803707,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "character.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Persona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 5,
+      "stamp": 1797289699.780898,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "costume.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Wardrobe.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 6,
+      "stamp": 1797289699.7812529,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "creature.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Fursona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 7,
+      "stamp": 1797289699.7816083,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "scene.compose"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Areasona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 8,
+      "stamp": 1797289699.7839358,
+      "kind": "V5_KNOWLEDGE",
+      "body": {
+        "key": "style",
+        "revision": 1,
+        "scope": "directive:1af4ec7885379ba34d76c423a1accca93c1bb2e02f2e1d4821093cdb7efba647"
+      }
+    },
+    {
+      "seq": 9,
+      "stamp": 1797289699.7853513,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768"
+      }
+    },
+    {
+      "seq": 10,
+      "stamp": 1797289699.7861254,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768"
+      }
+    },
+    {
+      "seq": 11,
+      "stamp": 1797289699.786915,
+      "kind": "V6_START",
+      "body": {
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379"
+      }
+    },
+    {
+      "seq": 12,
+      "stamp": 1797289699.7877374,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "architecture",
+        "message": "1c8af7899bfa46309850e6f9907cd59a",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379"
+      }
+    },
+    {
+      "seq": 13,
+      "stamp": 1797289699.7883565,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "architecture.retrieve",
+        "correlation": "2537ca22f07f4af5b08b64f10c40fcfa",
+        "id": "1c8af7899bfa46309850e6f9907cd59a",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Buildsona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 14,
+      "stamp": 1797289699.7892175,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+        "owner": "Buildsona"
+      }
+    },
+    {
+      "seq": 15,
+      "stamp": 1797289699.7899227,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "2537ca22f07f4af5b08b64f10c40fcfa",
+        "duration_s": 0.0015746500002933317,
+        "receiver": "USS",
+        "request": "1c8af7899bfa46309850e6f9907cd59a",
+        "result": {
+          "asset_id": "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+          "status": "review_complete"
+        },
+        "sender": "Buildsona.fixture"
+      }
+    },
+    {
+      "seq": 16,
+      "stamp": 1797289699.7910552,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "architecture",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 17,
+      "stamp": 1797289699.7918336,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "character",
+        "message": "482362500bac4e468833812e6810f6f9",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379"
+      }
+    },
+    {
+      "seq": 18,
+      "stamp": 1797289699.7928195,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "character.retrieve",
+        "correlation": "2fc55b7055424dc993dd493f03e89326",
+        "id": "482362500bac4e468833812e6810f6f9",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Persona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 19,
+      "stamp": 1797289699.7939854,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+        "owner": "Persona"
+      }
+    },
+    {
+      "seq": 20,
+      "stamp": 1797289699.7946308,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "2fc55b7055424dc993dd493f03e89326",
+        "duration_s": 0.0018211650003649993,
+        "receiver": "USS",
+        "request": "482362500bac4e468833812e6810f6f9",
+        "result": {
+          "asset_id": "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+          "status": "review_complete"
+        },
+        "sender": "Persona.fixture"
+      }
+    },
+    {
+      "seq": 21,
+      "stamp": 1797289699.7960846,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "character",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 22,
+      "stamp": 1797289699.797169,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "costume",
+        "message": "dacd3141967746f8a370cb057d90f032",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379"
+      }
+    },
+    {
+      "seq": 23,
+      "stamp": 1797289699.798111,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "costume.retrieve",
+        "correlation": "75faaf9e48f141bead00f8e808a2b583",
+        "id": "dacd3141967746f8a370cb057d90f032",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {
+            "character": "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2"
+          },
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Wardrobe.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 24,
+      "stamp": 1797289699.7993293,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [
+          "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2"
+        ],
+        "id": "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+        "owner": "Wardrobe"
+      }
+    },
+    {
+      "seq": 25,
+      "stamp": 1797289699.8002687,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "75faaf9e48f141bead00f8e808a2b583",
+        "duration_s": 0.0021675479993064073,
+        "receiver": "USS",
+        "request": "dacd3141967746f8a370cb057d90f032",
+        "result": {
+          "asset_id": "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+          "status": "review_complete"
+        },
+        "sender": "Wardrobe.fixture"
+      }
+    },
+    {
+      "seq": 26,
+      "stamp": 1797289699.8019218,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "costume",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 27,
+      "stamp": 1797289699.8028948,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "creature",
+        "message": "452c0d18fa8244f0929b17a9d56dfa59",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379"
+      }
+    },
+    {
+      "seq": 28,
+      "stamp": 1797289699.8038228,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "creature.retrieve",
+        "correlation": "1c95a9eb77b847e3882a1d873dee4272",
+        "id": "452c0d18fa8244f0929b17a9d56dfa59",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Fursona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 29,
+      "stamp": 1797289699.8048918,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371",
+        "owner": "Fursona"
+      }
+    },
+    {
+      "seq": 30,
+      "stamp": 1797289699.8057024,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "1c95a9eb77b847e3882a1d873dee4272",
+        "duration_s": 0.0018899670003520441,
+        "receiver": "USS",
+        "request": "452c0d18fa8244f0929b17a9d56dfa59",
+        "result": {
+          "asset_id": "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371",
+          "status": "review_complete"
+        },
+        "sender": "Fursona.fixture"
+      }
+    },
+    {
+      "seq": 31,
+      "stamp": 1797289699.8071408,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "creature",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 32,
+      "stamp": 1797289699.8080883,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "terrain",
+        "message": "d7dd74d01f86424c80c4c801a5819569",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379"
+      }
+    },
+    {
+      "seq": 33,
+      "stamp": 1797289699.8089285,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "terrain.retrieve",
+        "correlation": "510c53b4631b4944b9894b6370151e2b",
+        "id": "d7dd74d01f86424c80c4c801a5819569",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Terrasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 34,
+      "stamp": 1797289699.8099613,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+        "owner": "Terrasona"
+      }
+    },
+    {
+      "seq": 35,
+      "stamp": 1797289699.8107471,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "510c53b4631b4944b9894b6370151e2b",
+        "duration_s": 0.0018288560004293686,
+        "receiver": "USS",
+        "request": "d7dd74d01f86424c80c4c801a5819569",
+        "result": {
+          "asset_id": "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+          "status": "review_complete"
+        },
+        "sender": "Terrasona.fixture"
+      }
+    },
+    {
+      "seq": 36,
+      "stamp": 1797289699.8122604,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "terrain",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 37,
+      "stamp": 1797289699.8132598,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "vegetation",
+        "message": "f69e66e3012a42789fa4aa81ff61cc4f",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379"
+      }
+    },
+    {
+      "seq": 38,
+      "stamp": 1797289699.8141851,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "vegetation.retrieve",
+        "correlation": "0dc1e9fa06994a81ae702d38ccf7ec6b",
+        "id": "f69e66e3012a42789fa4aa81ff61cc4f",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Vegasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 39,
+      "stamp": 1797289699.8152266,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3",
+        "owner": "Vegasona"
+      }
+    },
+    {
+      "seq": 40,
+      "stamp": 1797289699.8160505,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "0dc1e9fa06994a81ae702d38ccf7ec6b",
+        "duration_s": 0.00187515500056179,
+        "receiver": "USS",
+        "request": "f69e66e3012a42789fa4aa81ff61cc4f",
+        "result": {
+          "asset_id": "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3",
+          "status": "review_complete"
+        },
+        "sender": "Vegasona.fixture"
+      }
+    },
+    {
+      "seq": 41,
+      "stamp": 1797289699.8174896,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "vegetation",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 42,
+      "stamp": 1797289699.819438,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "scene",
+        "message": "b370f341c77244e8a5215863c508eee8",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379"
+      }
+    },
+    {
+      "seq": 43,
+      "stamp": 1797289699.8204062,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "scene.compose",
+        "correlation": "0299060852d94ecea4481b5f4ca3ca3c",
+        "id": "b370f341c77244e8a5215863c508eee8",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {
+            "tree_count": 4
+          },
+          "budget": {
+            "max_instances": 32
+          },
+          "context": {
+            "style": {
+              "authority": "review_only",
+              "provenance": "synthetic review style",
+              "revision": 1,
+              "value": {
+                "palette": [
+                  "#77875B",
+                  "#B8AA91"
+                ]
+              }
+            }
+          },
+          "inputs": {
+            "architecture": "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+            "character": "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+            "costume": "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+            "creature": "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371",
+            "terrain": "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+            "vegetation": "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3"
+          },
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Areasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 44,
+      "stamp": 1797289699.8230708,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [
+          "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+          "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+          "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3",
+          "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+          "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+          "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371"
+        ],
+        "id": "8b23a94a75ea3e0437530931c0d7fd64ef704a993adedc54c4d36bc0c412abc9",
+        "owner": "Areasona"
+      }
+    },
+    {
+      "seq": 45,
+      "stamp": 1797289699.8238754,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "0299060852d94ecea4481b5f4ca3ca3c",
+        "duration_s": 0.0034833449999496224,
+        "receiver": "USS",
+        "request": "b370f341c77244e8a5215863c508eee8",
+        "result": {
+          "asset_id": "8b23a94a75ea3e0437530931c0d7fd64ef704a993adedc54c4d36bc0c412abc9",
+          "status": "review_complete"
+        },
+        "sender": "Areasona.fixture"
+      }
+    },
+    {
+      "seq": 46,
+      "stamp": 1797289699.8278031,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "scene",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 47,
+      "stamp": 1797289699.8320634,
+      "kind": "V6_FINISH",
+      "body": {
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "d16b0b354008466ba37150cda5e0c379",
+        "status": "review_complete"
+      }
+    },
+    {
+      "seq": 48,
+      "stamp": 1797289699.832882,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768"
+      }
+    },
+    {
+      "seq": 49,
+      "stamp": 1797289699.8337011,
+      "kind": "V6_START",
+      "body": {
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "c10294907cd243a5b341ad0e41933c26"
+      }
+    },
+    {
+      "seq": 50,
+      "stamp": 1797289699.834709,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "architecture",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "c10294907cd243a5b341ad0e41933c26",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 51,
+      "stamp": 1797289699.8358078,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "character",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "c10294907cd243a5b341ad0e41933c26",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 52,
+      "stamp": 1797289699.837036,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "costume",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "c10294907cd243a5b341ad0e41933c26",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 53,
+      "stamp": 1797289699.838077,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "creature",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "c10294907cd243a5b341ad0e41933c26",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 54,
+      "stamp": 1797289699.8390794,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "terrain",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "c10294907cd243a5b341ad0e41933c26",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 55,
+      "stamp": 1797289699.8401048,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "vegetation",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "c10294907cd243a5b341ad0e41933c26",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 56,
+      "stamp": 1797289699.8438044,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "scene",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "c10294907cd243a5b341ad0e41933c26",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 57,
+      "stamp": 1797289699.847665,
+      "kind": "V6_FINISH",
+      "body": {
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "c10294907cd243a5b341ad0e41933c26",
+        "status": "review_complete"
+      }
+    },
+    {
+      "seq": 58,
+      "stamp": 1797289699.8486474,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768"
+      }
+    },
+    {
+      "seq": 59,
+      "stamp": 1797289699.8523464,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9"
+      }
+    },
+    {
+      "seq": 60,
+      "stamp": 1797289699.8533535,
+      "kind": "V6_PROPOSAL",
+      "body": {
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "proposal": "3918fa9e09154cafd6305f84bfcb8e03f6de520d11212002d279e7fe1ba28c53",
+        "run": "d16b0b354008466ba37150cda5e0c379"
+      }
+    },
+    {
+      "seq": 61,
+      "stamp": 1797289699.8541985,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9"
+      }
+    },
+    {
+      "seq": 62,
+      "stamp": 1797289699.855162,
+      "kind": "V6_START",
+      "body": {
+        "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9",
+        "run": "96a8103b1845448f9bdda5462fe27b0f"
+      }
+    },
+    {
+      "seq": 63,
+      "stamp": 1797289699.8562734,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "architecture",
+        "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9",
+        "run": "96a8103b1845448f9bdda5462fe27b0f",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 64,
+      "stamp": 1797289699.8573992,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "character",
+        "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9",
+        "run": "96a8103b1845448f9bdda5462fe27b0f",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 65,
+      "stamp": 1797289699.8585653,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "costume",
+        "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9",
+        "run": "96a8103b1845448f9bdda5462fe27b0f",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 66,
+      "stamp": 1797289699.8594942,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "creature",
+        "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9",
+        "run": "96a8103b1845448f9bdda5462fe27b0f",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 67,
+      "stamp": 1797289699.8609083,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "terrain",
+        "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9",
+        "run": "96a8103b1845448f9bdda5462fe27b0f",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 68,
+      "stamp": 1797289699.8620226,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "vegetation",
+        "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9",
+        "run": "96a8103b1845448f9bdda5462fe27b0f",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 69,
+      "stamp": 1797289699.8639388,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "scene",
+        "message": "9ad375c4e7624243b68f47642ef86cc3",
+        "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9",
+        "run": "96a8103b1845448f9bdda5462fe27b0f"
+      }
+    },
+    {
+      "seq": 70,
+      "stamp": 1797289699.8646483,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "scene.compose",
+        "correlation": "23e44e8be5bd44cc9d354ec167810932",
+        "id": "9ad375c4e7624243b68f47642ef86cc3",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {
+            "tree_count": 8
+          },
+          "budget": {
+            "max_instances": 32
+          },
+          "context": {
+            "style": {
+              "authority": "review_only",
+              "provenance": "synthetic review style",
+              "revision": 1,
+              "value": {
+                "palette": [
+                  "#77875B",
+                  "#B8AA91"
+                ]
+              }
+            }
+          },
+          "inputs": {
+            "architecture": "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+            "character": "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+            "costume": "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+            "creature": "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371",
+            "terrain": "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+            "vegetation": "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3"
+          },
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Areasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 71,
+      "stamp": 1797289699.8679545,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [
+          "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+          "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+          "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3",
+          "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+          "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+          "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371"
+        ],
+        "id": "efa98f7a9c6a4f008d01c52c7bea57404d6ca55dc3e61c48ce81158d1b13d09e",
+        "owner": "Areasona"
+      }
+    },
+    {
+      "seq": 72,
+      "stamp": 1797289699.8691292,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "23e44e8be5bd44cc9d354ec167810932",
+        "duration_s": 0.00449392100017576,
+        "receiver": "USS",
+        "request": "9ad375c4e7624243b68f47642ef86cc3",
+        "result": {
+          "asset_id": "efa98f7a9c6a4f008d01c52c7bea57404d6ca55dc3e61c48ce81158d1b13d09e",
+          "status": "review_complete"
+        },
+        "sender": "Areasona.fixture"
+      }
+    },
+    {
+      "seq": 73,
+      "stamp": 1797289699.8740168,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "scene",
+        "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9",
+        "run": "96a8103b1845448f9bdda5462fe27b0f",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 74,
+      "stamp": 1797289699.8792017,
+      "kind": "V6_FINISH",
+      "body": {
+        "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9",
+        "run": "96a8103b1845448f9bdda5462fe27b0f",
+        "status": "review_complete"
+      }
+    },
+    {
+      "seq": 75,
+      "stamp": 1797289699.8806295,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9"
+      }
+    },
+    {
+      "seq": 76,
+      "stamp": 1797289699.8883276,
+      "kind": "V6_EVALUATION",
+      "body": {
+        "after": 8,
+        "before": 4,
+        "limitations": "instance count and receipt checks only; no artistic or native qualification",
+        "plan": "9a80b5af940f5f6eb27b62d05d87742d5f269bdd4f7890c58be88caa8e3b59b9",
+        "production_approved": false,
+        "proposal": "3918fa9e09154cafd6305f84bfcb8e03f6de520d11212002d279e7fe1ba28c53",
+        "run": "96a8103b1845448f9bdda5462fe27b0f",
+        "status": "validated_count",
+        "target": 8,
+        "unaffected_receipts": {
+          "architecture": true,
+          "character": true,
+          "costume": true,
+          "creature": true,
+          "terrain": true,
+          "vegetation": true
+        }
+      }
+    },
+    {
+      "seq": 77,
+      "stamp": 1797289699.891598,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f"
+      }
+    },
+    {
+      "seq": 78,
+      "stamp": 1797289699.8928456,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f"
+      }
+    },
+    {
+      "seq": 79,
+      "stamp": 1797289699.8941371,
+      "kind": "V6_START",
+      "body": {
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4"
+      }
+    },
+    {
+      "seq": 80,
+      "stamp": 1797289699.8953922,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "architecture",
+        "message": "a0c7f758c8d84d27ab2dd05db10312df",
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4"
+      }
+    },
+    {
+      "seq": 81,
+      "stamp": 1797289699.8969133,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "architecture.retrieve",
+        "correlation": "bb63b2221fea400bba9953008cb0843f",
+        "id": "a0c7f758c8d84d27ab2dd05db10312df",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity",
+            "no additional vegetation"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Buildsona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 82,
+      "stamp": 1797289699.897895,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+        "owner": "Buildsona"
+      }
+    },
+    {
+      "seq": 83,
+      "stamp": 1797289699.8991277,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "bb63b2221fea400bba9953008cb0843f",
+        "duration_s": 0.002227798000603798,
+        "receiver": "USS",
+        "request": "a0c7f758c8d84d27ab2dd05db10312df",
+        "result": {
+          "asset_id": "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+          "status": "review_complete"
+        },
+        "sender": "Buildsona.fixture"
+      }
+    },
+    {
+      "seq": 84,
+      "stamp": 1797289699.9019594,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "architecture",
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 85,
+      "stamp": 1797289699.903738,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "character",
+        "message": "c643bf010e13409dacc794c283665fb1",
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4"
+      }
+    },
+    {
+      "seq": 86,
+      "stamp": 1797289699.9052217,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "character.retrieve",
+        "correlation": "da4499541fb149e2a5adbdffd494b9d0",
+        "id": "c643bf010e13409dacc794c283665fb1",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity",
+            "no additional vegetation"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Persona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 87,
+      "stamp": 1797289699.9060802,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+        "owner": "Persona"
+      }
+    },
+    {
+      "seq": 88,
+      "stamp": 1797289699.9078934,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "da4499541fb149e2a5adbdffd494b9d0",
+        "duration_s": 0.0026828609998119646,
+        "receiver": "USS",
+        "request": "c643bf010e13409dacc794c283665fb1",
+        "result": {
+          "asset_id": "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+          "status": "review_complete"
+        },
+        "sender": "Persona.fixture"
+      }
+    },
+    {
+      "seq": 89,
+      "stamp": 1797289699.9099357,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "character",
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 90,
+      "stamp": 1797289699.911529,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "costume",
+        "message": "9da7da614b0848ce8181047512cfd579",
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4"
+      }
+    },
+    {
+      "seq": 91,
+      "stamp": 1797289699.91298,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "costume.retrieve",
+        "correlation": "cc609c1ee8844111830171e98b4d3ac6",
+        "id": "9da7da614b0848ce8181047512cfd579",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {
+            "character": "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2"
+          },
+          "protected": [
+            "preserve character identity",
+            "no additional vegetation"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Wardrobe.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 92,
+      "stamp": 1797289699.914109,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [
+          "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2"
+        ],
+        "id": "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+        "owner": "Wardrobe"
+      }
+    },
+    {
+      "seq": 93,
+      "stamp": 1797289699.9152744,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "cc609c1ee8844111830171e98b4d3ac6",
+        "duration_s": 0.0023062130003381753,
+        "receiver": "USS",
+        "request": "9da7da614b0848ce8181047512cfd579",
+        "result": {
+          "asset_id": "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+          "status": "review_complete"
+        },
+        "sender": "Wardrobe.fixture"
+      }
+    },
+    {
+      "seq": 94,
+      "stamp": 1797289699.9174714,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "costume",
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 95,
+      "stamp": 1797289699.918803,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "creature",
+        "message": "e97c576f16d5409e9ccbfc78b40f3ce9",
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4"
+      }
+    },
+    {
+      "seq": 96,
+      "stamp": 1797289699.9201713,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "creature.retrieve",
+        "correlation": "45f2a413924c40e3b9e0e5238c960dd0",
+        "id": "e97c576f16d5409e9ccbfc78b40f3ce9",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity",
+            "no additional vegetation"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Fursona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 97,
+      "stamp": 1797289699.92099,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371",
+        "owner": "Fursona"
+      }
+    },
+    {
+      "seq": 98,
+      "stamp": 1797289699.922277,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "45f2a413924c40e3b9e0e5238c960dd0",
+        "duration_s": 0.0021351199993659975,
+        "receiver": "USS",
+        "request": "e97c576f16d5409e9ccbfc78b40f3ce9",
+        "result": {
+          "asset_id": "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371",
+          "status": "review_complete"
+        },
+        "sender": "Fursona.fixture"
+      }
+    },
+    {
+      "seq": 99,
+      "stamp": 1797289699.92423,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "creature",
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 100,
+      "stamp": 1797289699.9256935,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "terrain",
+        "message": "cc240d3705a84849a911db54111fd0da",
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4"
+      }
+    },
+    {
+      "seq": 101,
+      "stamp": 1797289699.9268157,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "terrain.retrieve",
+        "correlation": "201df88b228541e78b220211c52c6578",
+        "id": "cc240d3705a84849a911db54111fd0da",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity",
+            "no additional vegetation"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Terrasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 102,
+      "stamp": 1797289699.9274917,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+        "owner": "Terrasona"
+      }
+    },
+    {
+      "seq": 103,
+      "stamp": 1797289699.9294167,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "201df88b228541e78b220211c52c6578",
+        "duration_s": 0.002609701999972458,
+        "receiver": "USS",
+        "request": "cc240d3705a84849a911db54111fd0da",
+        "result": {
+          "asset_id": "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+          "status": "review_complete"
+        },
+        "sender": "Terrasona.fixture"
+      }
+    },
+    {
+      "seq": 104,
+      "stamp": 1797289699.9314275,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "terrain",
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 105,
+      "stamp": 1797289699.9333067,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "vegetation",
+        "message": "2d8cb2cbe37f44238189d3819361814a",
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4"
+      }
+    },
+    {
+      "seq": 106,
+      "stamp": 1797289699.9345915,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "vegetation.retrieve",
+        "correlation": "750b745710fb4ee2bc29c349634d0391",
+        "id": "2d8cb2cbe37f44238189d3819361814a",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity",
+            "no additional vegetation"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Vegasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 107,
+      "stamp": 1797289699.9354072,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3",
+        "owner": "Vegasona"
+      }
+    },
+    {
+      "seq": 108,
+      "stamp": 1797289699.9365628,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "750b745710fb4ee2bc29c349634d0391",
+        "duration_s": 0.0019809819996225997,
+        "receiver": "USS",
+        "request": "2d8cb2cbe37f44238189d3819361814a",
+        "result": {
+          "asset_id": "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3",
+          "status": "review_complete"
+        },
+        "sender": "Vegasona.fixture"
+      }
+    },
+    {
+      "seq": 109,
+      "stamp": 1797289699.9387996,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "vegetation",
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 110,
+      "stamp": 1797289699.9409416,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "scene",
+        "message": "1f4997742f0540a683da1822be0c509a",
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4"
+      }
+    },
+    {
+      "seq": 111,
+      "stamp": 1797289699.94222,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "scene.compose",
+        "correlation": "ce45e77381444d589b33f50b7d3dee3c",
+        "id": "1f4997742f0540a683da1822be0c509a",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {
+            "tree_count": 4
+          },
+          "budget": {
+            "max_instances": 32
+          },
+          "context": {
+            "style": {
+              "authority": "review_only",
+              "provenance": "synthetic review style",
+              "revision": 1,
+              "value": {
+                "palette": [
+                  "#77875B",
+                  "#B8AA91"
+                ]
+              }
+            }
+          },
+          "inputs": {
+            "architecture": "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+            "character": "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+            "costume": "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+            "creature": "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371",
+            "terrain": "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+            "vegetation": "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3"
+          },
+          "protected": [
+            "preserve character identity",
+            "no additional vegetation"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Areasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 112,
+      "stamp": 1797289699.9443955,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [
+          "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+          "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+          "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3",
+          "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+          "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+          "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371"
+        ],
+        "id": "8b23a94a75ea3e0437530931c0d7fd64ef704a993adedc54c4d36bc0c412abc9",
+        "owner": "Areasona"
+      }
+    },
+    {
+      "seq": 113,
+      "stamp": 1797289699.9459717,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "ce45e77381444d589b33f50b7d3dee3c",
+        "duration_s": 0.0037653630006388994,
+        "receiver": "USS",
+        "request": "1f4997742f0540a683da1822be0c509a",
+        "result": {
+          "asset_id": "8b23a94a75ea3e0437530931c0d7fd64ef704a993adedc54c4d36bc0c412abc9",
+          "status": "review_complete"
+        },
+        "sender": "Areasona.fixture"
+      }
+    },
+    {
+      "seq": 114,
+      "stamp": 1797289699.951215,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "scene",
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 115,
+      "stamp": 1797289699.9557877,
+      "kind": "V6_FINISH",
+      "body": {
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4",
+        "status": "review_complete"
+      }
+    },
+    {
+      "seq": 116,
+      "stamp": 1797289699.9568532,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f"
+      }
+    },
+    {
+      "seq": 117,
+      "stamp": 1797289699.9613605,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "da81da41f169300fe041591e57b786aed989c1db3572dfa1ae1720e49d9b7a39"
+      }
+    },
+    {
+      "seq": 118,
+      "stamp": 1797289699.9625556,
+      "kind": "V6_PROPOSAL",
+      "body": {
+        "plan": "d6010dc54bb399b39c58ccdfb24c3e19628ef29d70c223416a90959baa4f553f",
+        "proposal": "6a17e5269314920cec312c4311646c88ca19c642abb03c120444b5832523a598",
+        "run": "4fc6c7ed27df4fc2a604d45d8274bfe4"
+      }
+    },
+    {
+      "seq": 119,
+      "stamp": 1797289699.9635842,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "da81da41f169300fe041591e57b786aed989c1db3572dfa1ae1720e49d9b7a39"
+      }
+    },
+    {
+      "seq": 120,
+      "stamp": 1797289699.9648538,
+      "kind": "V6_START",
+      "body": {
+        "plan": "da81da41f169300fe041591e57b786aed989c1db3572dfa1ae1720e49d9b7a39",
+        "run": "bdb7524c1a8d4fcca006deac0b5fd097"
+      }
+    },
+    {
+      "seq": 121,
+      "stamp": 1797289699.9662519,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "architecture",
+        "plan": "da81da41f169300fe041591e57b786aed989c1db3572dfa1ae1720e49d9b7a39",
+        "run": "bdb7524c1a8d4fcca006deac0b5fd097",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 122,
+      "stamp": 1797289699.967631,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "character",
+        "plan": "da81da41f169300fe041591e57b786aed989c1db3572dfa1ae1720e49d9b7a39",
+        "run": "bdb7524c1a8d4fcca006deac0b5fd097",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 123,
+      "stamp": 1797289699.9691854,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "costume",
+        "plan": "da81da41f169300fe041591e57b786aed989c1db3572dfa1ae1720e49d9b7a39",
+        "run": "bdb7524c1a8d4fcca006deac0b5fd097",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 124,
+      "stamp": 1797289699.97055,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "creature",
+        "plan": "da81da41f169300fe041591e57b786aed989c1db3572dfa1ae1720e49d9b7a39",
+        "run": "bdb7524c1a8d4fcca006deac0b5fd097",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 125,
+      "stamp": 1797289699.972068,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "terrain",
+        "plan": "da81da41f169300fe041591e57b786aed989c1db3572dfa1ae1720e49d9b7a39",
+        "run": "bdb7524c1a8d4fcca006deac0b5fd097",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 126,
+      "stamp": 1797289699.9734464,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "vegetation",
+        "plan": "da81da41f169300fe041591e57b786aed989c1db3572dfa1ae1720e49d9b7a39",
+        "run": "bdb7524c1a8d4fcca006deac0b5fd097",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 127,
+      "stamp": 1797289699.9758208,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "scene",
+        "message": "f8a52587a58f4cfe9305e4783214f3c5",
+        "plan": "da81da41f169300fe041591e57b786aed989c1db3572dfa1ae1720e49d9b7a39",
+        "run": "bdb7524c1a8d4fcca006deac0b5fd097"
+      }
+    },
+    {
+      "seq": 128,
+      "stamp": 1797289699.9770944,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "scene.compose",
+        "correlation": "e670373744b04b90ba22673049b77e82",
+        "id": "f8a52587a58f4cfe9305e4783214f3c5",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {
+            "tree_count": 8
+          },
+          "budget": {
+            "max_instances": 32
+          },
+          "context": {
+            "style": {
+              "authority": "review_only",
+              "provenance": "synthetic review style",
+              "revision": 1,
+              "value": {
+                "palette": [
+                  "#77875B",
+                  "#B8AA91"
+                ]
+              }
+            }
+          },
+          "inputs": {
+            "architecture": "636ee132e7d0430f0dcae1eb874f43a7a560c5b342829a32e2350aa2fbba9147",
+            "character": "4403b92f4e54ca0a0f5a46ce67ead49e2f00a139120b98aee6381b9b015182a2",
+            "costume": "b5d3d523ee332d583908038849e12a6e2ebbec0695f44aec00546744e78923df",
+            "creature": "8df70285da6073cdcb1615613a78ad16ede8efc679ba340352d374f43146a371",
+            "terrain": "1eac2544a4da1b38fddf9a29d61cf2bfb29c118dc34f209da9cc1681de45362b",
+            "vegetation": "a14fcdef2eb027b12c45579820742fc1f6a666a456b0c7d2cbc2dadf137e6aa3"
+          },
+          "protected": [
+            "preserve character identity",
+            "no additional vegetation"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Areasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 129,
+      "stamp": 1797289699.9791737,
+      "kind": "ERROR_REPORT",
+      "body": {
+        "detail": "protected vegetation count",
+        "error": "ValueError",
+        "id": "f8a52587a58f4cfe9305e4783214f3c5"
+      }
+    },
+    {
+      "seq": 130,
+      "stamp": 1797289699.9806433,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "scene",
+        "plan": "da81da41f169300fe041591e57b786aed989c1db3572dfa1ae1720e49d9b7a39",
+        "run": "bdb7524c1a8d4fcca006deac0b5fd097",
+        "status": "failed"
+      }
+    },
+    {
+      "seq": 131,
+      "stamp": 1797289699.983052,
+      "kind": "V6_FINISH",
+      "body": {
+        "plan": "da81da41f169300fe041591e57b786aed989c1db3572dfa1ae1720e49d9b7a39",
+        "run": "bdb7524c1a8d4fcca006deac0b5fd097",
+        "status": "incomplete"
+      }
+    },
+    {
+      "seq": 132,
+      "stamp": 1797289699.984249,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "da81da41f169300fe041591e57b786aed989c1db3572dfa1ae1720e49d9b7a39"
+      }
+    }
+  ],
+  "recovery_trace": [
+    {
+      "seq": 1,
+      "stamp": 1797289699.997893,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "terrain.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Terrasona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 2,
+      "stamp": 1797289699.9984212,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "architecture.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Buildsona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 3,
+      "stamp": 1797289699.9988644,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "vegetation.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Vegasona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 4,
+      "stamp": 1797289699.9992375,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "character.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Persona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 5,
+      "stamp": 1797289699.9995546,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "costume.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Wardrobe.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 6,
+      "stamp": 1797289699.9999082,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "creature.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Fursona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 7,
+      "stamp": 1797289700.000244,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "scene.compose"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Areasona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 8,
+      "stamp": 1797289700.0029047,
+      "kind": "V5_KNOWLEDGE",
+      "body": {
+        "key": "style",
+        "revision": 1,
+        "scope": "directive:1af4ec7885379ba34d76c423a1accca93c1bb2e02f2e1d4821093cdb7efba647"
+      }
+    },
+    {
+      "seq": 9,
+      "stamp": 1797289700.0040085,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768"
+      }
+    },
+    {
+      "seq": 10,
+      "stamp": 1797289700.005069,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768"
+      }
+    },
+    {
+      "seq": 11,
+      "stamp": 1797289700.0059667,
+      "kind": "V6_START",
+      "body": {
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2"
+      }
+    },
+    {
+      "seq": 12,
+      "stamp": 1797289700.0068398,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "architecture",
+        "message": "c82cb13206104002b02230a9d0ff2034",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2"
+      }
+    },
+    {
+      "seq": 13,
+      "stamp": 1797289700.0074568,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "architecture.retrieve",
+        "correlation": "aa81666f7a2f488d9f7bce5711a8de21",
+        "id": "c82cb13206104002b02230a9d0ff2034",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Buildsona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 14,
+      "stamp": 1797289700.0084844,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "67cad7be5dc5a3d35d5ee28ab03103d04cda34ca9d0830ec4ffa160fe9b88985",
+        "owner": "Buildsona"
+      }
+    },
+    {
+      "seq": 15,
+      "stamp": 1797289700.0092685,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "aa81666f7a2f488d9f7bce5711a8de21",
+        "duration_s": 0.0018206450004072394,
+        "receiver": "USS",
+        "request": "c82cb13206104002b02230a9d0ff2034",
+        "result": {
+          "asset_id": "67cad7be5dc5a3d35d5ee28ab03103d04cda34ca9d0830ec4ffa160fe9b88985",
+          "status": "review_complete"
+        },
+        "sender": "Buildsona.fixture"
+      }
+    },
+    {
+      "seq": 16,
+      "stamp": 1797289700.012309,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "terrain.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Terrasona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 17,
+      "stamp": 1797289700.0135357,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "architecture.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Buildsona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 18,
+      "stamp": 1797289700.0139687,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "vegetation.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Vegasona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 19,
+      "stamp": 1797289700.014278,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "character.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Persona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 20,
+      "stamp": 1797289700.015124,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "costume.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Wardrobe.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 21,
+      "stamp": 1797289700.0154414,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "creature.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Fursona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 22,
+      "stamp": 1797289700.0158672,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "scene.compose"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Areasona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 23,
+      "stamp": 1797289700.0167744,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768"
+      }
+    },
+    {
+      "seq": 24,
+      "stamp": 1797289700.0177329,
+      "kind": "V6_RECOVERED",
+      "body": {
+        "job": "architecture",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2"
+      }
+    },
+    {
+      "seq": 25,
+      "stamp": 1797289700.0193334,
+      "kind": "V6_RESUME",
+      "body": {
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "reason": "operator reviewed completed bus result",
+        "retry": [],
+        "run": "ac493711f8984e2d99a1802a7a3874e2"
+      }
+    },
+    {
+      "seq": 26,
+      "stamp": 1797289700.0201337,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "character",
+        "message": "28db65321afe4a09a55f3ceae5fb2fa4",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2"
+      }
+    },
+    {
+      "seq": 27,
+      "stamp": 1797289700.0208855,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "character.retrieve",
+        "correlation": "a776b0e03f0a4b5b856ce1a07413d2c9",
+        "id": "28db65321afe4a09a55f3ceae5fb2fa4",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Persona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 28,
+      "stamp": 1797289700.0217187,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "8f357c4976f6e91e09c7548d1fbd06b8274bd01b75cbcbfcbd34a13253d6a099",
+        "owner": "Persona"
+      }
+    },
+    {
+      "seq": 29,
+      "stamp": 1797289700.0223129,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "a776b0e03f0a4b5b856ce1a07413d2c9",
+        "duration_s": 0.0014376770004673745,
+        "receiver": "USS",
+        "request": "28db65321afe4a09a55f3ceae5fb2fa4",
+        "result": {
+          "asset_id": "8f357c4976f6e91e09c7548d1fbd06b8274bd01b75cbcbfcbd34a13253d6a099",
+          "status": "review_complete"
+        },
+        "sender": "Persona.fixture"
+      }
+    },
+    {
+      "seq": 30,
+      "stamp": 1797289700.0234118,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "character",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 31,
+      "stamp": 1797289700.0243154,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "costume",
+        "message": "7e89e35b4e3f4ce59537b0a0a7b0555a",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2"
+      }
+    },
+    {
+      "seq": 32,
+      "stamp": 1797289700.0252337,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "costume.retrieve",
+        "correlation": "e16a712d7b7748cd90e8c0d1b3143a03",
+        "id": "7e89e35b4e3f4ce59537b0a0a7b0555a",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {
+            "character": "8f357c4976f6e91e09c7548d1fbd06b8274bd01b75cbcbfcbd34a13253d6a099"
+          },
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Wardrobe.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 33,
+      "stamp": 1797289700.0263631,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [
+          "8f357c4976f6e91e09c7548d1fbd06b8274bd01b75cbcbfcbd34a13253d6a099"
+        ],
+        "id": "72fe6b906c11c47d67a10fd048c1b5510ba84ce47226b7bc2f4059769ae25a66",
+        "owner": "Wardrobe"
+      }
+    },
+    {
+      "seq": 34,
+      "stamp": 1797289700.0270581,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "e16a712d7b7748cd90e8c0d1b3143a03",
+        "duration_s": 0.0018348159992456203,
+        "receiver": "USS",
+        "request": "7e89e35b4e3f4ce59537b0a0a7b0555a",
+        "result": {
+          "asset_id": "72fe6b906c11c47d67a10fd048c1b5510ba84ce47226b7bc2f4059769ae25a66",
+          "status": "review_complete"
+        },
+        "sender": "Wardrobe.fixture"
+      }
+    },
+    {
+      "seq": 35,
+      "stamp": 1797289700.0284767,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "costume",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 36,
+      "stamp": 1797289700.0292387,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "creature",
+        "message": "e71e223f31e64c7d8049eba4b00510ba",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2"
+      }
+    },
+    {
+      "seq": 37,
+      "stamp": 1797289700.0299869,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "creature.retrieve",
+        "correlation": "fbb3307dc8f743bd8af46982e72e3083",
+        "id": "e71e223f31e64c7d8049eba4b00510ba",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Fursona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 38,
+      "stamp": 1797289700.0308766,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "9535f373b225e68056ff2a7654aac3e3c71250d69f16705c6a0870cc0da59cde",
+        "owner": "Fursona"
+      }
+    },
+    {
+      "seq": 39,
+      "stamp": 1797289700.031369,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "fbb3307dc8f743bd8af46982e72e3083",
+        "duration_s": 0.001391660000081174,
+        "receiver": "USS",
+        "request": "e71e223f31e64c7d8049eba4b00510ba",
+        "result": {
+          "asset_id": "9535f373b225e68056ff2a7654aac3e3c71250d69f16705c6a0870cc0da59cde",
+          "status": "review_complete"
+        },
+        "sender": "Fursona.fixture"
+      }
+    },
+    {
+      "seq": 40,
+      "stamp": 1797289700.0325649,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "creature",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 41,
+      "stamp": 1797289700.033231,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "terrain",
+        "message": "aee288e96ded4d148c6e5e4cb8a307fe",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2"
+      }
+    },
+    {
+      "seq": 42,
+      "stamp": 1797289700.033889,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "terrain.retrieve",
+        "correlation": "5428b215609a407f9e726a558e0b58cf",
+        "id": "aee288e96ded4d148c6e5e4cb8a307fe",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Terrasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 43,
+      "stamp": 1797289700.0346608,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "5fc287f593c93da1e62a5fe503ac9bf102d39849371ac039ccff58e70097d010",
+        "owner": "Terrasona"
+      }
+    },
+    {
+      "seq": 44,
+      "stamp": 1797289700.0352337,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "5428b215609a407f9e726a558e0b58cf",
+        "duration_s": 0.0013531919994420605,
+        "receiver": "USS",
+        "request": "aee288e96ded4d148c6e5e4cb8a307fe",
+        "result": {
+          "asset_id": "5fc287f593c93da1e62a5fe503ac9bf102d39849371ac039ccff58e70097d010",
+          "status": "review_complete"
+        },
+        "sender": "Terrasona.fixture"
+      }
+    },
+    {
+      "seq": 45,
+      "stamp": 1797289700.0363853,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "terrain",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 46,
+      "stamp": 1797289700.0371919,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "vegetation",
+        "message": "894d355ea82644d8be749024076a8332",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2"
+      }
+    },
+    {
+      "seq": 47,
+      "stamp": 1797289700.0379088,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "vegetation.retrieve",
+        "correlation": "b7554fcb717e484689ddc63139b78b9a",
+        "id": "894d355ea82644d8be749024076a8332",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Vegasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 48,
+      "stamp": 1797289700.0388288,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "03c31443e2f24f9a53f27410e97d05b48fd5914b8ebd2ae7295c6723d04a962c",
+        "owner": "Vegasona"
+      }
+    },
+    {
+      "seq": 49,
+      "stamp": 1797289700.039326,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "b7554fcb717e484689ddc63139b78b9a",
+        "duration_s": 0.0014263910006775404,
+        "receiver": "USS",
+        "request": "894d355ea82644d8be749024076a8332",
+        "result": {
+          "asset_id": "03c31443e2f24f9a53f27410e97d05b48fd5914b8ebd2ae7295c6723d04a962c",
+          "status": "review_complete"
+        },
+        "sender": "Vegasona.fixture"
+      }
+    },
+    {
+      "seq": 50,
+      "stamp": 1797289700.0404634,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "vegetation",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 51,
+      "stamp": 1797289700.0423331,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "scene",
+        "message": "9b30b63a63ea4495ba22e613d306770d",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2"
+      }
+    },
+    {
+      "seq": 52,
+      "stamp": 1797289700.043154,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "scene.compose",
+        "correlation": "4adca3678c744ab7893be24916916969",
+        "id": "9b30b63a63ea4495ba22e613d306770d",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {
+            "tree_count": 4
+          },
+          "budget": {
+            "max_instances": 32
+          },
+          "context": {
+            "style": {
+              "authority": "review_only",
+              "provenance": "synthetic review style",
+              "revision": 1,
+              "value": {
+                "palette": [
+                  "#77875B",
+                  "#B8AA91"
+                ]
+              }
+            }
+          },
+          "inputs": {
+            "architecture": "67cad7be5dc5a3d35d5ee28ab03103d04cda34ca9d0830ec4ffa160fe9b88985",
+            "character": "8f357c4976f6e91e09c7548d1fbd06b8274bd01b75cbcbfcbd34a13253d6a099",
+            "costume": "72fe6b906c11c47d67a10fd048c1b5510ba84ce47226b7bc2f4059769ae25a66",
+            "creature": "9535f373b225e68056ff2a7654aac3e3c71250d69f16705c6a0870cc0da59cde",
+            "terrain": "5fc287f593c93da1e62a5fe503ac9bf102d39849371ac039ccff58e70097d010",
+            "vegetation": "03c31443e2f24f9a53f27410e97d05b48fd5914b8ebd2ae7295c6723d04a962c"
+          },
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Areasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 53,
+      "stamp": 1797289700.045242,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [
+          "5fc287f593c93da1e62a5fe503ac9bf102d39849371ac039ccff58e70097d010",
+          "67cad7be5dc5a3d35d5ee28ab03103d04cda34ca9d0830ec4ffa160fe9b88985",
+          "03c31443e2f24f9a53f27410e97d05b48fd5914b8ebd2ae7295c6723d04a962c",
+          "8f357c4976f6e91e09c7548d1fbd06b8274bd01b75cbcbfcbd34a13253d6a099",
+          "72fe6b906c11c47d67a10fd048c1b5510ba84ce47226b7bc2f4059769ae25a66",
+          "9535f373b225e68056ff2a7654aac3e3c71250d69f16705c6a0870cc0da59cde"
+        ],
+        "id": "ee47503302f3a2ae68dd493e6555bf1a3ffcad8b0c6a9401b0fa4442ddd2cd91",
+        "owner": "Areasona"
+      }
+    },
+    {
+      "seq": 54,
+      "stamp": 1797289700.0458288,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "4adca3678c744ab7893be24916916969",
+        "duration_s": 0.0026883890004683053,
+        "receiver": "USS",
+        "request": "9b30b63a63ea4495ba22e613d306770d",
+        "result": {
+          "asset_id": "ee47503302f3a2ae68dd493e6555bf1a3ffcad8b0c6a9401b0fa4442ddd2cd91",
+          "status": "review_complete"
+        },
+        "sender": "Areasona.fixture"
+      }
+    },
+    {
+      "seq": 55,
+      "stamp": 1797289700.049176,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "scene",
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 56,
+      "stamp": 1797289700.0529623,
+      "kind": "V6_FINISH",
+      "body": {
+        "plan": "f02eefde2369c6e7ce07f3002a1de19d8d98ddc6966a5a7fcea03f48337d1768",
+        "run": "ac493711f8984e2d99a1802a7a3874e2",
+        "status": "review_complete"
+      }
+    }
+  ],
+  "retry_trace": [
+    {
+      "seq": 1,
+      "stamp": 1797289700.0657606,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "terrain.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Terrasona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 2,
+      "stamp": 1797289700.06642,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "architecture.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Buildsona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 3,
+      "stamp": 1797289700.066886,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "vegetation.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Vegasona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 4,
+      "stamp": 1797289700.067327,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "character.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Persona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 5,
+      "stamp": 1797289700.0678353,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "costume.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Wardrobe.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 6,
+      "stamp": 1797289700.068318,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "creature.retrieve"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Fursona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 7,
+      "stamp": 1797289700.0688367,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "scene.compose"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Areasona.fixture",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "synthetic review adapter",
+        "status": "available",
+        "version": "fixture-v5"
+      }
+    },
+    {
+      "seq": 8,
+      "stamp": 1797289700.071219,
+      "kind": "V5_KNOWLEDGE",
+      "body": {
+        "key": "style",
+        "revision": 1,
+        "scope": "directive:1af4ec7885379ba34d76c423a1accca93c1bb2e02f2e1d4821093cdb7efba647"
+      }
+    },
+    {
+      "seq": 9,
+      "stamp": 1797289700.0722911,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624"
+      }
+    },
+    {
+      "seq": 10,
+      "stamp": 1797289700.0729764,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624"
+      }
+    },
+    {
+      "seq": 11,
+      "stamp": 1797289700.0738294,
+      "kind": "V6_START",
+      "body": {
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea"
+      }
+    },
+    {
+      "seq": 12,
+      "stamp": 1797289700.0747015,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "architecture",
+        "message": "895a032fb27541789610ca0bf6a5fa5d",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea"
+      }
+    },
+    {
+      "seq": 13,
+      "stamp": 1797289700.075811,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "architecture.retrieve",
+        "correlation": "2287393a678645a4aad7e39d45dbff6d",
+        "id": "895a032fb27541789610ca0bf6a5fa5d",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Buildsona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 14,
+      "stamp": 1797289700.0768855,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "b851981c21a96c2827931916e7dbb77faccd05213cafa26adfd47c34b8f8f82a",
+        "owner": "Buildsona"
+      }
+    },
+    {
+      "seq": 15,
+      "stamp": 1797289700.077592,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "2287393a678645a4aad7e39d45dbff6d",
+        "duration_s": 0.0017935240002771025,
+        "receiver": "USS",
+        "request": "895a032fb27541789610ca0bf6a5fa5d",
+        "result": {
+          "asset_id": "b851981c21a96c2827931916e7dbb77faccd05213cafa26adfd47c34b8f8f82a",
+          "status": "review_complete"
+        },
+        "sender": "Buildsona.fixture"
+      }
+    },
+    {
+      "seq": 16,
+      "stamp": 1797289700.0791872,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "architecture",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 17,
+      "stamp": 1797289700.079972,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "character",
+        "message": "b8b455720e24491ea9a0caf9420a97bc",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea"
+      }
+    },
+    {
+      "seq": 18,
+      "stamp": 1797289700.0806565,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "character.retrieve",
+        "correlation": "4b7ad23c05e04a5f82739f5de50adce1",
+        "id": "b8b455720e24491ea9a0caf9420a97bc",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Persona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 19,
+      "stamp": 1797289700.0816221,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "7d14385f1d1d59907d1e6f544f56a05c51dfc3dc42a752ec396ed0bf74e47abc",
+        "owner": "Persona"
+      }
+    },
+    {
+      "seq": 20,
+      "stamp": 1797289700.0823066,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "4b7ad23c05e04a5f82739f5de50adce1",
+        "duration_s": 0.0016595860006418661,
+        "receiver": "USS",
+        "request": "b8b455720e24491ea9a0caf9420a97bc",
+        "result": {
+          "asset_id": "7d14385f1d1d59907d1e6f544f56a05c51dfc3dc42a752ec396ed0bf74e47abc",
+          "status": "review_complete"
+        },
+        "sender": "Persona.fixture"
+      }
+    },
+    {
+      "seq": 21,
+      "stamp": 1797289700.0835202,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "character",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 22,
+      "stamp": 1797289700.0843568,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "costume",
+        "message": "d4ca92dda5a442fd8b9d113cce5c52ae",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea"
+      }
+    },
+    {
+      "seq": 23,
+      "stamp": 1797289700.0851285,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "costume.retrieve",
+        "correlation": "9d062995bea2410eba0e42834f79521d",
+        "id": "d4ca92dda5a442fd8b9d113cce5c52ae",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {
+            "character": "7d14385f1d1d59907d1e6f544f56a05c51dfc3dc42a752ec396ed0bf74e47abc"
+          },
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Wardrobe.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 24,
+      "stamp": 1797289700.0886507,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [
+          "7d14385f1d1d59907d1e6f544f56a05c51dfc3dc42a752ec396ed0bf74e47abc"
+        ],
+        "id": "7bf6b419769a5b81c20021190505bd0398257365bb2e9972114a874e23b96d85",
+        "owner": "Wardrobe"
+      }
+    },
+    {
+      "seq": 25,
+      "stamp": 1797289700.089224,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "9d062995bea2410eba0e42834f79521d",
+        "duration_s": 0.0041051449998121825,
+        "receiver": "USS",
+        "request": "d4ca92dda5a442fd8b9d113cce5c52ae",
+        "result": {
+          "asset_id": "7bf6b419769a5b81c20021190505bd0398257365bb2e9972114a874e23b96d85",
+          "status": "review_complete"
+        },
+        "sender": "Wardrobe.fixture"
+      }
+    },
+    {
+      "seq": 26,
+      "stamp": 1797289700.0905545,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "costume",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 27,
+      "stamp": 1797289700.0912566,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "creature",
+        "message": "0f71ca8072524c9a9c8e10cc9988f060",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea"
+      }
+    },
+    {
+      "seq": 28,
+      "stamp": 1797289700.0920079,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "creature.retrieve",
+        "correlation": "3e3d801559a540b78c304f202663af27",
+        "id": "0f71ca8072524c9a9c8e10cc9988f060",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Fursona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 29,
+      "stamp": 1797289700.092865,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "af60ddebf7f50832cc9edd0beaeeef65d02bd07172825ee9833ffb08718b4f68",
+        "owner": "Fursona"
+      }
+    },
+    {
+      "seq": 30,
+      "stamp": 1797289700.0934453,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "3e3d801559a540b78c304f202663af27",
+        "duration_s": 0.001446060000489524,
+        "receiver": "USS",
+        "request": "0f71ca8072524c9a9c8e10cc9988f060",
+        "result": {
+          "asset_id": "af60ddebf7f50832cc9edd0beaeeef65d02bd07172825ee9833ffb08718b4f68",
+          "status": "review_complete"
+        },
+        "sender": "Fursona.fixture"
+      }
+    },
+    {
+      "seq": 31,
+      "stamp": 1797289700.0946465,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "creature",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 32,
+      "stamp": 1797289700.0954137,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "terrain",
+        "message": "b383c49adc0445ae918ebde82acffcc0",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea"
+      }
+    },
+    {
+      "seq": 33,
+      "stamp": 1797289700.0962145,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "terrain.retrieve",
+        "correlation": "0ea5c743d94842a78e44457392fb50bb",
+        "id": "b383c49adc0445ae918ebde82acffcc0",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Terrasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 34,
+      "stamp": 1797289700.097076,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "0cb348f8dde9c77fa044cc7c0091cfa2d24a13956cd245989fffd403eb65feaa",
+        "owner": "Terrasona"
+      }
+    },
+    {
+      "seq": 35,
+      "stamp": 1797289700.097884,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "0ea5c743d94842a78e44457392fb50bb",
+        "duration_s": 0.0016785640000307467,
+        "receiver": "USS",
+        "request": "b383c49adc0445ae918ebde82acffcc0",
+        "result": {
+          "asset_id": "0cb348f8dde9c77fa044cc7c0091cfa2d24a13956cd245989fffd403eb65feaa",
+          "status": "review_complete"
+        },
+        "sender": "Terrasona.fixture"
+      }
+    },
+    {
+      "seq": 36,
+      "stamp": 1797289700.0990498,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "terrain",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 37,
+      "stamp": 1797289700.0999177,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "vegetation",
+        "message": "aff2e28d72594bcc9f364fb421033e47",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea"
+      }
+    },
+    {
+      "seq": 38,
+      "stamp": 1797289700.100661,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "vegetation.retrieve",
+        "correlation": "4368034092594e3ba38197459553f978",
+        "id": "aff2e28d72594bcc9f364fb421033e47",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {},
+          "budget": {},
+          "context": {},
+          "inputs": {},
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Vegasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 39,
+      "stamp": 1797289700.1015253,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "94aae7e338e78e11010bdd030beec4c8dd975b537c374256d91e37b833ad3561",
+        "owner": "Vegasona"
+      }
+    },
+    {
+      "seq": 40,
+      "stamp": 1797289700.1025631,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "4368034092594e3ba38197459553f978",
+        "duration_s": 0.0019108680007775547,
+        "receiver": "USS",
+        "request": "aff2e28d72594bcc9f364fb421033e47",
+        "result": {
+          "asset_id": "94aae7e338e78e11010bdd030beec4c8dd975b537c374256d91e37b833ad3561",
+          "status": "review_complete"
+        },
+        "sender": "Vegasona.fixture"
+      }
+    },
+    {
+      "seq": 41,
+      "stamp": 1797289700.1037834,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "vegetation",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 42,
+      "stamp": 1797289700.1053064,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "scene",
+        "message": "f57f1d878f81470bae2e503898f2c3a8",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea"
+      }
+    },
+    {
+      "seq": 43,
+      "stamp": 1797289700.1061974,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "scene.compose",
+        "correlation": "0955a1c5e14048ddaaf26ccd037834d2",
+        "id": "f57f1d878f81470bae2e503898f2c3a8",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {
+            "tree_count": 4
+          },
+          "budget": {
+            "max_instances": 32
+          },
+          "context": {
+            "style": {
+              "authority": "review_only",
+              "provenance": "synthetic review style",
+              "revision": 1,
+              "value": {
+                "palette": [
+                  "#77875B",
+                  "#B8AA91"
+                ]
+              }
+            }
+          },
+          "inputs": {
+            "architecture": "b851981c21a96c2827931916e7dbb77faccd05213cafa26adfd47c34b8f8f82a",
+            "character": "7d14385f1d1d59907d1e6f544f56a05c51dfc3dc42a752ec396ed0bf74e47abc",
+            "costume": "7bf6b419769a5b81c20021190505bd0398257365bb2e9972114a874e23b96d85",
+            "creature": "af60ddebf7f50832cc9edd0beaeeef65d02bd07172825ee9833ffb08718b4f68",
+            "terrain": "0cb348f8dde9c77fa044cc7c0091cfa2d24a13956cd245989fffd403eb65feaa",
+            "vegetation": "94aae7e338e78e11010bdd030beec4c8dd975b537c374256d91e37b833ad3561"
+          },
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Areasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 44,
+      "stamp": 1797289700.107128,
+      "kind": "ERROR_REPORT",
+      "body": {
+        "detail": "injected fixture composition failure",
+        "error": "ValueError",
+        "id": "f57f1d878f81470bae2e503898f2c3a8"
+      }
+    },
+    {
+      "seq": 45,
+      "stamp": 1797289700.1078775,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "scene",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea",
+        "status": "failed"
+      }
+    },
+    {
+      "seq": 46,
+      "stamp": 1797289700.1095448,
+      "kind": "V6_FINISH",
+      "body": {
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea",
+        "status": "incomplete"
+      }
+    },
+    {
+      "seq": 47,
+      "stamp": 1797289700.1103897,
+      "kind": "V5_COMPILE",
+      "body": {
+        "gaps": [],
+        "jobs": [
+          "architecture",
+          "character",
+          "costume",
+          "creature",
+          "terrain",
+          "vegetation",
+          "scene"
+        ],
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624"
+      }
+    },
+    {
+      "seq": 48,
+      "stamp": 1797289700.1127326,
+      "kind": "V6_RESUME",
+      "body": {
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "reason": "operator reviewed failure and restored fixture handler",
+        "retry": [
+          "scene"
+        ],
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea"
+      }
+    },
+    {
+      "seq": 49,
+      "stamp": 1797289700.1145608,
+      "kind": "V6_ATTEMPT",
+      "body": {
+        "job": "scene",
+        "message": "269bcc3fdfd3413a8c1a90597a84f044",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea"
+      }
+    },
+    {
+      "seq": 50,
+      "stamp": 1797289700.1152666,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "scene.compose",
+        "correlation": "2a09bd3648bf46d79f5ab3d7951df26b",
+        "id": "269bcc3fdfd3413a8c1a90597a84f044",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "args": {
+            "tree_count": 4
+          },
+          "budget": {
+            "max_instances": 32
+          },
+          "context": {
+            "style": {
+              "authority": "review_only",
+              "provenance": "synthetic review style",
+              "revision": 1,
+              "value": {
+                "palette": [
+                  "#77875B",
+                  "#B8AA91"
+                ]
+              }
+            }
+          },
+          "inputs": {
+            "architecture": "b851981c21a96c2827931916e7dbb77faccd05213cafa26adfd47c34b8f8f82a",
+            "character": "7d14385f1d1d59907d1e6f544f56a05c51dfc3dc42a752ec396ed0bf74e47abc",
+            "costume": "7bf6b419769a5b81c20021190505bd0398257365bb2e9972114a874e23b96d85",
+            "creature": "af60ddebf7f50832cc9edd0beaeeef65d02bd07172825ee9833ffb08718b4f68",
+            "terrain": "0cb348f8dde9c77fa044cc7c0091cfa2d24a13956cd245989fffd403eb65feaa",
+            "vegetation": "94aae7e338e78e11010bdd030beec4c8dd975b537c374256d91e37b833ad3561"
+          },
+          "protected": [
+            "preserve character identity"
+          ]
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Areasona.fixture",
+        "scene": "radawn-outskirts",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 51,
+      "stamp": 1797289700.1176095,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [
+          "0cb348f8dde9c77fa044cc7c0091cfa2d24a13956cd245989fffd403eb65feaa",
+          "b851981c21a96c2827931916e7dbb77faccd05213cafa26adfd47c34b8f8f82a",
+          "94aae7e338e78e11010bdd030beec4c8dd975b537c374256d91e37b833ad3561",
+          "7d14385f1d1d59907d1e6f544f56a05c51dfc3dc42a752ec396ed0bf74e47abc",
+          "7bf6b419769a5b81c20021190505bd0398257365bb2e9972114a874e23b96d85",
+          "af60ddebf7f50832cc9edd0beaeeef65d02bd07172825ee9833ffb08718b4f68"
+        ],
+        "id": "2283d000f5fa1b7ffe42be0effb0fa6024abff0bd3286f52eeb786c6b59e6508",
+        "owner": "Areasona"
+      }
+    },
+    {
+      "seq": 52,
+      "stamp": 1797289700.1182249,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "2a09bd3648bf46d79f5ab3d7951df26b",
+        "duration_s": 0.0029711380002481746,
+        "receiver": "USS",
+        "request": "269bcc3fdfd3413a8c1a90597a84f044",
+        "result": {
+          "asset_id": "2283d000f5fa1b7ffe42be0effb0fa6024abff0bd3286f52eeb786c6b59e6508",
+          "status": "review_complete"
+        },
+        "sender": "Areasona.fixture"
+      }
+    },
+    {
+      "seq": 53,
+      "stamp": 1797289700.122127,
+      "kind": "V6_JOB",
+      "body": {
+        "job": "scene",
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea",
+        "status": "done"
+      }
+    },
+    {
+      "seq": 54,
+      "stamp": 1797289700.1260824,
+      "kind": "V6_FINISH",
+      "body": {
+        "plan": "fd8c6981353d913d19d025b9355c97ddb34f4097b7b49b62c529b596d5f83624",
+        "run": "332d4ac3048e4e2ab99e8368e3cc55ea",
+        "status": "review_complete"
+      }
+    }
+  ],
+  "production_approved": false
+}

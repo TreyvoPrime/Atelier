@@ -1,0 +1,16 @@
+{
+  "schema": "uss.handoff/1",
+  "owner": "Terrasona",
+  "entity": "terrain_lakstin",
+  "commit": "0000000000000000000000000000000000000000",
+  "native_revision": "synthetic-v7",
+  "files": {
+    "terrain_lakstin.glb": "d23cfaef5d14da382d043cefe2cea5f36e08a67121472a6012b968c243e6523e"
+  },
+  "geometry": "terrain_lakstin.glb",
+  "coordinates": "Y-up GLB metres",
+  "provenance": "synthetic fixture; no actual upstream commit",
+  "metadata": {
+    "synthetic": true
+  }
+}

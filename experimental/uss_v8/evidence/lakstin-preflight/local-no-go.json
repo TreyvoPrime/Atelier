@@ -1,0 +1,104 @@
+{
+  "schema": "uss.lakstin.readiness/1",
+  "classification": "native preflight; no generation or rendering",
+  "checks": [
+    {
+      "check": "configuration",
+      "status": "blocked",
+      "reason": "native input origin attestation missing (not independently proved)"
+    },
+    {
+      "check": "areasona_source",
+      "status": "blocked",
+      "reason": "Command '['git', '-C', '/operator/areasona-worktree', 'rev-parse', 'HEAD']' returned non-zero exit status 128."
+    },
+    {
+      "check": "areasona_dependencies",
+      "status": "pass",
+      "evidence": {
+        "numpy": {
+          "required": "2.3.5",
+          "installed": "2.3.5",
+          "matches": true
+        },
+        "scipy": {
+          "required": "1.17.0",
+          "installed": "1.17.0",
+          "matches": true
+        },
+        "trimesh": {
+          "required": "4.11.1",
+          "installed": "4.11.1",
+          "matches": true
+        },
+        "Pillow": {
+          "required": "12.3.0",
+          "installed": "12.3.0",
+          "matches": true
+        },
+        "vtk": {
+          "required": "9.6.2",
+          "installed": "9.6.2",
+          "matches": true
+        },
+        "shapely": {
+          "required": "2.1.2",
+          "installed": "2.1.2",
+          "matches": true
+        }
+      }
+    },
+    {
+      "check": "input_coverage",
+      "status": "blocked",
+      "reason": "{\"declared_count\":0,\"expected_count\":40,\"files_on_disk\":0,\"known_required_missing\":[\"apple_tree_variant1.glb\",\"barrel_cluster.glb\",\"birch_variant1.glb\",\"communal_well.glb\",\"creek_bridge.glb\",\"drought_tree_variant1.glb\",\"dry_grass.glb\",\"empty_cart.glb\",\"family_farmhouse.glb\",\"fern.glb\",\"firewood_stack.glb\",\"grain_barn.glb\",\"grain_mill.glb\",\"grain_storehouse.glb\",\"grass_cluster.glb\",\"haystack.glb\",\"irregular_boulder.glb\",\"kordian_cottage.glb\",\"market_stall.glb\",\"mature_oak_variant1.glb\",\"moss_rock.glb\",\"narrow_cottage.glb\",\"pine_variant1.glb\",\"river_stones.glb\",\"stacked_crates.glb\",\"stone_cottage.glb\",\"terrain_lakstin.glb\",\"village_bakehouse.glb\",\"wheat_dead.glb\",\"wheat_healthy.glb\",\"wheat_moderate.glb\",\"wheat_severe.glb\",\"wildflowers.glb\",\"willow_variant1.glb\",\"woodland_shrub.glb\",\"young_oak_variant1.glb\"],\"missing_files\":[],\"unlisted_files\":[]}"
+    },
+    {
+      "check": "buildsona_research",
+      "status": "blocked",
+      "reason": "no qualified Buildsona inputs"
+    },
+    {
+      "check": "fresh_output_destination",
+      "status": "pass",
+      "evidence": {
+        "existing_output_files": false
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "check": "configuration",
+      "status": "blocked",
+      "reason": "native input origin attestation missing (not independently proved)"
+    },
+    {
+      "check": "areasona_source",
+      "status": "blocked",
+      "reason": "Command '['git', '-C', '/operator/areasona-worktree', 'rev-parse', 'HEAD']' returned non-zero exit status 128."
+    },
+    {
+      "check": "input_coverage",
+      "status": "blocked",
+      "reason": "{\"declared_count\":0,\"expected_count\":40,\"files_on_disk\":0,\"known_required_missing\":[\"apple_tree_variant1.glb\",\"barrel_cluster.glb\",\"birch_variant1.glb\",\"communal_well.glb\",\"creek_bridge.glb\",\"drought_tree_variant1.glb\",\"dry_grass.glb\",\"empty_cart.glb\",\"family_farmhouse.glb\",\"fern.glb\",\"firewood_stack.glb\",\"grain_barn.glb\",\"grain_mill.glb\",\"grain_storehouse.glb\",\"grass_cluster.glb\",\"haystack.glb\",\"irregular_boulder.glb\",\"kordian_cottage.glb\",\"market_stall.glb\",\"mature_oak_variant1.glb\",\"moss_rock.glb\",\"narrow_cottage.glb\",\"pine_variant1.glb\",\"river_stones.glb\",\"stacked_crates.glb\",\"stone_cottage.glb\",\"terrain_lakstin.glb\",\"village_bakehouse.glb\",\"wheat_dead.glb\",\"wheat_healthy.glb\",\"wheat_moderate.glb\",\"wheat_severe.glb\",\"wildflowers.glb\",\"willow_variant1.glb\",\"woodland_shrub.glb\",\"young_oak_variant1.glb\"],\"missing_files\":[],\"unlisted_files\":[]}"
+    },
+    {
+      "check": "buildsona_research",
+      "status": "blocked",
+      "reason": "no qualified Buildsona inputs"
+    }
+  ],
+  "ready_to_attempt_generation": false,
+  "production_approved": false,
+  "input_snapshot": "7864fbae3f8410dec6c48e87438b3b42f1b4bccdb639dea102ff24ee071c61a9",
+  "config_digest": "2d9c12b8564030948c2e77465efc2c76321dcfc9359dc2c0703b80003c828226",
+  "buildsona_research_merged": false,
+  "blender_available": false,
+  "runtime_limitations": [
+    "dependency versions and top-level imports checked, not offscreen OpenGL execution",
+    "operator attestation does not prove artifact origin",
+    "no native character traversal, materials, rig or cinematic qualification"
+  ],
+  "external_generation_calls": 0,
+  "duration_ms": 1044.538
+}

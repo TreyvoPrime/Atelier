@@ -1,0 +1,8 @@
+{
+  "classification": "synthetic GLB and native-format contract demonstration; no upstream generator executed",
+  "inputs_verified": 3,
+  "placements_verified": 3,
+  "geometry_node_checks": 3,
+  "changed_transform_rejected": "scene root transform mismatch: B1",
+  "intake_duration_s": 0.012581682999552868
+}

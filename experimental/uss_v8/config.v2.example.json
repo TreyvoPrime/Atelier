@@ -1,0 +1,7 @@
+{
+  "production": "roses-review", "scene": "radawn-study", "expected_context_revision": 0,
+  "context": {"style": "stylized medieval fantasy", "review_only": true},
+  "worktrees": {"project-persona-v10": "/local/persona", "buildsona/v7-rc2": "/local/buildsona", "project-fursona-v8": "/local/fursona"},
+  "adapters": {"persona_vault": "/local/persona/experimental/persona_v10/build/vault/ACTUAL_KEY", "buildsona_assets": "/local/buildsona/buildsona/rc2/assets", "fursona_bundle": "/local/fursona/build/v8/black_wolf", "wardrobe": {"python": "/local/persona-python", "pattern": "/local/persona/experimental/persona_v10/patterns_v4/court.json", "output": "/local/fresh-uss-output"}},
+  "environment": "courtyard", "route": {"preferred_door": "door_00", "margin_m": 0.05, "allow_alternate_door": false, "max_proposals": 8}
+}

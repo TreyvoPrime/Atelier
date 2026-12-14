@@ -1,0 +1,991 @@
+{
+  "classification": "synthetic geometry fixture; no native Sona calls; doorway dimensions authored not measured in fixture environment mesh",
+  "assets": [
+    "0a8a9a1a8e72aa0c7fa8a1bb172e124e5cc9f5b96a316613b8ce11243fe21394",
+    "e61c5f49b4fe977542a0249fe9ac80f9234f498a0bcace75699cb44374abcd6b",
+    "72cf1697dcae35eb6b769026cdf05098377ca2b25462ce1d87385d4d37d4a9ed",
+    "89b13cd7e28a69eb69f74c73242ff6494dd72d0a707d6652817796929c2f34c1"
+  ],
+  "environment_geometry": {
+    "bounds_m": [
+      [
+        -1.5,
+        -1.5,
+        -1.5
+      ],
+      [
+        1.5,
+        1.5,
+        1.5
+      ]
+    ],
+    "size_m": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "triangles_expanded": 12,
+    "units": "m",
+    "normalization": "x,-z,y",
+    "method": "static transformed mesh bounds",
+    "source_sha256": "69bad18ab39aa48af65e1ab6a73006b3333b747ed783b6d9c72e96cbd2fcb235"
+  },
+  "wardrobe": {
+    "character": "0a8a9a1a8e72aa0c7fa8a1bb172e124e5cc9f5b96a316613b8ce11243fe21394",
+    "dressed_actor": "e61c5f49b4fe977542a0249fe9ac80f9234f498a0bcace75699cb44374abcd6b",
+    "same_recipe": true,
+    "character_geometry": {
+      "bounds_m": [
+        [
+          -0.22499999403953552,
+          -0.1599999964237213,
+          -0.8500000238418579
+        ],
+        [
+          0.22499999403953552,
+          0.1599999964237213,
+          0.8500000238418579
+        ]
+      ],
+      "size_m": [
+        0.44999998807907104,
+        0.3199999928474426,
+        1.7000000476837158
+      ],
+      "triangles_expanded": 12,
+      "units": "m",
+      "normalization": "x,-z,y",
+      "method": "static transformed mesh bounds",
+      "source_sha256": "b6c265afd86ba4bf65095e5d48b032c04c5e89684f78e9d474e333ac48ac1fb3"
+    },
+    "dressed_geometry": {
+      "bounds_m": [
+        [
+          -0.2750000059604645,
+          -0.1899999976158142,
+          -0.8600000143051147
+        ],
+        [
+          0.2750000059604645,
+          0.1899999976158142,
+          0.8600000143051147
+        ]
+      ],
+      "size_m": [
+        0.550000011920929,
+        0.3799999952316284,
+        1.7200000286102295
+      ],
+      "triangles_expanded": 12,
+      "units": "m",
+      "normalization": "x,-z,y",
+      "method": "static transformed mesh bounds",
+      "source_sha256": "ff9689e84740add42e2d37e85e53207e621a18cde9f99af6244cdd41f1b65ed7"
+    },
+    "wardrobe_report": {
+      "fixture": true
+    },
+    "limitations": "same recipe and static bounds only; rig, fit and motion unverified",
+    "production_approved": false
+  },
+  "route": {
+    "status": "corrected_static_route",
+    "before": {
+      "door_id": "narrow",
+      "width_slack_m": -0.38166537602665573,
+      "height_slack_m": 0.849999976158142,
+      "fits": false,
+      "required_width_m": 1.1816653760266558,
+      "required_height_m": 1.150000023841858,
+      "method": "conservative static envelope against authored opening; motion unverified"
+    },
+    "after": {
+      "door_id": "wide",
+      "width_slack_m": 0.4183346239733443,
+      "height_slack_m": 1.249999976158142,
+      "fits": true,
+      "required_width_m": 1.1816653760266558,
+      "required_height_m": 1.150000023841858,
+      "method": "conservative static envelope against authored opening; motion unverified"
+    },
+    "revision": {
+      "schema": "uss.route/1",
+      "environment": "72cf1697dcae35eb6b769026cdf05098377ca2b25462ce1d87385d4d37d4a9ed",
+      "creature": "89b13cd7e28a69eb69f74c73242ff6494dd72d0a707d6652817796929c2f34c1",
+      "original_door": "narrow",
+      "candidate_door": "wide",
+      "measurement": {
+        "door_id": "wide",
+        "width_slack_m": 0.4183346239733443,
+        "height_slack_m": 1.249999976158142,
+        "fits": true,
+        "required_width_m": 1.1816653760266558,
+        "required_height_m": 1.150000023841858,
+        "method": "conservative static envelope against authored opening; motion unverified"
+      },
+      "production_approved": false,
+      "revision": "ff53fb5fd4af4643660e1e97251c0ad14583b0bebc7c6a6b6174a62ebe72950d"
+    },
+    "alternatives": [
+      {
+        "door_id": "narrow",
+        "width_slack_m": -0.38166537602665573,
+        "height_slack_m": 0.849999976158142,
+        "fits": false,
+        "required_width_m": 1.1816653760266558,
+        "required_height_m": 1.150000023841858,
+        "method": "conservative static envelope against authored opening; motion unverified"
+      },
+      {
+        "door_id": "wide",
+        "width_slack_m": 0.4183346239733443,
+        "height_slack_m": 1.249999976158142,
+        "fits": true,
+        "required_width_m": 1.1816653760266558,
+        "required_height_m": 1.150000023841858,
+        "method": "conservative static envelope against authored opening; motion unverified"
+      }
+    ],
+    "production_approved": false
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "stamp": 1797287216.5737913,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "v2.environment.clearances",
+          "v2.environment.propose"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Buildsona.review",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "trusted static review adapter",
+        "status": "available",
+        "version": "2"
+      }
+    },
+    {
+      "seq": 2,
+      "stamp": 1797287216.5744188,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "v2.creature.envelope"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Fursona.review",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "trusted static review adapter",
+        "status": "available",
+        "version": "2"
+      }
+    },
+    {
+      "seq": 3,
+      "stamp": 1797287216.5749185,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "v2.route.negotiate"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "USS.collaboration",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "trusted static review adapter",
+        "status": "available",
+        "version": "2"
+      }
+    },
+    {
+      "seq": 4,
+      "stamp": 1797287216.5754242,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "v2.persona.review_dressed"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Persona.review",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "trusted static review adapter",
+        "status": "available",
+        "version": "2"
+      }
+    },
+    {
+      "seq": 5,
+      "stamp": 1797287216.5759664,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "v2.wardrobe.review"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Wardrobe.review",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "trusted static review adapter",
+        "status": "available",
+        "version": "2"
+      }
+    },
+    {
+      "seq": 6,
+      "stamp": 1797287216.5791695,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "0a8a9a1a8e72aa0c7fa8a1bb172e124e5cc9f5b96a316613b8ce11243fe21394",
+        "owner": "Persona"
+      }
+    },
+    {
+      "seq": 7,
+      "stamp": 1797287216.5823183,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [
+          "0a8a9a1a8e72aa0c7fa8a1bb172e124e5cc9f5b96a316613b8ce11243fe21394"
+        ],
+        "id": "e61c5f49b4fe977542a0249fe9ac80f9234f498a0bcace75699cb44374abcd6b",
+        "owner": "Wardrobe"
+      }
+    },
+    {
+      "seq": 8,
+      "stamp": 1797287216.5843906,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "72cf1697dcae35eb6b769026cdf05098377ca2b25462ce1d87385d4d37d4a9ed",
+        "owner": "Buildsona"
+      }
+    },
+    {
+      "seq": 9,
+      "stamp": 1797287216.5858457,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "89b13cd7e28a69eb69f74c73242ff6494dd72d0a707d6652817796929c2f34c1",
+        "owner": "Fursona"
+      }
+    },
+    {
+      "seq": 10,
+      "stamp": 1797287216.5876608,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "v2.wardrobe.review",
+        "correlation": "98fbace462d0460c927592200fd7dd82",
+        "id": "91b7bf269b1e4c7880f6edc3aba60ba7",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "character": "0a8a9a1a8e72aa0c7fa8a1bb172e124e5cc9f5b96a316613b8ce11243fe21394",
+          "dressed": "e61c5f49b4fe977542a0249fe9ac80f9234f498a0bcace75699cb44374abcd6b"
+        },
+        "priority": 0,
+        "production": "fixture",
+        "receiver": "Wardrobe.review",
+        "scene": "scene",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 11,
+      "stamp": 1797287216.5885806,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v2.persona.review_dressed",
+        "correlation": "98fbace462d0460c927592200fd7dd82",
+        "id": "a51db02d52f44fa39769ab2ba8a70f25",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "character": "0a8a9a1a8e72aa0c7fa8a1bb172e124e5cc9f5b96a316613b8ce11243fe21394",
+          "dressed": "e61c5f49b4fe977542a0249fe9ac80f9234f498a0bcace75699cb44374abcd6b"
+        },
+        "priority": 0,
+        "production": "fixture",
+        "receiver": "Persona.review",
+        "scene": "scene",
+        "sender": "Wardrobe.review",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 12,
+      "stamp": 1797287216.591086,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "98fbace462d0460c927592200fd7dd82",
+        "duration_s": 0.002515501999823755,
+        "receiver": "Wardrobe.review",
+        "request": "a51db02d52f44fa39769ab2ba8a70f25",
+        "result": {
+          "character": "0a8a9a1a8e72aa0c7fa8a1bb172e124e5cc9f5b96a316613b8ce11243fe21394",
+          "character_geometry": {
+            "bounds_m": [
+              [
+                -0.22499999403953552,
+                -0.1599999964237213,
+                -0.8500000238418579
+              ],
+              [
+                0.22499999403953552,
+                0.1599999964237213,
+                0.8500000238418579
+              ]
+            ],
+            "method": "static transformed mesh bounds",
+            "normalization": "x,-z,y",
+            "size_m": [
+              0.44999998807907104,
+              0.3199999928474426,
+              1.7000000476837158
+            ],
+            "source_sha256": "b6c265afd86ba4bf65095e5d48b032c04c5e89684f78e9d474e333ac48ac1fb3",
+            "triangles_expanded": 12,
+            "units": "m"
+          },
+          "dressed_actor": "e61c5f49b4fe977542a0249fe9ac80f9234f498a0bcace75699cb44374abcd6b",
+          "dressed_geometry": {
+            "bounds_m": [
+              [
+                -0.2750000059604645,
+                -0.1899999976158142,
+                -0.8600000143051147
+              ],
+              [
+                0.2750000059604645,
+                0.1899999976158142,
+                0.8600000143051147
+              ]
+            ],
+            "method": "static transformed mesh bounds",
+            "normalization": "x,-z,y",
+            "size_m": [
+              0.550000011920929,
+              0.3799999952316284,
+              1.7200000286102295
+            ],
+            "source_sha256": "ff9689e84740add42e2d37e85e53207e621a18cde9f99af6244cdd41f1b65ed7",
+            "triangles_expanded": 12,
+            "units": "m"
+          },
+          "limitations": "same recipe and static bounds only; rig, fit and motion unverified",
+          "production_approved": false,
+          "same_recipe": true,
+          "wardrobe_report": {
+            "fixture": true
+          }
+        },
+        "sender": "Persona.review"
+      }
+    },
+    {
+      "seq": 13,
+      "stamp": 1797287216.5919583,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "98fbace462d0460c927592200fd7dd82",
+        "duration_s": 0.004309765000016341,
+        "receiver": "USS",
+        "request": "91b7bf269b1e4c7880f6edc3aba60ba7",
+        "result": {
+          "character": "0a8a9a1a8e72aa0c7fa8a1bb172e124e5cc9f5b96a316613b8ce11243fe21394",
+          "character_geometry": {
+            "bounds_m": [
+              [
+                -0.22499999403953552,
+                -0.1599999964237213,
+                -0.8500000238418579
+              ],
+              [
+                0.22499999403953552,
+                0.1599999964237213,
+                0.8500000238418579
+              ]
+            ],
+            "method": "static transformed mesh bounds",
+            "normalization": "x,-z,y",
+            "size_m": [
+              0.44999998807907104,
+              0.3199999928474426,
+              1.7000000476837158
+            ],
+            "source_sha256": "b6c265afd86ba4bf65095e5d48b032c04c5e89684f78e9d474e333ac48ac1fb3",
+            "triangles_expanded": 12,
+            "units": "m"
+          },
+          "dressed_actor": "e61c5f49b4fe977542a0249fe9ac80f9234f498a0bcace75699cb44374abcd6b",
+          "dressed_geometry": {
+            "bounds_m": [
+              [
+                -0.2750000059604645,
+                -0.1899999976158142,
+                -0.8600000143051147
+              ],
+              [
+                0.2750000059604645,
+                0.1899999976158142,
+                0.8600000143051147
+              ]
+            ],
+            "method": "static transformed mesh bounds",
+            "normalization": "x,-z,y",
+            "size_m": [
+              0.550000011920929,
+              0.3799999952316284,
+              1.7200000286102295
+            ],
+            "source_sha256": "ff9689e84740add42e2d37e85e53207e621a18cde9f99af6244cdd41f1b65ed7",
+            "triangles_expanded": 12,
+            "units": "m"
+          },
+          "limitations": "same recipe and static bounds only; rig, fit and motion unverified",
+          "production_approved": false,
+          "same_recipe": true,
+          "wardrobe_report": {
+            "fixture": true
+          }
+        },
+        "sender": "Wardrobe.review"
+      }
+    },
+    {
+      "seq": 14,
+      "stamp": 1797287216.5928283,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "v2.route.negotiate",
+        "correlation": "2e5056a3be974e679e19555f8d79e3bc",
+        "id": "1bf4b17fe53648e098c23f8a8d4e293a",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "allow_alternate_door": true,
+          "creature": "89b13cd7e28a69eb69f74c73242ff6494dd72d0a707d6652817796929c2f34c1",
+          "environment": "72cf1697dcae35eb6b769026cdf05098377ca2b25462ce1d87385d4d37d4a9ed",
+          "filename": "creature.ply",
+          "margin_m": 0.05,
+          "max_proposals": 8,
+          "preferred_door": "narrow"
+        },
+        "priority": 0,
+        "production": "fixture",
+        "receiver": "USS.collaboration",
+        "scene": "scene",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 15,
+      "stamp": 1797287216.5936172,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v2.environment.clearances",
+        "correlation": "2e5056a3be974e679e19555f8d79e3bc",
+        "id": "f78c49b57223428ab3a64a75662cc57e",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "asset_id": "72cf1697dcae35eb6b769026cdf05098377ca2b25462ce1d87385d4d37d4a9ed"
+        },
+        "priority": 0,
+        "production": "fixture",
+        "receiver": "Buildsona.review",
+        "scene": "scene",
+        "sender": "USS.collaboration",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 16,
+      "stamp": 1797287216.5948248,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "2e5056a3be974e679e19555f8d79e3bc",
+        "duration_s": 0.0012168850003035914,
+        "receiver": "USS.collaboration",
+        "request": "f78c49b57223428ab3a64a75662cc57e",
+        "result": {
+          "asset_id": "72cf1697dcae35eb6b769026cdf05098377ca2b25462ce1d87385d4d37d4a9ed",
+          "doors": [
+            {
+              "clear_frame_height": 2.0,
+              "clear_frame_width": 0.8,
+              "id": "narrow"
+            },
+            {
+              "clear_frame_height": 2.4,
+              "clear_frame_width": 1.6,
+              "id": "wide"
+            }
+          ],
+          "source_revision": "synthetic-fixture"
+        },
+        "sender": "Buildsona.review"
+      }
+    },
+    {
+      "seq": 17,
+      "stamp": 1797287216.5956225,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v2.creature.envelope",
+        "correlation": "2e5056a3be974e679e19555f8d79e3bc",
+        "id": "b3990638616a45f98c0f10547c45fe0a",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "asset_id": "89b13cd7e28a69eb69f74c73242ff6494dd72d0a707d6652817796929c2f34c1",
+          "filename": "creature.ply"
+        },
+        "priority": 0,
+        "production": "fixture",
+        "receiver": "Fursona.review",
+        "scene": "scene",
+        "sender": "USS.collaboration",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 18,
+      "stamp": 1797287216.597266,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "2e5056a3be974e679e19555f8d79e3bc",
+        "duration_s": 0.0016525819996786595,
+        "receiver": "USS.collaboration",
+        "request": "b3990638616a45f98c0f10547c45fe0a",
+        "result": {
+          "asset_id": "89b13cd7e28a69eb69f74c73242ff6494dd72d0a707d6652817796929c2f34c1",
+          "geometry": {
+            "bounds_m": [
+              [
+                -0.30000001192092896,
+                -0.44999998807907104,
+                -0.550000011920929
+              ],
+              [
+                0.30000001192092896,
+                0.44999998807907104,
+                0.550000011920929
+              ]
+            ],
+            "method": "static transformed mesh bounds",
+            "normalization": "identity",
+            "size_m": [
+              0.6000000238418579,
+              0.8999999761581421,
+              1.100000023841858
+            ],
+            "source_sha256": "a72adbc1c286e1afd92c646a20e2d855c62c3832ed3170ce14b6982f76c588b8",
+            "triangles_expanded": 12,
+            "units": "m"
+          },
+          "size_m": [
+            0.6000000238418579,
+            0.8999999761581421,
+            1.100000023841858
+          ]
+        },
+        "sender": "Fursona.review"
+      }
+    },
+    {
+      "seq": 19,
+      "stamp": 1797287216.5983844,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v2.environment.propose",
+        "correlation": "2e5056a3be974e679e19555f8d79e3bc",
+        "id": "89c3d407c9ff4aaab0acea3aa1a45a3d",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "asset_id": "72cf1697dcae35eb6b769026cdf05098377ca2b25462ce1d87385d4d37d4a9ed",
+          "margin_m": 0.05,
+          "max_proposals": 8,
+          "preferred_door": "narrow",
+          "size_m": [
+            0.6000000238418579,
+            0.8999999761581421,
+            1.100000023841858
+          ]
+        },
+        "priority": 0,
+        "production": "fixture",
+        "receiver": "Buildsona.review",
+        "scene": "scene",
+        "sender": "USS.collaboration",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 20,
+      "stamp": 1797287216.5996478,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "2e5056a3be974e679e19555f8d79e3bc",
+        "duration_s": 0.0013986650001243106,
+        "receiver": "USS.collaboration",
+        "request": "89c3d407c9ff4aaab0acea3aa1a45a3d",
+        "result": {
+          "alternatives": [
+            {
+              "door_id": "narrow",
+              "fits": false,
+              "height_slack_m": 0.849999976158142,
+              "method": "conservative static envelope against authored opening; motion unverified",
+              "required_height_m": 1.150000023841858,
+              "required_width_m": 1.1816653760266558,
+              "width_slack_m": -0.38166537602665573
+            },
+            {
+              "door_id": "wide",
+              "fits": true,
+              "height_slack_m": 1.249999976158142,
+              "method": "conservative static envelope against authored opening; motion unverified",
+              "required_height_m": 1.150000023841858,
+              "required_width_m": 1.1816653760266558,
+              "width_slack_m": 0.4183346239733443
+            }
+          ],
+          "baseline": {
+            "door_id": "narrow",
+            "fits": false,
+            "height_slack_m": 0.849999976158142,
+            "method": "conservative static envelope against authored opening; motion unverified",
+            "required_height_m": 1.150000023841858,
+            "required_width_m": 1.1816653760266558,
+            "width_slack_m": -0.38166537602665573
+          }
+        },
+        "sender": "Buildsona.review"
+      }
+    },
+    {
+      "seq": 21,
+      "stamp": 1797287216.600063,
+      "kind": "CONFLICT",
+      "body": {
+        "assets": [
+          "72cf1697dcae35eb6b769026cdf05098377ca2b25462ce1d87385d4d37d4a9ed",
+          "89b13cd7e28a69eb69f74c73242ff6494dd72d0a707d6652817796929c2f34c1"
+        ],
+        "baseline": {
+          "door_id": "narrow",
+          "fits": false,
+          "height_slack_m": 0.849999976158142,
+          "method": "conservative static envelope against authored opening; motion unverified",
+          "required_height_m": 1.150000023841858,
+          "required_width_m": 1.1816653760266558,
+          "width_slack_m": -0.38166537602665573
+        },
+        "category": "spatial_envelope",
+        "limitations": "authored opening; no swept motion or exact intersection",
+        "measured": true
+      }
+    },
+    {
+      "seq": 22,
+      "stamp": 1797287216.6003187,
+      "kind": "PROPOSAL",
+      "body": {
+        "eligible": false,
+        "proposal": {
+          "door_id": "narrow",
+          "fits": false,
+          "height_slack_m": 0.849999976158142,
+          "method": "conservative static envelope against authored opening; motion unverified",
+          "required_height_m": 1.150000023841858,
+          "required_width_m": 1.1816653760266558,
+          "width_slack_m": -0.38166537602665573
+        }
+      }
+    },
+    {
+      "seq": 23,
+      "stamp": 1797287216.600635,
+      "kind": "PROPOSAL",
+      "body": {
+        "eligible": true,
+        "proposal": {
+          "door_id": "wide",
+          "fits": true,
+          "height_slack_m": 1.249999976158142,
+          "method": "conservative static envelope against authored opening; motion unverified",
+          "required_height_m": 1.150000023841858,
+          "required_width_m": 1.1816653760266558,
+          "width_slack_m": 0.4183346239733443
+        }
+      }
+    },
+    {
+      "seq": 24,
+      "stamp": 1797287216.6013286,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v2.creature.envelope",
+        "correlation": "2e5056a3be974e679e19555f8d79e3bc",
+        "id": "d3e9ed08fbd54be78d13a7c01916d6ce",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "asset_id": "89b13cd7e28a69eb69f74c73242ff6494dd72d0a707d6652817796929c2f34c1",
+          "filename": "creature.ply"
+        },
+        "priority": 0,
+        "production": "fixture",
+        "receiver": "Fursona.review",
+        "scene": "scene",
+        "sender": "USS.collaboration",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 25,
+      "stamp": 1797287216.6030846,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "2e5056a3be974e679e19555f8d79e3bc",
+        "duration_s": 0.0017652989999987767,
+        "receiver": "USS.collaboration",
+        "request": "d3e9ed08fbd54be78d13a7c01916d6ce",
+        "result": {
+          "asset_id": "89b13cd7e28a69eb69f74c73242ff6494dd72d0a707d6652817796929c2f34c1",
+          "geometry": {
+            "bounds_m": [
+              [
+                -0.30000001192092896,
+                -0.44999998807907104,
+                -0.550000011920929
+              ],
+              [
+                0.30000001192092896,
+                0.44999998807907104,
+                0.550000011920929
+              ]
+            ],
+            "method": "static transformed mesh bounds",
+            "normalization": "identity",
+            "size_m": [
+              0.6000000238418579,
+              0.8999999761581421,
+              1.100000023841858
+            ],
+            "source_sha256": "a72adbc1c286e1afd92c646a20e2d855c62c3832ed3170ce14b6982f76c588b8",
+            "triangles_expanded": 12,
+            "units": "m"
+          },
+          "size_m": [
+            0.6000000238418579,
+            0.8999999761581421,
+            1.100000023841858
+          ]
+        },
+        "sender": "Fursona.review"
+      }
+    },
+    {
+      "seq": 26,
+      "stamp": 1797287216.603909,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v2.environment.clearances",
+        "correlation": "2e5056a3be974e679e19555f8d79e3bc",
+        "id": "d4e1c81e9405458aa86051f2baa31cb3",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "asset_id": "72cf1697dcae35eb6b769026cdf05098377ca2b25462ce1d87385d4d37d4a9ed"
+        },
+        "priority": 0,
+        "production": "fixture",
+        "receiver": "Buildsona.review",
+        "scene": "scene",
+        "sender": "USS.collaboration",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 27,
+      "stamp": 1797287216.60576,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "2e5056a3be974e679e19555f8d79e3bc",
+        "duration_s": 0.0018605800000841555,
+        "receiver": "USS.collaboration",
+        "request": "d4e1c81e9405458aa86051f2baa31cb3",
+        "result": {
+          "asset_id": "72cf1697dcae35eb6b769026cdf05098377ca2b25462ce1d87385d4d37d4a9ed",
+          "doors": [
+            {
+              "clear_frame_height": 2.0,
+              "clear_frame_width": 0.8,
+              "id": "narrow"
+            },
+            {
+              "clear_frame_height": 2.4,
+              "clear_frame_width": 1.6,
+              "id": "wide"
+            }
+          ],
+          "source_revision": "synthetic-fixture"
+        },
+        "sender": "Buildsona.review"
+      }
+    },
+    {
+      "seq": 28,
+      "stamp": 1797287216.6063077,
+      "kind": "REPAIR_VALIDATED",
+      "body": {
+        "candidate_door": "wide",
+        "creature": "89b13cd7e28a69eb69f74c73242ff6494dd72d0a707d6652817796929c2f34c1",
+        "environment": "72cf1697dcae35eb6b769026cdf05098377ca2b25462ce1d87385d4d37d4a9ed",
+        "measurement": {
+          "door_id": "wide",
+          "fits": true,
+          "height_slack_m": 1.249999976158142,
+          "method": "conservative static envelope against authored opening; motion unverified",
+          "required_height_m": 1.150000023841858,
+          "required_width_m": 1.1816653760266558,
+          "width_slack_m": 0.4183346239733443
+        },
+        "original_door": "narrow",
+        "production_approved": false,
+        "revision": "ff53fb5fd4af4643660e1e97251c0ad14583b0bebc7c6a6b6174a62ebe72950d",
+        "schema": "uss.route/1"
+      }
+    },
+    {
+      "seq": 29,
+      "stamp": 1797287216.6073165,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "2e5056a3be974e679e19555f8d79e3bc",
+        "duration_s": 0.014497979999759991,
+        "receiver": "USS",
+        "request": "1bf4b17fe53648e098c23f8a8d4e293a",
+        "result": {
+          "after": {
+            "door_id": "wide",
+            "fits": true,
+            "height_slack_m": 1.249999976158142,
+            "method": "conservative static envelope against authored opening; motion unverified",
+            "required_height_m": 1.150000023841858,
+            "required_width_m": 1.1816653760266558,
+            "width_slack_m": 0.4183346239733443
+          },
+          "alternatives": [
+            {
+              "door_id": "narrow",
+              "fits": false,
+              "height_slack_m": 0.849999976158142,
+              "method": "conservative static envelope against authored opening; motion unverified",
+              "required_height_m": 1.150000023841858,
+              "required_width_m": 1.1816653760266558,
+              "width_slack_m": -0.38166537602665573
+            },
+            {
+              "door_id": "wide",
+              "fits": true,
+              "height_slack_m": 1.249999976158142,
+              "method": "conservative static envelope against authored opening; motion unverified",
+              "required_height_m": 1.150000023841858,
+              "required_width_m": 1.1816653760266558,
+              "width_slack_m": 0.4183346239733443
+            }
+          ],
+          "before": {
+            "door_id": "narrow",
+            "fits": false,
+            "height_slack_m": 0.849999976158142,
+            "method": "conservative static envelope against authored opening; motion unverified",
+            "required_height_m": 1.150000023841858,
+            "required_width_m": 1.1816653760266558,
+            "width_slack_m": -0.38166537602665573
+          },
+          "production_approved": false,
+          "revision": {
+            "candidate_door": "wide",
+            "creature": "89b13cd7e28a69eb69f74c73242ff6494dd72d0a707d6652817796929c2f34c1",
+            "environment": "72cf1697dcae35eb6b769026cdf05098377ca2b25462ce1d87385d4d37d4a9ed",
+            "measurement": {
+              "door_id": "wide",
+              "fits": true,
+              "height_slack_m": 1.249999976158142,
+              "method": "conservative static envelope against authored opening; motion unverified",
+              "required_height_m": 1.150000023841858,
+              "required_width_m": 1.1816653760266558,
+              "width_slack_m": 0.4183346239733443
+            },
+            "original_door": "narrow",
+            "production_approved": false,
+            "revision": "ff53fb5fd4af4643660e1e97251c0ad14583b0bebc7c6a6b6174a62ebe72950d",
+            "schema": "uss.route/1"
+          },
+          "status": "corrected_static_route"
+        },
+        "sender": "USS.collaboration"
+      }
+    }
+  ],
+  "production_approved": false
+}

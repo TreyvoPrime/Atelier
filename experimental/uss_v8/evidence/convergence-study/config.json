@@ -1,0 +1,27 @@
+{
+  "production": "review-only",
+  "scene": "lakstin-format-study",
+  "inputs": {
+    "house.glb": {
+      "format": "buildsona-rc2",
+      "root": "/mnt/data/uss-v7/evidence/convergence-study/inputs",
+      "manifest": "house.json",
+      "manifest_sha256": "1a139991051856379224438bd877b19d4edfff6dafb5ff081154308ea091b03a"
+    },
+    "tree.glb": {
+      "format": "handoff",
+      "root": "/mnt/data/uss-v7/evidence/convergence-study/inputs",
+      "manifest": "/mnt/data/uss-v7/evidence/convergence-study/tree.handoff.json"
+    },
+    "terrain_lakstin.glb": {
+      "format": "handoff",
+      "root": "/mnt/data/uss-v7/evidence/convergence-study/inputs",
+      "manifest": "/mnt/data/uss-v7/evidence/convergence-study/terrain_lakstin.handoff.json"
+    }
+  },
+  "areasona": {
+    "root": "/mnt/data/uss-v7/evidence/convergence-study",
+    "layout_sha256": "0c4d5ee131ac8eaeac26a525b9835f665aecda0cc0919348e329ff1de832c285",
+    "scene_sha256": "d80f7d1aa844460353dd78b3d28d3aa9417d097a063e3fc3d02e64914ddfd13f"
+  }
+}

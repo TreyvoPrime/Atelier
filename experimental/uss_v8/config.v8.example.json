@@ -1,0 +1,12 @@
+{
+  "schema": "uss.lakstin.preflight/1",
+  "production": "even-roses-die",
+  "scene": "lakstin",
+  "input_origin": "UNVERIFIED",
+  "areasona": {
+    "root": "/operator/areasona-worktree/areasona/v3",
+    "checkout": "/operator/areasona-worktree"
+  },
+  "inputs": {},
+  "buildsona_research": {"decision":"baseline-only", "approved_commit":"73e179e63a1f9e03fd286ca7aa27385b0ee9345f"}
+}
