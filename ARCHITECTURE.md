@@ -186,3 +186,8 @@ See docs/project-draftwire.md. CPU SVG feature/silhouette X-ray views, world-spa
 ## DraftWire V2 — Structural Intelligence
 
 See docs/project-draftwire-v2.md. Opt-in observed support graph, authored surface anchors, swept actor bounds and sampled route support, near/planar intersection candidates, structural SVG overlay and advisory repair/shot triage. Eight isolated algorithm tests passed. Native synthetic and private-stage qualification pending. No automatic edits, final renderer change, production approval or measured speedup.
+
+
+## DraftWire V3 — Autonomous Correction first slice
+
+See docs/project-draftwire-v3.md. Discover candidate supports for authorized static props, compile hash-pinned bounded drop proposals, and trial one repair on a separate candidate stage with before/after mesh and V1/V2 audit gates. Advisory stage invalidation receipt, no automatic render reuse. Eight isolated pure tests passed; native smoke and private-stage qualification pending. No approved stage or final renderer modified.
