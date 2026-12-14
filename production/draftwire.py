@@ -195,7 +195,7 @@ def draw_view(meshes,project,direction,width,height,report,out,name,all_edges=Fa
             'visibility_scope':'in-frustum projected edges only; occlusion not evaluated'}
 
 
-def review_frame(scene,graph,rules,out,opts):
+def review_frame(scene,graph,rules,out,opts,extension=None):
     from mathutils import Vector
     t=perf_counter()
     meshes,skipped,counts=mesh_snapshot(graph,set(rules.get('exclude',[])),
@@ -226,18 +226,22 @@ def review_frame(scene,graph,rules,out,opts):
                    'unit_system':scene.unit_settings.system,'scale_length':scene.unit_settings.scale_length,
                    'scope':'Review only: X-ray structural lines, sampled contacts, conservative collision and clearance candidates. No final-render approval.'})
     (out/'report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
-    return {'frame':scene.frame_current,'counts':counts,'collision_candidates':len(report['collisions']),
+    result={'frame':scene.frame_current,'counts':counts,'collision_candidates':len(report['collisions']),
             'contact_problems':sum(c['status']!='contact' for c in report['contacts']),
             'clearance_candidates':sum(c['status']=='clearance_candidate' for c in report['clearances']),
             'unsupported':sum(s['reason'] not in {'explicit exclusion','hide_render'} for s in skipped),
             'seconds':perf_counter()-t}
+    if extension is not None:
+        result['structural']=extension(scene,meshes,rules,report,out,opts)
+    return result
 
 
-def main():
+def main(extension=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('stage'); p.add_argument('--expected',required=True,help='SHA-256 of trusted local stage')
     p.add_argument('--out',required=True); p.add_argument('--rules'); p.add_argument('--frames',nargs='+',type=int,required=True)
     p.add_argument('--width',type=int,default=1280); p.add_argument('--height',type=int,default=720)
+    if extension is not None: p.add_argument('--structure',required=True)
     p.add_argument('--all-edges',action='store_true'); p.add_argument('--tolerance',type=float,default=.001)
     for name,value in [('max-vertices',1000000),('max-edges',1500000),('max-triangles',2000000),
                        ('max-objects',5000),('pair-budget',200000),('narrow-budget',2000),('triangle-product',10000000)]:
@@ -253,6 +257,8 @@ def main():
     rules=json.loads(Path(a.rules).read_text(encoding='utf-8')) if a.rules else {}
     if not isinstance(rules,dict) or not isinstance(rules.get('exclude',[]),list) or not all(isinstance(x,str) for x in rules.get('exclude',[])):
         raise ValueError('Invalid rules or exclusion list')
+    if extension is not None:
+        a.structure=json.loads(Path(a.structure).read_text(encoding='utf-8'))
     out=Path(a.out).resolve(); out.mkdir(parents=True,exist_ok=False)
     import bpy
     start=perf_counter()
@@ -263,10 +269,12 @@ def main():
         scene.frame_set(frame)
         bpy.context.view_layer.update()
         folder=out/f'frame-{frame:06d}'; folder.mkdir()
-        records.append(review_frame(scene,bpy.context.evaluated_depsgraph_get(),rules,folder,a))
+        records.append(review_frame(scene,bpy.context.evaluated_depsgraph_get(),rules,folder,a,extension=extension))
     if file_hash(stage)!=expected: raise RuntimeError('Source stage changed during review')
     receipt={'version':'atelier.draftwire/1','stage_sha256':expected,'rules':rules,'frames':records,
              'blender':bpy.app.version_string,'seconds':perf_counter()-start,'status':'review_required'}
+    if extension is not None:
+        receipt.update({'version':'atelier.draftwire/2','structure':a.structure})
     (out/'summary.json').write_text(json.dumps(receipt,indent=2),encoding='utf-8')
     print(json.dumps(receipt,indent=2))
 

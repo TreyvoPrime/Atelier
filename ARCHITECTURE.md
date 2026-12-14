@@ -181,3 +181,8 @@ See docs/project-aurel-2.md. Opt-in head-relative face light, authored hair mask
 ## DraftWire V1 — structural review
 
 See docs/project-draftwire.md. CPU SVG feature/silhouette X-ray views, world-space evaluated geometry, bounded BVH collision candidates, declared support probes and clearance lower bounds. Six isolated pure tests passed; native Blender smoke and private stage review pending. No change to final renderer, assets or approved stages; no claimed speedup yet.
+
+
+## DraftWire V2 — Structural Intelligence
+
+See docs/project-draftwire-v2.md. Opt-in observed support graph, authored surface anchors, swept actor bounds and sampled route support, near/planar intersection candidates, structural SVG overlay and advisory repair/shot triage. Eight isolated algorithm tests passed. Native synthetic and private-stage qualification pending. No automatic edits, final renderer change, production approval or measured speedup.
