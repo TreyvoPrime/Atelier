@@ -118,3 +118,8 @@ See docs/project-draftwire-v2.md. Opt-in observed support graph, authored surfac
 ## DraftWire V3 — Autonomous Correction first slice
 
 See docs/project-draftwire-v3.md. Discover candidate supports for authorized static props, compile hash-pinned bounded drop proposals, and trial one repair on a separate candidate stage with before/after mesh and V1/V2 audit gates. Advisory stage invalidation receipt, no automatic render reuse. Eight isolated pure tests passed; native smoke and private-stage qualification pending. No approved stage or final renderer modified.
+
+
+## Accelerator V3 — resumable full-quality review
+
+See docs/project-accelerator-v3.md. Approval-pinned stage, frame and encoded shot content cache, explicit render-call budgets, interruption recovery, media integrity and pixel-signature comparison. Ten isolated tests passed including real FFmpeg. Synthetic 96-frame repeat 1.344 s to .010 s with identical cached frames/clips. Native Blender qualification, first-render acceleration and cross-stage reuse remain pending. No delivery or main promotion.

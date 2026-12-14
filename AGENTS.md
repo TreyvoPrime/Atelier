@@ -39,3 +39,8 @@ Target at least 60% lower total input + output model tokens for matched accepted
 - For creative work, declare the complete required context roots and dependencies. Send only the generated `result.packet` to the model. Do not send the whole registry or the diagnostic envelope. If context is missing or over budget, resolve the gap or split into coherent tasks; never omit required canon, licensed asset records or approval evidence to meet a token budget.
 - Prefer a single structured request with explicit acceptance criteria over repeated prose planning, and narrow subsequent requests to changed inputs, relevant diagnostics and unresolved decisions. Keep provider usage receipts for all attempts when available; compare matched accepted task suites via the tokens subcommand. Record unavailable counts as unknown, never fabricate them or treat them as zero. No additional paid APIs.
 - Reuse a verified compiled world snapshot on working copies when the spec and pinned dependencies are unchanged. Use sparse previews and optical-flow candidates only as unapproved research evidence; never replace final frames or bypass review gates.
+
+
+## Accelerator V3 local review
+
+Use docs/project-accelerator-v3.md for approval-pinned render/encode reuse. Plan missing frames first and set an explicit new-render budget. Preserve model assets, full frame cadence, established presets and existing delivery approval. No provider calls. Treat caches as immutable local evidence, keep one operator per cache, and invalidate changed inputs. Report synthetic and native timings separately; do not infer a first-time Blender or AI token speedup from warm cache hits.
