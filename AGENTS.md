@@ -54,3 +54,8 @@ For deterministic multi-operation planning use production.accelerator_v4 catalog
 ## Accelerator V6 — local CPU Overdrive candidate
 
 Read docs/project-accelerator-v6.md. Use hardware/plan/run with explicit worker, payload and new-call budgets. Prefer the workload-specific measured worker count; do not infer GPU/NPU acceleration from inventory. V6 keeps the V4 cache contract, and the original production review/renderer paths remain authoritative. Lakstin-spec reads the original village specification unchanged; provisional envelope geometry is not a native audit. Asset staging is byte verification only, never rights clearance or native importing. Preserve original assets, actual production approvals and complete regression tests. Record cold/warm/revision and per-domain economics separately.
+
+
+## Accelerator V7 — cold native candidate
+
+Read docs/project-accelerator-v7.md. Use the opt-in bulk meadow only after paired native build/board comparison. Batch rendering is shot-specific, approval-pinned and must pass exact sample pixel and qualification-overhead gates; still inspect complete motion and preserve normal edit/delivery review. Keep existing V3 route when unqualified. No sample/resolution reduction or inferred cost claims. Include all failed attempts and verification time in performance evidence.

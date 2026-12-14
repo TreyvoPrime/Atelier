@@ -148,3 +148,8 @@ See docs/project-accelerator-v4.md. Demand-selected JSON dependency graph, exact
 ## Accelerator V6 — Overdrive and Lakstin preparation candidate
 
 See docs/project-accelerator-v6.md. V4-compatible bounded CPU scheduler, per-run persistent process workers, inline fallback, explicit payload admission, pinned shot-ordered asset byte staging, overlapping independent preparation, workload-specific tuning and adaptive exact DraftWire broadphase. Lakstin graph derives its original 16 lots and verifies provisional envelopes without changing the source spec. 18 new tests + 25 V4 regressions passed. Five synthetic sparse geometry trials: median 414.27x exact kernel speedup; three independent four-worker cold trials: median 0.978x, no parallel speedup claim. Full CLI registry/tuning and native Blender/GPU/NPU remain unqualified; no VRAM control or native render/audio overlap, no native scene created, no paid dependencies or main promotion.
+
+
+## Accelerator V7 — cold native construction/render candidate
+
+See docs/project-accelerator-v7.md. Opt-in bulk terrain topology/smoothing/UV construction in the existing Kit/Cinema path, separate build timing, identical-plan board comparison, approved-stage cold batch render qualification with exact sample pixels and qualification-overhead gate, full-shot candidate receipt using V3 encoder/technical checks. Nine isolated pure tests passed and new native adapter syntax compiled; no Blender/bpy available, native mesh and render speed/quality/cost unverified. No reduced samples or frame cadence, new paid dependencies, main promotion, or existing production approval changes. Default native routes remain unchanged.
