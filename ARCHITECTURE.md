@@ -206,3 +206,8 @@ See docs/reserve-migration.md. Opt-in 9:16 30-fps format, local pinned asset/aud
 ## Sequence FX — Reserve action-cinema preparation
 
 See docs/sequence-fx.md. Shot-bounded decorative ripples, halos, glimmers and ribbons, deterministic local cue compilation, explicit budgets and pinned candidate stage bake. Seven isolated compiler tests passed. Blender adapter, creature animation, world staging and Part 9 footage remain unqualified. No final production changes or measured speedup.
+
+
+## Reserve RC1 — Part 9 candidate
+
+See docs/reserve-rc1.md. Draft 32-shot/2940-frame timing, pinned reusable world/performance/crowd collections, boundary visibility, bounded footprint validation, SRT/ASS presentation and decorative canopy geometry. Ten isolated pure tests passed; native stage adapter syntax compiled. Native instance/FX behavior and actual production still require local qualification. No final renderer or approved media modified, no measured first-render speedup.

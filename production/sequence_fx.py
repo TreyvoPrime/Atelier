@@ -8,6 +8,9 @@ from studio.accelerator_v3 import file_hash, digest
 
 
 def geometry(kind, width):
+    if kind == 'canopy':
+        from studio.reserve_rc import canopy_geometry
+        return canopy_geometry(width)
     if kind == 'glimmers':
         return [(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)], [
             (0,2,4),(2,1,4),(1,3,4),(3,0,4),(2,0,5),(1,2,5),(3,1,5),(0,3,5)]

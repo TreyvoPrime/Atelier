@@ -3,7 +3,7 @@ from math import cos, sin, pi, isfinite
 from random import Random
 import re
 
-KINDS = {'ripple', 'halo', 'glimmers', 'ribbon'}
+KINDS = {'ripple', 'halo', 'glimmers', 'ribbon', 'canopy'}
 
 
 def number(x, lo, hi):
@@ -69,7 +69,7 @@ def compile_cues(recipe):
                     pos = (center[0], center[1], center[2]+(i*.04 if kind != 'ripple' else 0))
                     r = radius*(.25+.75*t)*(1-.12*i) if kind == 'ripple' else radius*(.85+.15*envelope)*(1-.12*i)
                     scale = (r, r, max(.001, r*envelope))
-                    if kind == 'ribbon': scale = (r, r, r)
+                    if kind in ('ribbon', 'canopy'): scale = (r, r, r)
                 frames.append({'frame': f, 'position': pos, 'scale': scale})
             objects.append({'id': name+'-'+str(i), 'kind': kind, 'world': shot['world'], 'shot': c['shot'],
                             'start': a, 'end': b, 'color': color, 'strength': strength,
