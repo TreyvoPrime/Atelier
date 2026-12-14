@@ -1,0 +1,5 @@
+materials/
+models/
+previews/
+__pycache__/
+*.log
