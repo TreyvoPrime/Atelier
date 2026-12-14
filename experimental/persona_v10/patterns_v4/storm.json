@@ -1,0 +1,17 @@
+{
+  "style": "storm",
+  "primary": "#295777",
+  "secondary": "#bfdde2",
+  "lining": "#35426f",
+  "trim": "#d0e1e7",
+  "material": "silk",
+  "neckline": "high",
+  "sleeve": "gathered",
+  "motif": "storm",
+  "hem": 0.28,
+  "flare": 0.35,
+  "asymmetry": 0.12,
+  "folds": 0.017,
+  "cape": true,
+  "detail": "hero"
+}

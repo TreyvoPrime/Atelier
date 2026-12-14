@@ -1,0 +1,17 @@
+{
+  "style": "ember",
+  "primary": "#963d38",
+  "secondary": "#dfad74",
+  "lining": "#432e3e",
+  "trim": "#e7c37b",
+  "material": "silk",
+  "neckline": "v",
+  "sleeve": "tailored",
+  "motif": "phoenix",
+  "hem": 0.36,
+  "flare": 0.34,
+  "asymmetry": 0.09,
+  "folds": 0.014,
+  "cape": true,
+  "detail": "support"
+}

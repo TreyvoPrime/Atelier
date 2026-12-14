@@ -32,12 +32,12 @@ def render(parts,angle,size=440,close=False,wire=False,lighting=None,frame=None)
             if eye: color=base
             else:
                 n=weights@vertex_light[face]; mid=np.clip((n+.20)/.14,0,1);lit=np.clip((n-.25)/.18,0,1);floor=lighting.get("shadow_floor",.66);shade=floor+(1-floor)*(.44*mid+.56*lit)
-                tint2=np.array(lighting.get("shadow_skin",[1.02,.85,.94])) if name.startswith(('face','neck','ear','palm','finger','thumb','lip')) else np.array(lighting.get("shadow_other",[.88,.88,1.04]));color=base*shade[:,None]*(tint2+(1-tint2)*lit[:,None])
-                hair=name.startswith(('hair_','bang_'));skin=name.startswith(('face','neck','ear','palm','finger','thumb','lip'))
+                tint2=np.array(lighting.get("shadow_skin",[1.02,.85,.94])) if name.startswith(('face','neck','ear','palm','finger','thumb','lip','sleeve_skin_')) else np.array(lighting.get("shadow_other",[.88,.88,1.04]));color=base*shade[:,None]*(tint2+(1-tint2)*lit[:,None])
+                hair=name.startswith(('hair_','bang_'));skin=name.startswith(('face','neck','ear','palm','finger','thumb','lip','sleeve_skin_'))
                 metal=any(x in name for x in ('buckle','brooch','trim','edge','earring','flower_center'))
                 spec=(weights@vertex_spec[face])**(18 if metal else 8 if hair else 13)
                 rim=(weights@vertex_rim[face])**4 * np.clip((n+.3)/1.3,0,1)
-                color+=spec[:,None]*np.array([30,24,16] if metal else [15,11,20] if hair else [4,3,3] if skin else [7,6,8])
+                color+=spec[:,None]*np.array([30,24,16] if metal else [15,11,20] if hair else [4,3,3] if skin else [7,6,8])* (lighting.get('fabric_gloss',1.) if not (metal or hair or skin) else 1.)
                 color+=rim[:,None]*np.array([8,10,15] if not skin else [6,4,5])
             p[mask]=np.clip(color,0,255)
             if wire: p[mask & (np.minimum(np.minimum(u,w),q)<.08)]=[200,205,215]

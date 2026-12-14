@@ -1,0 +1,11 @@
+{
+  "style": "ember",
+  "primary": "#a64c32",
+  "secondary": "#e7c79b",
+  "lining": "#453039",
+  "material": "wool",
+  "neckline": "v",
+  "sleeve": "tailored",
+  "trim": "#cfa96b",
+  "detail": 3
+}
