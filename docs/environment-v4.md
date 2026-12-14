@@ -64,3 +64,16 @@ Native Blender integration, pixel inspection, actual material-mask validation, m
 ## Arch bearing correction
 
 Native civic arcades now use a continuous closed arch ring rather than separated voussoirs with open joints. Its flat springing surfaces fit within the inscribed polygon of each tapered column's capital; the native assembly rejects a nonpositive bearing margin. The new pure regression checks three landmark widths, both arches, closed oriented topology and positive volume. This is geometric contact plausibility, not structural certification. The updated isolated environment suite ran 29 tests successfully; native Blender remains pending.
+
+## Matched native evidence comparison
+
+Run adaptive, fixed and pigment modes on the same manifest, with the same Blender version, hardware and haze. The revised native report pins the plan digest, saved stage hash, image hashes and render settings. Compare only new reports containing these fields:
+
+```powershell
+& $py -m production.environment_v4_review benchmarks/environment-v4.json --out build/genesis4-fixed --mode fixed --render
+& $py -m production.environment_v4_review benchmarks/environment-v4.json --out build/genesis4-pigment --mode pigment --render
+& $py -m production.environment_v4_compare build/genesis4-fixed build/genesis4-adaptive --out build/detail-comparison.json
+& $py -m production.environment_v4_compare build/genesis4-pigment build/genesis4-adaptive --out build/weather-comparison.json
+```
+
+The comparison rejects changed stage/image evidence, different plans or recorded settings, incomplete builds and unmatched camera dimensions. Pigment-versus-adaptive must also preserve mesh/vertex/triangle counts; counts do not prove identical vertex positions or materials. Native reports record operator-run evidence, not authenticated provenance. RGB differences are descriptive, not quality ratings. Three synthetic evidence tests passed, including tamper and geometry mismatch detection. The isolated test total is now 32 (22 V4 and 10 inherited V3); no actual Blender or render execution occurred in the remote environment. Existing Synapse human review and preference procedures remain the artistic decision path.

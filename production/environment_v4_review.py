@@ -132,7 +132,15 @@ def native(plan,out,mode,render,haze):
             t=perf_counter(); bpy.ops.render.render(write_still=True)
             if not path.is_file(): raise RuntimeError('Missing beauty evidence')
             images.append({'camera':c['id'],'file':path.name,'seconds':perf_counter()-t,'sha256':sha256(path.read_bytes()).hexdigest()})
+    from production.environment_v4_compare import file_hash
+    from forge.surface_memory import digest
+    settings={'engine':scene.render.engine,'fps':scene.render.fps/scene.render.fps_base,
+              'resolution_percent':scene.render.resolution_percentage,'haze':haze,
+              'view_transform':scene.view_settings.view_transform,'look':scene.view_settings.look,
+              'exposure':scene.view_settings.exposure,'gamma':scene.view_settings.gamma,
+              'blender_version':bpy.app.version_string}
     return {'mode':mode,'stats':stats,'images':images,'native_buildings':len(built),
+            'plan_digest':digest(plan),'stage_sha256':file_hash(out/'city.blend'),'render_settings':settings,
             'validation':[{'id':r['id'],'validation':r['validation']} for r in built],
             'scope':'native technical evidence; creator artistic review required'}
 

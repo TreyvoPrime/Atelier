@@ -19,6 +19,7 @@ JOBS = (
     ("core_genesis", "test_core_genesis.py", 60),
     ("environment_v4", "test_environment_v4.py", 60),
     ("environment_v4_city", "test_environment_v4_city.py", 120),
+    ("environment_v4_compare", "test_environment_v4_compare.py", 60),
     ("monumental_composition", "test_monumental_composition.py", 60),
     ("surface_memory", "test_surface_memory.py", 120),
     ("surface_blender", "test_surface_blender.py", 180),
