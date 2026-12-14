@@ -104,7 +104,7 @@ def register(name, category, size, sockets, fn):
         o["kind"] = s["kind"]
     collection.asset_mark()
     collection.asset_data.description = f"Buildsona {VERSION} | {category} | meters"
-    root["nominal_dimensions_m"] = size
+    root["nominal_dimensions_m"] = [float(v) for v in size]
     ASSETS.append({"id": name, "category": category, "collection": collection.name,
                    "dimensions_m": size, "sockets": sockets,
                    "mesh_objects": len(parts), "source": "native"})
@@ -175,11 +175,11 @@ def floor():
 
 
 def fence():
-    for x in (-1.42,1.42):
+    for x in (-1.395,1.395):
         box("post",(x,0,0.60),(0.16,0.16,1.20),"wood",0.025)
         box("cap",(x,0,1.21),(0.21,0.21,0.12),"wood_light",0.022)
     for z in (0.25,0.90):
-        box("rail",(0,0,z),(2.83,0.12,0.13),"wood_light",0.018)
+        box("rail",(0,0,z),(2.79,0.12,0.13),"wood_light",0.018)
     for i in range(9):
         box("picket",(-1.2+i*0.30,0,0.61),(0.09,0.09,0.96),"wood",0.012)
 
