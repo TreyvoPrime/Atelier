@@ -211,3 +211,8 @@ See docs/sequence-fx.md. Shot-bounded decorative ripples, halos, glimmers and ri
 ## Reserve RC1 — Part 9 candidate
 
 See docs/reserve-rc1.md. Draft 32-shot/2940-frame timing, pinned reusable world/performance/crowd collections, boundary visibility, bounded footprint validation, SRT/ASS presentation and decorative canopy geometry. Ten isolated pure tests passed; native stage adapter syntax compiled. Native instance/FX behavior and actual production still require local qualification. No final renderer or approved media modified, no measured first-render speedup.
+
+
+## Project Fursona V1 (experimental)
+
+See [Fursona V1](docs/project-fursona-v1.md). Added independent canine and avian review geometry, anatomical rest-bone plans, prototype skin weights, structural audit and optional isolated Blender export. No existing production assets or catalog entries changed. Native rendering, deformation qualification and artistic approval remain open. Test suite added; execution status is not established by this commit.
