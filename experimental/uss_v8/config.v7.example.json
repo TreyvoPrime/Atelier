@@ -1,0 +1,25 @@
+{
+  "production": "review-production",
+  "scene": "review-scene",
+  "inputs": {
+    "example_building.glb": {
+      "format": "buildsona-rc2",
+      "root": "/operator/buildsona/assets",
+      "manifest": "example_building.json",
+      "manifest_sha256": "REPLACE_WITH_SHA256",
+      "checkout": "/operator/buildsona-worktree",
+      "lod_index": 0
+    },
+    "example_vegetation.glb": {
+      "format": "handoff",
+      "root": "/operator/vegasona/assets",
+      "manifest": "/operator/vegasona/approved-handoff.json"
+    }
+  },
+  "areasona": {
+    "root": "/operator/areasona/v3",
+    "checkout": "/operator/areasona-worktree",
+    "layout_sha256": "REPLACE_WITH_SHA256",
+    "scene_sha256": "REPLACE_WITH_SHA256"
+  }
+}

@@ -1,0 +1,10 @@
+baseline review_complete 7 0 0
+warm review_complete 0 7 0
+candidate review_complete 1 6 0
+locked_candidate incomplete 1 6 0
+interrupted running 1 0 0
+resumed review_complete 7 0 1
+failed incomplete 7 0 0
+retried review_complete 8 0 0
+density evaluation {'status': 'validated_count', 'proposal': '3918fa9e09154cafd6305f84bfcb8e03f6de520d11212002d279e7fe1ba28c53', 'before': 4, 'target': 8, 'after': 8, 'unaffected_receipts': {'architecture': True, 'character': True, 'costume': True, 'creature': True, 'terrain': True, 'vegetation': True}, 'production_approved': False, 'limitations': 'instance count and receipt checks only; no artistic or native qualification'}
+locked evaluation {'status': 'unresolved', 'proposal': '6a17e5269314920cec312c4311646c88ca19c642abb03c120444b5832523a598', 'production_approved': False}

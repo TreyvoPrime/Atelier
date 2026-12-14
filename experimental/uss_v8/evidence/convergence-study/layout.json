@@ -1,0 +1,49 @@
+{
+  "schema": "areasona-spatial-v3",
+  "units": "m",
+  "internal_up": "Z",
+  "export_up": "Y",
+  "input_sha256": {
+    "house.glb": "312a979996ed1aeedf6cc3dff16442a3e7e7679f8240a54312e50d0691fa2b92",
+    "tree.glb": "320520a31d23cde621d71362ac8ef49b94ad6858018231e5807be22c0faf85a0",
+    "terrain_lakstin.glb": "d23cfaef5d14da382d043cefe2cea5f36e08a67121472a6012b968c243e6523e"
+  },
+  "placements": [
+    {
+      "id": "B1",
+      "asset": "house",
+      "category": "building",
+      "position_m": [
+        1.0,
+        2.0,
+        0.5
+      ],
+      "yaw_deg": 32.0,
+      "scale": 1.0
+    },
+    {
+      "id": "T1",
+      "asset": "tree",
+      "category": "tree",
+      "position_m": [
+        -2.0,
+        3.0,
+        0.4
+      ],
+      "yaw_deg": 15.0,
+      "scale": 0.8
+    },
+    {
+      "id": "T2",
+      "asset": "tree",
+      "category": "tree",
+      "position_m": [
+        4.0,
+        -1.0,
+        0.2
+      ],
+      "yaw_deg": -35.0,
+      "scale": 1.3
+    }
+  ]
+}

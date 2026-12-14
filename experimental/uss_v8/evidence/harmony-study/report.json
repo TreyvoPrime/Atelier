@@ -1,0 +1,1866 @@
+{
+  "classification": "synthetic terrain mesh and authored footprint/anchor study; no native generator calls",
+  "result": {
+    "schema": "uss.harmony/1",
+    "scope": [
+      "roses-review",
+      "courtyard"
+    ],
+    "style_revision": 1,
+    "style_digest": "4b3e709f682ecd9069db36ade9955ff8f04f60b2184e49a8b84318845a285a64",
+    "assets": {
+      "terrain": "828b6cbf64c3666e19bedbeacc8c4d6517846cc487b144f71692e241ee810f29",
+      "architecture": "032d394cd025c3044589764e259e9528af02cb28bac653a5d81eedd12ca12087",
+      "vegetation": "6d9008701373b883a92a80a7a324c1f73d9bea96455d4bbd230333fde23424ee"
+    },
+    "roads": [
+      [
+        6.0,
+        0.0,
+        8.0,
+        5.0
+      ]
+    ],
+    "footprints": [
+      {
+        "id": "house",
+        "rect": [
+          3.0,
+          3.0,
+          5.0,
+          5.0
+        ],
+        "base_z": 1.5
+      }
+    ],
+    "foundations": [
+      {
+        "id": "house",
+        "before_error_m": 1.1699999868869781,
+        "after_error_m": 0.10999999940395355,
+        "candidate_base_z": 0.4400000125169754,
+        "sampled_span_m": 0.2199999988079071,
+        "status": "compatible",
+        "changed": true
+      }
+    ],
+    "plants": [
+      {
+        "id": "tree-a",
+        "before_xyz": [
+          4.0,
+          4.0,
+          1.2
+        ],
+        "candidate_xyz": [
+          5.5,
+          4.0,
+          0.5600000023841858
+        ],
+        "radius_m": 0.4,
+        "before_valid": false,
+        "status": "compatible",
+        "changed": true
+      },
+      {
+        "id": "tree-b",
+        "before_xyz": [
+          7.0,
+          2.0,
+          1.2
+        ],
+        "candidate_xyz": [
+          8.5,
+          2.0,
+          0.7399999797344208
+        ],
+        "radius_m": 0.4,
+        "before_valid": false,
+        "status": "compatible",
+        "changed": true
+      },
+      {
+        "id": "tree-c",
+        "before_xyz": [
+          2.0,
+          7.0,
+          0.37
+        ],
+        "candidate_xyz": [
+          2.0,
+          7.0,
+          0.37
+        ],
+        "radius_m": 0.4,
+        "before_valid": true,
+        "status": "compatible",
+        "changed": false
+      },
+      {
+        "id": "tree-d",
+        "before_xyz": [
+          8.0,
+          8.0,
+          0.88
+        ],
+        "candidate_xyz": [
+          8.0,
+          8.0,
+          0.88
+        ],
+        "radius_m": 0.4,
+        "before_valid": true,
+        "status": "compatible",
+        "changed": false
+      }
+    ],
+    "production_approved": false,
+    "limitations": [
+      "sampled foundations only",
+      "authored vegetation radii and footprints",
+      "static heightfield; no native generation or render",
+      "candidate placements only; original assets unchanged"
+    ],
+    "status": "review_compatible",
+    "revision": "7425a05dbdca1e03e5c87c399e7f771f9fb90755b0d4b9b8faf6fff9af0d127b"
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "stamp": 1797288005.8787308,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "v4.terrain.sample"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Terrasona.harmony_review",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "review adapter; not native generator",
+        "status": "available",
+        "version": "4-review"
+      }
+    },
+    {
+      "seq": 2,
+      "stamp": 1797288005.879464,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "v4.architecture.footprints"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Buildsona.harmony_review",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "review adapter; not native generator",
+        "status": "available",
+        "version": "4-review"
+      }
+    },
+    {
+      "seq": 3,
+      "stamp": 1797288005.8802998,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "v4.vegetation.layout"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Vegasona.harmony_review",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "review adapter; not native generator",
+        "status": "available",
+        "version": "4-review"
+      }
+    },
+    {
+      "seq": 4,
+      "stamp": 1797288005.881244,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "v4.environment.harmony"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "USS.harmony",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "review adapter; not native generator",
+        "status": "available",
+        "version": "4-review"
+      }
+    },
+    {
+      "seq": 5,
+      "stamp": 1797288005.883018,
+      "kind": "REVISION_NOTICE",
+      "body": {
+        "actor": "director",
+        "revision": 1,
+        "scope": "harmony:0bdb9d282cf5293bf2496025c07b1506ee274ff68c39c93e787fc885475e685c"
+      }
+    },
+    {
+      "seq": 6,
+      "stamp": 1797288005.885272,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "828b6cbf64c3666e19bedbeacc8c4d6517846cc487b144f71692e241ee810f29",
+        "owner": "Terrasona"
+      }
+    },
+    {
+      "seq": 7,
+      "stamp": 1797288005.8884661,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "032d394cd025c3044589764e259e9528af02cb28bac653a5d81eedd12ca12087",
+        "owner": "Buildsona"
+      }
+    },
+    {
+      "seq": 8,
+      "stamp": 1797288005.8914902,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "6d9008701373b883a92a80a7a324c1f73d9bea96455d4bbd230333fde23424ee",
+        "owner": "Vegasona"
+      }
+    },
+    {
+      "seq": 9,
+      "stamp": 1797288005.8926425,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "v4.environment.harmony",
+        "correlation": "56bfef20000d4d529c8f1a06dda0abd5",
+        "id": "34fe65552e704595a31378513ef9224a",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "allow_repair": true,
+          "architecture": "032d394cd025c3044589764e259e9528af02cb28bac653a5d81eedd12ca12087",
+          "max_shift_m": 3,
+          "roads": [
+            [
+              6,
+              0,
+              8,
+              5
+            ]
+          ],
+          "terrain": "828b6cbf64c3666e19bedbeacc8c4d6517846cc487b144f71692e241ee810f29",
+          "vegetation": "6d9008701373b883a92a80a7a324c1f73d9bea96455d4bbd230333fde23424ee"
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "USS.harmony",
+        "scene": "courtyard",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 10,
+      "stamp": 1797288005.8945613,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v4.architecture.footprints",
+        "correlation": "56bfef20000d4d529c8f1a06dda0abd5",
+        "id": "12bb156abc8745bfb5e52a42b64e6ed6",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "architecture": "032d394cd025c3044589764e259e9528af02cb28bac653a5d81eedd12ca12087"
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Buildsona.harmony_review",
+        "scene": "courtyard",
+        "sender": "USS.harmony",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 11,
+      "stamp": 1797288005.8959444,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "56bfef20000d4d529c8f1a06dda0abd5",
+        "duration_s": 0.001396530999954848,
+        "receiver": "USS.harmony",
+        "request": "12bb156abc8745bfb5e52a42b64e6ed6",
+        "result": {
+          "architecture": "032d394cd025c3044589764e259e9528af02cb28bac653a5d81eedd12ca12087",
+          "footprints": [
+            {
+              "base_z": 1.5,
+              "id": "house",
+              "rect": [
+                3.0,
+                3.0,
+                5.0,
+                5.0
+              ]
+            }
+          ],
+          "method": "authored axis-aligned footprint metadata, not extracted collision geometry"
+        },
+        "sender": "Buildsona.harmony_review"
+      }
+    },
+    {
+      "seq": 12,
+      "stamp": 1797288005.8999386,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v4.vegetation.layout",
+        "correlation": "56bfef20000d4d529c8f1a06dda0abd5",
+        "id": "e6c67034786841f4ac8bc716baf54523",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "vegetation": "6d9008701373b883a92a80a7a324c1f73d9bea96455d4bbd230333fde23424ee"
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Vegasona.harmony_review",
+        "scene": "courtyard",
+        "sender": "USS.harmony",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 13,
+      "stamp": 1797288005.901278,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "56bfef20000d4d529c8f1a06dda0abd5",
+        "duration_s": 0.0013516149997485627,
+        "receiver": "USS.harmony",
+        "request": "e6c67034786841f4ac8bc716baf54523",
+        "result": {
+          "method": "authored instance anchors and conservative footprint radii",
+          "plants": [
+            {
+              "id": "tree-a",
+              "radius_m": 0.4,
+              "xyz": [
+                4.0,
+                4.0,
+                1.2
+              ]
+            },
+            {
+              "id": "tree-b",
+              "radius_m": 0.4,
+              "xyz": [
+                7.0,
+                2.0,
+                1.2
+              ]
+            },
+            {
+              "id": "tree-c",
+              "radius_m": 0.4,
+              "xyz": [
+                2.0,
+                7.0,
+                0.37
+              ]
+            },
+            {
+              "id": "tree-d",
+              "radius_m": 0.4,
+              "xyz": [
+                8.0,
+                8.0,
+                0.88
+              ]
+            }
+          ],
+          "vegetation": "6d9008701373b883a92a80a7a324c1f73d9bea96455d4bbd230333fde23424ee"
+        },
+        "sender": "Vegasona.harmony_review"
+      }
+    },
+    {
+      "seq": 14,
+      "stamp": 1797288005.9027169,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v4.terrain.sample",
+        "correlation": "56bfef20000d4d529c8f1a06dda0abd5",
+        "id": "4e4194c681324a53b8e3440bf508dc5c",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "points": [
+            [
+              3.0,
+              3.0
+            ],
+            [
+              3.0,
+              4.0
+            ],
+            [
+              3.0,
+              5.0
+            ],
+            [
+              4.0,
+              3.0
+            ],
+            [
+              4.0,
+              4.0
+            ],
+            [
+              4.0,
+              5.0
+            ],
+            [
+              5.0,
+              3.0
+            ],
+            [
+              5.0,
+              4.0
+            ],
+            [
+              5.0,
+              5.0
+            ]
+          ],
+          "terrain": "828b6cbf64c3666e19bedbeacc8c4d6517846cc487b144f71692e241ee810f29"
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Terrasona.harmony_review",
+        "scene": "courtyard",
+        "sender": "USS.harmony",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 15,
+      "stamp": 1797288005.905808,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "56bfef20000d4d529c8f1a06dda0abd5",
+        "duration_s": 0.0031058370000209834,
+        "receiver": "USS.harmony",
+        "request": "4e4194c681324a53b8e3440bf508dc5c",
+        "result": {
+          "method": "projected triangle interpolation; Z-up metres; static heightfield only",
+          "samples": [
+            {
+              "height_m": 0.33000001311302185,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "height_m": 0.36000001430511475,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                3.0,
+                4.0
+              ]
+            },
+            {
+              "height_m": 0.38999998569488525,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                3.0,
+                5.0
+              ]
+            },
+            {
+              "height_m": 0.4099999964237213,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                4.0,
+                3.0
+              ]
+            },
+            {
+              "height_m": 0.4399999976158142,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                4.0,
+                4.0
+              ]
+            },
+            {
+              "height_m": 0.4699999988079071,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                4.0,
+                5.0
+              ]
+            },
+            {
+              "height_m": 0.49000000953674316,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                5.0,
+                3.0
+              ]
+            },
+            {
+              "height_m": 0.5199999809265137,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                5.0,
+                4.0
+              ]
+            },
+            {
+              "height_m": 0.550000011920929,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                5.0,
+                5.0
+              ]
+            }
+          ],
+          "terrain": "828b6cbf64c3666e19bedbeacc8c4d6517846cc487b144f71692e241ee810f29"
+        },
+        "sender": "Terrasona.harmony_review"
+      }
+    },
+    {
+      "seq": 16,
+      "stamp": 1797288005.90741,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v4.terrain.sample",
+        "correlation": "56bfef20000d4d529c8f1a06dda0abd5",
+        "id": "09a4f7ae9cde4bedb41f2d9d05f9456a",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "points": [
+            [
+              4.0,
+              4.0
+            ],
+            [
+              5.5,
+              4.0
+            ],
+            [
+              5.060660171779821,
+              5.060660171779821
+            ],
+            [
+              4.0,
+              5.5
+            ],
+            [
+              2.939339828220179,
+              5.060660171779821
+            ],
+            [
+              2.5,
+              4.0
+            ],
+            [
+              2.9393398282201786,
+              2.939339828220179
+            ],
+            [
+              3.9999999999999996,
+              2.5
+            ],
+            [
+              5.060660171779821,
+              2.9393398282201786
+            ],
+            [
+              7.0,
+              4.0
+            ],
+            [
+              6.121320343559643,
+              6.121320343559642
+            ],
+            [
+              4.0,
+              7.0
+            ],
+            [
+              1.8786796564403576,
+              6.121320343559643
+            ],
+            [
+              1.0,
+              4.0
+            ],
+            [
+              1.8786796564403572,
+              1.8786796564403576
+            ],
+            [
+              3.9999999999999996,
+              1.0
+            ],
+            [
+              6.121320343559642,
+              1.8786796564403572
+            ],
+            [
+              7.0,
+              2.0
+            ],
+            [
+              8.5,
+              2.0
+            ],
+            [
+              8.060660171779821,
+              3.060660171779821
+            ],
+            [
+              7.0,
+              3.5
+            ],
+            [
+              5.939339828220179,
+              3.0606601717798214
+            ],
+            [
+              5.5,
+              2.0
+            ],
+            [
+              5.939339828220179,
+              0.9393398282201788
+            ],
+            [
+              7.0,
+              0.5
+            ],
+            [
+              8.060660171779821,
+              0.9393398282201786
+            ],
+            [
+              10.0,
+              2.0
+            ],
+            [
+              9.121320343559642,
+              4.121320343559642
+            ],
+            [
+              7.0,
+              5.0
+            ],
+            [
+              4.878679656440358,
+              4.121320343559643
+            ],
+            [
+              4.0,
+              2.0000000000000004
+            ],
+            [
+              4.878679656440357,
+              -0.12132034355964239
+            ],
+            [
+              6.999999999999999,
+              -1.0
+            ],
+            [
+              9.121320343559642,
+              -0.12132034355964283
+            ],
+            [
+              2.0,
+              7.0
+            ],
+            [
+              3.5,
+              7.0
+            ],
+            [
+              3.0606601717798214,
+              8.060660171779821
+            ],
+            [
+              2.0,
+              8.5
+            ],
+            [
+              0.9393398282201788,
+              8.060660171779821
+            ],
+            [
+              0.5,
+              7.0
+            ],
+            [
+              0.9393398282201786,
+              5.939339828220179
+            ],
+            [
+              1.9999999999999998,
+              5.5
+            ],
+            [
+              3.060660171779821,
+              5.939339828220179
+            ],
+            [
+              5.0,
+              7.0
+            ],
+            [
+              4.121320343559643,
+              9.121320343559642
+            ],
+            [
+              2.0,
+              10.0
+            ],
+            [
+              -0.12132034355964239,
+              9.121320343559642
+            ],
+            [
+              -1.0,
+              7.0
+            ],
+            [
+              -0.12132034355964283,
+              4.878679656440358
+            ],
+            [
+              1.9999999999999996,
+              4.0
+            ],
+            [
+              4.121320343559642,
+              4.878679656440357
+            ],
+            [
+              8.0,
+              8.0
+            ],
+            [
+              9.5,
+              8.0
+            ],
+            [
+              9.060660171779821,
+              9.060660171779821
+            ],
+            [
+              8.0,
+              9.5
+            ],
+            [
+              6.939339828220179,
+              9.060660171779821
+            ],
+            [
+              6.5,
+              8.0
+            ],
+            [
+              6.939339828220179,
+              6.939339828220179
+            ],
+            [
+              8.0,
+              6.5
+            ],
+            [
+              9.060660171779821,
+              6.939339828220179
+            ],
+            [
+              11.0,
+              8.0
+            ],
+            [
+              10.121320343559642,
+              10.121320343559642
+            ],
+            [
+              8.0,
+              11.0
+            ],
+            [
+              5.878679656440358,
+              10.121320343559642
+            ],
+            [
+              5.0,
+              8.0
+            ],
+            [
+              5.878679656440357,
+              5.878679656440358
+            ],
+            [
+              7.999999999999999,
+              5.0
+            ],
+            [
+              10.121320343559642,
+              5.878679656440357
+            ]
+          ],
+          "terrain": "828b6cbf64c3666e19bedbeacc8c4d6517846cc487b144f71692e241ee810f29"
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Terrasona.harmony_review",
+        "scene": "courtyard",
+        "sender": "USS.harmony",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 17,
+      "stamp": 1797288005.9129333,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "56bfef20000d4d529c8f1a06dda0abd5",
+        "duration_s": 0.005556753999826469,
+        "receiver": "USS.harmony",
+        "request": "09a4f7ae9cde4bedb41f2d9d05f9456a",
+        "result": {
+          "method": "projected triangle interpolation; Z-up metres; static heightfield only",
+          "samples": [
+            {
+              "height_m": 0.4399999976158142,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                4.0,
+                4.0
+              ]
+            },
+            {
+              "height_m": 0.5600000023841858,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                5.5,
+                4.0
+              ]
+            },
+            {
+              "height_m": 0.55667263168446,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                5.060660171779821,
+                5.060660171779821
+              ]
+            },
+            {
+              "height_m": 0.48499999940395355,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                4.0,
+                5.5
+              ]
+            },
+            {
+              "height_m": 0.3869669781905826,
+              "slope_deg": 4.883492559655436,
+              "supported": true,
+              "xy": [
+                2.939339828220179,
+                5.060660171779821
+              ]
+            },
+            {
+              "height_m": 0.3200000077486038,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                2.5,
+                4.0
+              ]
+            },
+            {
+              "height_m": 0.3233273933494908,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                2.9393398282201786,
+                2.939339828220179
+              ]
+            },
+            {
+              "height_m": 0.3949999958276748,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                3.9999999999999996,
+                2.5
+              ]
+            },
+            {
+              "height_m": 0.49303301704104585,
+              "slope_deg": 4.883492559655436,
+              "supported": true,
+              "xy": [
+                5.060660171779821,
+                2.9393398282201786
+              ]
+            },
+            {
+              "height_m": 0.6800000071525574,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                7.0,
+                4.0
+              ]
+            },
+            {
+              "height_m": 0.6733452585218499,
+              "slope_deg": 4.88349196444075,
+              "supported": true,
+              "xy": [
+                6.121320343559643,
+                6.121320343559642
+              ]
+            },
+            {
+              "height_m": 0.5299999713897705,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                4.0,
+                7.0
+              ]
+            },
+            {
+              "height_m": 0.33393398495204535,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                1.8786796564403576,
+                6.121320343559643
+              ]
+            },
+            {
+              "height_m": 0.20000000298023224,
+              "slope_deg": 4.88349375008505,
+              "supported": true,
+              "xy": [
+                1.0,
+                4.0
+              ]
+            },
+            {
+              "height_m": 0.20665476108865893,
+              "slope_deg": 4.883493353275173,
+              "supported": true,
+              "xy": [
+                1.8786796564403572,
+                1.8786796564403576
+              ]
+            },
+            {
+              "height_m": 0.3499999940395355,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                3.9999999999999996,
+                1.0
+              ]
+            },
+            {
+              "height_m": 0.5460660328506494,
+              "slope_deg": 4.8834931548706395,
+              "supported": true,
+              "xy": [
+                6.121320343559642,
+                1.8786796564403572
+              ]
+            },
+            {
+              "height_m": 0.6200000047683716,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                7.0,
+                2.0
+              ]
+            },
+            {
+              "height_m": 0.7399999797344208,
+              "slope_deg": 4.8834931548706395,
+              "supported": true,
+              "xy": [
+                8.5,
+                2.0
+              ]
+            },
+            {
+              "height_m": 0.7366726352213894,
+              "slope_deg": 4.88349196444075,
+              "supported": true,
+              "xy": [
+                8.060660171779821,
+                3.060660171779821
+              ]
+            },
+            {
+              "height_m": 0.6649999916553497,
+              "slope_deg": 4.8834931548706395,
+              "supported": true,
+              "xy": [
+                7.0,
+                3.5
+              ]
+            },
+            {
+              "height_m": 0.566966987150954,
+              "slope_deg": 4.8834931548706395,
+              "supported": true,
+              "xy": [
+                5.939339828220179,
+                3.0606601717798214
+              ]
+            },
+            {
+              "height_m": 0.5000000149011612,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                5.5,
+                2.0
+              ]
+            },
+            {
+              "height_m": 0.5033273725075398,
+              "slope_deg": 4.883492559655436,
+              "supported": true,
+              "xy": [
+                5.939339828220179,
+                0.9393398282201788
+              ]
+            },
+            {
+              "height_m": 0.574999988079071,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                7.0,
+                0.5
+              ]
+            },
+            {
+              "height_m": 0.6730330223857892,
+              "slope_deg": 4.8834931548706395,
+              "supported": true,
+              "xy": [
+                8.060660171779821,
+                0.9393398282201786
+              ]
+            },
+            {
+              "height_m": 0.8600000143051147,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                10.0,
+                2.0
+              ]
+            },
+            {
+              "height_m": 0.8533452133010183,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                9.121320343559642,
+                4.121320343559642
+              ]
+            },
+            {
+              "height_m": 0.7099999785423279,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                7.0,
+                5.0
+              ]
+            },
+            {
+              "height_m": 0.5139339695335363,
+              "slope_deg": 4.8834931548706395,
+              "supported": true,
+              "xy": [
+                4.878679656440358,
+                4.121320343559643
+              ]
+            },
+            {
+              "height_m": 0.3799999952316284,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                4.0,
+                2.0000000000000004
+              ]
+            },
+            {
+              "reason": "outside terrain",
+              "supported": false,
+              "xy": [
+                4.878679656440357,
+                -0.12132034355964239
+              ]
+            },
+            {
+              "reason": "outside terrain",
+              "supported": false,
+              "xy": [
+                6.999999999999999,
+                -1.0
+              ]
+            },
+            {
+              "reason": "outside terrain",
+              "supported": false,
+              "xy": [
+                9.121320343559642,
+                -0.12132034355964283
+              ]
+            },
+            {
+              "height_m": 0.3700000047683716,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                2.0,
+                7.0
+              ]
+            },
+            {
+              "height_m": 0.4899999797344208,
+              "slope_deg": 4.8834931548706395,
+              "supported": true,
+              "xy": [
+                3.5,
+                7.0
+              ]
+            },
+            {
+              "height_m": 0.486672607226881,
+              "slope_deg": 4.883493551680439,
+              "supported": true,
+              "xy": [
+                3.0606601717798214,
+                8.060660171779821
+              ]
+            },
+            {
+              "height_m": 0.4150000065565109,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                2.0,
+                8.5
+              ]
+            },
+            {
+              "height_m": 0.31696698443923293,
+              "slope_deg": 4.883493353275173,
+              "supported": true,
+              "xy": [
+                0.9393398282201788,
+                8.060660171779821
+              ]
+            },
+            {
+              "height_m": 0.2499999925494194,
+              "slope_deg": 4.883493353275173,
+              "supported": true,
+              "xy": [
+                0.5,
+                7.0
+              ]
+            },
+            {
+              "height_m": 0.2533273725075398,
+              "slope_deg": 4.883493055667815,
+              "supported": true,
+              "xy": [
+                0.9393398282201786,
+                5.939339828220179
+              ]
+            },
+            {
+              "height_m": 0.32500000298023224,
+              "slope_deg": 4.883493353275173,
+              "supported": true,
+              "xy": [
+                1.9999999999999998,
+                5.5
+              ]
+            },
+            {
+              "height_m": 0.4230329961990948,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                3.060660171779821,
+                5.939339828220179
+              ]
+            },
+            {
+              "height_m": 0.6100000143051147,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                5.0,
+                7.0
+              ]
+            },
+            {
+              "height_m": 0.6033452133010184,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                4.121320343559643,
+                9.121320343559642
+              ]
+            },
+            {
+              "height_m": 0.46000000834465027,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                2.0,
+                10.0
+              ]
+            },
+            {
+              "reason": "outside terrain",
+              "supported": false,
+              "xy": [
+                -0.12132034355964239,
+                9.121320343559642
+              ]
+            },
+            {
+              "reason": "outside terrain",
+              "supported": false,
+              "xy": [
+                -1.0,
+                7.0
+              ]
+            },
+            {
+              "reason": "outside terrain",
+              "supported": false,
+              "xy": [
+                -0.12132034355964283,
+                4.878679656440358
+              ]
+            },
+            {
+              "height_m": 0.2800000011920929,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                1.9999999999999996,
+                4.0
+              ]
+            },
+            {
+              "height_m": 0.4760660174321404,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                4.121320343559642,
+                4.878679656440357
+              ]
+            },
+            {
+              "height_m": 0.8799999952316284,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                8.0,
+                8.0
+              ]
+            },
+            {
+              "height_m": 0.9999999701976776,
+              "slope_deg": 4.8834943453026,
+              "supported": true,
+              "xy": [
+                9.5,
+                8.0
+              ]
+            },
+            {
+              "height_m": 0.9966726293002742,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                9.060660171779821,
+                9.060660171779821
+              ]
+            },
+            {
+              "height_m": 0.925000011920929,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                8.0,
+                9.5
+              ]
+            },
+            {
+              "height_m": 0.8269669776142109,
+              "slope_deg": 4.8834931548706395,
+              "supported": true,
+              "xy": [
+                6.939339828220179,
+                9.060660171779821
+              ]
+            },
+            {
+              "height_m": 0.7600000202655792,
+              "slope_deg": 4.8834931548706395,
+              "supported": true,
+              "xy": [
+                6.5,
+                8.0
+              ]
+            },
+            {
+              "height_m": 0.7633273647786106,
+              "slope_deg": 4.88349196444075,
+              "supported": true,
+              "xy": [
+                6.939339828220179,
+                6.939339828220179
+              ]
+            },
+            {
+              "height_m": 0.8350000083446503,
+              "slope_deg": 4.8834931548706395,
+              "supported": true,
+              "xy": [
+                8.0,
+                6.5
+              ]
+            },
+            {
+              "height_m": 0.933033012849046,
+              "slope_deg": 4.8834931548706395,
+              "supported": true,
+              "xy": [
+                9.060660171779821,
+                6.939339828220179
+              ]
+            },
+            {
+              "reason": "outside terrain",
+              "supported": false,
+              "xy": [
+                11.0,
+                8.0
+              ]
+            },
+            {
+              "reason": "outside terrain",
+              "supported": false,
+              "xy": [
+                10.121320343559642,
+                10.121320343559642
+              ]
+            },
+            {
+              "reason": "outside terrain",
+              "supported": false,
+              "xy": [
+                8.0,
+                11.0
+              ]
+            },
+            {
+              "reason": "outside terrain",
+              "supported": false,
+              "xy": [
+                5.878679656440358,
+                10.121320343559642
+              ]
+            },
+            {
+              "height_m": 0.6399999856948853,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                5.0,
+                8.0
+              ]
+            },
+            {
+              "height_m": 0.6466547866989816,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                5.878679656440357,
+                5.878679656440358
+              ]
+            },
+            {
+              "height_m": 0.790000021457672,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                7.999999999999999,
+                5.0
+              ]
+            },
+            {
+              "reason": "outside terrain",
+              "supported": false,
+              "xy": [
+                10.121320343559642,
+                5.878679656440357
+              ]
+            }
+          ],
+          "terrain": "828b6cbf64c3666e19bedbeacc8c4d6517846cc487b144f71692e241ee810f29"
+        },
+        "sender": "Terrasona.harmony_review"
+      }
+    },
+    {
+      "seq": 18,
+      "stamp": 1797288005.9143069,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v4.terrain.sample",
+        "correlation": "56bfef20000d4d529c8f1a06dda0abd5",
+        "id": "dd92df433f91462d9e7f91aec45f604b",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "points": [
+            [
+              5.5,
+              4.0
+            ],
+            [
+              8.5,
+              2.0
+            ],
+            [
+              2.0,
+              7.0
+            ],
+            [
+              8.0,
+              8.0
+            ]
+          ],
+          "terrain": "828b6cbf64c3666e19bedbeacc8c4d6517846cc487b144f71692e241ee810f29"
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Terrasona.harmony_review",
+        "scene": "courtyard",
+        "sender": "USS.harmony",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 19,
+      "stamp": 1797288005.9164026,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "56bfef20000d4d529c8f1a06dda0abd5",
+        "duration_s": 0.0021082680000290566,
+        "receiver": "USS.harmony",
+        "request": "dd92df433f91462d9e7f91aec45f604b",
+        "result": {
+          "method": "projected triangle interpolation; Z-up metres; static heightfield only",
+          "samples": [
+            {
+              "height_m": 0.5600000023841858,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                5.5,
+                4.0
+              ]
+            },
+            {
+              "height_m": 0.7399999797344208,
+              "slope_deg": 4.8834931548706395,
+              "supported": true,
+              "xy": [
+                8.5,
+                2.0
+              ]
+            },
+            {
+              "height_m": 0.3700000047683716,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                2.0,
+                7.0
+              ]
+            },
+            {
+              "height_m": 0.8799999952316284,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                8.0,
+                8.0
+              ]
+            }
+          ],
+          "terrain": "828b6cbf64c3666e19bedbeacc8c4d6517846cc487b144f71692e241ee810f29"
+        },
+        "sender": "Terrasona.harmony_review"
+      }
+    },
+    {
+      "seq": 20,
+      "stamp": 1797288005.917377,
+      "kind": "HARMONY_REVIEW",
+      "body": {
+        "assets": {
+          "architecture": "032d394cd025c3044589764e259e9528af02cb28bac653a5d81eedd12ca12087",
+          "terrain": "828b6cbf64c3666e19bedbeacc8c4d6517846cc487b144f71692e241ee810f29",
+          "vegetation": "6d9008701373b883a92a80a7a324c1f73d9bea96455d4bbd230333fde23424ee"
+        },
+        "footprints": [
+          {
+            "base_z": 1.5,
+            "id": "house",
+            "rect": [
+              3.0,
+              3.0,
+              5.0,
+              5.0
+            ]
+          }
+        ],
+        "foundations": [
+          {
+            "after_error_m": 0.10999999940395355,
+            "before_error_m": 1.1699999868869781,
+            "candidate_base_z": 0.4400000125169754,
+            "changed": true,
+            "id": "house",
+            "sampled_span_m": 0.2199999988079071,
+            "status": "compatible"
+          }
+        ],
+        "limitations": [
+          "sampled foundations only",
+          "authored vegetation radii and footprints",
+          "static heightfield; no native generation or render",
+          "candidate placements only; original assets unchanged"
+        ],
+        "plants": [
+          {
+            "before_valid": false,
+            "before_xyz": [
+              4.0,
+              4.0,
+              1.2
+            ],
+            "candidate_xyz": [
+              5.5,
+              4.0,
+              0.5600000023841858
+            ],
+            "changed": true,
+            "id": "tree-a",
+            "radius_m": 0.4,
+            "status": "compatible"
+          },
+          {
+            "before_valid": false,
+            "before_xyz": [
+              7.0,
+              2.0,
+              1.2
+            ],
+            "candidate_xyz": [
+              8.5,
+              2.0,
+              0.7399999797344208
+            ],
+            "changed": true,
+            "id": "tree-b",
+            "radius_m": 0.4,
+            "status": "compatible"
+          },
+          {
+            "before_valid": true,
+            "before_xyz": [
+              2.0,
+              7.0,
+              0.37
+            ],
+            "candidate_xyz": [
+              2.0,
+              7.0,
+              0.37
+            ],
+            "changed": false,
+            "id": "tree-c",
+            "radius_m": 0.4,
+            "status": "compatible"
+          },
+          {
+            "before_valid": true,
+            "before_xyz": [
+              8.0,
+              8.0,
+              0.88
+            ],
+            "candidate_xyz": [
+              8.0,
+              8.0,
+              0.88
+            ],
+            "changed": false,
+            "id": "tree-d",
+            "radius_m": 0.4,
+            "status": "compatible"
+          }
+        ],
+        "production_approved": false,
+        "revision": "7425a05dbdca1e03e5c87c399e7f771f9fb90755b0d4b9b8faf6fff9af0d127b",
+        "roads": [
+          [
+            6.0,
+            0.0,
+            8.0,
+            5.0
+          ]
+        ],
+        "schema": "uss.harmony/1",
+        "scope": [
+          "roses-review",
+          "courtyard"
+        ],
+        "status": "review_compatible",
+        "style_digest": "4b3e709f682ecd9069db36ade9955ff8f04f60b2184e49a8b84318845a285a64",
+        "style_revision": 1
+      }
+    },
+    {
+      "seq": 21,
+      "stamp": 1797288005.9184356,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "56bfef20000d4d529c8f1a06dda0abd5",
+        "duration_s": 0.025809286999901815,
+        "receiver": "USS",
+        "request": "34fe65552e704595a31378513ef9224a",
+        "result": {
+          "assets": {
+            "architecture": "032d394cd025c3044589764e259e9528af02cb28bac653a5d81eedd12ca12087",
+            "terrain": "828b6cbf64c3666e19bedbeacc8c4d6517846cc487b144f71692e241ee810f29",
+            "vegetation": "6d9008701373b883a92a80a7a324c1f73d9bea96455d4bbd230333fde23424ee"
+          },
+          "footprints": [
+            {
+              "base_z": 1.5,
+              "id": "house",
+              "rect": [
+                3.0,
+                3.0,
+                5.0,
+                5.0
+              ]
+            }
+          ],
+          "foundations": [
+            {
+              "after_error_m": 0.10999999940395355,
+              "before_error_m": 1.1699999868869781,
+              "candidate_base_z": 0.4400000125169754,
+              "changed": true,
+              "id": "house",
+              "sampled_span_m": 0.2199999988079071,
+              "status": "compatible"
+            }
+          ],
+          "limitations": [
+            "sampled foundations only",
+            "authored vegetation radii and footprints",
+            "static heightfield; no native generation or render",
+            "candidate placements only; original assets unchanged"
+          ],
+          "plants": [
+            {
+              "before_valid": false,
+              "before_xyz": [
+                4.0,
+                4.0,
+                1.2
+              ],
+              "candidate_xyz": [
+                5.5,
+                4.0,
+                0.5600000023841858
+              ],
+              "changed": true,
+              "id": "tree-a",
+              "radius_m": 0.4,
+              "status": "compatible"
+            },
+            {
+              "before_valid": false,
+              "before_xyz": [
+                7.0,
+                2.0,
+                1.2
+              ],
+              "candidate_xyz": [
+                8.5,
+                2.0,
+                0.7399999797344208
+              ],
+              "changed": true,
+              "id": "tree-b",
+              "radius_m": 0.4,
+              "status": "compatible"
+            },
+            {
+              "before_valid": true,
+              "before_xyz": [
+                2.0,
+                7.0,
+                0.37
+              ],
+              "candidate_xyz": [
+                2.0,
+                7.0,
+                0.37
+              ],
+              "changed": false,
+              "id": "tree-c",
+              "radius_m": 0.4,
+              "status": "compatible"
+            },
+            {
+              "before_valid": true,
+              "before_xyz": [
+                8.0,
+                8.0,
+                0.88
+              ],
+              "candidate_xyz": [
+                8.0,
+                8.0,
+                0.88
+              ],
+              "changed": false,
+              "id": "tree-d",
+              "radius_m": 0.4,
+              "status": "compatible"
+            }
+          ],
+          "production_approved": false,
+          "revision": "7425a05dbdca1e03e5c87c399e7f771f9fb90755b0d4b9b8faf6fff9af0d127b",
+          "roads": [
+            [
+              6.0,
+              0.0,
+              8.0,
+              5.0
+            ]
+          ],
+          "schema": "uss.harmony/1",
+          "scope": [
+            "roses-review",
+            "courtyard"
+          ],
+          "status": "review_compatible",
+          "style_digest": "4b3e709f682ecd9069db36ade9955ff8f04f60b2184e49a8b84318845a285a64",
+          "style_revision": 1
+        },
+        "sender": "USS.harmony"
+      }
+    }
+  ],
+  "metrics": {
+    "plants_before_invalid": 2,
+    "plants_after_unresolved": 0,
+    "changed_plants": 2,
+    "assistance_requests": 5,
+    "terrain_triangles": 200
+  },
+  "production_approved": false
+}

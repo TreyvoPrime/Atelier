@@ -1,0 +1,995 @@
+{
+  "classification": "synthetic terrain mesh and authored footprint/anchor study; no native generator calls",
+  "result": {
+    "schema": "uss.harmony/1",
+    "scope": [
+      "roses-review",
+      "courtyard"
+    ],
+    "style_revision": 1,
+    "style_digest": "4b3e709f682ecd9069db36ade9955ff8f04f60b2184e49a8b84318845a285a64",
+    "assets": {
+      "terrain": "6f111cb6906873f6de5fe8015bed0ca144c8966357f42340607b4766cb4fe3a8",
+      "architecture": "3bd1e15e54c3d80b79f4c91a48e19e7a4b448f106dbc59eb50f0fadadcf8c373",
+      "vegetation": "eb0450df17cfdeb262c994ea2595f37a438e5bafe703c2e105d2cfd55903b43f"
+    },
+    "roads": [
+      [
+        6.0,
+        0.0,
+        8.0,
+        5.0
+      ]
+    ],
+    "footprints": [
+      {
+        "id": "house",
+        "rect": [
+          3.0,
+          3.0,
+          5.0,
+          5.0
+        ],
+        "base_z": 1.5
+      }
+    ],
+    "foundations": [
+      {
+        "id": "house",
+        "before_error_m": 1.1699999868869781,
+        "after_error_m": 1.1699999868869781,
+        "candidate_base_z": 1.5,
+        "sampled_span_m": 0.2199999988079071,
+        "status": "unresolved",
+        "changed": false
+      }
+    ],
+    "plants": [
+      {
+        "id": "tree-a",
+        "before_xyz": [
+          4.0,
+          4.0,
+          1.2
+        ],
+        "candidate_xyz": null,
+        "radius_m": 0.4,
+        "before_valid": false,
+        "status": "unresolved",
+        "changed": false
+      },
+      {
+        "id": "tree-b",
+        "before_xyz": [
+          7.0,
+          2.0,
+          1.2
+        ],
+        "candidate_xyz": null,
+        "radius_m": 0.4,
+        "before_valid": false,
+        "status": "unresolved",
+        "changed": false
+      },
+      {
+        "id": "tree-c",
+        "before_xyz": [
+          2.0,
+          7.0,
+          0.37
+        ],
+        "candidate_xyz": [
+          2.0,
+          7.0,
+          0.37
+        ],
+        "radius_m": 0.4,
+        "before_valid": true,
+        "status": "compatible",
+        "changed": false
+      },
+      {
+        "id": "tree-d",
+        "before_xyz": [
+          8.0,
+          8.0,
+          0.88
+        ],
+        "candidate_xyz": [
+          8.0,
+          8.0,
+          0.88
+        ],
+        "radius_m": 0.4,
+        "before_valid": true,
+        "status": "compatible",
+        "changed": false
+      }
+    ],
+    "production_approved": false,
+    "limitations": [
+      "sampled foundations only",
+      "authored vegetation radii and footprints",
+      "static heightfield; no native generation or render",
+      "candidate placements only; original assets unchanged"
+    ],
+    "status": "unresolved",
+    "revision": "b85c25c1d90c9806df40e014abeb8485df951603ee21e630bf131866217cb54d"
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "stamp": 1797288007.6708639,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "v4.terrain.sample"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Terrasona.harmony_review",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "review adapter; not native generator",
+        "status": "available",
+        "version": "4-review"
+      }
+    },
+    {
+      "seq": 2,
+      "stamp": 1797288007.6714218,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "v4.architecture.footprints"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Buildsona.harmony_review",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "review adapter; not native generator",
+        "status": "available",
+        "version": "4-review"
+      }
+    },
+    {
+      "seq": 3,
+      "stamp": 1797288007.6719596,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "v4.vegetation.layout"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "Vegasona.harmony_review",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "review adapter; not native generator",
+        "status": "available",
+        "version": "4-review"
+      }
+    },
+    {
+      "seq": 4,
+      "stamp": 1797288007.6724308,
+      "kind": "SYSTEM_REGISTER",
+      "body": {
+        "capabilities": [
+          "v4.environment.harmony"
+        ],
+        "input_formats": [
+          "json"
+        ],
+        "name": "USS.harmony",
+        "output_formats": [
+          "json"
+        ],
+        "protocol": "sona.link/1",
+        "provenance": "review adapter; not native generator",
+        "status": "available",
+        "version": "4-review"
+      }
+    },
+    {
+      "seq": 5,
+      "stamp": 1797288007.6737936,
+      "kind": "REVISION_NOTICE",
+      "body": {
+        "actor": "director",
+        "revision": 1,
+        "scope": "harmony:0bdb9d282cf5293bf2496025c07b1506ee274ff68c39c93e787fc885475e685c"
+      }
+    },
+    {
+      "seq": 6,
+      "stamp": 1797288007.6757472,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "6f111cb6906873f6de5fe8015bed0ca144c8966357f42340607b4766cb4fe3a8",
+        "owner": "Terrasona"
+      }
+    },
+    {
+      "seq": 7,
+      "stamp": 1797288007.677991,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "3bd1e15e54c3d80b79f4c91a48e19e7a4b448f106dbc59eb50f0fadadcf8c373",
+        "owner": "Buildsona"
+      }
+    },
+    {
+      "seq": 8,
+      "stamp": 1797288007.6800423,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "eb0450df17cfdeb262c994ea2595f37a438e5bafe703c2e105d2cfd55903b43f",
+        "owner": "Vegasona"
+      }
+    },
+    {
+      "seq": 9,
+      "stamp": 1797288007.6812124,
+      "kind": "GENERATION_REQUEST",
+      "body": {
+        "capability": "v4.environment.harmony",
+        "correlation": "5e311b40e0f341228427feb1706a97be",
+        "id": "912e83419ab44b3a8b97bfe1f63d499f",
+        "kind": "GENERATION_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "allow_repair": false,
+          "architecture": "3bd1e15e54c3d80b79f4c91a48e19e7a4b448f106dbc59eb50f0fadadcf8c373",
+          "max_shift_m": 3,
+          "roads": [
+            [
+              6,
+              0,
+              8,
+              5
+            ]
+          ],
+          "terrain": "6f111cb6906873f6de5fe8015bed0ca144c8966357f42340607b4766cb4fe3a8",
+          "vegetation": "eb0450df17cfdeb262c994ea2595f37a438e5bafe703c2e105d2cfd55903b43f"
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "USS.harmony",
+        "scene": "courtyard",
+        "sender": "USS",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 10,
+      "stamp": 1797288007.6823778,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v4.architecture.footprints",
+        "correlation": "5e311b40e0f341228427feb1706a97be",
+        "id": "742d556f94d14a8cb39a8c8e67cced46",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "architecture": "3bd1e15e54c3d80b79f4c91a48e19e7a4b448f106dbc59eb50f0fadadcf8c373"
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Buildsona.harmony_review",
+        "scene": "courtyard",
+        "sender": "USS.harmony",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 11,
+      "stamp": 1797288007.6833758,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "5e311b40e0f341228427feb1706a97be",
+        "duration_s": 0.001009106999845244,
+        "receiver": "USS.harmony",
+        "request": "742d556f94d14a8cb39a8c8e67cced46",
+        "result": {
+          "architecture": "3bd1e15e54c3d80b79f4c91a48e19e7a4b448f106dbc59eb50f0fadadcf8c373",
+          "footprints": [
+            {
+              "base_z": 1.5,
+              "id": "house",
+              "rect": [
+                3.0,
+                3.0,
+                5.0,
+                5.0
+              ]
+            }
+          ],
+          "method": "authored axis-aligned footprint metadata, not extracted collision geometry"
+        },
+        "sender": "Buildsona.harmony_review"
+      }
+    },
+    {
+      "seq": 12,
+      "stamp": 1797288007.6843503,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v4.vegetation.layout",
+        "correlation": "5e311b40e0f341228427feb1706a97be",
+        "id": "dcbf29e0240e483daf591b4fe0c62012",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "vegetation": "eb0450df17cfdeb262c994ea2595f37a438e5bafe703c2e105d2cfd55903b43f"
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Vegasona.harmony_review",
+        "scene": "courtyard",
+        "sender": "USS.harmony",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 13,
+      "stamp": 1797288007.6852262,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "5e311b40e0f341228427feb1706a97be",
+        "duration_s": 0.0008852830001160328,
+        "receiver": "USS.harmony",
+        "request": "dcbf29e0240e483daf591b4fe0c62012",
+        "result": {
+          "method": "authored instance anchors and conservative footprint radii",
+          "plants": [
+            {
+              "id": "tree-a",
+              "radius_m": 0.4,
+              "xyz": [
+                4.0,
+                4.0,
+                1.2
+              ]
+            },
+            {
+              "id": "tree-b",
+              "radius_m": 0.4,
+              "xyz": [
+                7.0,
+                2.0,
+                1.2
+              ]
+            },
+            {
+              "id": "tree-c",
+              "radius_m": 0.4,
+              "xyz": [
+                2.0,
+                7.0,
+                0.37
+              ]
+            },
+            {
+              "id": "tree-d",
+              "radius_m": 0.4,
+              "xyz": [
+                8.0,
+                8.0,
+                0.88
+              ]
+            }
+          ],
+          "vegetation": "eb0450df17cfdeb262c994ea2595f37a438e5bafe703c2e105d2cfd55903b43f"
+        },
+        "sender": "Vegasona.harmony_review"
+      }
+    },
+    {
+      "seq": 14,
+      "stamp": 1797288007.686646,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v4.terrain.sample",
+        "correlation": "5e311b40e0f341228427feb1706a97be",
+        "id": "acb5daa735e64c5e865a4a0ff71156b6",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "points": [
+            [
+              3.0,
+              3.0
+            ],
+            [
+              3.0,
+              4.0
+            ],
+            [
+              3.0,
+              5.0
+            ],
+            [
+              4.0,
+              3.0
+            ],
+            [
+              4.0,
+              4.0
+            ],
+            [
+              4.0,
+              5.0
+            ],
+            [
+              5.0,
+              3.0
+            ],
+            [
+              5.0,
+              4.0
+            ],
+            [
+              5.0,
+              5.0
+            ]
+          ],
+          "terrain": "6f111cb6906873f6de5fe8015bed0ca144c8966357f42340607b4766cb4fe3a8"
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Terrasona.harmony_review",
+        "scene": "courtyard",
+        "sender": "USS.harmony",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 15,
+      "stamp": 1797288007.6894405,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "5e311b40e0f341228427feb1706a97be",
+        "duration_s": 0.00280764499984798,
+        "receiver": "USS.harmony",
+        "request": "acb5daa735e64c5e865a4a0ff71156b6",
+        "result": {
+          "method": "projected triangle interpolation; Z-up metres; static heightfield only",
+          "samples": [
+            {
+              "height_m": 0.33000001311302185,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                3.0,
+                3.0
+              ]
+            },
+            {
+              "height_m": 0.36000001430511475,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                3.0,
+                4.0
+              ]
+            },
+            {
+              "height_m": 0.38999998569488525,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                3.0,
+                5.0
+              ]
+            },
+            {
+              "height_m": 0.4099999964237213,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                4.0,
+                3.0
+              ]
+            },
+            {
+              "height_m": 0.4399999976158142,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                4.0,
+                4.0
+              ]
+            },
+            {
+              "height_m": 0.4699999988079071,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                4.0,
+                5.0
+              ]
+            },
+            {
+              "height_m": 0.49000000953674316,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                5.0,
+                3.0
+              ]
+            },
+            {
+              "height_m": 0.5199999809265137,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                5.0,
+                4.0
+              ]
+            },
+            {
+              "height_m": 0.550000011920929,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                5.0,
+                5.0
+              ]
+            }
+          ],
+          "terrain": "6f111cb6906873f6de5fe8015bed0ca144c8966357f42340607b4766cb4fe3a8"
+        },
+        "sender": "Terrasona.harmony_review"
+      }
+    },
+    {
+      "seq": 16,
+      "stamp": 1797288007.6905556,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v4.terrain.sample",
+        "correlation": "5e311b40e0f341228427feb1706a97be",
+        "id": "d94a9e154f2f495698f42ef8ffbf3eb6",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "points": [
+            [
+              4.0,
+              4.0
+            ],
+            [
+              7.0,
+              2.0
+            ],
+            [
+              2.0,
+              7.0
+            ],
+            [
+              8.0,
+              8.0
+            ]
+          ],
+          "terrain": "6f111cb6906873f6de5fe8015bed0ca144c8966357f42340607b4766cb4fe3a8"
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Terrasona.harmony_review",
+        "scene": "courtyard",
+        "sender": "USS.harmony",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 17,
+      "stamp": 1797288007.6922338,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "5e311b40e0f341228427feb1706a97be",
+        "duration_s": 0.0016925209997680213,
+        "receiver": "USS.harmony",
+        "request": "d94a9e154f2f495698f42ef8ffbf3eb6",
+        "result": {
+          "method": "projected triangle interpolation; Z-up metres; static heightfield only",
+          "samples": [
+            {
+              "height_m": 0.4399999976158142,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                4.0,
+                4.0
+              ]
+            },
+            {
+              "height_m": 0.6200000047683716,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                7.0,
+                2.0
+              ]
+            },
+            {
+              "height_m": 0.3700000047683716,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                2.0,
+                7.0
+              ]
+            },
+            {
+              "height_m": 0.8799999952316284,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                8.0,
+                8.0
+              ]
+            }
+          ],
+          "terrain": "6f111cb6906873f6de5fe8015bed0ca144c8966357f42340607b4766cb4fe3a8"
+        },
+        "sender": "Terrasona.harmony_review"
+      }
+    },
+    {
+      "seq": 18,
+      "stamp": 1797288007.693144,
+      "kind": "ASSISTANCE_REQUEST",
+      "body": {
+        "capability": "v4.terrain.sample",
+        "correlation": "5e311b40e0f341228427feb1706a97be",
+        "id": "8762eb719f0d4d828e7d6e9c7e01acb2",
+        "kind": "ASSISTANCE_REQUEST",
+        "payload": {
+          "_context": {
+            "data": {},
+            "revision": 0
+          },
+          "points": [
+            [
+              2.0,
+              7.0
+            ],
+            [
+              8.0,
+              8.0
+            ]
+          ],
+          "terrain": "6f111cb6906873f6de5fe8015bed0ca144c8966357f42340607b4766cb4fe3a8"
+        },
+        "priority": 0,
+        "production": "roses-review",
+        "receiver": "Terrasona.harmony_review",
+        "scene": "courtyard",
+        "sender": "USS.harmony",
+        "version": "sona.link/1"
+      }
+    },
+    {
+      "seq": 19,
+      "stamp": 1797288007.6948032,
+      "kind": "ASSISTANCE_RESPONSE",
+      "body": {
+        "correlation": "5e311b40e0f341228427feb1706a97be",
+        "duration_s": 0.0016690859997652296,
+        "receiver": "USS.harmony",
+        "request": "8762eb719f0d4d828e7d6e9c7e01acb2",
+        "result": {
+          "method": "projected triangle interpolation; Z-up metres; static heightfield only",
+          "samples": [
+            {
+              "height_m": 0.3700000047683716,
+              "slope_deg": 4.883494146894928,
+              "supported": true,
+              "xy": [
+                2.0,
+                7.0
+              ]
+            },
+            {
+              "height_m": 0.8799999952316284,
+              "slope_deg": 4.883495138920194,
+              "supported": true,
+              "xy": [
+                8.0,
+                8.0
+              ]
+            }
+          ],
+          "terrain": "6f111cb6906873f6de5fe8015bed0ca144c8966357f42340607b4766cb4fe3a8"
+        },
+        "sender": "Terrasona.harmony_review"
+      }
+    },
+    {
+      "seq": 20,
+      "stamp": 1797288007.695596,
+      "kind": "HARMONY_REVIEW",
+      "body": {
+        "assets": {
+          "architecture": "3bd1e15e54c3d80b79f4c91a48e19e7a4b448f106dbc59eb50f0fadadcf8c373",
+          "terrain": "6f111cb6906873f6de5fe8015bed0ca144c8966357f42340607b4766cb4fe3a8",
+          "vegetation": "eb0450df17cfdeb262c994ea2595f37a438e5bafe703c2e105d2cfd55903b43f"
+        },
+        "footprints": [
+          {
+            "base_z": 1.5,
+            "id": "house",
+            "rect": [
+              3.0,
+              3.0,
+              5.0,
+              5.0
+            ]
+          }
+        ],
+        "foundations": [
+          {
+            "after_error_m": 1.1699999868869781,
+            "before_error_m": 1.1699999868869781,
+            "candidate_base_z": 1.5,
+            "changed": false,
+            "id": "house",
+            "sampled_span_m": 0.2199999988079071,
+            "status": "unresolved"
+          }
+        ],
+        "limitations": [
+          "sampled foundations only",
+          "authored vegetation radii and footprints",
+          "static heightfield; no native generation or render",
+          "candidate placements only; original assets unchanged"
+        ],
+        "plants": [
+          {
+            "before_valid": false,
+            "before_xyz": [
+              4.0,
+              4.0,
+              1.2
+            ],
+            "candidate_xyz": null,
+            "changed": false,
+            "id": "tree-a",
+            "radius_m": 0.4,
+            "status": "unresolved"
+          },
+          {
+            "before_valid": false,
+            "before_xyz": [
+              7.0,
+              2.0,
+              1.2
+            ],
+            "candidate_xyz": null,
+            "changed": false,
+            "id": "tree-b",
+            "radius_m": 0.4,
+            "status": "unresolved"
+          },
+          {
+            "before_valid": true,
+            "before_xyz": [
+              2.0,
+              7.0,
+              0.37
+            ],
+            "candidate_xyz": [
+              2.0,
+              7.0,
+              0.37
+            ],
+            "changed": false,
+            "id": "tree-c",
+            "radius_m": 0.4,
+            "status": "compatible"
+          },
+          {
+            "before_valid": true,
+            "before_xyz": [
+              8.0,
+              8.0,
+              0.88
+            ],
+            "candidate_xyz": [
+              8.0,
+              8.0,
+              0.88
+            ],
+            "changed": false,
+            "id": "tree-d",
+            "radius_m": 0.4,
+            "status": "compatible"
+          }
+        ],
+        "production_approved": false,
+        "revision": "b85c25c1d90c9806df40e014abeb8485df951603ee21e630bf131866217cb54d",
+        "roads": [
+          [
+            6.0,
+            0.0,
+            8.0,
+            5.0
+          ]
+        ],
+        "schema": "uss.harmony/1",
+        "scope": [
+          "roses-review",
+          "courtyard"
+        ],
+        "status": "unresolved",
+        "style_digest": "4b3e709f682ecd9069db36ade9955ff8f04f60b2184e49a8b84318845a285a64",
+        "style_revision": 1
+      }
+    },
+    {
+      "seq": 21,
+      "stamp": 1797288007.6964,
+      "kind": "GENERATION_RESPONSE",
+      "body": {
+        "correlation": "5e311b40e0f341228427feb1706a97be",
+        "duration_s": 0.015273877999788965,
+        "receiver": "USS",
+        "request": "912e83419ab44b3a8b97bfe1f63d499f",
+        "result": {
+          "assets": {
+            "architecture": "3bd1e15e54c3d80b79f4c91a48e19e7a4b448f106dbc59eb50f0fadadcf8c373",
+            "terrain": "6f111cb6906873f6de5fe8015bed0ca144c8966357f42340607b4766cb4fe3a8",
+            "vegetation": "eb0450df17cfdeb262c994ea2595f37a438e5bafe703c2e105d2cfd55903b43f"
+          },
+          "footprints": [
+            {
+              "base_z": 1.5,
+              "id": "house",
+              "rect": [
+                3.0,
+                3.0,
+                5.0,
+                5.0
+              ]
+            }
+          ],
+          "foundations": [
+            {
+              "after_error_m": 1.1699999868869781,
+              "before_error_m": 1.1699999868869781,
+              "candidate_base_z": 1.5,
+              "changed": false,
+              "id": "house",
+              "sampled_span_m": 0.2199999988079071,
+              "status": "unresolved"
+            }
+          ],
+          "limitations": [
+            "sampled foundations only",
+            "authored vegetation radii and footprints",
+            "static heightfield; no native generation or render",
+            "candidate placements only; original assets unchanged"
+          ],
+          "plants": [
+            {
+              "before_valid": false,
+              "before_xyz": [
+                4.0,
+                4.0,
+                1.2
+              ],
+              "candidate_xyz": null,
+              "changed": false,
+              "id": "tree-a",
+              "radius_m": 0.4,
+              "status": "unresolved"
+            },
+            {
+              "before_valid": false,
+              "before_xyz": [
+                7.0,
+                2.0,
+                1.2
+              ],
+              "candidate_xyz": null,
+              "changed": false,
+              "id": "tree-b",
+              "radius_m": 0.4,
+              "status": "unresolved"
+            },
+            {
+              "before_valid": true,
+              "before_xyz": [
+                2.0,
+                7.0,
+                0.37
+              ],
+              "candidate_xyz": [
+                2.0,
+                7.0,
+                0.37
+              ],
+              "changed": false,
+              "id": "tree-c",
+              "radius_m": 0.4,
+              "status": "compatible"
+            },
+            {
+              "before_valid": true,
+              "before_xyz": [
+                8.0,
+                8.0,
+                0.88
+              ],
+              "candidate_xyz": [
+                8.0,
+                8.0,
+                0.88
+              ],
+              "changed": false,
+              "id": "tree-d",
+              "radius_m": 0.4,
+              "status": "compatible"
+            }
+          ],
+          "production_approved": false,
+          "revision": "b85c25c1d90c9806df40e014abeb8485df951603ee21e630bf131866217cb54d",
+          "roads": [
+            [
+              6.0,
+              0.0,
+              8.0,
+              5.0
+            ]
+          ],
+          "schema": "uss.harmony/1",
+          "scope": [
+            "roses-review",
+            "courtyard"
+          ],
+          "status": "unresolved",
+          "style_digest": "4b3e709f682ecd9069db36ade9955ff8f04f60b2184e49a8b84318845a285a64",
+          "style_revision": 1
+        },
+        "sender": "USS.harmony"
+      }
+    }
+  ],
+  "metrics": {
+    "plants_before_invalid": 2,
+    "plants_after_unresolved": 2,
+    "changed_plants": 0,
+    "assistance_requests": 5,
+    "terrain_triangles": 200
+  },
+  "production_approved": false
+}

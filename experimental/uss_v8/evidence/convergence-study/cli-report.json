@@ -1,0 +1,203 @@
+{
+  "classification": "local review intake; no generation",
+  "production_approved": false,
+  "executed": true,
+  "gaps": [],
+  "planned_inputs": {
+    "house.glb": {
+      "owner": "Buildsona",
+      "entity": "house",
+      "commit": "73e179e63a1f9e03fd286ca7aa27385b0ee9345f",
+      "digest": "fd7eae848fc33ed9b43696484c0c5aff8f706616d89dd87d55eda6d47ccd396d"
+    },
+    "tree.glb": {
+      "owner": "Vegasona",
+      "entity": "tree",
+      "commit": "0000000000000000000000000000000000000000",
+      "digest": "12411e5395e1eaac674a905ff710e8c0f33420b368725a7bf7fb57f5a7787384"
+    },
+    "terrain_lakstin.glb": {
+      "owner": "Terrasona",
+      "entity": "terrain_lakstin",
+      "commit": "0000000000000000000000000000000000000000",
+      "digest": "0df5b7a54d892f82c87426d598f572b1358551b85de605eea6cff584c188e283"
+    }
+  },
+  "scene_receipt": {
+    "owner": "Areasona",
+    "kind": "native_scene_review",
+    "source_revision": "06503284e00c21b0b06ad338706478ca798a1a66",
+    "root": "/mnt/data/uss-v7/evidence/convergence-study",
+    "files": {
+      "layout.json": "0c4d5ee131ac8eaeac26a525b9835f665aecda0cc0919348e329ff1de832c285",
+      "models/lakstin_village_v3.glb": "d80f7d1aa844460353dd78b3d28d3aa9417d097a063e3fc3d02e64914ddfd13f",
+      "inputs/house.glb": "312a979996ed1aeedf6cc3dff16442a3e7e7679f8240a54312e50d0691fa2b92",
+      "inputs/tree.glb": "320520a31d23cde621d71362ac8ef49b94ad6858018231e5807be22c0faf85a0",
+      "inputs/terrain_lakstin.glb": "d23cfaef5d14da382d043cefe2cea5f36e08a67121472a6012b968c243e6523e"
+    },
+    "metadata": {
+      "scope": [
+        "review-only",
+        "lakstin-format-study"
+      ],
+      "schema": "uss.areasona.review/1",
+      "coordinate_system": "Z-up metres",
+      "export_coordinates": "Y-up GLB metres",
+      "instances": [
+        {
+          "id": "B1",
+          "asset_id": "0e6da173c42662e3e823b27e6ab60408b9d2fe10ea9f7ad9a80642947a4423ec",
+          "native_asset": "house",
+          "category": "building",
+          "xyz_m": [
+            1.0,
+            2.0,
+            0.5
+          ],
+          "yaw_deg": 32.0,
+          "scale": 1.0
+        },
+        {
+          "id": "T1",
+          "asset_id": "3c09a219060304fed8a67cca75aa34642c365d42bb4fce998d6901b804eee756",
+          "native_asset": "tree",
+          "category": "tree",
+          "xyz_m": [
+            -2.0,
+            3.0,
+            0.4
+          ],
+          "yaw_deg": 15.0,
+          "scale": 0.8
+        },
+        {
+          "id": "T2",
+          "asset_id": "3c09a219060304fed8a67cca75aa34642c365d42bb4fce998d6901b804eee756",
+          "native_asset": "tree",
+          "category": "tree",
+          "xyz_m": [
+            4.0,
+            -1.0,
+            0.2
+          ],
+          "yaw_deg": -35.0,
+          "scale": 1.3
+        }
+      ],
+      "input_receipts": {
+        "house.glb": "0e6da173c42662e3e823b27e6ab60408b9d2fe10ea9f7ad9a80642947a4423ec",
+        "tree.glb": "3c09a219060304fed8a67cca75aa34642c365d42bb4fce998d6901b804eee756",
+        "terrain_lakstin.glb": "5736473255ba4f322075ba298dc0da09f4ad4b0424283d5bbfdc274361b548a4"
+      },
+      "unplaced_library_inputs": [
+        "terrain_lakstin.glb"
+      ],
+      "source_checkout": null,
+      "source_origin": "operator-attested",
+      "layout_sha256": "0c4d5ee131ac8eaeac26a525b9835f665aecda0cc0919348e329ff1de832c285",
+      "scene_sha256": "d80f7d1aa844460353dd78b3d28d3aa9417d097a063e3fc3d02e64914ddfd13f",
+      "geometry_node_checks": 3,
+      "limitations": [
+        "environment-only import; terrain may be graded by Areasona",
+        "unlisted generated scene geometry not independently qualified",
+        "no rig, collision, traversal, texture fidelity or cinematic qualification"
+      ]
+    },
+    "dependencies": [
+      "0e6da173c42662e3e823b27e6ab60408b9d2fe10ea9f7ad9a80642947a4423ec",
+      "3c09a219060304fed8a67cca75aa34642c365d42bb4fce998d6901b804eee756",
+      "5736473255ba4f322075ba298dc0da09f4ad4b0424283d5bbfdc274361b548a4"
+    ],
+    "production_approved": false,
+    "id": "31721895315d1a03e263f103b99777a5a0a8668dc7fceabd30d5375d4494667d"
+  },
+  "trace": [
+    {
+      "seq": 1,
+      "stamp": 1797291464.2753067,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "0e6da173c42662e3e823b27e6ab60408b9d2fe10ea9f7ad9a80642947a4423ec",
+        "owner": "Buildsona"
+      }
+    },
+    {
+      "seq": 2,
+      "stamp": 1797291464.275865,
+      "kind": "V7_HANDOFF",
+      "body": {
+        "classification": "native-format review intake, origin unverified",
+        "entity": "house",
+        "id": "0e6da173c42662e3e823b27e6ab60408b9d2fe10ea9f7ad9a80642947a4423ec",
+        "owner": "Buildsona"
+      }
+    },
+    {
+      "seq": 3,
+      "stamp": 1797291464.277833,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "3c09a219060304fed8a67cca75aa34642c365d42bb4fce998d6901b804eee756",
+        "owner": "Vegasona"
+      }
+    },
+    {
+      "seq": 4,
+      "stamp": 1797291464.2782469,
+      "kind": "V7_HANDOFF",
+      "body": {
+        "classification": "native-format review intake, origin unverified",
+        "entity": "tree",
+        "id": "3c09a219060304fed8a67cca75aa34642c365d42bb4fce998d6901b804eee756",
+        "owner": "Vegasona"
+      }
+    },
+    {
+      "seq": 5,
+      "stamp": 1797291464.279806,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [],
+        "id": "5736473255ba4f322075ba298dc0da09f4ad4b0424283d5bbfdc274361b548a4",
+        "owner": "Terrasona"
+      }
+    },
+    {
+      "seq": 6,
+      "stamp": 1797291464.2800908,
+      "kind": "V7_HANDOFF",
+      "body": {
+        "classification": "native-format review intake, origin unverified",
+        "entity": "terrain_lakstin",
+        "id": "5736473255ba4f322075ba298dc0da09f4ad4b0424283d5bbfdc274361b548a4",
+        "owner": "Terrasona"
+      }
+    },
+    {
+      "seq": 7,
+      "stamp": 1797291464.285659,
+      "kind": "ASSET_AVAILABLE",
+      "body": {
+        "dependencies": [
+          "0e6da173c42662e3e823b27e6ab60408b9d2fe10ea9f7ad9a80642947a4423ec",
+          "3c09a219060304fed8a67cca75aa34642c365d42bb4fce998d6901b804eee756",
+          "5736473255ba4f322075ba298dc0da09f4ad4b0424283d5bbfdc274361b548a4"
+        ],
+        "id": "31721895315d1a03e263f103b99777a5a0a8668dc7fceabd30d5375d4494667d",
+        "owner": "Areasona"
+      }
+    },
+    {
+      "seq": 8,
+      "stamp": 1797291464.2860858,
+      "kind": "V7_AREA_REVIEW",
+      "body": {
+        "geometry_node_checks": 3,
+        "id": "31721895315d1a03e263f103b99777a5a0a8668dc7fceabd30d5375d4494667d",
+        "placements": 3
+      }
+    }
+  ]
+}

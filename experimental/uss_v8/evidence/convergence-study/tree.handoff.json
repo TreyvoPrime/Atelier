@@ -1,0 +1,16 @@
+{
+  "schema": "uss.handoff/1",
+  "owner": "Vegasona",
+  "entity": "tree",
+  "commit": "0000000000000000000000000000000000000000",
+  "native_revision": "synthetic-v7",
+  "files": {
+    "tree.glb": "320520a31d23cde621d71362ac8ef49b94ad6858018231e5807be22c0faf85a0"
+  },
+  "geometry": "tree.glb",
+  "coordinates": "Y-up GLB metres",
+  "provenance": "synthetic fixture; no actual upstream commit",
+  "metadata": {
+    "synthetic": true
+  }
+}

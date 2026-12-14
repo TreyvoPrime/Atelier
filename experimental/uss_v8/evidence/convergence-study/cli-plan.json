@@ -1,0 +1,26 @@
+{
+  "classification": "local review intake; no generation",
+  "production_approved": false,
+  "executed": false,
+  "gaps": [],
+  "planned_inputs": {
+    "house.glb": {
+      "owner": "Buildsona",
+      "entity": "house",
+      "commit": "73e179e63a1f9e03fd286ca7aa27385b0ee9345f",
+      "digest": "fd7eae848fc33ed9b43696484c0c5aff8f706616d89dd87d55eda6d47ccd396d"
+    },
+    "tree.glb": {
+      "owner": "Vegasona",
+      "entity": "tree",
+      "commit": "0000000000000000000000000000000000000000",
+      "digest": "12411e5395e1eaac674a905ff710e8c0f33420b368725a7bf7fb57f5a7787384"
+    },
+    "terrain_lakstin.glb": {
+      "owner": "Terrasona",
+      "entity": "terrain_lakstin",
+      "commit": "0000000000000000000000000000000000000000",
+      "digest": "0df5b7a54d892f82c87426d598f572b1358551b85de605eea6cff584c188e283"
+    }
+  }
+}
