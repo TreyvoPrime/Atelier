@@ -16,6 +16,10 @@ class AscensionTests(unittest.TestCase):
         self.assertTrue(c[0]['eligible'])
         c=candidates([[-.2,-.2,0],[.2,.2,1.7]],obstacles=[[[-100,-100,-100],[100,100,100]]])
         self.assertFalse(any(x['eligible'] for x in c))
+    def test_thirds(self):
+        c=candidates([[-.2,-.2,0],[.2,.2,1.7]],composition='left-third')
+        self.assertTrue(c[0]['eligible'])
+        self.assertLess(abs(c[0]['metrics']['screen_center_x']-1/3),.05)
     def test_compiler(self):
         s=fixture();p=compile_plan(s)
         self.assertEqual(p,compile_plan(s))

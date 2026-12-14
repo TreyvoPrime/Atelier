@@ -111,3 +111,8 @@ director.score validates typed actions against production-owned bindings. studio
 ## Experimental animation systems v2
 
 See [animation systems](docs/animation-engine-v2-systems.md). Pure gait and performance planning, explicit Blender IK/retarget/acting adapters, local pairwise preference learning and synthetic-rig diagnostics are opt-in; no approved production defaults changed.
+
+
+## Project Ascension milestone 1
+
+See [Project Ascension](docs/project-ascension.md) for opt-in structured screenplay coverage, camera proposal and matched review, evidence-gated task planning, immutable local records, world/effects/audio cues and camera preference lifecycle. Reuse existing profiles, performance-score, direction, inspection and audio adapters; no approved production defaults changed.

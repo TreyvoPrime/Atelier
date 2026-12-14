@@ -75,3 +75,20 @@ class PipelineTests(unittest.TestCase):
         g=groups_from_plan(compile_plan(spec))
         self.assertEqual(g[0]['split'],'train')
         self.assertEqual(len(g[0]['candidates']),15)
+
+    def test_pending_asset_gate_and_source_revision(self):
+        from production.ascension_ops import compile_project,ready_verified
+        from production.ascension_screenplay import parse_screenplay
+        from studio.ascension_runtime import receipt
+        from test_ascension import fixture
+        spec=fixture();spec['shots'][0].pop('dialogue')
+        spec['assets']['actor']['status']='pending'
+        script=parse_screenplay('## Scene 1 - City\n\nA person stands.')
+        spec['shots'][0]['source_beats']=[script['scenes'][0]['beats'][0]['id']]
+        plan=compile_project(spec,script)
+        with TemporaryDirectory() as d:
+            p=Path(d)/'asset.json';p.write_text('qualification')
+            r=receipt(plan['tasks']['s1:assets'],p)
+            self.assertEqual(ready_verified(plan,{'s1:assets':r}),['s1:assets'])
+        script['scenes'][0]['beats'][0]['text']='A person sits.'
+        self.assertNotEqual(plan['tasks']['s1:assets']['key'],compile_project(spec,script)['tasks']['s1:assets']['key'])

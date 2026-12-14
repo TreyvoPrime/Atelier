@@ -34,6 +34,10 @@ def coverage(script, shots, speaker_map=None):
 def compile_project(spec, script=None):
     spec=deepcopy(spec)
     evidence=coverage(script,spec['shots'],spec.get('speaker_map')) if script is not None else None
+    if script is not None:
+        beats={b['id']:b for scene in script['scenes'] for b in scene['beats']}
+        for shot in spec['shots']:
+            shot['source_content']=[beats[k] for k in shot['source_beats']]
     if 'profile' in spec:
         from studio.art_direction import resolve_profile, profile_digest
         profile=resolve_profile(spec['profile'])
@@ -55,7 +59,12 @@ def compile_project(spec, script=None):
 
 
 def ready_verified(plan, evidence):
-    return ready(plan,verified_receipts(plan,evidence))
+    records=verified_receipts(plan,evidence)
+    pending=set(plan.get('unqualified_assets',[]))
+    for shot in plan['shots']:
+        if pending.intersection(shot['assets']):
+            records.pop(shot['id']+':assets',None)
+    return ready(plan,records)
 
 
 def groups_from_plan(plan):

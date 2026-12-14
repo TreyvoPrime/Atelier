@@ -1,0 +1,116 @@
+{
+  "production": "ascension-synthetic-demo",
+  "status": "planning_fixture_not_art",
+  "fps": 24,
+  "aspect": 1.7777777777777777,
+  "assets": {
+    "subject": {
+      "kind": "synthetic",
+      "revision": "demo-1",
+      "status": "pending"
+    },
+    "courtyard": {
+      "kind": "synthetic",
+      "revision": "demo-1",
+      "status": "pending"
+    }
+  },
+  "world": {
+    "seed": 7,
+    "wind": [
+      0.2,
+      0,
+      0
+    ],
+    "actors": [
+      {
+        "id": "background-actor",
+        "events": [
+          {
+            "start": 1,
+            "end": 96,
+            "action": "idle"
+          }
+        ]
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "courtyard-wide",
+      "frames": 48,
+      "intent": "Establish the synthetic review space.",
+      "assets": [
+        "courtyard",
+        "subject"
+      ],
+      "subject_box": [
+        [
+          -0.2,
+          -0.2,
+          0
+        ],
+        [
+          0.2,
+          0.2,
+          1.7
+        ]
+      ],
+      "scale": "wide",
+      "composition": "left-third",
+      "academy_split": "train"
+    },
+    {
+      "id": "medium-response",
+      "frames": 48,
+      "intent": "Review a subject framing.",
+      "assets": [
+        "subject"
+      ],
+      "subject_box": [
+        [
+          -0.2,
+          -0.2,
+          0
+        ],
+        [
+          0.2,
+          0.2,
+          1.7
+        ]
+      ],
+      "scale": "medium",
+      "composition": "center",
+      "academy_split": "train"
+    },
+    {
+      "id": "unseen-detail",
+      "frames": 48,
+      "intent": "Held-out framing in a different crop.",
+      "assets": [
+        "subject"
+      ],
+      "subject_box": [
+        [
+          -0.13,
+          -0.13,
+          1.35
+        ],
+        [
+          0.13,
+          0.13,
+          1.7
+        ]
+      ],
+      "scale": "close",
+      "composition": "right-third",
+      "academy_split": "holdout",
+      "silence": [
+        [
+          37,
+          48
+        ]
+      ]
+    }
+  ]
+}

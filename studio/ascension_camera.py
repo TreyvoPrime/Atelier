@@ -64,13 +64,16 @@ def intersects(a,b,box):
     return True
 
 
-def candidates(subject, *, aspect=16/9, obstacles=(), scale='medium', axis=None):
+def candidates(subject, *, aspect=16/9, obstacles=(), scale='medium', axis=None, composition='center'):
     """World-space subject AABB and conservative obstacle boxes, not mesh visibility."""
     lo,hi=map(vec,subject)
     if any(a>=b for a,b in zip(lo,hi)) or scale not in ('wide','medium','close'):
         raise ValueError('Invalid subject box or shot scale')
     if not isfinite(aspect) or aspect<=0:
         raise ValueError('Invalid aspect')
+    if composition not in ('center','left-third','right-third'):
+        raise ValueError('Invalid composition')
+    desired={'center':.5,'left-third':1/3,'right-third':2/3}[composition]
     center=tuple((a+b)/2 for a,b in zip(lo,hi))
     h=hi[2]-lo[2]
     fraction={'wide':.36,'medium':.65,'close':.84}[scale]
@@ -84,7 +87,10 @@ def candidates(subject, *, aspect=16/9, obstacles=(), scale='medium', axis=None)
             r=radians(angle)
             distance=h*lens*aspect/(36*fraction)
             pos=(center[0]+distance*sin(r),center[1]-distance*cos(r),center[2]+.12*h)
-            cam={'position':pos,'target':center,'lens_mm':lens,'aspect':aspect,'focus_m':sqrt(dot(sub(center,pos),sub(center,pos)))}
+            right=unit(cross(unit(sub(center,pos)),(0,0,1)))
+            offset=(.5-desired)*36*distance/lens
+            target=tuple(c+offset*v for c,v in zip(center,right))
+            cam={'position':pos,'target':target,'lens_mm':lens,'aspect':aspect,'focus_m':sqrt(dot(sub(center,pos),sub(center,pos)))}
             points=[project(p,cam) for p in corners]
             if any(p is None for p in points):continue
             xs,ys=[p[0] for p in points],[p[1] for p in points]
@@ -92,8 +98,8 @@ def candidates(subject, *, aspect=16/9, obstacles=(), scale='medium', axis=None)
             occluded=sum(any(intersects(pos,p,o) for o in obstacles) for p in corners)/len(corners)
             side=0 if axis is None else cross(sub(axis[1],axis[0]),sub(pos,axis[0]))[2]
             height=max(ys)-min(ys)
-            features={'height':height,'headroom':min(ys),'occlusion':occluded,'axis_side':side,'clipped':clipped}
-            score=abs(height-fraction)+abs(min(ys)-(.5-fraction/2))+.15*abs(angle)/50
+            features={'height':height,'headroom':min(ys),'occlusion':occluded,'axis_side':side,'clipped':clipped,'screen_center_x':(min(xs)+max(xs))/2}
+            score=abs(height-fraction)+abs(min(ys)-(.5-fraction/2))+.15*abs(angle)/50+abs(features['screen_center_x']-desired)
             out.append({'id':f'a{angle:+d}-l{lens}','camera':cam,'metrics':features,'score':score,'eligible':not clipped and occluded==0 and (axis is None or side>=0)})
     return sorted(out,key=lambda c:(not c['eligible'],c['score'],c['id']))
 

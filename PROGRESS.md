@@ -119,3 +119,8 @@ Added opt-in smooth gait timing, swing/root easing and a guarded grounded-walk a
 Added rounded walk/run and quadruped paths, explicit retarget/acting/viseme adapters, bounded secondary-motion response, preference experiments and extended review jobs. New tests authored, not executed by remote author; local Blender evaluation and artistic review pending. No production promotion.
 
 Additional opt-in local skinned-rig render review, digest-pinned BVH/FBX/glTF import, and native cloth setup added; not yet executed or approved in Blender.
+
+
+## Project Ascension milestone 1
+
+Implemented opt-in director workflow, canonical screenplay coverage, camera candidates and review adapters, evidence receipts, production memory, deterministic world/effects/audio cues, bounded estimates and camera preference lifecycle. Seventeen new non-Blender tests passed in the development sandbox; local Blender adapter source syntax-checked, three synthetic Blender tests and full production validation pending. Existing Academy systems not universally consolidated. See docs/project-ascension.md. No production promotion.

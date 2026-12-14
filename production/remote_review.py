@@ -15,6 +15,9 @@ JOBS = (
     ("animation_plan", "test_animation_v2.py", 60),
     ("animation_academy", "test_animation_academy.py", 120),
     ("blender_animation_v2", "test_animation_v2_blender.py", 240),
+    ("ascension_core", "test_ascension.py", 60),
+    ("ascension_runtime", "test_ascension_runtime.py", 60),
+    ("ascension_blender", "test_ascension_blender.py", 240),
 )
 
 
@@ -41,6 +44,7 @@ def run(output, revision):
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env["ATELIER_REVIEW_METRICS"] = str(output / "motion-metrics.json")
     env["ATELIER_ANIMATION_V2_METRICS"] = str(output / "animation-v2-metrics.json")
+    env["ATELIER_ASCENSION_CAMERA_REVIEW"] = str(output / "ascension-camera")
     results = []
     files = []
     for name, pattern, limit in JOBS:
@@ -78,12 +82,16 @@ def run(output, revision):
     if results[1]["exit_code"] == 0 and not metrics.is_file():
         results[1]["exit_code"] = 126
     v2_metrics = output / "animation-v2-metrics.json"
-    if results[-1]["exit_code"] == 0 and not v2_metrics.is_file():
-        results[-1]["exit_code"] = 126
+    indexed = {r["job"]: r for r in results}
+    if indexed["blender_animation_v2"]["exit_code"] == 0 and not v2_metrics.is_file():
+        indexed["blender_animation_v2"]["exit_code"] = 126
+    camera_paths = [output / "ascension-camera" / name for name in ("ascension-camera-report.json", "ascension-camera-01.png", "ascension-camera-02.png")]
+    if indexed["ascension_blender"]["exit_code"] == 0 and not all(p.is_file() for p in camera_paths):
+        indexed["ascension_blender"]["exit_code"] = 126
     report = {"revision": actual, "python": sys.version.split()[0],
               "jobs": results,
               "passed": all(r["exit_code"] == 0 for r in results),
-              "scope": "synthetic rig only; no artistic approval or private assets"}
+              "scope": "synthetic rigs, geometry and pure tests; no artistic approval or private assets"}
     report_path = output / "report.json"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     files.append(report_path)
@@ -98,6 +106,7 @@ def run(output, revision):
             files.append(replay)
         except (ValueError, OSError, KeyError, TypeError) as exc:
             print("Replay unavailable:", exc)
+    files.extend(p for p in camera_paths if p.is_file())
     bundle = output / "review.zip"
     with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in files:

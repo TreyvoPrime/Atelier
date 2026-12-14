@@ -36,7 +36,7 @@ def compile_plan(spec):
         bounds=sorted((line['start'],line['end']) for line in shot.get('dialogue',[]))
         if any(b[0]<a[1] for a,b in zip(bounds,bounds[1:])):
             raise ValueError('Overlapping dialogue requires explicit separate plan')
-        ranked=candidates(shot['subject_box'],aspect=spec['aspect'],obstacles=shot.get('obstacles',()),scale=shot.get('scale','medium'),axis=shot.get('axis')) if 'subject_box' in shot else []
+        ranked=candidates(shot['subject_box'],aspect=spec['aspect'],obstacles=shot.get('obstacles',()),scale=shot.get('scale','medium'),axis=shot.get('axis'),composition=shot.get('composition','center')) if 'subject_box' in shot else []
         audio=[{'kind':'dialogue','start':line['start']+1,'end':line['end']} for line in shot.get('dialogue',[])]
         audio += [{'kind':'silence','start':a,'end':b} for a,b in shot.get('silence',[])]
         if any(not 1<=c['start']<=c['end']<=frames for c in audio):
