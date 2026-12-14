@@ -28,3 +28,14 @@ For Virtuoso runs, review the compiled recipe and supply its exact approval_dige
 ## Accelerator I
 
 Use docs/project-accelerator.md and measured Virtuoso runs before claiming savings. Preserve artistic quality and approved media. Never infer device execution from detection, or actual cost from hypothetical estimates. No automatic model downloads, paid calls or unapproved quality changes.
+
+
+## Accelerator V2 — token-efficient production operator
+
+Target at least 60% lower total input + output model tokens for matched accepted work, including failed attempts and corrections. Use docs/accelerator-v2-revision-3.md. This is a target, not an established result.
+
+- Within a work session, reuse the already-read mandatory handoff and architecture records when their revision has not changed; re-read changed records and relevant checkpoints. Do not repeatedly dump the entire repository, full asset inventories, large binary contents, long test logs, or irrelevant scene histories into model context. Preserve the mandatory source, rights, canon, quality and approval requirements above.
+- Route supported planning tasks through `python -m production.accelerator_intelligence route` or `batch` before spending model reasoning on them. Reuse existing camera planning, Core timelines and Virtuoso recipe compilation. Do not call a model for a deterministic operation. Inspect compact results and errors; escalate only a specific unresolved creative or engineering question. Virtuoso execution still requires the separate exact approval digest and explicit operator authorization.
+- For creative work, declare the complete required context roots and dependencies. Send only the generated `result.packet` to the model. Do not send the whole registry or the diagnostic envelope. If context is missing or over budget, resolve the gap or split into coherent tasks; never omit required canon, licensed asset records or approval evidence to meet a token budget.
+- Prefer a single structured request with explicit acceptance criteria over repeated prose planning, and narrow subsequent requests to changed inputs, relevant diagnostics and unresolved decisions. Keep provider usage receipts for all attempts when available; compare matched accepted task suites via the tokens subcommand. Record unavailable counts as unknown, never fabricate them or treat them as zero. No additional paid APIs.
+- Reuse a verified compiled world snapshot on working copies when the spec and pinned dependencies are unchanged. Use sparse previews and optical-flow candidates only as unapproved research evidence; never replace final frames or bypass review gates.
