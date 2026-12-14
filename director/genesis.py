@@ -181,29 +181,59 @@ def compile_universal_scene(spec, world: SemanticWorld | None = None, *, binding
 
     cues.sort(key=lambda c: (c.start, c.actor, c.action))
 
+    from studio.core_navigation import sample_path
+    initial_world = {"objects": {k: asdict(v) for k,v in sim_world.objects.items()},
+                     "characters": {k: asdict(v) for k,v in sim_world.characters.items()},
+                     "bounds": sim_world.walkable_bounds}
+    motions = {}
     resolved_paths = {}
     resolved_gaze = {}
     transitions = []
     unsupported = []
 
+    def advance(frame):
+        # Materialize completed moves only. Active moves are sampled for gaze.
+        for actor, motion in list(motions.items()):
+            start, end, points, destination = motion
+            if end < frame:
+                sim_world.characters[actor].position = destination
+                sim_world.characters[actor].posture = "standing"
+                del motions[actor]
+
+    def position_at(actor, frame):
+        char = sim_world.characters[actor]
+        if actor not in motions:
+            return char.position
+        start, end, points, destination = motions[actor]
+        x,y = sample_path(points,start,end,frame)
+        t = max(0., min(1., (frame-start)/max(1,end-start)))
+        return x,y,char.position[2]+(destination[2]-char.position[2])*t
+
     for cue in cues:
+        advance(cue.start)
         char = sim_world.characters[cue.actor]
+        if cue.actor in motions and cue.action in ("walk","carry","background_walk","sit","stand","turn"):
+            raise Invalid("overlap", cue.actor, "Conflicting locomotion/posture interval")
         if cue.action in ("walk", "carry", "background_walk"):
             dest = cue.params.get("destination")
             if dest is None:
                 if cue.target in sim_world.objects:
                     dest = sim_world.objects[cue.target].approach_point()
                 elif cue.target in sim_world.characters:
-                    tx, ty, tz = sim_world.characters[cue.target].position
+                    tx, ty, tz = position_at(cue.target, cue.start)
                     dest = (tx - 0.8, ty, tz)
                 else:
                     raise Invalid("target", cue.target, f"Cannot resolve destination for {cue.action}")
-            pts = sim_world.walkable_path(char.position[:2], dest[:2])
+            try:
+                pts = sim_world.walkable_path(char.position[:2], dest[:2])
+            except ValueError as exc:
+                raise Invalid("navigation", cue.actor, str(exc)) from exc
             resolved_paths[f"{cue.actor}:{cue.start}:{cue.end}"] = pts
             old_pos = char.position
-            char.position = (float(dest[0]), float(dest[1]), float(dest[2] if len(dest) > 2 else old_pos[2]))
+            destination = (float(dest[0]), float(dest[1]), float(dest[2] if len(dest) > 2 else old_pos[2]))
+            motions[cue.actor] = (cue.start, cue.end, pts, destination)
             char.posture = "walking"
-            transitions.append({"frame": cue.end, "actor": cue.actor, "event": cue.action, "pos": char.position})
+            transitions.append({"frame": cue.end, "actor": cue.actor, "event": cue.action, "pos": destination})
 
         elif cue.action == "sit":
             seat = sim_world.objects.get(cue.target)
@@ -268,12 +298,24 @@ def compile_universal_scene(spec, world: SemanticWorld | None = None, *, binding
             transitions.append({"frame": cue.end, "actor": cue.actor, "event": "place", "prop": prop_id, "surface": cue.target})
 
         elif cue.action in ("look", "notice", "listen"):
-            g = sim_world.solve_gaze_angles(cue.actor, cue.target)
-            if g is not None:
-                resolved_gaze[f"{cue.actor}:{cue.action}:{cue.start}"] = g
+            sampled = sim_world.clone()
+            for actor in motions:
+                sampled.characters[actor].position = position_at(actor, cue.start)
+            g = sampled.solve_gaze_angles(cue.actor, cue.target)
+            if g is None:
+                raise Invalid("target", cue.target, "Unresolved gaze target")
+            resolved_gaze[f"{cue.actor}:{cue.action}:{cue.start}"] = g
 
+        elif cue.action in ("turn", "speak", "reach"):
+            unsupported.append({"actor": cue.actor, "action": cue.action,
+                                "note": "No explicit Genesis v2 executor implementation"})
+
+    transitions.sort(key=lambda event: event["frame"])
     fp_payload = {
         "version": VERSION_V2,
+        "initial_world": initial_world,
+        "transitions": transitions,
+        "unsupported": unsupported,
         "fps": fps,
         "frames": frames,
         "cues": [asdict(c) for c in cues],
