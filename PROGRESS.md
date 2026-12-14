@@ -117,3 +117,5 @@ Added opt-in smooth gait timing, swing/root easing and a guarded grounded-walk a
 ## Animation Engine 2.0 experimental systems
 
 Added rounded walk/run and quadruped paths, explicit retarget/acting/viseme adapters, bounded secondary-motion response, preference experiments and extended review jobs. New tests authored, not executed by remote author; local Blender evaluation and artistic review pending. No production promotion.
+
+Additional opt-in local skinned-rig render review, digest-pinned BVH/FBX/glTF import, and native cloth setup added; not yet executed or approved in Blender.

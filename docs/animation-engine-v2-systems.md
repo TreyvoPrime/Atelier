@@ -42,3 +42,17 @@ Need five distinct training comparisons from at least two training groups before
 ## Promotion gates
 
 Run mathematical tests and synthetic Blender tests first. Resolve failures; compare two distinct licensed/approved skinned humanoid rigs and a suitable quadruped rig in the same camera/lighting. Review feet, silhouette, contacts, facial acting, weight shifts, deformation, collisions and full-speed playback. Verify separately on private working copies locally. Do not mark Part 01 or any approved scene migrated until creator review and regression evidence.
+
+## Additional local tools
+
+`studio.motion_assets.import_motion_clip` accepts approved local BVH, FBX or glTF with SHA-256 and source/rights note. It imports one active-action armature for explicit retargeting. No source downloads, motion-capture recording or automatic clearance. Work on a disposable scene.
+
+`studio.motion_assets.configure_cloth` configures native Blender cloth with authored pin weights, explicit colliders and a bounded frame cache. It does not bake, tune or validate the simulation. Bone-based damped hair motion remains separate from mesh cloth. Both require calibrated models.
+
+For a selected private **working-copy** stage, the following performs an evaluated skinned-mesh audit, optionally renders a 24 fps review if the stage is 24 fps, and saves a local MP4. Substitute actual blend path and armature object name. Inspect output locally before sharing anything.
+
+```powershell
+& "$HOME\Atelier\.venv\Scripts\python.exe" -m production.animation_visual_review --blend "C:\path\to\working-copy.blend" --rig "ActualArmatureName" --start 1 --stop 96 --scale 30 --render --output "$HOME\Atelier-review-results\character-preview"
+```
+
+Omit --render for coordinates and evaluated mesh bounds only. Optional --stance-file accepts JSON arrays [bone,start,end] for authored stance intervals. No original stage is saved or uploaded. Rendering is limited to 240 frames per invocation. No production asset is required for the default bridge jobs. These local tools are authored but not exercised in Blender here.
