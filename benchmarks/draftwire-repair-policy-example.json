@@ -1,0 +1,11 @@
+{
+  "movable": [
+    "Crate"
+  ],
+  "supports": [
+    "Ground",
+    "Tabletop"
+  ],
+  "tolerance": 0.01,
+  "max_drop": 0.25
+}

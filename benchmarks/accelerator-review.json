@@ -1,0 +1,305 @@
+{
+  "version": "atelier.virtuoso/1",
+  "production": "studio-study",
+  "world_revision": "synthetic-world-v4",
+  "jobs": {
+    "city": {
+      "capability": "genesis4_city",
+      "args": {
+        "version": "atelier.environment/4",
+        "city": {
+          "version": "atelier.environment/3",
+          "id": "genesis-study",
+          "world_revision": "synthetic-world-v4",
+          "seed": 42,
+          "civilization": {
+            "id": "study-culture",
+            "palette": {
+              "wall": [
+                0.72,
+                0.62,
+                0.48,
+                1
+              ],
+              "roof": [
+                0.38,
+                0.19,
+                0.15,
+                1
+              ]
+            },
+            "ornament": 0.5
+          },
+          "nodes": {
+            "a": [
+              0,
+              0
+            ],
+            "b": [
+              0,
+              80
+            ],
+            "c": [
+              80,
+              80
+            ],
+            "d": [
+              80,
+              0
+            ]
+          },
+          "streets": [
+            {
+              "id": "market",
+              "from": "a",
+              "to": "b",
+              "mode": "market",
+              "via": [
+                [
+                  -2,
+                  40
+                ]
+              ]
+            },
+            {
+              "id": "upper",
+              "from": "b",
+              "to": "c",
+              "mode": "upper"
+            },
+            {
+              "id": "residential",
+              "from": "c",
+              "to": "d",
+              "mode": "lower"
+            },
+            {
+              "id": "link",
+              "from": "d",
+              "to": "a",
+              "mode": "market"
+            }
+          ],
+          "landmarks": [
+            {
+              "id": "civic-hall",
+              "archetype": "government",
+              "center": [
+                40,
+                49
+              ],
+              "width": 32,
+              "depth": 18,
+              "yaw": 0
+            }
+          ]
+        },
+        "fields": [
+          {
+            "center": [
+              40,
+              49
+            ],
+            "radius": 65,
+            "values": {
+              "prestige": 0.9,
+              "density": 0.8
+            }
+          },
+          {
+            "center": [
+              0,
+              40
+            ],
+            "radius": 35,
+            "values": {
+              "commerce": 0.95,
+              "exposure": 0.8
+            }
+          },
+          {
+            "center": [
+              80,
+              25
+            ],
+            "radius": 32,
+            "values": {
+              "density": 0.7,
+              "vegetation": 0.9
+            }
+          }
+        ],
+        "plazas": [
+          {
+            "id": "public-square",
+            "center": [
+              40,
+              22
+            ],
+            "width": 16,
+            "depth": 12
+          }
+        ],
+        "climate": {
+          "rain": 0.8,
+          "rain_direction": 230,
+          "maintenance": 0.4
+        },
+        "cameras": [
+          {
+            "id": "aerial",
+            "position": [
+              155,
+              -110,
+              95
+            ],
+            "target": [
+              40,
+              40,
+              5
+            ],
+            "lens_mm": 35,
+            "resolution": [
+              1920,
+              1080
+            ]
+          },
+          {
+            "id": "market",
+            "position": [
+              0,
+              -8,
+              2.2
+            ],
+            "target": [
+              0,
+              38,
+              3.8
+            ],
+            "lens_mm": 32,
+            "resolution": [
+              1920,
+              1080
+            ]
+          },
+          {
+            "id": "civic",
+            "position": [
+              40,
+              13,
+              4
+            ],
+            "target": [
+              40,
+              49,
+              7
+            ],
+            "lens_mm": 32,
+            "resolution": [
+              1920,
+              1080
+            ]
+          }
+        ]
+      },
+      "deps": []
+    },
+    "audit": {
+      "capability": "environment_city_audit",
+      "args": {},
+      "deps": [
+        "city"
+      ]
+    },
+    "surface": {
+      "capability": "genesis4_surface",
+      "args": {
+        "surface_id": "hall/wall",
+        "world_revision": "synthetic-world-v4",
+        "material_revision": "study-stone",
+        "substrate": "limestone",
+        "width": 6,
+        "height": 3,
+        "age": 0.8
+      },
+      "deps": []
+    },
+    "landmark": {
+      "capability": "genesis4_monument",
+      "args": {
+        "id": "study-hall",
+        "width_m": 32,
+        "depth_m": 18
+      },
+      "deps": []
+    },
+    "timing": {
+      "capability": "motion_timing",
+      "args": {
+        "start": 1,
+        "stop": 48,
+        "steps": 4
+      },
+      "deps": []
+    },
+    "preview": {
+      "capability": "genesis4_preview",
+      "args": {},
+      "deps": [
+        "city",
+        "audit"
+      ]
+    },
+    "local-inspection": {
+      "capability": "accelerator_review",
+      "args": {},
+      "deps": [
+        "city",
+        "preview"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "id": "study",
+      "source": "Synthetic qualification exercise, not episode screenplay",
+      "requirements": [
+        {
+          "id": "city",
+          "capability": "genesis4_city",
+          "job": "city"
+        },
+        {
+          "id": "audit",
+          "capability": "environment_city_audit",
+          "job": "audit"
+        },
+        {
+          "id": "surface",
+          "capability": "genesis4_surface",
+          "job": "surface"
+        },
+        {
+          "id": "landmark",
+          "capability": "genesis4_monument",
+          "job": "landmark"
+        },
+        {
+          "id": "timing",
+          "capability": "motion_timing",
+          "job": "timing"
+        },
+        {
+          "id": "preview",
+          "capability": "genesis4_preview",
+          "job": "preview"
+        },
+        {
+          "id": "local-inspection",
+          "capability": "accelerator_review",
+          "job": "local-inspection"
+        }
+      ]
+    }
+  ]
+}

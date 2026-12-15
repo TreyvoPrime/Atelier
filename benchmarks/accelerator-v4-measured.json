@@ -1,0 +1,100 @@
+{
+  "scope": "16 identical requests, 600 synthetic boxes, actual DraftWire Bounds/candidates; 3 independent temp caches. All demanded JSON values identical; no Blender or AI calls.",
+  "trials": [
+    {
+      "baseline_seconds": 2.418330463999979,
+      "cold_seconds": 0.19312406800000304,
+      "warm_seconds": 0.03837513299998818,
+      "baseline_calls": 16,
+      "cold_calls": 1,
+      "warm_calls": 0,
+      "cold": {
+        "exact_json_values": true,
+        "wall_speedup": 12.522159920533266,
+        "domain_speedups": {
+          "geometry": 14.683831210638678
+        },
+        "all_measured_domains_5x": true,
+        "wall_5x": true,
+        "new_calls_saved": 15,
+        "scope": "Measured demanded local JSON operations only; not native rendering, artistic equivalence or provider billing."
+      },
+      "warm": {
+        "exact_json_values": true,
+        "wall_speedup": 63.0181650184958,
+        "domain_speedups": {
+          "geometry": 351.5097433240337
+        },
+        "all_measured_domains_5x": true,
+        "wall_5x": true,
+        "new_calls_saved": 16,
+        "scope": "Measured demanded local JSON operations only; not native rendering, artistic equivalence or provider billing."
+      }
+    },
+    {
+      "baseline_seconds": 2.432972748000026,
+      "cold_seconds": 0.187057354000018,
+      "warm_seconds": 0.038736598000014055,
+      "baseline_calls": 16,
+      "cold_calls": 1,
+      "warm_calls": 0,
+      "cold": {
+        "exact_json_values": true,
+        "wall_speedup": 13.00656026600158,
+        "domain_speedups": {
+          "geometry": 15.423303696012484
+        },
+        "all_measured_domains_5x": true,
+        "wall_5x": true,
+        "new_calls_saved": 15,
+        "scope": "Measured demanded local JSON operations only; not native rendering, artistic equivalence or provider billing."
+      },
+      "warm": {
+        "exact_json_values": true,
+        "wall_speedup": 62.80811619025354,
+        "domain_speedups": {
+          "geometry": 299.23598399098955
+        },
+        "all_measured_domains_5x": true,
+        "wall_5x": true,
+        "new_calls_saved": 16,
+        "scope": "Measured demanded local JSON operations only; not native rendering, artistic equivalence or provider billing."
+      }
+    },
+    {
+      "baseline_seconds": 2.3420154020000155,
+      "cold_seconds": 0.17992221800000152,
+      "warm_seconds": 0.03615365499999257,
+      "baseline_calls": 16,
+      "cold_calls": 1,
+      "warm_calls": 0,
+      "cold": {
+        "exact_json_values": true,
+        "wall_speedup": 13.016821535625999,
+        "domain_speedups": {
+          "geometry": 15.412308566347244
+        },
+        "all_measured_domains_5x": true,
+        "wall_5x": true,
+        "new_calls_saved": 15,
+        "scope": "Measured demanded local JSON operations only; not native rendering, artistic equivalence or provider billing."
+      },
+      "warm": {
+        "exact_json_values": true,
+        "wall_speedup": 64.77949192136997,
+        "domain_speedups": {
+          "geometry": 376.71366809952326
+        },
+        "all_measured_domains_5x": true,
+        "wall_5x": true,
+        "new_calls_saved": 16,
+        "scope": "Measured demanded local JSON operations only; not native rendering, artistic equivalence or provider billing."
+      }
+    }
+  ],
+  "median_baseline_seconds": 2.418330463999979,
+  "median_cold_seconds": 0.187057354000018,
+  "median_warm_seconds": 0.03837513299998818,
+  "median_cold_speedup": 13.00656026600158,
+  "median_warm_speedup": 63.0181650184958
+}

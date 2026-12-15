@@ -1,0 +1,67 @@
+{
+  "scope": "Synthetic boxes, actual DraftWire algorithm. Adaptive sweep exact pairs and original X-check count; independent cold CPU graph uses original kernel on four different inputs, includes worker startup/cache writes. No native Blender or paid calls.",
+  "geometry_trials": [
+    {
+      "baseline_seconds": 0.3985450930000525,
+      "optimized_seconds": 0.0009193189999905371,
+      "speedup": 433.5220886375185,
+      "baseline_x_checks": 499500,
+      "pairs": 0
+    },
+    {
+      "baseline_seconds": 0.39750568800002384,
+      "optimized_seconds": 0.0017324689999895782,
+      "speedup": 229.44461805805187,
+      "baseline_x_checks": 499500,
+      "pairs": 0
+    },
+    {
+      "baseline_seconds": 0.38050363800005016,
+      "optimized_seconds": 0.0009630960000777122,
+      "speedup": 395.08381092782787,
+      "baseline_x_checks": 499500,
+      "pairs": 0
+    },
+    {
+      "baseline_seconds": 0.37735569400001623,
+      "optimized_seconds": 0.000910896000050343,
+      "speedup": 414.2686914633072,
+      "baseline_x_checks": 499500,
+      "pairs": 0
+    },
+    {
+      "baseline_seconds": 0.4218043380000154,
+      "optimized_seconds": 0.0009580680000453867,
+      "speedup": 440.2655531549255,
+      "baseline_x_checks": 499500,
+      "pairs": 0
+    }
+  ],
+  "median_geometry_speedup": 414.2686914633072,
+  "parallel_workers": 4,
+  "parallel_trials": [
+    {
+      "baseline_seconds": 1.476283414999898,
+      "parallel_seconds": 1.8994728900000837,
+      "speedup": 0.7772068886962809,
+      "calls": 4,
+      "peak_jobs": 4
+    },
+    {
+      "baseline_seconds": 1.463434537000012,
+      "parallel_seconds": 1.4969803349999893,
+      "speedup": 0.977591022930854,
+      "calls": 4,
+      "peak_jobs": 4
+    },
+    {
+      "baseline_seconds": 1.4664473190000535,
+      "parallel_seconds": 1.4232100909999872,
+      "speedup": 1.030380074082869,
+      "calls": 4,
+      "peak_jobs": 4
+    }
+  ],
+  "median_parallel_speedup": 0.977591022930854,
+  "exact_results": true
+}

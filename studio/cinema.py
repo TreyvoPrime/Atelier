@@ -3,6 +3,7 @@ import argparse
 import json
 from math import cos, sin, radians, pi
 from pathlib import Path
+from time import perf_counter
 
 import bpy
 from mathutils import Vector, Euler
@@ -240,7 +241,7 @@ def bind_shots(stage, plan):
     stage.frame_set(1)
 
 
-def build(spec, plan, output, base=ROOT, *, quality="preview", blockout=False, profile=None):
+def build(spec, plan, output, base=ROOT, *, quality="preview", blockout=False, profile=None, accelerator_v7=False):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     stage = bpy.context.scene
     if profile is not None and not blockout:
@@ -258,9 +259,11 @@ def build(spec, plan, output, base=ROOT, *, quality="preview", blockout=False, p
             stage.eevee.taa_render_samples = 6
     stage.render.fps = plan["fps"]
     stage.render.resolution_percentage = 100
+    if plan.get("format") == "vertical-30":
+        stage.render.resolution_x, stage.render.resolution_y = (1080,1920) if quality == "final" else (270,480)
     parcels = layout(spec)
     use_dressing = bool(plan.get("dress")) and not blockout
-    Kit(spec, stylized=not blockout, quality=quality).build(parcels, skip_orchard=use_dressing)
+    Kit(spec, stylized=not blockout, quality=quality, bulk_meadow=accelerator_v7).build(parcels, skip_orchard=use_dressing)
     if use_dressing:
         from studio.dressing import dress_settlement
         dressing_stats = dress_settlement(stage, spec, parcels, quality=quality, stylize=True)
@@ -351,6 +354,8 @@ def main():
     parser.add_argument("output",type=Path)
     parser.add_argument("--quality", choices=("preview", "final"), default="preview")
     parser.add_argument("--blockout", action="store_true")
+    parser.add_argument("--accelerator-v7", action="store_true", help="Opt-in bulk meadow construction; requires native comparison")
+    parser.add_argument("--measure-build", action="store_true", help="Record native scene construction time separately")
     args = parser.parse_args()
     brief = json.loads(args.brief.read_text(encoding="utf-8-sig"))
     if brief["location"] not in ("lakstin","radawn"):
@@ -379,7 +384,10 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True)
     (output/"plan.json").write_text(json.dumps(plan,indent=2))
-    stage = build(spec, plan, output, args.brief.parent, quality=args.quality, blockout=args.blockout, profile=profile)
+    build_started = perf_counter()
+    stage = build(spec, plan, output, args.brief.parent, quality=args.quality, blockout=args.blockout, profile=profile, accelerator_v7=args.accelerator_v7)
+    if args.measure_build or args.accelerator_v7:
+        (output/"construction-report.json").write_text(json.dumps({"seconds":perf_counter()-build_started, "method":"bulk_meadow" if args.accelerator_v7 and not args.blockout else "legacy", "quality":args.quality, "blockout":args.blockout, "scope":"Native stage build including save; excludes board renders and artistic review."},indent=2))
     tile_w = stage.render.resolution_x
     tile_h = stage.render.resolution_y
     footer = 38

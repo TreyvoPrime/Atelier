@@ -1,0 +1,37 @@
+{
+  "version": "atelier.reserve-intake/1",
+  "assets": [
+    {
+      "id": "lake",
+      "kind": "environment",
+      "path": "REPLACE-lake.glb",
+      "sha256": "REPLACE",
+      "author": "REPLACE",
+      "source": "REPLACE",
+      "license": "REPLACE",
+      "revision": "REPLACE"
+    },
+    {
+      "id": "rue",
+      "kind": "character",
+      "path": "REPLACE-rue.glb",
+      "sha256": "REPLACE",
+      "author": "REPLACE",
+      "source": "REPLACE",
+      "license": "REPLACE",
+      "revision": "REPLACE"
+    },
+    {
+      "id": "rue-line",
+      "kind": "dialogue",
+      "path": "REPLACE-line.wav",
+      "sha256": "REPLACE",
+      "author": "REPLACE",
+      "source": "REPLACE",
+      "license": "REPLACE",
+      "revision": "REPLACE",
+      "speaker": "Rue",
+      "voice_profile": "REPLACE with approved profile"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "version": "atelier.environment/3",
+  "id": "study",
+  "world_revision": "synthetic-fixture",
+  "seed": 42,
+  "civilization": {
+    "id": "study-culture",
+    "allowed_roofs": [
+      "gable",
+      "hip",
+      "mansard",
+      "gambrel"
+    ],
+    "allowed_walls": [
+      "brick",
+      "plaster"
+    ],
+    "palette": {
+      "wall": [
+        0.72,
+        0.62,
+        0.48,
+        1
+      ],
+      "roof": [
+        0.38,
+        0.19,
+        0.15,
+        1
+      ]
+    },
+    "ornament": 0.5
+  },
+  "nodes": {
+    "a": [
+      0,
+      0
+    ],
+    "b": [
+      0,
+      60
+    ],
+    "c": [
+      60,
+      60
+    ],
+    "d": [
+      60,
+      0
+    ]
+  },
+  "streets": [
+    {
+      "id": "market",
+      "from": "a",
+      "to": "b",
+      "mode": "market"
+    },
+    {
+      "id": "upper",
+      "from": "b",
+      "to": "c",
+      "mode": "upper"
+    },
+    {
+      "id": "residential",
+      "from": "c",
+      "to": "d",
+      "mode": "lower"
+    },
+    {
+      "id": "link",
+      "from": "d",
+      "to": "a",
+      "mode": "market"
+    }
+  ]
+}

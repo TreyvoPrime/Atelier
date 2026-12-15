@@ -1,0 +1,43 @@
+{
+  "exclude": [],
+  "allow_pairs": [
+    [
+      "Wall",
+      "WindowFrame"
+    ]
+  ],
+  "contacts": [
+    {
+      "object": "Bench",
+      "supports": [
+        "Ground"
+      ],
+      "tolerance": 0.02,
+      "search": 1
+    },
+    {
+      "object": "Building",
+      "supports": [
+        "Foundation"
+      ],
+      "anchors": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "tolerance": 0.02,
+      "search": 1
+    }
+  ],
+  "clearances": [
+    {
+      "pair": [
+        "Door",
+        "Crate"
+      ],
+      "minimum": 0.5
+    }
+  ]
+}

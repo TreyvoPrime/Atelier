@@ -8,11 +8,12 @@ from tempfile import TemporaryDirectory
 
 from engine.spec import digest
 from studio.direction import validate, shot_camera
+from studio.production_format import VERTICAL_PRESETS, check_panels
 from studio.world import fingerprint
 from studio.execution import require_review, require_edit, edit_evidence, write_record
 
 PRESETS = {"portable":(320,180,4), "animatic":(480,270,6), "draft":(768,432,12),
-           "720p":(1280,720,16), "1080p":(1920,1080,32)}
+           "720p":(1280,720,16), "1080p":(1920,1080,32), **VERTICAL_PRESETS}
 
 
 def stamp(folder, plan, mode):
@@ -20,6 +21,7 @@ def stamp(folder, plan, mode):
     if plan.get("shots"):
         validate(plan)
         review = require_review(folder, plan, mode)
+        check_panels(folder, plan, mode)
     media = {cue["file"]:digest(folder/"audio"/cue["file"]) for cue in plan.get("audio", [])}
     return fingerprint({"review":review,"audio":media,"stage":digest(folder/"stage.blend"), "plan":plan, "mode":mode,
                         "preset":PRESETS[mode]})
