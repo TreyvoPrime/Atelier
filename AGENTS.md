@@ -69,3 +69,8 @@ For repeated production revisions use docs/project-accelerator-v8.md. Start from
 ## Accelerator V9 — local native revision candidate
 
 Read docs/project-accelerator-v9.md. For supported existing camera optics revisions, prefer a reviewed working-copy plan/run over regenerating an environment. Batch coherent edits with exact source values, bounded panel/frame budgets and approval digest. Preserve all normal review evidence and source files. Use only qualified supported stages; if blocked, report the cause once and fall back to existing production tools as appropriate. Do not retry unchanged requests or treat pixel diagnostics as artistic approval. Do not claim real quota or native performance savings before paired accepted-task measurement.
+
+
+## Accelerator V10 — Frugal cost-first workflow
+
+Read docs/project-accelerator-v10.md. Prefer exact verified reuse, then a reviewed compact local directive for supported existing camera/light/material revisions. No asset regeneration by default and no automatic paid/AI fallback. Check the actual source review, native eligibility, approved operations and dependency pins. Keep candidates immutable, stop repeated failures, use concise blocker reports, and escalate only unresolved work. Preserve full technical and artistic review; static native edits must be reconciled explicitly before a full rebuild. Use V8 context/attempt gates and V4 measured economics. Measure distinct accepted tasks, not identical cache hits, before claiming allowance savings.

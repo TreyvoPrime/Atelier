@@ -163,3 +163,8 @@ See docs/project-accelerator-v8.md. Bounded dependency-closed revision capsules,
 ## Accelerator V9 — autonomous native optics revision candidate
 
 See docs/project-accelerator-v9.md. Approval-pinned local working-copy optics edit runner batches existing lens/aperture/shift changes, verifies evaluated values, saves/reopens a candidate, renders a complete same-settings board, runs normal inspection, and returns concise pixel deltas/blockers without automatic AI calls or retries. 11 isolated V9 + 13 V8 tests passed, adapter syntax compiled. No native Blender qualification or actual production cost/speed/quality measurements; restricted non-blockout Cinema stages only, no arbitrary scene rebuild, asset regeneration, automatic artistic approval or main promotion. Preserve normal fallback and full delivery gates.
+
+
+## Accelerator V10 — Project Frugal candidate
+
+See docs/project-accelerator-v10.md. Strict JSON directives batch six existing camera/static light/material property operations, preserve source and stage quality settings, request no asset regeneration, perform full board review and inspection, record native edits and exact artifact receipts, reuse identical technically passing candidates, and block unsupported/failed repeated requests without automatic AI calls. 17 isolated tests passed, syntax/catalog smoke passed; mocked five identical requests invoke native handler once, not a measured native or quota result. Native Blender and full regressions pending; custom stage restrictions apply. Static edit metadata requires reconciliation on full rebuild. DraftWire repair, broader native generation, USS/Sona adapters and real usage qualification remain pending. No new mandatory paid dependencies or main promotion.
