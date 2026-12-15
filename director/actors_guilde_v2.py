@@ -151,11 +151,14 @@ def compile_performance(spec):
                     eye=[a+b for a,b in zip(origin,offset)]; yaw,pitch=angles(eye,target,actor['heading'])
                     desired[2+i*2:4+i*2]=[yaw,pitch]
             # Eyes lead; residual eye rotation compensates for current head direction.
-            for i in range(2): gaze_state[i]+=(desired[i]-gaze_state[i])*(1-math.exp(-1/(fps*.20)))
+            for i in range(2):
+                step=(desired[i]-gaze_state[i])*(1-math.exp(-1/(fps*.20)))
+                gaze_state[i]+=clamp(step,-120/fps,120/fps)
             for i in range(2,6):
                 limit=32 if i%2==0 else 22
                 goal_eye=clamp(desired[i]-gaze_state[i%2],-limit,limit)
-                gaze_state[i]+=(goal_eye-gaze_state[i])*(1-math.exp(-1/(fps*.055)))
+                step=(goal_eye-gaze_state[i])*(1-math.exp(-1/(fps*.055)))
+                gaze_state[i]+=clamp(step,-240/fps,240/fps)
             controls={k:round(clamp(v,-1 if k in ('breath','head_nod','head_tilt','posture') else 0),6) for k,v in controls.items()}
             samples.append({'frame':f,'controls':controls,'gaze_degrees':dict(zip(GAZE_CHANNELS,[round(x,6) for x in gaze_state])),'target':gaze,'intent':intent,'emotion':{k:round(v,6) for k,v in state.items()}})
         output[name]={'samples':samples,'speech_source':s['source'],'terminal':samples[-1]['emotion']}
