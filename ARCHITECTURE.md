@@ -104,3 +104,6 @@ director.score validates typed actions against production-owned bindings. studio
 
 ## Actors Guilde — character acting and animation
 Actors Guilde is the performance umbrella, initially an opt-in deterministic beat compiler in `director/actors_guilde.py`. It supplies normalized face/body intentions and semantic gaze cues, not rig execution. Existing score, rigging and production adapters remain authoritative; Persona and Fursona provide assets and bindings. See [Actors Guilde V1](docs/actors-guilde-v1.md) for integration boundaries and qualification gates.
+
+## Actors Guilde V2 — continuous performance candidate
+Opt-in V2 adds continuous authored emotional vectors, timed speech/attention tracks, a restricted Blender review adapter, and data diagnostics. V1 stays intact. Native animation layering and Sona integrations are unqualified. See [V2 architecture and limits](docs/actors-guilde-v2.md).
