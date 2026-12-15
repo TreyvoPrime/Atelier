@@ -1,0 +1,97 @@
+{
+  "components": [
+    "Ground",
+    "Foundation",
+    "Wall",
+    "Stair"
+  ],
+  "roots": [
+    "Ground"
+  ],
+  "connections": [
+    {
+      "id": "foundation-ground",
+      "child": "Foundation",
+      "support": "Ground",
+      "child_anchor": [
+        0,
+        0,
+        0
+      ],
+      "support_anchor": [
+        0,
+        0,
+        0
+      ],
+      "tolerance": 0.025
+    },
+    {
+      "id": "wall-foundation",
+      "child": "Wall",
+      "support": "Foundation",
+      "child_anchor": [
+        0,
+        0,
+        0
+      ],
+      "support_anchor": [
+        0,
+        0,
+        1
+      ],
+      "tolerance": 0.025
+    },
+    {
+      "id": "stairs-foundation",
+      "child": "Stair",
+      "support": "Foundation",
+      "child_anchor": [
+        0,
+        0,
+        0
+      ],
+      "support_anchor": [
+        1,
+        0,
+        0
+      ],
+      "tolerance": 0.025
+    }
+  ],
+  "routes": [
+    {
+      "id": "street-route",
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          5,
+          0
+        ]
+      ],
+      "supports": [
+        "Ground"
+      ],
+      "half_width": 0.35,
+      "height": 1.8,
+      "sample_step": 0.25
+    }
+  ],
+  "near_intersections": true,
+  "shots": [
+    {
+      "id": "street-shot",
+      "start": 1,
+      "end": 96
+    }
+  ]
+}

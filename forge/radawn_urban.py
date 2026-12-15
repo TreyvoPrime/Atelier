@@ -24,11 +24,17 @@ def organic_street_spine(start_xy, end_xy, *, bend_m=3.2, steps=8):
     return pts
 
 
-def build_radawn_district_plan(*, seed=42, ward="market_ward", street_start=(0.0, 18.0), street_end=(0.0, 66.0), bend_m=2.6):
+def build_radawn_district_plan(*, seed=42, ward="market_ward", street_start=(0.0, 18.0), street_end=(0.0, 66.0), bend_m=2.6, layout_version=1, height_sampler=None):
     """Build a deterministic, reusable urban layout with layered elevation, street curves, props & trees."""
     rng = Random(seed)
     cfg = DISTRICT_PROFILES[ward]
     spine = organic_street_spine(street_start, street_end, bend_m=bend_m, steps=6)
+    if layout_version == 2:
+        from forge.urban_grammar import plan_ward
+        return plan_ward(spine, mode=cfg["district_mode"], ward=ward, seed=seed,
+                         elevation=cfg["elevation_m"], height=height_sampler)
+    if layout_version != 1:
+        raise ValueError("Unsupported district layout version")
     buildings = []
     props = []
     trees = []
@@ -89,6 +95,9 @@ def build_radawn_district_plan(*, seed=42, ward="market_ward", street_start=(0.0
 
 def instantiate_radawn_district(kit, collection, plan, *, height_sampler=None):
     """Instantiate a build_radawn_district_plan into Blender via ModularKitLibrary."""
+    if plan.get("layout_version") == 2:
+        from forge.urban_builder import instantiate_ward
+        return [row["anchor"] for row in instantiate_ward(collection, plan, height_sampler=height_sampler)]
     from forge.modular_kitbash import place_modular_palace_complex, place_modular_townhouse
 
     spawned = []

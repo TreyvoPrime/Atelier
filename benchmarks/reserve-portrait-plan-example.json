@@ -1,0 +1,44 @@
+{
+  "scene": "reserve-part9",
+  "location": "big-lake",
+  "format": "vertical-30",
+  "fps": 30,
+  "blocking": {},
+  "shots": [
+    {
+      "id": "opening",
+      "purpose": "Replace with approved opening beat",
+      "subject": null,
+      "dialogue": "REPLACE with approved Rue line",
+      "seconds": 3,
+      "lens": 50,
+      "movement": "static",
+      "transition": "cut",
+      "eye": [
+        0,
+        -4,
+        1
+      ],
+      "aim": [
+        0,
+        0,
+        1
+      ],
+      "camera_object": "REPLACE with existing camera name",
+      "asset_ids": [
+        "lake",
+        "rue",
+        "rue-line"
+      ]
+    }
+  ],
+  "audio": [
+    {
+      "shot": "opening",
+      "file": "rue-line.wav",
+      "asset_id": "rue-line",
+      "offset": 0,
+      "gain": 1
+    }
+  ]
+}

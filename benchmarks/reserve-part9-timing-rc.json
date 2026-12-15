@@ -1,0 +1,303 @@
+{
+  "status": "draft_timing_not_approved",
+  "production": "Rue's Reserve — Part 9: The Entire Reserve",
+  "fps": 30,
+  "format": "vertical-30",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "frames": 2940,
+  "seconds": 98,
+  "notes": "Shot durations and world assignments are provisional editorial decisions; shot 32 requires separate editorial inserts/title, and all timing must be aligned to actual dialogue. No narrator; preserve all locked script requirements.",
+  "shots": [
+    {
+      "id": "shot-01",
+      "scene": 1,
+      "world": "valley",
+      "frames": 90,
+      "start": 1,
+      "end": 90,
+      "beat": "Rue close-up"
+    },
+    {
+      "id": "shot-02",
+      "scene": 1,
+      "world": "valley",
+      "frames": 90,
+      "start": 91,
+      "end": 180,
+      "beat": "Rue pullback"
+    },
+    {
+      "id": "shot-03",
+      "scene": 1,
+      "world": "valley",
+      "frames": 90,
+      "start": 181,
+      "end": 270,
+      "beat": "Reserve reveal"
+    },
+    {
+      "id": "shot-04",
+      "scene": 2,
+      "world": "valley",
+      "frames": 120,
+      "start": 271,
+      "end": 390,
+      "beat": "Elephant introduction"
+    },
+    {
+      "id": "shot-05",
+      "scene": 2,
+      "world": "forest",
+      "frames": 120,
+      "start": 391,
+      "end": 510,
+      "beat": "Very Big Fox introduction"
+    },
+    {
+      "id": "shot-06",
+      "scene": 2,
+      "world": "lake",
+      "frames": 180,
+      "start": 511,
+      "end": 690,
+      "beat": "Junebug and Rose"
+    },
+    {
+      "id": "shot-07",
+      "scene": 3,
+      "world": "lake",
+      "frames": 90,
+      "start": 691,
+      "end": 780,
+      "beat": "Jordan reveal"
+    },
+    {
+      "id": "shot-08",
+      "scene": 3,
+      "world": "valley",
+      "frames": 60,
+      "start": 781,
+      "end": 840,
+      "beat": "Rue response"
+    },
+    {
+      "id": "shot-09",
+      "scene": 3,
+      "world": "sky",
+      "frames": 60,
+      "start": 841,
+      "end": 900,
+      "beat": "Nidhogg silhouette"
+    },
+    {
+      "id": "shot-10",
+      "scene": 3,
+      "world": "lake",
+      "frames": 60,
+      "start": 901,
+      "end": 960,
+      "beat": "Slattern reveal"
+    },
+    {
+      "id": "shot-11",
+      "scene": 3,
+      "world": "valley",
+      "frames": 60,
+      "start": 961,
+      "end": 1020,
+      "beat": "Pigeon shadow"
+    },
+    {
+      "id": "shot-12",
+      "scene": 3,
+      "world": "valley",
+      "frames": 60,
+      "start": 1021,
+      "end": 1080,
+      "beat": "Arctodus"
+    },
+    {
+      "id": "shot-13",
+      "scene": 3,
+      "world": "valley",
+      "frames": 60,
+      "start": 1081,
+      "end": 1140,
+      "beat": "Wall Face shelters inhabitants"
+    },
+    {
+      "id": "shot-14",
+      "scene": 3,
+      "world": "valley",
+      "frames": 45,
+      "start": 1141,
+      "end": 1185,
+      "beat": "Violet protective field"
+    },
+    {
+      "id": "shot-15",
+      "scene": 3,
+      "world": "forest",
+      "frames": 45,
+      "start": 1186,
+      "end": 1230,
+      "beat": "Fox and crowd"
+    },
+    {
+      "id": "shot-16",
+      "scene": 4,
+      "world": "overlook",
+      "frames": 150,
+      "start": 1231,
+      "end": 1380,
+      "beat": "Goober and Goofball"
+    },
+    {
+      "id": "shot-17",
+      "scene": 4,
+      "world": "overlook",
+      "frames": 120,
+      "start": 1381,
+      "end": 1500,
+      "beat": "Mysterious departure"
+    },
+    {
+      "id": "shot-18",
+      "scene": 5,
+      "world": "cavern",
+      "frames": 120,
+      "start": 1501,
+      "end": 1620,
+      "beat": "Blue discovery"
+    },
+    {
+      "id": "shot-19",
+      "scene": 5,
+      "world": "lake",
+      "frames": 120,
+      "start": 1621,
+      "end": 1740,
+      "beat": "Junebug finds entrance"
+    },
+    {
+      "id": "shot-20",
+      "scene": 5,
+      "world": "lake",
+      "frames": 90,
+      "start": 1741,
+      "end": 1830,
+      "beat": "Rose calls"
+    },
+    {
+      "id": "shot-21",
+      "scene": 5,
+      "world": "cavern",
+      "frames": 120,
+      "start": 1831,
+      "end": 1950,
+      "beat": "Blue recognizes Rose"
+    },
+    {
+      "id": "shot-22",
+      "scene": 6,
+      "world": "valley",
+      "frames": 120,
+      "start": 1951,
+      "end": 2070,
+      "beat": "Ashmaw reveal"
+    },
+    {
+      "id": "shot-23",
+      "scene": 6,
+      "world": "sky",
+      "frames": 60,
+      "start": 2071,
+      "end": 2130,
+      "beat": "Clouds"
+    },
+    {
+      "id": "shot-24",
+      "scene": 6,
+      "world": "lake",
+      "frames": 60,
+      "start": 2131,
+      "end": 2190,
+      "beat": "Water"
+    },
+    {
+      "id": "shot-25",
+      "scene": 6,
+      "world": "valley",
+      "frames": 60,
+      "start": 2191,
+      "end": 2250,
+      "beat": "Violet field fades"
+    },
+    {
+      "id": "shot-26",
+      "scene": 6,
+      "world": "forest",
+      "frames": 60,
+      "start": 2251,
+      "end": 2310,
+      "beat": "Fox shelters inhabitants"
+    },
+    {
+      "id": "shot-27",
+      "scene": 6,
+      "world": "valley",
+      "frames": 90,
+      "start": 2311,
+      "end": 2400,
+      "beat": "Rue response"
+    },
+    {
+      "id": "shot-28",
+      "scene": 7,
+      "world": "cavern",
+      "frames": 210,
+      "start": 2401,
+      "end": 2610,
+      "beat": "Reunion"
+    },
+    {
+      "id": "shot-29",
+      "scene": 7,
+      "world": "cavern",
+      "frames": 90,
+      "start": 2611,
+      "end": 2700,
+      "beat": "Junebug reaction"
+    },
+    {
+      "id": "shot-30",
+      "scene": 8,
+      "world": "cavern",
+      "frames": 60,
+      "start": 2701,
+      "end": 2760,
+      "beat": "Interrupted reunion"
+    },
+    {
+      "id": "shot-31",
+      "scene": 8,
+      "world": "cavern",
+      "frames": 90,
+      "start": 2761,
+      "end": 2850,
+      "beat": "Goober and Goofball reveal"
+    },
+    {
+      "id": "shot-32",
+      "scene": 8,
+      "world": "cavern",
+      "frames": 90,
+      "start": 2851,
+      "end": 2940,
+      "beat": "Cliffhanger and final title; editorial inserts to review"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": "atelier.sequence-fx/1",
+  "fps": 30,
+  "end": 90,
+  "shots": [
+    {
+      "id": "lake",
+      "start": 1,
+      "end": 45,
+      "world": "lake"
+    },
+    {
+      "id": "forest",
+      "start": 46,
+      "end": 90,
+      "world": "forest"
+    }
+  ],
+  "cues": [
+    {
+      "id": "water",
+      "shot": "lake",
+      "kind": "ripple",
+      "start": 3,
+      "end": 35,
+      "center": [
+        0,
+        0,
+        0.05
+      ],
+      "color": [
+        0.4,
+        0.7,
+        1
+      ],
+      "radius": 2,
+      "width": 0.06,
+      "count": 2
+    },
+    {
+      "id": "lights",
+      "shot": "forest",
+      "kind": "glimmers",
+      "start": 48,
+      "end": 85,
+      "center": [
+        1,
+        0,
+        1
+      ],
+      "color": [
+        0.8,
+        0.9,
+        1
+      ],
+      "radius": 1.5,
+      "width": 0.05,
+      "count": 12
+    }
+  ]
+}

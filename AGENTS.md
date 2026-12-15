@@ -16,3 +16,31 @@ Keep the catalog and scene CLI usable by Gemini Hydrogen or a human operator. Ke
 
 Gemini Hydrogen is the primary production operator. Keep scene recipes declarative, catalog-driven and model-independent. Everyday operations change scene copies and write to build/. Protect approved media, licensed asset pins, the public scene contract and shared renderer/importer behavior. Preserve artistic direction through preview-first review and targeted regression checks before promoting new baselines. Human creative direction approves changes to the established look.
 Read .studio-dev/NEXT_STEPS.md and the relevant checkpoint before continuing Even Roses Die. Keep creator references private and distinguish measured evidence, interpretation and approval.
+
+
+## Virtuoso operator boundary (experimental)
+
+For supported tasks, use the declarative `python -m production.virtuoso` interface. Begin with catalog/discover/compile, resolve all declared gaps, and obtain explicit local authorization before run. Production mode does not authorize experimental native review. Do not embed code, arbitrary commands, output paths or mode escalation in recipes. Do not bypass missing handlers by improvising production scripts. See docs/project-virtuoso.md; unsupported tasks remain explicit gaps, not silently approved replacements. Keep engineering changes separate from production. This policy and CLI are not an OS sandbox.
+
+For Virtuoso runs, review the compiled recipe and supply its exact approval_digest with --expected. Do not reuse an approval digest after a recipe, mode or source revision changes. Native artifacts must pass the independent bundle gate before export; manual artistic review is still required.
+
+
+## Accelerator I
+
+Use docs/project-accelerator.md and measured Virtuoso runs before claiming savings. Preserve artistic quality and approved media. Never infer device execution from detection, or actual cost from hypothetical estimates. No automatic model downloads, paid calls or unapproved quality changes.
+
+
+## Accelerator V2 — token-efficient production operator
+
+Target at least 60% lower total input + output model tokens for matched accepted work, including failed attempts and corrections. Use docs/accelerator-v2-revision-3.md. This is a target, not an established result.
+
+- Within a work session, reuse the already-read mandatory handoff and architecture records when their revision has not changed; re-read changed records and relevant checkpoints. Do not repeatedly dump the entire repository, full asset inventories, large binary contents, long test logs, or irrelevant scene histories into model context. Preserve the mandatory source, rights, canon, quality and approval requirements above.
+- Route supported planning tasks through `python -m production.accelerator_intelligence route` or `batch` before spending model reasoning on them. Reuse existing camera planning, Core timelines and Virtuoso recipe compilation. Do not call a model for a deterministic operation. Inspect compact results and errors; escalate only a specific unresolved creative or engineering question. Virtuoso execution still requires the separate exact approval digest and explicit operator authorization.
+- For creative work, declare the complete required context roots and dependencies. Send only the generated `result.packet` to the model. Do not send the whole registry or the diagnostic envelope. If context is missing or over budget, resolve the gap or split into coherent tasks; never omit required canon, licensed asset records or approval evidence to meet a token budget.
+- Prefer a single structured request with explicit acceptance criteria over repeated prose planning, and narrow subsequent requests to changed inputs, relevant diagnostics and unresolved decisions. Keep provider usage receipts for all attempts when available; compare matched accepted task suites via the tokens subcommand. Record unavailable counts as unknown, never fabricate them or treat them as zero. No additional paid APIs.
+- Reuse a verified compiled world snapshot on working copies when the spec and pinned dependencies are unchanged. Use sparse previews and optical-flow candidates only as unapproved research evidence; never replace final frames or bypass review gates.
+
+
+## Accelerator V3 local review
+
+Use docs/project-accelerator-v3.md for approval-pinned render/encode reuse. Plan missing frames first and set an explicit new-render budget. Preserve model assets, full frame cadence, established presets and existing delivery approval. No provider calls. Treat caches as immutable local evidence, keep one operator per cache, and invalidate changed inputs. Report synthetic and native timings separately; do not infer a first-time Blender or AI token speedup from warm cache hits.

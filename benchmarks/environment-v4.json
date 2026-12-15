@@ -1,0 +1,197 @@
+{
+  "version": "atelier.environment/4",
+  "city": {
+    "version": "atelier.environment/3",
+    "id": "genesis-study",
+    "world_revision": "synthetic-world-v4",
+    "seed": 42,
+    "civilization": {
+      "id": "study-culture",
+      "palette": {
+        "wall": [
+          0.72,
+          0.62,
+          0.48,
+          1
+        ],
+        "roof": [
+          0.38,
+          0.19,
+          0.15,
+          1
+        ]
+      },
+      "ornament": 0.5
+    },
+    "nodes": {
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0,
+        80
+      ],
+      "c": [
+        80,
+        80
+      ],
+      "d": [
+        80,
+        0
+      ]
+    },
+    "streets": [
+      {
+        "id": "market",
+        "from": "a",
+        "to": "b",
+        "mode": "market",
+        "via": [
+          [
+            -2,
+            40
+          ]
+        ]
+      },
+      {
+        "id": "upper",
+        "from": "b",
+        "to": "c",
+        "mode": "upper"
+      },
+      {
+        "id": "residential",
+        "from": "c",
+        "to": "d",
+        "mode": "lower"
+      },
+      {
+        "id": "link",
+        "from": "d",
+        "to": "a",
+        "mode": "market"
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "civic-hall",
+        "archetype": "government",
+        "center": [
+          40,
+          49
+        ],
+        "width": 32,
+        "depth": 18,
+        "yaw": 0
+      }
+    ]
+  },
+  "fields": [
+    {
+      "center": [
+        40,
+        49
+      ],
+      "radius": 65,
+      "values": {
+        "prestige": 0.9,
+        "density": 0.8
+      }
+    },
+    {
+      "center": [
+        0,
+        40
+      ],
+      "radius": 35,
+      "values": {
+        "commerce": 0.95,
+        "exposure": 0.8
+      }
+    },
+    {
+      "center": [
+        80,
+        25
+      ],
+      "radius": 32,
+      "values": {
+        "density": 0.7,
+        "vegetation": 0.9
+      }
+    }
+  ],
+  "plazas": [
+    {
+      "id": "public-square",
+      "center": [
+        40,
+        22
+      ],
+      "width": 16,
+      "depth": 12
+    }
+  ],
+  "climate": {
+    "rain": 0.8,
+    "rain_direction": 230,
+    "maintenance": 0.4
+  },
+  "cameras": [
+    {
+      "id": "aerial",
+      "position": [
+        155,
+        -110,
+        95
+      ],
+      "target": [
+        40,
+        40,
+        5
+      ],
+      "lens_mm": 35,
+      "resolution": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "id": "market",
+      "position": [
+        0,
+        -8,
+        2.2
+      ],
+      "target": [
+        0,
+        38,
+        3.8
+      ],
+      "lens_mm": 32,
+      "resolution": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "id": "civic",
+      "position": [
+        40,
+        13,
+        4
+      ],
+      "target": [
+        40,
+        49,
+        7
+      ],
+      "lens_mm": 32,
+      "resolution": [
+        1920,
+        1080
+      ]
+    }
+  ]
+}
