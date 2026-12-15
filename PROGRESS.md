@@ -110,3 +110,6 @@ Built the non-canonical 480-frame review cut with private actor revisions, the t
 
 ### Actors Guilde V1 candidate
 Implemented a standalone multi-actor beat compiler with bounded expression envelopes, actor-specific idle/blinks, authored jaw curves, semantic gaze, intentional stillness and deterministic fingerprints. Nine isolated Python tests passed; committed code and test blob hashes matched local tested files. Added a synthetic Lakstin rehearsal recipe. Blender execution, full regression, real audio alignment and visual approval remain unverified. See [Actors Guilde V1](docs/actors-guilde-v1.md).
+
+### Actors Guilde V2 — Living Expression candidate
+22 new standalone tests passed; 12-second silent Lakstin rehearsal compiled 864 actor-frame samples with 26 channels in 0.0589 seconds. After gaze velocity refinement, configured data bounds and gaze-step flags were clear. Astrea-only data revision affected frames 193–288. Blender unavailable: native execution, visual quality, actual audio alignment and full regression are unverified. See [V2 evidence](docs/actors-guilde-v2.md).
