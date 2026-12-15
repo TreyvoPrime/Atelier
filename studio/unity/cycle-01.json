@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "cycle": "Unity 1",
-  "status": "planning",
+  "status": "integration-blocked",
   "base": {
     "ref": "main",
     "commit": "63d29932c8c377a547b9531cfed2f30592faecf8"
@@ -10,7 +10,8 @@
   "components": {
     "uss": {
       "ref": "project-uss-v8",
-      "commit": "87cbc88f5e806391d40c1a6d4615e47af8449afb"
+      "commit": "87cbc88f5e806391d40c1a6d4615e47af8449afb",
+      "path": "experimental/uss_v8"
     },
     "persona": {
       "ref": "project-persona-v12",
@@ -45,8 +46,12 @@
       "commit": "d9ed01a184586c4f8c624304c7f3e2fab4b50750"
     },
     "wardrobe": {
-      "ref": null,
-      "commit": null
+      "ref": "project-persona-v12",
+      "commit": "5573c1335853b769ba96e59cb8ac040d3fe57724",
+      "path": "experimental/persona_v10/persona/wardrobe5.py",
+      "version": "5.0 RC1",
+      "evidence": "experimental/persona_v10/WARDROBE5.md",
+      "qualification": "native Blender qualification outstanding"
     },
     "vegasona": {
       "ref": null,
@@ -84,5 +89,32 @@
       "status": "pending"
     }
   ],
-  "notes": "Pins are observed branch heads, not proven compatible releases. Null refs require locating source code; no automatic substitutions. No runtime integration has been performed."
+  "notes": "Observed source pins are not proven compatible releases. Wardrobe 5 RC1 code located within Persona V12. Reuse USS V8 native preflight and review rather than building a parallel coordinator. Existing studio/visual_dna.py and studio/semantic_world.py are candidates for shared contracts; inspect and adapt rather than duplicate. All qualification gates remain pending.",
+  "blockers": [
+    {
+      "id": "native-terrain-source",
+      "component": "terasona",
+      "detail": "Independent native source revision not located in inspected GitHub branches. Obtain actual operator worktree and producer handoff."
+    },
+    {
+      "id": "native-vegetation-source",
+      "component": "vegasona",
+      "detail": "Independent native source revision not located in inspected GitHub branches. Obtain actual operator worktree and producer handoff."
+    },
+    {
+      "id": "lakstin-inputs",
+      "component": "areasona",
+      "detail": "USS V8 runbook requires 40 original/approved input GLBs; public Areasona release lacks these binaries. 36 filenames audited upstream; remaining four must come from actual package. Do not use fixtures."
+    },
+    {
+      "id": "buildsona-selection",
+      "component": "buildsona",
+      "detail": "RC2 is an audited source baseline, not evidence that it generated the required Lakstin inputs. Resolve actual producer handoffs and reviewed new research if applicable."
+    },
+    {
+      "id": "runtime-and-art",
+      "component": "uss",
+      "detail": "Native preflight, generation, Blender review, cross-system contract tests and equivalent cost benchmarks not executed in this checkpoint."
+    }
+  ]
 }
