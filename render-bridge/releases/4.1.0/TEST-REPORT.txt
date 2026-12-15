@@ -1,0 +1,30 @@
+ATELIER RENDER BRIDGE V4.1 — QUALIFICATION
+
+Root symptom: RC4 render log reaches final frame and prints the final success
+marker; report lists all four clips and 890 frames. Windows UI displayed
+"failed (exit )", indicating missing exit-code reporting. The exact Windows
+cause is not proven. RC4 departure MP4 was uploaded independently.
+
+V4.1 changes: hold process handle at launch; WaitForExit before reading exit
+code; require fresh per-job completion evidence (render progress/report and
+file sizes, apply success marker and new scene, inspect hash, sync status).
+Only unknown/zero codes can be accepted with evidence; known nonzero codes
+are not silently ignored. Logs retain stderr path and show the last ten lines.
+Sync / retry output offers the last report without a file-browser search.
+GPU counter aggregation combines process rows per physical engine, then
+reports maximum 3D and compute engine use across adapters. No rendering
+algorithm or quality settings changed; original frame cache key unchanged.
+Software update is explicit approval, allowlisted names, size/hash checks,
+PowerShell parser check, local backup, rollback, separate GitHub channel.
+
+PASS: real RC4 departure clip (222 frames) validated with ffprobe, copied,
+contact sheet and manifest generated, and identical retry reused the bundle.
+Only the uploaded clip was available for this local test, not all four RC4
+videos. The complete report was independently checked for 890 listed frames.
+PASS: inherited Python backends compile. No changes to render_scene.py,
+apply_patch.py or sync_render.py; existing RC4 output can be recovered.
+PASS: release manifest hashes/sizes and bootstrap ZIP contents checked.
+NOT TESTED: Windows PowerShell UI, handle retention, GPU counter readings,
+software updater execution/rollback on Windows, live Drive upload, all four
+RC4 videos. This is a candidate hotfix, not a Windows-qualified release.
+Hashes verify bytes against a trusted repository manifest, not a signature.
