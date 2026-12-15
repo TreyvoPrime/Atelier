@@ -27,7 +27,7 @@ def inspect(plan):
             if i:
                 previous=samples[i-1]
                 for k,v in g.items():
-                    if abs(v-previous['gaze_degrees'][k])>12: jumps.append([s['frame'],k,round(v-previous['gaze_degrees'][k],4)])
+                    if abs(v-previous['gaze_degrees'][k])>(120 if k.startswith('head') else 240)/plan['fps']+1e-5: jumps.append([s['frame'],k,round(v-previous['gaze_degrees'][k],4)])
         result[name]={'limit_violations':limits,'gaze_step_flags':jumps,'jaw_active_frames':jaw_frames,
                       'speech_intent_without_articulation_frames':speaking_without_articulation,
                       'speech_source':actor['speech_source'],'constant_controls':sorted(k for k in control_keys if len({s['controls'][k] for s in samples})==1)}
