@@ -74,3 +74,8 @@ Read docs/project-accelerator-v9.md. For supported existing camera optics revisi
 ## Accelerator V10 — Frugal cost-first workflow
 
 Read docs/project-accelerator-v10.md. Prefer exact verified reuse, then a reviewed compact local directive for supported existing camera/light/material revisions. No asset regeneration by default and no automatic paid/AI fallback. Check the actual source review, native eligibility, approved operations and dependency pins. Keep candidates immutable, stop repeated failures, use concise blocker reports, and escalate only unresolved work. Preserve full technical and artistic review; static native edits must be reconciled explicitly before a full rebuild. Use V8 context/attempt gates and V4 measured economics. Measure distinct accepted tasks, not identical cache hits, before claiming allowance savings.
+
+
+## Accelerator V11 — reusable local procedures
+
+Read docs/project-accelerator-v11.md. Prefer a reviewed V11 procedure batch for supported repetitive edits, using exact named targets and approved set/scale values; let the local adapter capture existing static values and expand one V10 directive. Skip requested no-ops, reuse exact verified results, and report unsupported operations without speculative retry. Preserve the native source, provenance, render settings, full board/inspection and artistic delivery gates. Keep runtime/dependency pins current and record all actual accepted-task usage and time; no synthetic or mocked savings claims.

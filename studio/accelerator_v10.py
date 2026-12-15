@@ -9,7 +9,9 @@ import re
 VERSION = 'atelier.frugal/1'
 LIMITS = {'camera.lens': (12, 200), 'camera.aperture': (.1, 128),
           'camera.shift': (-10, 10), 'camera.shift_y': (-10, 10),
-          'light.energy': (0, 100000), 'material.roughness': (0, 1)}
+          'light.energy': (0, 100000), 'material.roughness': (0, 1),
+          'light.radius': (0, 100), 'light.sun_angle': (0, 3.141592653589793),
+          'material.metallic': (0, 1), 'material.specular': (0, 1)}
 
 
 def canonical(value):

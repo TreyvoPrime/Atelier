@@ -64,20 +64,27 @@ def binding(scene,op,bpy):
         if data.users!=1 or data.library or data.override_library or (data.animation_data and data.animation_data.drivers):
             raise ValueError('Shared, linked or driven optics')
         return property_binding(cam,kind.split('.')[1])
-    if kind=='light.energy':
+    if kind in ('light.energy','light.radius','light.sun_angle'):
         obj=scene.objects.get(target)
         if obj is None or obj.type!='LIGHT' or obj.data.users!=1: raise ValueError('Need one existing unshared light')
         static_id(obj.data)
         if obj.data.use_nodes: raise ValueError('Node-driven light unsupported')
+        if kind=='light.radius':
+            if obj.data.type not in ('POINT','SPOT'): raise ValueError('Radius requires point or spot light')
+            return obj.data,'shadow_soft_size'
+        if kind=='light.sun_angle':
+            if obj.data.type!='SUN': raise ValueError('Angle requires sun light')
+            return obj.data,'angle'
         return obj.data,'energy'
-    if kind=='material.roughness':
+    if kind in ('material.roughness','material.metallic','material.specular'):
         mat=bpy.data.materials.get(target)
         if mat is None or not mat.use_nodes or mat.node_tree is None: raise ValueError('Need an existing node material')
         static_id(mat); static_id(mat.node_tree)
         nodes=[n for n in mat.node_tree.nodes if n.type=='BSDF_PRINCIPLED']
         if len(nodes)!=1: raise ValueError('Need one Principled BSDF')
-        node=nodes[0]; socket=node.inputs.get('Roughness')
-        if socket is None or socket.is_linked: raise ValueError('Roughness is linked or unavailable')
+        node=nodes[0]; field={'material.roughness':'Roughness','material.metallic':'Metallic','material.specular':'Specular IOR Level'}[kind]
+        socket=node.inputs.get(field)
+        if socket is None or socket.is_linked: raise ValueError(field+' is linked or unavailable')
         # Reject unused materials: changes must have an actual scene target.
         if not any(o.type=='MESH' and any(s.material==mat for s in o.material_slots) for o in scene.objects):
             raise ValueError('Material not assigned to a scene mesh')
