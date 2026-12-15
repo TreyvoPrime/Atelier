@@ -101,3 +101,6 @@ The Letter uses production recipes to assemble those modules with studio.cinema,
 ## Operator intent
 
 director.score validates typed actions against production-owned bindings. studio.table_performance and studio.performance_layers execute calibrated poses and deformations. production.letter_score is the first cached-stage adapter. director.comparison checks benchmark input equivalence and routes per-shot defects for bounded review. See docs/performance-score.md for scope and constraints.
+
+## Actors Guilde — character acting and animation
+Actors Guilde is the performance umbrella, initially an opt-in deterministic beat compiler in `director/actors_guilde.py`. It supplies normalized face/body intentions and semantic gaze cues, not rig execution. Existing score, rigging and production adapters remain authoritative; Persona and Fursona provide assets and bindings. See [Actors Guilde V1](docs/actors-guilde-v1.md) for integration boundaries and qualification gates.
