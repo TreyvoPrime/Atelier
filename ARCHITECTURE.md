@@ -107,3 +107,6 @@ Actors Guilde is the performance umbrella, initially an opt-in deterministic bea
 
 ## Actors Guilde V2 — continuous performance candidate
 Opt-in V2 adds continuous authored emotional vectors, timed speech/attention tracks, a restricted Blender review adapter, and data diagnostics. V1 stays intact. Native animation layering and Sona integrations are unqualified. See [V2 architecture and limits](docs/actors-guilde-v2.md).
+
+## Actors Guilde V3 — embodied performance
+V3 adds opt-in contact target and reach planning, a restricted walk-only adapter to studio.contact_motion, and motion diagnostics. V2 pairing is timeline/fingerprint validation, not layered execution. See [V3 architecture and limitations](docs/actors-guilde-v3.md).
