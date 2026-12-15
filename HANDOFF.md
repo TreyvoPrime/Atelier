@@ -54,3 +54,6 @@ Use docs/performance-score.md for the cached-stage compiler, limitations, reprod
 
 ## Actors Guilde V2 candidate
 Run the compiler and data review on the synthetic Lakstin rehearsal, then qualify the restricted Blender adapter against disposable copies of approved rigs. Do not use this candidate in final production before native and artistic review. See [V2 operator guide](docs/actors-guilde-v2.md).
+
+## Actors Guilde V3 candidate
+Compile the illustrative embodied rehearsal and inspect target diagnostics; use the guarded walk-only adapter on a fresh disposable Blender stage with real rig bindings. It omits hand and expression tracks and is not approved for episode production. See [V3 operator guide](docs/actors-guilde-v3.md).
