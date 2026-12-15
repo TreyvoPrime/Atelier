@@ -113,3 +113,6 @@ Implemented a standalone multi-actor beat compiler with bounded expression envel
 
 ### Actors Guilde V2 — Living Expression candidate
 22 new standalone tests passed; 12-second silent Lakstin rehearsal compiled 864 actor-frame samples with 26 channels in 0.0589 seconds. After gaze velocity refinement, configured data bounds and gaze-step flags were clear. Astrea-only data revision affected frames 193–288. Blender unavailable: native execution, visual quality, actual audio alignment and full regression are unverified. See [V2 evidence](docs/actors-guilde-v2.md).
+
+### Actors Guilde V3 candidate
+44 V2/V3 focused tests passed (22 new). The 144-frame synthetic rehearsal reached 1.2 m with zero consecutive planted-target drift and 21 hand contact-intent frames. Native walk routing is mock-tested only; Blender, true mesh contact, hand execution, layered performance and visual approval remain pending. See [V3 results](docs/actors-guilde-v3.md).
