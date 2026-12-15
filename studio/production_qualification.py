@@ -69,6 +69,22 @@ def inspect(manifest, root, action):
     fingerprint = hashlib.sha256(json.dumps(pins, sort_keys=True,
                                             separators=(",", ":")).encode()).hexdigest()
 
+    timeline = None
+    if isinstance(inputs, dict) and pins.get("timeline"):
+        try:
+            timeline = json.loads((root / inputs["timeline"]["path"]).read_text(encoding="utf-8-sig"))
+            if not isinstance(timeline, dict):
+                raise ValueError("timeline must be an object")
+            if type(timeline.get("total_frames")) is not int or timeline["total_frames"] < 1:
+                raise ValueError("invalid pinned total_frames")
+            if not isinstance(timeline.get("shots"), list) or not timeline["shots"]:
+                raise ValueError("missing pinned shots")
+            if any(not isinstance(s, dict) for s in timeline["shots"]):
+                raise ValueError("invalid pinned shot")
+        except (OSError, ValueError, TypeError) as exc:
+            errors.append("timeline: " + str(exc))
+            timeline = None
+
     def review(record, label, required_checks=CHECKS, required_kind="motion"):
         if not isinstance(record, dict):
             errors.append(label + ": missing review")
@@ -112,7 +128,7 @@ def inspect(manifest, root, action):
             errors.append("repeated failure unresolved")
         if budget.get("usage_state") not in ("within-budget", "unknown"):
             errors.append("usage budget exhausted or undeclared")
-        if budget.get("usage_state") == "unknown" and not budget.get("unknown_usage_acknowledged"):
+        if budget.get("usage_state") == "unknown" and budget.get("unknown_usage_acknowledged") is not True:
             errors.append("unknown usage requires operator acknowledgement")
 
     if action in ("final-render", "delivery"):
@@ -141,6 +157,13 @@ def inspect(manifest, root, action):
             total = manifest.get("total_frames")
             if type(total) is not int or total < 1 or next_frame - 1 != total:
                 errors.append("timeline frame coverage mismatch")
+        if timeline is not None and isinstance(shots, list):
+            def ranges(items):
+                return [(s.get("id"), s.get("start"), s.get("end"))
+                        for s in items if isinstance(s, dict)]
+            if (ranges(shots) != ranges(timeline["shots"])
+                    or manifest.get("total_frames") != timeline["total_frames"]):
+                errors.append("shot reviews do not match pinned timeline")
         if manifest.get("roster_required") is True:
             review(manifest.get("roster_review"), "roster", ("coverage",), "ledger")
         elif manifest.get("roster_required") is not False:
