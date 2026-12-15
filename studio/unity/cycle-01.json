@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "cycle": "Unity 1",
+  "status": "planning",
+  "base": {
+    "ref": "main",
+    "commit": "63d29932c8c377a547b9531cfed2f30592faecf8"
+  },
+  "coordinator": "uss",
+  "components": {
+    "uss": {
+      "ref": "project-uss-v8",
+      "commit": "87cbc88f5e806391d40c1a6d4615e47af8449afb"
+    },
+    "persona": {
+      "ref": "project-persona-v12",
+      "commit": "5573c1335853b769ba96e59cb8ac040d3fe57724"
+    },
+    "fursona": {
+      "ref": "project-fursona-v8",
+      "commit": "f69801d4dd079a402beb9acc604a72df14d81ff4"
+    },
+    "buildsona": {
+      "ref": "buildsona/v7-rc2",
+      "commit": "73e179e63a1f9e03fd286ca7aa27385b0ee9345f"
+    },
+    "areasona": {
+      "ref": "areasona/v3",
+      "commit": "06503284e00c21b0b06ad338706478ca798a1a66"
+    },
+    "actors_guilde": {
+      "ref": "project-actors-guilde-v3",
+      "commit": "093b200c42b4f0416287634cd051bd0105acf967"
+    },
+    "intensity_forge": {
+      "ref": "intensity-forge/v2-cataclysm",
+      "commit": "5cba0adb2ddede44b33f971baa7debe23349e0ed"
+    },
+    "accelerator": {
+      "ref": "project-accelerator-v2",
+      "commit": "b77ab1bbbedde3aabdcb357faddbdc8e3ad56893"
+    },
+    "texture_forge": {
+      "ref": "texture-forge/v1",
+      "commit": "d9ed01a184586c4f8c624304c7f3e2fab4b50750"
+    },
+    "wardrobe": {
+      "ref": null,
+      "commit": null
+    },
+    "vegasona": {
+      "ref": null,
+      "commit": null
+    },
+    "terasona": {
+      "ref": null,
+      "commit": null
+    }
+  },
+  "qualification": {
+    "source_inventory": "pending",
+    "integration": "pending",
+    "contracts": "pending",
+    "art_review": "pending",
+    "cinematic_benchmark": "pending",
+    "cost_benchmark": "pending",
+    "rollback": "pending",
+    "creator_approval": "pending"
+  },
+  "benchmarks": [
+    {
+      "id": "lakstin",
+      "kind": "environment_and_character",
+      "status": "pending"
+    },
+    {
+      "id": "radawn",
+      "kind": "architecture_and_crowd",
+      "status": "pending"
+    },
+    {
+      "id": "reserve",
+      "kind": "creature_and_environment",
+      "status": "pending"
+    }
+  ],
+  "notes": "Pins are observed branch heads, not proven compatible releases. Null refs require locating source code; no automatic substitutions. No runtime integration has been performed."
+}
