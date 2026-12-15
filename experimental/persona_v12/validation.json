@@ -1,0 +1,60 @@
+{
+  "version": "12.0.0-dev2",
+  "status": "review_only",
+  "local_reproduction": {
+    "byte_identical": 4,
+    "total": 4
+  },
+  "native_runtime_verified": false,
+  "blender_verified": false,
+  "assets": [
+    {
+      "character": "kordian",
+      "triangles": 43456,
+      "baseline_sha256": "715478cee13872eee90c38f380513693b18d8b0417df7178683a4659ea17607d",
+      "sha256": "47fd4daa0c55ea1f09d3a31e6c51f648d6ff9a10a6648c8988943dda409ba47c",
+      "joints": 40,
+      "facial_controls": 21,
+      "clips": 44,
+      "glb_reload": true,
+      "animation_buffers_preserved": true,
+      "degenerate_triangles": 0
+    },
+    {
+      "character": "flamora",
+      "triangles": 54316,
+      "baseline_sha256": "d402fa383af0f2e4f25fbd471df964ca3ac47ede44e2ca3fc0bc8e9f0504bf9d",
+      "sha256": "28f9adcb771d3a3f3746f69c631dfbe6d6382316ae9c76ff4baead1a76aeb9c9",
+      "joints": 40,
+      "facial_controls": 21,
+      "clips": 44,
+      "glb_reload": true,
+      "animation_buffers_preserved": true,
+      "degenerate_triangles": 0
+    },
+    {
+      "character": "miller",
+      "triangles": 30724,
+      "baseline_sha256": "13e08707bcd2ae23523a05ea6d6bb21578afd235a5ee99dbc73070114d5e67a4",
+      "sha256": "d3f3f918713b2f751262bf95ef40bbc78249f4084b411924cae60851259d48f5",
+      "joints": 40,
+      "facial_controls": 21,
+      "clips": 44,
+      "glb_reload": true,
+      "animation_buffers_preserved": true,
+      "degenerate_triangles": 0
+    },
+    {
+      "character": "merchant",
+      "triangles": 41676,
+      "baseline_sha256": "09eaa5f9dd9fa69c879015076807a51635bda348c22177a767f6c17091e947db",
+      "sha256": "0927c3365b94922be43270beb993efd9ff9f4ddb801bb1c99d7988141e1d2ab3",
+      "joints": 40,
+      "facial_controls": 21,
+      "clips": 44,
+      "glb_reload": true,
+      "animation_buffers_preserved": true,
+      "degenerate_triangles": 0
+    }
+  ]
+}
