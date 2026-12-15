@@ -226,3 +226,8 @@ See docs/project-accelerator-v6.md. V4-compatible bounded CPU scheduler, per-run
 ## Accelerator V7 — cold native construction/render candidate
 
 See docs/project-accelerator-v7.md. Opt-in bulk terrain topology/smoothing/UV construction in the existing Kit/Cinema path, separate build timing, identical-plan board comparison, approved-stage cold batch render qualification with exact sample pixels and qualification-overhead gate, full-shot candidate receipt using V3 encoder/technical checks. Nine isolated pure tests passed and new native adapter syntax compiled; no Blender/bpy available, native mesh and render speed/quality/cost unverified. No reduced samples or frame cadence, new paid dependencies, main promotion, or existing production approval changes. Default native routes remain unchanged.
+
+
+## Accelerator V8 — Revision Intelligence candidate
+
+See docs/project-accelerator-v8.md. Bounded dependency-closed revision capsules, explicit acknowledged record references with exact reconstruction, precondition/allowlist scalar data patches, advisory attempt/usage stop gate and local exact pixel change diagnostics. 13 isolated tests passed; syntax and CLI pin/patch smoke passed. Synthetic five-revision context traffic 2,066,085 -> 55,435 bytes (self-contained required records) -> 12,691 bytes (verified receiver-held records). Serialized byte proxies only, no measured Codex allowance, tokens, spend or native production savings. Preserve source/rights/locked canon, established validation and native approval. Full live Lakstin and regression qualification pending; no new paid dependencies or main promotion.

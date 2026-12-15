@@ -59,3 +59,8 @@ Read docs/project-accelerator-v6.md. Use hardware/plan/run with explicit worker,
 ## Accelerator V7 — cold native candidate
 
 Read docs/project-accelerator-v7.md. Use the opt-in bulk meadow only after paired native build/board comparison. Batch rendering is shot-specific, approval-pinned and must pass exact sample pixel and qualification-overhead gates; still inspect complete motion and preserve normal edit/delivery review. Keep existing V3 route when unqualified. No sample/resolution reduction or inferred cost claims. Include all failed attempts and verification time in performance evidence.
+
+
+## Accelerator V8 — revision intelligence
+
+For repeated production revisions use docs/project-accelerator-v8.md. Start from the latest accepted artifact and exact source pin; define one revision objective, complete required context roots and operator-approved editable paths. Supply the capsule packet rather than full inventories. Default to self-contained packets; references require actual exact receiver-held bytes, never guessed memory. Use guarded data patches before rewriting implementation, then validate via established native routes. Use local pixel diagnostics and targeted evidence to reduce unnecessary review, but inspect all impacted work and retain normal full release/visual gates. Record all attempts and respect the advisory stop gate: no repeated candidate, repeated blocker, or budget-exhausted automatic retry. Never conflate serialized bytes with provider allowance, time or dollars.
