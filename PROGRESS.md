@@ -111,3 +111,7 @@ Built the non-canonical 480-frame review cut with private actor revisions, the t
 ## Atelier Unity roadmap checkpoint
 
 Documented the production-driven roadmap in [docs/atelier-unity-roadmap.md](docs/atelier-unity-roadmap.md). Unity 1 remains integration-blocked: native terrain and vegetation source handoffs, 40 approved Lakstin input GLBs, producer selection and native Blender qualification remain outstanding. No runtime changes, tests, renders, cost savings or artistic approvals are claimed for this documentation checkpoint. Next: resolve the real input/source blockers, execute USS V8 preflight and review Lakstin before the farewell sequence and Unity 2.
+
+## Production Qualification V1 — recovery checkpoint
+
+A separate Unity-based candidate adds an evidence-bound CLI preflight, regression fixtures and a recovery ladder for cinematic production following the reported Rue's Reserve finale failures. No source assets or paused episode files were changed. Exact input and evidence hashes, explicit creator review, shot-range coverage and bounded retry records are required for promotion. This is not native integration or artistic qualification. Fixture execution and scheduler integration remain pending; next native task is the five-second locomotion study, followed by interaction, effects, ensemble and continuity studies. Existing Unity release-lock blockers remain unresolved.
