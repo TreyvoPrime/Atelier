@@ -1,0 +1,66 @@
+ATELIER / RENDER BRIDGE V3
+Windows local production dashboard (PowerShell 5.1 + Blender 4.5.3)
+
+UPGRADE FROM V2
+1. Finish or cancel any render in V2 before closing it. Do not run two bridges
+   against the same production simultaneously.
+2. Extract this ZIP into your EXISTING Render Bridge application folder and
+   replace the application files. Keep local-settings.json (not in this ZIP).
+   You can also use a separate folder and copy local-settings.json from V2.
+   The RC3 production folder and its large .blend/audio files are untouched.
+3. Double-click Start-Render-Bridge.bat. Blender and project settings carry over.
+   New users can Choose Blender and Choose scene. No extra Python or Git needed.
+
+V3 CONTROLS
+- Auto-check updates: checks the original GitHub channel every two minutes
+  while idle with a scene selected, unless disabled. A notification appears
+  in the dashboard when a compatible release is found. Click Check GitHub,
+  Review JSON, then Apply update to explicitly approve it. No automatic apply.
+- Progress: completed frames / selected frames, and estimated remaining frame
+  render time after the first new frame finishes. Encoding time is excluded;
+  the estimate can fluctuate and cached frames may make it conservative.
+- Hardware: system CPU/RAM and busiest reported GPU engine usage via Windows
+  CIM counters, refreshed about every eight seconds. Unavailable counters
+  show N/A. The GPU value is not an aggregate percentage or a VRAM reading.
+- Pause after frame / Resume / Cancel after frame: cooperative control at
+  frame boundaries (during encoding, waits for the encoder). A paused Blender
+  process retains RAM/VRAM. Cancel exits without deleting completed JPEGs.
+  Resume / retry in the same session, or reselect the same mode/ranges after
+  restarting. Existing valid frame files are reused. Re-encoding may repeat.
+- Read scene shots: reads camera markers, native FPS and actual timeline from
+  the current .blend without changing it. The Departure also lists its four
+  representative RC3 test ranges. Select / render shots lets you check ranges
+  or enter custom ranges such as 100-200,350-420. Selected shots are previews
+  at half resolution. Use Render full for full-resolution entire timeline.
+- Compare frames: choose two rendered JPEG/PNG files (same shot/frame preferred)
+  and view side by side. This is a still-image comparison, not synced playback.
+- Other productions: select any compatible Blender 4.5.3 active 3D scene with a
+  nonnegative frame range and valid camera. Native FPS, frame bounds and renderer
+  are retained, full output at 100% resolution. Preview sampling uses the first
+  four camera-marker shots (max two seconds each) or the first two seconds if no
+  markers. Custom ranges work even when no camera markers exist. Choose external
+  mixed WAV and SRT if required. Without a WAV, explicitly approve silent output.
+  The renderer does not automatically mix a source scene's VSE/audio tracks.
+  Multi-scene edits, simulations requiring sequential evaluation, arbitrary
+  linked asset workflows and different Blender versions are not qualified.
+
+SAFETY AND PRIVACY
+No project data, local hardware metrics or video uploads are sent to GitHub.
+Only the public channel is fetched. The source repo is public; keep unreleased
+production files and private patches local. Update patches are declarative JSON,
+base SHA-256 checked, reviewed and approved. No downloaded scripts auto-run.
+New scene revisions are saved separately; the original scene remains intact.
+
+OUTPUT AND CACHE
+Output directories include the source, audio, subtitle and renderer fingerprints.
+V3 does NOT reuse V2's old output cache automatically because the renderer changed.
+Changes to external assets outside the .blend are not fingerprinted; move the
+matching output folder aside before rerendering if those assets change. Per-frame
+rendering enables reliable cooperative control, but full-length GPU throughput
+has not yet been benchmarked against V2's continuous animation render.
+FFmpeg on PATH is optional; Blender's bundled encoder is the fallback. Embedded
+subtitles in MP4 require external FFmpeg. Keep source files and prior renders.
+
+CHANNEL
+https://github.com/TreyvoPrime/Atelier/blob/render-bridge-v2/render-bridge/channel.json
+V2 and V3 share the same data channel; no RC4 patch is included with V3.

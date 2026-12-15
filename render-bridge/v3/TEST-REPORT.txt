@@ -1,0 +1,22 @@
+RENDER BRIDGE V3 / QUALIFICATION REPORT
+Blender 4.5.3 LTS (Linux backend); Windows GUI requires local validation.
+
+PASS Python syntax compilation for patch engine and renderer.
+PASS Generic non-Departure scene inspection: frames 10-15, native 24 FPS,
+     camera marker shots 10-12 and 13-15.
+PASS Selected disjoint shot ranges 10-11 and 13-14 rendered in EEVEE.
+PASS Progress file reached 4/4 frames and 100%; two MP4 previews encoded.
+PASS ffprobe verified 2 frames at 24 FPS, 64x36 for first preview.
+PASS Pause flag produced paused state; cancel while paused returned exit 3.
+PASS Repeated selected shot reused previously saved JPEG (mtime/size unchanged).
+PASS Blender built-in encoding fallback produced valid two-frame 24 FPS MP4.
+PASS Loaded actual Departure RC3 scene and inspected 1-2460 at 60 FPS.
+PASS RC3 inspection reports all four named representative preview ranges.
+PASS RC3 source SHA-256 remains identical to RC3 master.
+PASS Existing V2 declarative patch engine carried over unchanged.
+
+NOT TESTED: Windows PowerShell UI, live CIM CPU/GPU/RAM readings on user's PC,
+GitHub polling from Windows, full 2460-frame render on RX 6600, synchronized
+video comparison (not implemented), full-length audio/subtitle mux in V3,
+performance against V2, all third-party production scenes. The frame-render
+backend was tested, not the complete Windows application. No RC4 patch included.
