@@ -107,3 +107,6 @@ Built the non-canonical 480-frame review cut with private actor revisions, the t
 ## Performance score v1 checkpoint
 
 33 targeted tests passed. Executed a two-actor plan on a pinned copy, rendered five matched samples, a 34-frame nonverbal clip and a 96-frame reference-guided Radawn market study. No new voice requests. Mesh contact, phonetic timing, world continuity and real cross-model studies remain open. See docs/performance-score.md.
+
+### Actors Guilde V1 candidate
+Implemented a standalone multi-actor beat compiler with bounded expression envelopes, actor-specific idle/blinks, authored jaw curves, semantic gaze, intentional stillness and deterministic fingerprints. Nine isolated Python tests passed; committed code and test blob hashes matched local tested files. Added a synthetic Lakstin rehearsal recipe. Blender execution, full regression, real audio alignment and visual approval remain unverified. See [Actors Guilde V1](docs/actors-guilde-v1.md).
