@@ -231,3 +231,8 @@ See docs/project-accelerator-v7.md. Opt-in bulk terrain topology/smoothing/UV co
 ## Accelerator V8 — Revision Intelligence candidate
 
 See docs/project-accelerator-v8.md. Bounded dependency-closed revision capsules, explicit acknowledged record references with exact reconstruction, precondition/allowlist scalar data patches, advisory attempt/usage stop gate and local exact pixel change diagnostics. 13 isolated tests passed; syntax and CLI pin/patch smoke passed. Synthetic five-revision context traffic 2,066,085 -> 55,435 bytes (self-contained required records) -> 12,691 bytes (verified receiver-held records). Serialized byte proxies only, no measured Codex allowance, tokens, spend or native production savings. Preserve source/rights/locked canon, established validation and native approval. Full live Lakstin and regression qualification pending; no new paid dependencies or main promotion.
+
+
+## Accelerator V9 — autonomous native optics revision candidate
+
+See docs/project-accelerator-v9.md. Approval-pinned local working-copy optics edit runner batches existing lens/aperture/shift changes, verifies evaluated values, saves/reopens a candidate, renders a complete same-settings board, runs normal inspection, and returns concise pixel deltas/blockers without automatic AI calls or retries. 11 isolated V9 + 13 V8 tests passed, adapter syntax compiled. No native Blender qualification or actual production cost/speed/quality measurements; restricted non-blockout Cinema stages only, no arbitrary scene rebuild, asset regeneration, automatic artistic approval or main promotion. Preserve normal fallback and full delivery gates.

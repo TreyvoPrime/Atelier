@@ -64,3 +64,8 @@ Read docs/project-accelerator-v7.md. Use the opt-in bulk meadow only after paire
 ## Accelerator V8 — revision intelligence
 
 For repeated production revisions use docs/project-accelerator-v8.md. Start from the latest accepted artifact and exact source pin; define one revision objective, complete required context roots and operator-approved editable paths. Supply the capsule packet rather than full inventories. Default to self-contained packets; references require actual exact receiver-held bytes, never guessed memory. Use guarded data patches before rewriting implementation, then validate via established native routes. Use local pixel diagnostics and targeted evidence to reduce unnecessary review, but inspect all impacted work and retain normal full release/visual gates. Record all attempts and respect the advisory stop gate: no repeated candidate, repeated blocker, or budget-exhausted automatic retry. Never conflate serialized bytes with provider allowance, time or dollars.
+
+
+## Accelerator V9 — local native revision candidate
+
+Read docs/project-accelerator-v9.md. For supported existing camera optics revisions, prefer a reviewed working-copy plan/run over regenerating an environment. Batch coherent edits with exact source values, bounded panel/frame budgets and approval digest. Preserve all normal review evidence and source files. Use only qualified supported stages; if blocked, report the cause once and fall back to existing production tools as appropriate. Do not retry unchanged requests or treat pixel diagnostics as artistic approval. Do not claim real quota or native performance savings before paired accepted-task measurement.
