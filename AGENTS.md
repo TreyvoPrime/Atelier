@@ -16,3 +16,7 @@ Keep the catalog and scene CLI usable by Gemini Hydrogen or a human operator. Ke
 
 Gemini Hydrogen is the primary production operator. Keep scene recipes declarative, catalog-driven and model-independent. Everyday operations change scene copies and write to build/. Protect approved media, licensed asset pins, the public scene contract and shared renderer/importer behavior. Preserve artistic direction through preview-first review and targeted regression checks before promoting new baselines. Human creative direction approves changes to the established look.
 Read .studio-dev/NEXT_STEPS.md and the relevant checkpoint before continuing Even Roses Die. Keep creator references private and distinguish measured evidence, interpretation and approval.
+
+## Production Qualification V1 — long-form gate
+
+Read docs/production-qualification-v1.md before any new long-form production. Preserve rejected and accepted baselines separately. Do not fall back silently to earlier animation engines or render an entire episode before native motion benchmarks and the full animatic have been reviewed. Invoke studio.production_qualification at each applicable stage; missing, stale or rejected evidence blocks promotion. Creator approval must refer to actual footage, not technical completion or an operator score. Stop repeated failures and respect the attempt budget. The checker is a structural preflight candidate, not an automatic render-runner interception or proof of art quality. Keep Rue's Reserve paused until the creator explicitly resumes it.
