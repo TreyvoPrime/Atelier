@@ -107,3 +107,6 @@ Built the non-canonical 480-frame review cut with private actor revisions, the t
 ## Performance score v1 checkpoint
 
 33 targeted tests passed. Executed a two-actor plan on a pinned copy, rendered five matched samples, a 34-frame nonverbal clip and a 96-frame reference-guided Radawn market study. No new voice requests. Mesh contact, phonetic timing, world continuity and real cross-model studies remain open. See docs/performance-score.md.
+
+## Intensity Forge V2 — Cataclysm checkpoint
+Added a separate offline compiler, content-addressed layer cache, 15 passing focused tests and six rendered 2D diagnostic animatics (864 frames, 36 seconds). Camera-only revisions reused four of five layer objects. Blender unavailable on the test host: no 3D, original Blender regression suite or production-quality approval. Next milestone: bind and exercise real reviewed-stage assets and native camera, effects, acting and audio adapters. See docs/intensity-forge-v2-cataclysm.md.

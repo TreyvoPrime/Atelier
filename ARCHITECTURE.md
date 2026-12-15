@@ -101,3 +101,6 @@ The Letter uses production recipes to assemble those modules with studio.cinema,
 ## Operator intent
 
 director.score validates typed actions against production-owned bindings. studio.table_performance and studio.performance_layers execute calibrated poses and deformations. production.letter_score is the first cached-stage adapter. director.comparison checks benchmark input equivalence and routes per-shot defects for bounded review. See docs/performance-score.md for scope and constraints.
+
+## Intensity Forge V2 (experimental)
+The independent studio.intensity_forge_v2 compiler converts explicit beats into a 20-dimensional timeline plus camera, audio, effects and performance directives. It has content-addressed JSON layer storage, but does not yet execute rigged Blender stages or integrate the Actors Guilde and Accelerator runtime. The existing V1 interface remains unchanged. See docs/intensity-forge-v2-cataclysm.md.

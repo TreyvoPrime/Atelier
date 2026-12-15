@@ -16,3 +16,6 @@ Keep the catalog and scene CLI usable by Gemini Hydrogen or a human operator. Ke
 
 Gemini Hydrogen is the primary production operator. Keep scene recipes declarative, catalog-driven and model-independent. Everyday operations change scene copies and write to build/. Protect approved media, licensed asset pins, the public scene contract and shared renderer/importer behavior. Preserve artistic direction through preview-first review and targeted regression checks before promoting new baselines. Human creative direction approves changes to the established look.
 Read .studio-dev/NEXT_STEPS.md and the relevant checkpoint before continuing Even Roses Die. Keep creator references private and distinguish measured evidence, interpretation and approval.
+
+## Intensity Forge V2
+Use the separate offline compiler and schematic diagnostics documented in docs/intensity-forge-v2-cataclysm.md. Never treat a passing plan inspection or layer cache hit as production render approval. Preserve the original V1 interface and reviewed stages; verify actual rig, camera, effect, and audiovisual bindings before promoting a scene.
