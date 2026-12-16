@@ -110,3 +110,6 @@ Opt-in V2 adds continuous authored emotional vectors, timed speech/attention tra
 
 ## Actors Guilde V3 — embodied performance
 V3 adds opt-in contact target and reach planning, a restricted walk-only adapter to studio.contact_motion, and motion diagnostics. V2 pairing is timeline/fingerprint validation, not layered execution. See [V3 architecture and limitations](docs/actors-guilde-v3.md).
+
+## Motion Sculpting V1 (review-only)
+`director/motion_sculpting.py` adds an isolated NumPy local-quaternion enhancement pass with fixed offsets, per-bone permissions, genome settings, contact-chain protection and relative proxy-overlap backtracking. `director/motion_sculpting_blender.py` is an unqualified guarded action-copy adapter. Existing production paths are not modified. See [design and limits](docs/motion-sculpting-v1.md).
