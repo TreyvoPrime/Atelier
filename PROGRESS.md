@@ -119,3 +119,7 @@ Implemented a standalone multi-actor beat compiler with bounded expression envel
 
 ## Motion Sculpting V1 research checkpoint
 15 focused local numerical tests passed, including moving contact-chain locking and collision-proxy backtracking. Three synthetic profiles on 121 samples preserved detected foot contact with zero sampled drift. No Blender runtime or approved production rig was available; native save/reopen, mesh appearance, full repository regression, Draftwire/Accelerator integration and actual artistic approval are outstanding. See [reproduction and limitations](docs/motion-sculpting-v1.md).
+
+
+## Motion Sculpting V2 — research prototype
+32 focused tests passed locally (15 V1 + 17 V2). Synthetic CPU scaling validated through 100,002 vertices after metric falloff correction. No Blender runtime or real production character verification; no claim of production readiness, GPU acceleration or cinematic approval.
