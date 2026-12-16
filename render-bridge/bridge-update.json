@@ -1,26 +1,26 @@
 {
   "schema": 1,
-  "version": "5.1.3",
+  "version": "5.1.4",
   "files": [
     {
       "name": "RenderBridge.ps1",
-      "bytes": 22961,
-      "sha256": "b426d19a458a1d6c4405a641984f4946e379b69b6b06acca8b98a098829950e7"
+      "bytes": 23006,
+      "sha256": "016c3be124ee81d6333acb7efde51e04675e36771be0029a142ff07d92a3a1e7"
     },
     {
       "name": "SceneSync.ps1",
-      "bytes": 22006,
-      "sha256": "97864894331c2a47951b91dd1034d98ee0514cfac0f55f691ee4c34e8baced8f"
+      "bytes": 25658,
+      "sha256": "ae6ddafdc529ddfe27ec61be74ed7eb58f0a08930d10a5a34670bae97d11591c"
     },
     {
       "name": "BridgeUpdate.ps1",
       "bytes": 6918,
-      "sha256": "031d46b1fe9d81d36a7f2a7f63cc2e7411e147e5ae186028a9fd52826ddb848e"
+      "sha256": "af36d986f9be32f986dfe8c757aa66938b16163d907a3e8f6c65680b564b62f9"
     },
     {
       "name": "TEST-REPORT.txt",
-      "bytes": 594,
-      "sha256": "c44118946560cde80641f7402fb51c811f7955477f75fff142f90dd4bd528a08"
+      "bytes": 678,
+      "sha256": "e34182778a62a74a69a7b900293d5ba18d0e8b8b6aede077c41c0fb6fff1f289"
     }
   ]
 }
