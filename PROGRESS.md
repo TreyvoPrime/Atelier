@@ -107,3 +107,7 @@ Built the non-canonical 480-frame review cut with private actor revisions, the t
 ## Performance score v1 checkpoint
 
 33 targeted tests passed. Executed a two-actor plan on a pinned copy, rendered five matched samples, a 34-frame nonverbal clip and a 96-frame reference-guided Radawn market study. No new voice requests. Mesh contact, phonetic timing, world continuity and real cross-model studies remain open. See docs/performance-score.md.
+
+## Atelier Unity roadmap checkpoint
+
+Documented the production-driven roadmap in [docs/atelier-unity-roadmap.md](docs/atelier-unity-roadmap.md). Unity 1 remains integration-blocked: native terrain and vegetation source handoffs, 40 approved Lakstin input GLBs, producer selection and native Blender qualification remain outstanding. No runtime changes, tests, renders, cost savings or artistic approvals are claimed for this documentation checkpoint. Next: resolve the real input/source blockers, execute USS V8 preflight and review Lakstin before the farewell sequence and Unity 2.

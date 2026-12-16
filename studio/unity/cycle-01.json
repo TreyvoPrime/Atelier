@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "cycle": "Unity 1",
+  "status": "integration-blocked",
+  "base": {
+    "ref": "main",
+    "commit": "63d29932c8c377a547b9531cfed2f30592faecf8"
+  },
+  "coordinator": "uss",
+  "components": {
+    "uss": {
+      "ref": "project-uss-v8",
+      "commit": "87cbc88f5e806391d40c1a6d4615e47af8449afb",
+      "path": "experimental/uss_v8"
+    },
+    "persona": {
+      "ref": "project-persona-v12",
+      "commit": "5573c1335853b769ba96e59cb8ac040d3fe57724"
+    },
+    "fursona": {
+      "ref": "project-fursona-v8",
+      "commit": "f69801d4dd079a402beb9acc604a72df14d81ff4"
+    },
+    "buildsona": {
+      "ref": "buildsona/v7-rc2",
+      "commit": "73e179e63a1f9e03fd286ca7aa27385b0ee9345f"
+    },
+    "areasona": {
+      "ref": "areasona/v3",
+      "commit": "06503284e00c21b0b06ad338706478ca798a1a66"
+    },
+    "actors_guilde": {
+      "ref": "project-actors-guilde-v3",
+      "commit": "093b200c42b4f0416287634cd051bd0105acf967"
+    },
+    "intensity_forge": {
+      "ref": "intensity-forge/v2-cataclysm",
+      "commit": "5cba0adb2ddede44b33f971baa7debe23349e0ed"
+    },
+    "accelerator": {
+      "ref": "project-accelerator-v2",
+      "commit": "b77ab1bbbedde3aabdcb357faddbdc8e3ad56893"
+    },
+    "texture_forge": {
+      "ref": "texture-forge/v1",
+      "commit": "d9ed01a184586c4f8c624304c7f3e2fab4b50750"
+    },
+    "wardrobe": {
+      "ref": "project-persona-v12",
+      "commit": "5573c1335853b769ba96e59cb8ac040d3fe57724",
+      "path": "experimental/persona_v10/persona/wardrobe5.py",
+      "version": "5.0 RC1",
+      "evidence": "experimental/persona_v10/WARDROBE5.md",
+      "qualification": "native Blender qualification outstanding"
+    },
+    "vegasona": {
+      "ref": null,
+      "commit": null
+    },
+    "terasona": {
+      "ref": null,
+      "commit": null
+    }
+  },
+  "qualification": {
+    "source_inventory": "pending",
+    "integration": "pending",
+    "contracts": "pending",
+    "art_review": "pending",
+    "cinematic_benchmark": "pending",
+    "cost_benchmark": "pending",
+    "rollback": "pending",
+    "creator_approval": "pending"
+  },
+  "benchmarks": [
+    {
+      "id": "lakstin",
+      "kind": "environment_and_character",
+      "status": "pending"
+    },
+    {
+      "id": "radawn",
+      "kind": "architecture_and_crowd",
+      "status": "pending"
+    },
+    {
+      "id": "reserve",
+      "kind": "creature_and_environment",
+      "status": "pending"
+    }
+  ],
+  "notes": "Observed source pins are not proven compatible releases. Wardrobe 5 RC1 code located within Persona V12. Reuse USS V8 native preflight and review rather than building a parallel coordinator. Existing studio/visual_dna.py and studio/semantic_world.py are candidates for shared contracts; inspect and adapt rather than duplicate. All qualification gates remain pending.",
+  "blockers": [
+    {
+      "id": "native-terrain-source",
+      "component": "terasona",
+      "detail": "Independent native source revision not located in inspected GitHub branches. Obtain actual operator worktree and producer handoff."
+    },
+    {
+      "id": "native-vegetation-source",
+      "component": "vegasona",
+      "detail": "Independent native source revision not located in inspected GitHub branches. Obtain actual operator worktree and producer handoff."
+    },
+    {
+      "id": "lakstin-inputs",
+      "component": "areasona",
+      "detail": "USS V8 runbook requires 40 original/approved input GLBs; public Areasona release lacks these binaries. 36 filenames audited upstream; remaining four must come from actual package. Do not use fixtures."
+    },
+    {
+      "id": "buildsona-selection",
+      "component": "buildsona",
+      "detail": "RC2 is an audited source baseline, not evidence that it generated the required Lakstin inputs. Resolve actual producer handoffs and reviewed new research if applicable."
+    },
+    {
+      "id": "runtime-and-art",
+      "component": "uss",
+      "detail": "Native preflight, generation, Blender review, cross-system contract tests and equivalent cost benchmarks not executed in this checkpoint."
+    }
+  ]
+}
