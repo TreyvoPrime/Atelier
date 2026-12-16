@@ -104,6 +104,10 @@ def discover_studio_forges():
         "quality_inspector": "studio.inspector",
         "asset_vault": "studio.vault",
         "visual_dna": "studio.visual_dna",
+        # Wave 2 anime action, terrain & motion sculpting modules
+        "action_cinema": "studio.action_cinema",
+        "combat_motion": "animation.combat_motion",
+        "anime_battle_terrain": "terrain.anime_battle",
         # Explicitly verify nonexistent/planned systems are NOT faked as available
         "lore_forge_standalone": "lore.engine",
         "life_forge_standalone": "life.engine",
@@ -333,4 +337,24 @@ def resolve_creative_conflict(category, description, *, preferred_option, fallba
         "resolution": chosen,
         "priority_driver": driver,
         "compromise_logged": chosen != preferred_option,
+    }
+
+
+def evaluate_beat_camera_grammar(beat: EmotionalBeat, profile: ProductionDirectionProfile | None = None):
+    """Wave 2 hook: map an EmotionalBeat + ProductionDirectionProfile to action camera grammar."""
+    from studio.action_cinema import compute_beat_dutch_tilt
+
+    purpose = (beat.purpose or "").lower()
+    cam_emph = (beat.camera_emphasis or "").lower()
+    if any(k in purpose for k in ("clash", "strike", "impact", "combat")) or cam_emph == "impact":
+        movement = "crash_zoom" if beat.duration_sec <= 1.8 else "whip_pan"
+    elif beat.start_emotion != beat.end_emotion or cam_emph in ("climax", "reveal"):
+        movement = "dutch_tilt"
+    else:
+        movement = "static"
+    return {
+        "beat_id": beat.beat_id,
+        "recommended_movement": movement,
+        "dutch_tilt_deg": compute_beat_dutch_tilt(beat, profile=profile),
+        "max_camera_shake": getattr(profile, "max_camera_shake", 0.12) if profile else 0.12,
     }

@@ -291,3 +291,30 @@ def compile_universal_scene(spec, world: SemanticWorld | None = None, *, binding
         unsupported_cases=tuple(unsupported),
         fingerprint=fingerprint(fp_payload),
     )
+
+
+# Wave 2 Combat & Sakuga Action Vocabulary (non-overlapping extension to GENESIS_ACTIONS)
+WAVE2_COMBAT_ACTIONS = {
+    "strike": {"layer": "combat", "requires": ("armature", "hands"), "step_mode": "twos"},
+    "dodge": {"layer": "combat", "requires": ("armature",), "step_mode": "adaptive"},
+    "clash": {"layer": "combat", "requires": ("armature", "hands"), "step_mode": "ones"},
+    "impact_hold": {"layer": "combat", "requires": ("armature",), "step_mode": "threes"},
+}
+
+
+def expand_combat_intent(intent_row, fps: int = 24):
+    """Expand a Wave 2 combat intent into anticipation -> strike -> hitstop -> settle cues."""
+    actor_id = intent_row.get("actor", "actor_a")
+    target = intent_row.get("target", "")
+    start = int(intent_row.get("start", 1))
+    end = max(start + 6, int(intent_row.get("end", start + 24)))
+    span = end - start
+    t_ant = start + max(2, int(span * 0.25))
+    t_hit = start + max(4, int(span * 0.50))
+    t_hold = min(end - 1, t_hit + max(2, int(span * 0.16)))
+    return [
+        UniversalCue(actor=actor_id, action="strike", start=start, end=t_ant, target=target, strength=0.4, params={"phase": "anticipation", "step_mode": "twos"}),
+        UniversalCue(actor=actor_id, action="strike", start=t_ant + 1, end=t_hit, target=target, strength=1.0, params={"phase": "strike", "step_mode": "ones"}),
+        UniversalCue(actor=actor_id, action="impact_hold", start=t_hit + 1, end=t_hold, target=target, strength=1.0, params={"phase": "hitstop", "fps": fps}),
+        UniversalCue(actor=actor_id, action="strike", start=t_hold + 1, end=end, target=target, strength=0.75, params={"phase": "overshoot_settle", "step_mode": "twos"}),
+    ]

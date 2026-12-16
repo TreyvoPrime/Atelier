@@ -467,3 +467,39 @@ class TerrainForge:
         self.scene.render.filepath = str(out)
         bpy.ops.render.render(write_still=True)
         return out
+
+    def build_anime_battle_arena(self, battle_spec=None, *, name="AnimeBattleTerrain", step=1, fog_profile=None, camera_eye=(0.0, -14.0, 3.0)):
+        """Wave 2 hook: build stylized anime battle terrain mesh and depth-fog layers."""
+        from terrain.anime_battle_bpy import apply_depth_fog_to_scene_bpy, build_anime_battle_mesh_bpy
+
+        res = build_anime_battle_mesh_bpy(self.scene, battle_spec, name=name, step=step, collection=self.root_collection)
+        self.heightfield = res["heightfield"]
+        self.masks = res["masks"]
+        fog = apply_depth_fog_to_scene_bpy(self.scene, camera_eye=camera_eye, profile=fog_profile)
+        res["depth_fog"] = fog
+        return res
+
+    def apply_battle_crater(self, center_xy, *, radius=4.0, depth=1.2, rim_height=0.45, terrain_obj=None, quality="production", profile="cinematic_anime"):
+        """Wave 2 hook: carve an impact crater into active heightfield and place crater decals."""
+        from terrain.anime_battle_bpy import apply_crater_and_decals_bpy
+
+        if self.heightfield is None:
+            raise ValueError("Generate terrain or build_anime_battle_arena before applying a crater.")
+        width = float(self.spec.data["geometry"]["width"]) if self.spec else 120.0
+        length = float(self.spec.data["geometry"]["length"]) if self.spec else 120.0
+        res = apply_crater_and_decals_bpy(
+            self.heightfield,
+            width,
+            length,
+            center_xy,
+            radius=radius,
+            depth=depth,
+            rim_height=rim_height,
+            scene=self.scene,
+            collection=self.root_collection,
+            quality=quality,
+            profile=profile,
+            terrain_obj=terrain_obj,
+        )
+        self.heightfield = res["crater"].heightfield
+        return res

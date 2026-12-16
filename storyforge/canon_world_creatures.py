@@ -8,7 +8,11 @@ from random import Random
 
 import bpy
 from mathutils import Vector
-from PIL import Image, ImageStat
+try:
+    from PIL import Image, ImageStat
+except ImportError:
+    Image = None
+    ImageStat = None
 
 from engine.spec import ROOT
 from rigging.skeleton import SecondaryMotionController, apply_semantic_skin_weights, generate_creature_skeleton

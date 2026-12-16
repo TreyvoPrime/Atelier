@@ -6,7 +6,11 @@ import os
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+try:
+    from PIL import Image, ImageFilter
+except ImportError:
+    Image = None
+    ImageFilter = None
 
 from engine.spec import ROOT
 from studio.asset_inventory import inventory

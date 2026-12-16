@@ -5,7 +5,10 @@ import json
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
 
 from engine.spec import ROOT
 from studio.art_direction import BUILTIN_PRESETS, _deep_merge, resolve_profile

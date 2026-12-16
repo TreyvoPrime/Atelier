@@ -7,7 +7,13 @@ import bpy
 import bmesh
 from mathutils import Vector
 import numpy as np
-from PIL import Image
+import struct
+import zlib
+
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
 
 from studio.art_direction import resolve_profile
 from terrain.materials import load_image_cached
@@ -78,6 +84,33 @@ def _fbm(size, seed=11, base_k=4, octaves=4):
         amp *= 0.55
     acc /= max(1e-6, tot)
     return acc
+
+
+
+def _write_png_pure(path, arr_u8):
+    """Minimal stdlib-only PNG writer for RGBA (H,W,4) or Grayscale (H,W) uint8 arrays."""
+    h, w = arr_u8.shape[:2]
+    if arr_u8.ndim == 2:
+        color_type = 0
+        raw = b"".join(b"\x00" + arr_u8[y].tobytes() for y in range(h))
+    else:
+        color_type = 6
+        raw = b"".join(b"\x00" + arr_u8[y].tobytes() for y in range(h))
+
+    def _chunk(tag, data):
+        return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    ihdr = struct.pack("!IIBBBBB", w, h, 8, color_type, 0, 0, 0)
+    png = b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", ihdr) + _chunk(b"IDAT", zlib.compress(raw, 6)) + _chunk(b"IEND", b"")
+    Path(path).write_bytes(png)
+
+
+def _save_png(path, arr_float):
+    arr_u8 = (np.clip(arr_float, 0.0, 1.0) * 255).round().astype(np.uint8)
+    if Image is not None:
+        Image.fromarray(arr_u8).save(path)
+    else:
+        _write_png_pure(path, arr_u8)
 
 
 def generate_decal_textures(decal_type, out_dir=None, size=256):
@@ -167,8 +200,8 @@ def generate_decal_textures(decal_type, out_dir=None, size=256):
         rgba[..., 3] = np.clip(pat * mask * 0.88, 0.0, 0.95)
         rough[:] = 0.54
 
-    Image.fromarray((np.clip(rgba, 0.0, 1.0) * 255).round().astype(np.uint8)).save(col_p)
-    Image.fromarray((np.clip(rough, 0.0, 1.0) * 255).round().astype(np.uint8)).save(rgh_p)
+    _save_png(col_p, rgba)
+    _save_png(rgh_p, rough)
     return {"BaseColor": str(col_p), "Roughness": str(rgh_p), "type": dtype}
 
 
@@ -331,3 +364,22 @@ def place_ground_decals(decal_specs, *, coords=None, heightfield=None, scene=Non
         obj["atelier_ground_decal"] = dtype
         placed.append(obj)
     return placed
+
+
+def place_crater_decals(crater_result, *, coords=None, scene=None, collection=None, quality="production", profile="cinematic_anime"):
+    """Wave 2 hook: place terrain-conforming decals from an ImpactCraterResult."""
+    specs = []
+    for hook in getattr(crater_result, "decal_hooks", []):
+        d = dict(hook)
+        d.setdefault("size", round(float(hook.get("radius", crater_result.radius)) * 2.0, 3))
+        d.setdefault("yaw_deg", float(hook.get("rotation_deg", 0.0)))
+        specs.append(d)
+    return place_ground_decals(
+        specs,
+        coords=coords,
+        heightfield=crater_result.heightfield,
+        scene=scene,
+        collection=collection,
+        quality=quality,
+        profile=profile,
+    )
