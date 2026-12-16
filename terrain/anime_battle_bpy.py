@@ -127,6 +127,9 @@ def apply_depth_fog_to_scene_bpy(
     fog_res = compute_depth_fog_layers(camera_eye, pts, profile)
 
     world = getattr(scene, "world", None)
+    if world is None and hasattr(bpy.data, "worlds"):
+        world = bpy.data.worlds.new("Wave2World")
+        scene.world = world
     if world is not None and hasattr(world, "mist_settings"):
         world.mist_settings.use_mist = True
         world.mist_settings.start = float(profile.near_clear_m)

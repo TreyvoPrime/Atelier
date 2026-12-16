@@ -40,7 +40,10 @@ def apply_stepped_combat_curve_bpy(
     hold_frames=None,
 ):
     """Sample a sakuga combat timing curve and keyframe bone rotation with CONSTANT stepping."""
-    bone = rig.pose.bones[bone_name]
+    pose = getattr(rig, "pose", None)
+    if pose is None or bone_name not in getattr(pose, "bones", {}):
+        raise ValueError(f"Pose bone {bone_name!r} unavailable on rig {getattr(rig, 'name', rig)!r}")
+    bone = pose.bones[bone_name]
     bone.rotation_mode = "QUATERNION"
     rest = bone.rotation_quaternion.copy()
     axis_v = Vector(axis).normalized()
@@ -71,8 +74,13 @@ def apply_hitstop_plateau_bpy(scene, rig, bone_names, start_frame, hold_frames):
     hold_frames = max(1, int(hold_frames))
     scene.frame_set(int(start_frame))
     frozen_quats = {}
+    pose = getattr(rig, "pose", None)
+    if pose is None:
+        raise ValueError(f"rig.pose is None on rig {getattr(rig, 'name', rig)!r}")
     for bname in bone_names:
-        bone = rig.pose.bones[bname]
+        if bname not in getattr(pose, "bones", {}):
+            raise ValueError(f"Pose bone {bname!r} unavailable on rig {getattr(rig, 'name', rig)!r}")
+        bone = pose.bones[bname]
         bone.rotation_mode = "QUATERNION"
         frozen_quats[bname] = bone.rotation_quaternion.copy()
 

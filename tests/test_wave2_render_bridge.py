@@ -243,5 +243,34 @@ class Wave2RenderBridgeTests(unittest.TestCase):
         with self.assertRaises(AttributeError):
             rig.type = "ARMATURE"
 
+    def test_empty_armature_pose_none_handled_safely(self):
+        """Regression test: Blender 4.5.17 armatures with rig.pose = None must not raise AttributeError."""
+        from studio.wave2_render_bridge import build_wave2_showcase_scene
+        from animation.combat_motion_bpy import apply_stepped_combat_curve_bpy
+
+        orig_new = self.bpy.data.objects.new
+
+        def new_with_none_pose(name, data=None):
+            obj = orig_new(name, data)
+            if obj.type == "ARMATURE":
+                obj.pose = None
+            return obj
+
+        self.bpy.data.objects.new = new_with_none_pose
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                qual = build_wave2_showcase_scene(tmp, preset="wave2_action_showcase", enable_exr=True)
+                self.assertEqual(qual["stepped_keyframes"], 0)
+                self.assertEqual(qual["hitstop_hold_frames"], 0)
+                self.assertTrue((Path(tmp) / "scene.blend").is_file())
+
+            dummy_rig = types.SimpleNamespace(name="EmptyRig", pose=None)
+            with self.assertRaises(ValueError):
+                apply_stepped_combat_curve_bpy(
+                    self.bpy.context.scene, dummy_rig, "upper_arm.R", (1, 0, 0), 45.0, 1, 6
+                )
+        finally:
+            self.bpy.data.objects.new = orig_new
+
 if __name__ == "__main__":
     unittest.main()

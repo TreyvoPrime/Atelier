@@ -49,16 +49,21 @@ def _ensure_proxy_rig_and_sword(bpy_mod, scene):
         arm_data = bpy_mod.data.armatures.new("Wave2CombatArmature") if hasattr(bpy_mod.data, "armatures") else None
         rig = bpy_mod.data.objects.new("Wave2CombatRig", arm_data)
         scene.collection.objects.link(rig)
-        if hasattr(rig, "pose") and hasattr(rig.pose, "bones") and "upper_arm.R" not in rig.pose.bones:
-            # Minimal bone-like placeholder if running under mock or headless factory scene
+        pose = getattr(rig, "pose", None)
+        pose_bones = getattr(pose, "bones", None) if pose is not None else None
+        has_bone = pose_bones is not None and "upper_arm.R" in pose_bones
+        if not has_bone and arm_data is not None and hasattr(arm_data, "edit_bones"):
             try:
-                bpy_mod.context.view_layer.objects.active = rig
+                if hasattr(bpy_mod.context, "view_layer") and hasattr(bpy_mod.context.view_layer, "objects"):
+                    bpy_mod.context.view_layer.objects.active = rig
                 if hasattr(bpy_mod.ops, "object") and hasattr(bpy_mod.ops.object, "mode_set"):
                     bpy_mod.ops.object.mode_set(mode="EDIT")
                     eb = arm_data.edit_bones.new("upper_arm.R")
                     eb.head = (0.2, 0.0, 1.35)
                     eb.tail = (0.55, 0.0, 1.35)
                     bpy_mod.ops.object.mode_set(mode="OBJECT")
+                if hasattr(bpy_mod.context, "view_layer") and hasattr(bpy_mod.context.view_layer, "update"):
+                    bpy_mod.context.view_layer.update()
             except Exception:
                 pass
 
@@ -235,7 +240,9 @@ def build_wave2_showcase_scene(
 
     rig, sword = _ensure_proxy_rig_and_sword(bpy, scene)
     motion_spec = CombatTimingSpec(hitstop_jitter=0.0)
-    bone_name = "upper_arm.R" if hasattr(rig, "pose") and "upper_arm.R" in rig.pose.bones else None
+    pose = getattr(rig, "pose", None)
+    pose_bones = getattr(pose, "bones", None) if pose is not None else None
+    bone_name = "upper_arm.R" if pose_bones is not None and "upper_arm.R" in pose_bones else None
     stepped_res = None
     hitstop_res = None
     if bone_name is not None:
