@@ -1,0 +1,60 @@
+{
+  "version": "atelier.actors-guilde/3",
+  "fps": 24,
+  "frames": 144,
+  "actors": {
+    "Kordian": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "heading": 0,
+      "stance": 0.24,
+      "stride": 0.35,
+      "clearance": 0.06,
+      "walks": [
+        {
+          "start": 1,
+          "end": 72,
+          "distance": 1.2
+        }
+      ],
+      "arms": {
+        "R": {
+          "shoulder": [
+            0.2,
+            0,
+            1.4
+          ],
+          "rest": [
+            0.3,
+            0.1,
+            1.05
+          ],
+          "pole": [
+            1,
+            0,
+            -1
+          ],
+          "upper": 0.32,
+          "lower": 0.3
+        }
+      },
+      "reaches": [
+        {
+          "side": "R",
+          "start": 80,
+          "arrive": 95,
+          "release": 115,
+          "end": 135,
+          "target": [
+            0.35,
+            1.55,
+            1.25
+          ]
+        }
+      ]
+    }
+  }
+}
