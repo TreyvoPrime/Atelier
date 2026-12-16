@@ -1,0 +1,88 @@
+{
+  "version": "atelier.actors-guilde/1",
+  "fps": 24,
+  "frames": 144,
+  "actors": {
+    "Kordian": "reserved",
+    "Syren": "commanding",
+    "Astrea": "warm"
+  },
+  "beats": [
+    {
+      "actor": "Kordian",
+      "start": 1,
+      "end": 70,
+      "emotion": "concern",
+      "intent": "speak",
+      "gaze": "Astrea",
+      "jaw_keys": [
+        [
+          1,
+          0
+        ],
+        [
+          12,
+          0.3
+        ],
+        [
+          25,
+          0.1
+        ],
+        [
+          42,
+          0.42
+        ],
+        [
+          55,
+          0.2
+        ],
+        [
+          70,
+          0
+        ]
+      ]
+    },
+    {
+      "actor": "Astrea",
+      "start": 1,
+      "end": 70,
+      "emotion": "grief",
+      "intent": "listen",
+      "gaze": "Kordian"
+    },
+    {
+      "actor": "Syren",
+      "start": 1,
+      "end": 70,
+      "emotion": "resolve",
+      "intent": "listen",
+      "gaze": "Kordian",
+      "strength": 0.65
+    },
+    {
+      "actor": "Astrea",
+      "start": 71,
+      "end": 144,
+      "emotion": "warm",
+      "intent": "reflect",
+      "gaze": "Kordian",
+      "still": true
+    },
+    {
+      "actor": "Kordian",
+      "start": 71,
+      "end": 144,
+      "emotion": "resolve",
+      "intent": "reflect",
+      "gaze": "Syren"
+    },
+    {
+      "actor": "Syren",
+      "start": 71,
+      "end": 144,
+      "emotion": "concern",
+      "intent": "reflect",
+      "gaze": "Kordian"
+    }
+  ]
+}

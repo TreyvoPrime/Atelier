@@ -101,3 +101,15 @@ The Letter uses production recipes to assemble those modules with studio.cinema,
 ## Operator intent
 
 director.score validates typed actions against production-owned bindings. studio.table_performance and studio.performance_layers execute calibrated poses and deformations. production.letter_score is the first cached-stage adapter. director.comparison checks benchmark input equivalence and routes per-shot defects for bounded review. See docs/performance-score.md for scope and constraints.
+
+## Actors Guilde — character acting and animation
+Actors Guilde is the performance umbrella, initially an opt-in deterministic beat compiler in `director/actors_guilde.py`. It supplies normalized face/body intentions and semantic gaze cues, not rig execution. Existing score, rigging and production adapters remain authoritative; Persona and Fursona provide assets and bindings. See [Actors Guilde V1](docs/actors-guilde-v1.md) for integration boundaries and qualification gates.
+
+## Actors Guilde V2 — continuous performance candidate
+Opt-in V2 adds continuous authored emotional vectors, timed speech/attention tracks, a restricted Blender review adapter, and data diagnostics. V1 stays intact. Native animation layering and Sona integrations are unqualified. See [V2 architecture and limits](docs/actors-guilde-v2.md).
+
+## Actors Guilde V3 — embodied performance
+V3 adds opt-in contact target and reach planning, a restricted walk-only adapter to studio.contact_motion, and motion diagnostics. V2 pairing is timeline/fingerprint validation, not layered execution. See [V3 architecture and limitations](docs/actors-guilde-v3.md).
+
+## Motion Sculpting V1 (review-only)
+`director/motion_sculpting.py` adds an isolated NumPy local-quaternion enhancement pass with fixed offsets, per-bone permissions, genome settings, contact-chain protection and relative proxy-overlap backtracking. `director/motion_sculpting_blender.py` is an unqualified guarded action-copy adapter. Existing production paths are not modified. See [design and limits](docs/motion-sculpting-v1.md).
