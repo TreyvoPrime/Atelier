@@ -1,0 +1,17 @@
+{
+  "scope": "Synthetic Pillow-generated 96 frames, real FFmpeg, 640x360, 24 fps, two shots; excludes native Blender and setup",
+  "cold_seconds": 1.344349842999918,
+  "warm_seconds": 0.010429693000105544,
+  "frame_generator_calls": [
+    96,
+    0
+  ],
+  "encode_calls": [
+    2,
+    0
+  ],
+  "exact_cached_png_signatures": true,
+  "identical_clip_hashes": true,
+  "paid_api_calls": 0,
+  "native_blender_qualified": false
+}

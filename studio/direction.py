@@ -2,6 +2,7 @@
 import re
 from copy import deepcopy
 from math import atan2, degrees, dist, isfinite
+from studio.production_format import validate_format
 
 PACING = {"reflection": 1.45, "family": 1.2, "discovery": 1.1, "suspense": .84,
           "speech": 1.18, "grief": 1.65, "celebration": .9, "action": .66}
@@ -35,7 +36,7 @@ def propose(scene, library):
         shots.append(shot)
     plan = {"scene":scene["id"], "location":scene["location"], "blocking":scene.get("blocking",{}),
             "audio":scene.get("audio", []), "shots":shots, "fps":scene.get("fps", 12)}
-    for field in ("characters", "production", "asset_versions", "lighting_mode", "performance"):
+    for field in ("characters", "production", "asset_versions", "lighting_mode", "performance", "format"):
         if field in scene:
             plan[field] = deepcopy(scene[field])
     validate(plan)
@@ -44,8 +45,9 @@ def propose(scene, library):
 
 def validate(plan):
     ids = set()
-    if not plan["shots"] or plan["fps"] not in (12,24):
-        raise ValueError("Expected non-empty coverage at 12 or 24 fps")
+    validate_format(plan)
+    if not plan["shots"]:
+        raise ValueError("Expected non-empty coverage")
     subjects = set(plan.get("blocking", {}))
     for character in plan.get("characters", []):
         if character["id"] in subjects:

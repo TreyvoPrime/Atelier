@@ -1,0 +1,101 @@
+{
+  "fps": 30,
+  "shots": [
+    {
+      "id": "a",
+      "world": "lake",
+      "frames": 60
+    },
+    {
+      "id": "b",
+      "world": "forest",
+      "frames": 60
+    },
+    {
+      "id": "c",
+      "world": "lake",
+      "frames": 60
+    }
+  ],
+  "library": [
+    {
+      "id": "lake",
+      "kind": "world",
+      "path": "REPLACE.blend",
+      "collection": "REPLACE",
+      "sha256": "REPLACE",
+      "author": "REPLACE",
+      "source": "REPLACE",
+      "license": "REPLACE",
+      "revision": "REPLACE"
+    },
+    {
+      "id": "forest",
+      "kind": "world",
+      "path": "REPLACE.blend",
+      "collection": "REPLACE",
+      "sha256": "REPLACE",
+      "author": "REPLACE",
+      "source": "REPLACE",
+      "license": "REPLACE",
+      "revision": "REPLACE"
+    },
+    {
+      "id": "fox-idle",
+      "kind": "crowd",
+      "path": "REPLACE.blend",
+      "collection": "REPLACE",
+      "sha256": "REPLACE",
+      "author": "REPLACE",
+      "source": "REPLACE",
+      "license": "REPLACE",
+      "revision": "REPLACE",
+      "species": "fox",
+      "action": "authored-idle"
+    }
+  ],
+  "instances": [
+    {
+      "id": "lake-world",
+      "asset": "lake",
+      "world": "lake",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "forest-world",
+      "asset": "forest",
+      "world": "forest",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "fox-01",
+      "asset": "fox-idle",
+      "world": "lake",
+      "position": [
+        2,
+        0,
+        0
+      ],
+      "footprint_radius": 0.5
+    },
+    {
+      "id": "fox-02",
+      "asset": "fox-idle",
+      "world": "lake",
+      "position": [
+        4,
+        0,
+        0
+      ],
+      "footprint_radius": 0.5
+    }
+  ]
+}

@@ -84,6 +84,7 @@ def _apply_asymmetric_expression(meshes, cue):
     asym = float(cue.params.get("asymmetry", 0.25))
     emotion = cue.target.lower()
     ramp = max(4, int((cue.end - cue.start) * 0.25))
+    keyed = 0
 
     for m in meshes:
         if m.type != "MESH" or not m.data.shape_keys:
@@ -108,6 +109,8 @@ def _apply_asymmetric_expression(meshes, cue):
             kb.keyframe_insert("value", frame=max(cue.start, cue.end - ramp))
             kb.value = 0.0
             kb.keyframe_insert("value", frame=cue.end)
+            keyed += 1
+    return keyed
 
 
 def _solve_hand_reach(rig, side_char, target_pos, frame):
@@ -117,7 +120,7 @@ def _solve_hand_reach(rig, side_char, target_pos, frame):
     fa = _find_bone(rig, (f"forearm.{s}", f"LeftForeArm" if s == "L" else "RightForeArm"))
     hd = _find_bone(rig, (f"hand.{s}", f"LeftHand" if s == "L" else "RightHand"))
     if not (ua and fa and hd):
-        return
+        return False
     chain = [p.bone.matrix_local for p in (ua, fa, hd)]
     a, b, c = [m.translation for m in chain]
     length = (a - b).length + (b - c).length
@@ -134,9 +137,10 @@ def _solve_hand_reach(rig, side_char, target_pos, frame):
         pb.rotation_quaternion = rest.inverted() @ (parent.inverted() @ rot) @ rest
         pb.keyframe_insert("rotation_quaternion", frame=frame)
         parent = rot
+    return True
 
 
-def execute_universal_plan(scene, plan, *, actor_objects=None, prop_objects=None):
+def execute_universal_plan(scene, plan, *, actor_objects=None, prop_objects=None, strict=True):
     """Execute a compiled UniversalExecutionPlan inside a Blender scene."""
     actor_objects = actor_objects or {}
     prop_objects = prop_objects or {}
@@ -153,9 +157,18 @@ def execute_universal_plan(scene, plan, *, actor_objects=None, prop_objects=None
 
     # Group cues by actor for clean baseline breathing/blinking
     seen_actors = set()
+    receipts = []
     for cue in plan.cues:
+        receipt = {"actor": cue.actor, "action": cue.action, "start": cue.start,
+                   "end": cue.end, "status": "baked_proxy"}
+        receipts.append(receipt)
+        if cue.action not in {"walk","carry","background_walk","sit","stand","look","notice","listen",
+                              "express","react","pick_up","grasp","transfer","place"}:
+            receipt.update(status="unsupported", reason="No Genesis executor handler")
+            continue
         act_bundle = _get_actor(cue.actor)
         if not act_bundle or not act_bundle["armature"]:
+            receipt.update(status="blocked", reason="Missing actor armature")
             continue
         rig = act_bundle["armature"]
         root = act_bundle["root"]
@@ -169,6 +182,9 @@ def execute_universal_plan(scene, plan, *, actor_objects=None, prop_objects=None
 
         if cue.action in ("walk", "carry", "background_walk"):
             pts = plan.resolved_paths.get(f"{cue.actor}:{cue.start}:{cue.end}")
+            if not pts or len(pts) < 2:
+                receipt.update(status="blocked", reason="Missing resolved path")
+                continue
             if pts and len(pts) >= 2:
                 waypoints = [(p[0], p[1], root.location.z) for p in pts]
                 animate_path_displacement(
@@ -178,6 +194,9 @@ def execute_universal_plan(scene, plan, *, actor_objects=None, prop_objects=None
 
         elif cue.action == "sit":
             seat = prop_objects.get(cue.target) or scene.objects.get(cue.target)
+            if seat is None:
+                receipt.update(status="blocked", reason="Missing seat binding")
+                continue
             if seat is not None:
                 seat_pts = [seat.matrix_world @ Vector(c) for c in seat.bound_box]
                 seat_z = min(p.z for p in seat_pts) + (max(p.z for p in seat_pts) - min(p.z for p in seat_pts)) * 0.48
@@ -210,6 +229,9 @@ def execute_universal_plan(scene, plan, *, actor_objects=None, prop_objects=None
             g = plan.resolved_gaze.get(f"{cue.actor}:{cue.action}:{cue.start}")
             head = _find_bone(rig, ("head", "Head"))
             neck = _find_bone(rig, ("neck", "Neck"))
+            if not g or not head:
+                receipt.update(status="blocked", reason="Missing gaze solution or head bone")
+                continue
             if g and head:
                 yaw = max(-0.95, min(0.95, g["relative_yaw_rad"])) * cue.strength
                 pitch = max(-0.55, min(0.55, g["pitch_rad"])) * cue.strength
@@ -230,16 +252,22 @@ def execute_universal_plan(scene, plan, *, actor_objects=None, prop_objects=None
                     _rotate_bone_world_delta(eb, max(-0.35, min(0.35, g["relative_yaw_rad"])) * 0.4, g["pitch_rad"] * 0.4, 0.0, min(cue.end, cue.start + 4))
 
         elif cue.action in ("express", "react"):
-            _apply_asymmetric_expression(meshes, cue)
+            if not _apply_asymmetric_expression(meshes, cue):
+                receipt.update(status="blocked", reason="No compatible facial shape keys")
 
         elif cue.action in ("pick_up", "grasp", "transfer", "place"):
             prop_id = cue.params.get("prop") or cue.target
             prop = prop_objects.get(prop_id) or scene.objects.get(prop_id)
             if prop is None:
+                receipt.update(status="blocked", reason="Missing prop binding")
                 continue
             hand_b = _find_bone(rig, ("hand.R", "RightHand", "hand.L", "LeftHand"))
-            if hand_b:
-                _solve_hand_reach(rig, "R" if ".R" in hand_b.name or "Right" in hand_b.name else "L", prop.matrix_world.translation, min(cue.end, cue.start + 4))
+            if not hand_b:
+                receipt.update(status="blocked", reason="Missing hand bone")
+                continue
+            if not _solve_hand_reach(rig, "R" if ".R" in hand_b.name or "Right" in hand_b.name else "L", prop.matrix_world.translation, min(cue.end, cue.start + 4)):
+                receipt.update(status="blocked", reason="Missing calibrated arm chain")
+                continue
             # Dynamic keyframed world attachment during hold/transfer/place without requiring pre-parented prop
             if cue.action in ("pick_up", "grasp"):
                 prop.keyframe_insert("location", frame=max(1, cue.start - 1))
@@ -252,7 +280,10 @@ def execute_universal_plan(scene, plan, *, actor_objects=None, prop_objects=None
             elif cue.action == "transfer":
                 rec_bundle = _get_actor(cue.params.get("receiver"))
                 rec_hand = _find_bone(rec_bundle["armature"], ("hand.L", "LeftHand", "hand.R")) if rec_bundle and rec_bundle["armature"] else None
-                for fr in range(cue.start, cue.end + 1, 2):
+                if not rec_hand:
+                    receipt.update(status="blocked", reason="Missing receiver hand")
+                    continue
+                for fr in sorted(set(range(cue.start, cue.end + 1, 2)) | {cue.end}):
                     scene.frame_set(fr)
                     bpy.context.view_layer.update()
                     t = (fr - cue.start) / max(1, cue.end - cue.start)
@@ -271,4 +302,10 @@ def execute_universal_plan(scene, plan, *, actor_objects=None, prop_objects=None
                     t = (fr - cue.start) / max(1, cue.end - cue.start)
                     prop.location = p0.lerp(dest, ease(t))
                     prop.keyframe_insert("location", frame=fr)
-    return {"executed_cues": len(plan.cues), "actors": sorted(seen_actors)}
+    failed = [r for r in receipts if r["status"] != "baked_proxy"]
+    report = {"planned_cues": len(plan.cues), "executed_cues": len(receipts)-len(failed),
+              "actors": sorted(seen_actors), "receipts": receipts, "complete": not failed,
+              "scope": "keyframe proxies only; physical and visual review required"}
+    if strict and failed:
+        raise RuntimeError("Genesis incomplete; discard work copy or inspect with strict=False: " + str(failed))
+    return report

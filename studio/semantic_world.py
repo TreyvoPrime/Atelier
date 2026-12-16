@@ -44,6 +44,9 @@ class SemanticObject:
             dx, dy = self.seating_surface["approach_offset"]
             return (self.position[0] + dx, self.position[1] + dy, self.position[2])
         rad = radians(self.facing_deg)
+        # Default affordance stays outside the inflated semantic bounds.
+        if self.purpose in ("seat", "table", "architecture", "landmark"):
+            offset_m = max(offset_m, sqrt(self.dimensions[0]**2 + self.dimensions[1]**2)/2 + 0.40)
         return (
             round(self.position[0] + sin(rad) * offset_m, 4),
             round(self.position[1] - cos(rad) * offset_m, 4),
@@ -141,55 +144,13 @@ class SemanticWorld:
         }
 
     def walkable_path(self, start_xy, end_xy, *, clearance_m=0.38):
-        """Compute collision-free 2D waypoints avoiding non-walkable occluding objects."""
-        sx, sy = float(start_xy[0]), float(start_xy[1])
-        ex, ey = float(end_xy[0]), float(end_xy[1])
-        obstacles = [
-            o for o in self.objects.values()
-            if o.occludes and not o.walkable and o.purpose in ("architecture", "table", "seat", "landmark")
-        ]
-
-        def _segment_hits(ax, ay, bx, by, obs):
-            (ox0, oy0, _), (ox1, oy1, _) = obs.aabb
-            ox0 -= clearance_m
-            oy0 -= clearance_m
-            ox1 += clearance_m
-            oy1 += clearance_m
-            for step in range(1, 16):
-                t = step / 16.0
-                px = ax + (bx - ax) * t
-                py = ay + (by - ay) * t
-                if ox0 <= px <= ox1 and oy0 <= py <= oy1:
-                    return True
-            return False
-
-        blocking = [o for o in obstacles if _segment_hits(sx, sy, ex, ey, o)]
-        if not blocking:
-            return [(round(sx, 3), round(sy, 3)), (round(ex, 3), round(ey, 3))]
-
-        # Route cleanly around the first blocking obstacle via nearest clear corner
-        obs = blocking[0]
-        (ox0, oy0, _), (ox1, oy1, _) = obs.aabb
-        pad = clearance_m + 0.25
-        corners = [
-            (ox0 - pad, oy0 - pad),
-            (ox1 + pad, oy0 - pad),
-            (ox0 - pad, oy1 + pad),
-            (ox1 + pad, oy1 + pad),
-        ]
-        valid = [
-            c for c in corners
-            if not any(_segment_hits(sx, sy, c[0], c[1], o) or _segment_hits(c[0], c[1], ex, ey, o) for o in obstacles)
-        ]
-        best = min(
-            valid or corners,
-            key=lambda c: hypot_dist(sx, sy, c[0], c[1]) + hypot_dist(c[0], c[1], ex, ey),
-        )
-        return [
-            (round(sx, 3), round(sy, 3)),
-            (round(best[0], 3), round(best[1], 3)),
-            (round(ex, 3), round(ey, 3)),
-        ]
+        """Conservative local route around inflated static semantic bounds."""
+        from studio.core_navigation import route
+        boxes = [(o.aabb[0][:2], o.aabb[1][:2]) for o in self.objects.values()
+                 if o.occludes and not o.walkable
+                 and o.purpose in ("architecture", "table", "seat", "landmark")]
+        return route(start_xy, end_xy, boxes, self.walkable_bounds,
+                     clearance=clearance_m)
 
     @classmethod
     def from_spec(cls, spec):

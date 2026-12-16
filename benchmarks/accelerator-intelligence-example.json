@@ -1,0 +1,46 @@
+[
+  {
+    "id": "canon-timeline",
+    "request": {
+      "kind": "story_timeline",
+      "initial": {},
+      "cues": [],
+      "frames": 48
+    }
+  },
+  {
+    "id": "creative-coverage",
+    "request": {
+      "kind": "creative",
+      "task": "Propose expressive coverage for a quiet reaction, without altering canon.",
+      "roots": [
+        "scene",
+        "locks"
+      ],
+      "records": {
+        "scene": {
+          "data": {
+            "duration_seconds": 2,
+            "emotion": "reflection"
+          },
+          "requires": [
+            "locks"
+          ]
+        },
+        "locks": {
+          "data": {
+            "location_identity": "fixed",
+            "character_design": "fixed"
+          },
+          "requires": []
+        },
+        "unrelated": {
+          "data": {
+            "purpose": "unrelated test data"
+          },
+          "requires": []
+        }
+      }
+    }
+  }
+]

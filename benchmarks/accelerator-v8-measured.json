@@ -1,0 +1,42 @@
+{
+  "scope": "Synthetic five-revision workload, 120 unrelated records, 80 required asset-rights rows, explicit receiver-held bytes; exact required context restored. No actual AI calls, tokens, native rendering or allowance measurements.",
+  "iterations": [
+    {
+      "iteration": 1,
+      "full_registry_bytes": 413217,
+      "fresh_required_bytes": 11087,
+      "acknowledged_delta_bytes": 11087
+    },
+    {
+      "iteration": 2,
+      "full_registry_bytes": 413217,
+      "fresh_required_bytes": 11087,
+      "acknowledged_delta_bytes": 401
+    },
+    {
+      "iteration": 3,
+      "full_registry_bytes": 413217,
+      "fresh_required_bytes": 11087,
+      "acknowledged_delta_bytes": 401
+    },
+    {
+      "iteration": 4,
+      "full_registry_bytes": 413217,
+      "fresh_required_bytes": 11087,
+      "acknowledged_delta_bytes": 401
+    },
+    {
+      "iteration": 5,
+      "full_registry_bytes": 413217,
+      "fresh_required_bytes": 11087,
+      "acknowledged_delta_bytes": 401
+    }
+  ],
+  "totals": {
+    "full_registry_bytes": 2066085,
+    "fresh_required_bytes": 55435,
+    "acknowledged_delta_bytes": 12691
+  },
+  "required_only_reduction": 0.9731690612922508,
+  "delta_vs_required_reduction": 0.7710652115089744
+}

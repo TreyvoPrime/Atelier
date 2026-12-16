@@ -14,10 +14,11 @@ def linear(hex_color):
 
 
 class Kit:
-    def __init__(self, spec, stylized=True, quality="preview"):
+    def __init__(self, spec, stylized=True, quality="preview", *, bulk_meadow=False):
         self.spec = spec
         self.stylized = stylized
         self.quality = quality
+        self.bulk_meadow = bulk_meadow
         self.materials = {}
         self.meshes = {}
         self.groups = {}
@@ -248,7 +249,11 @@ class Kit:
         rural = spec["kind"] == "village"
         rng = Random(spec["seed"])
         if self.stylized:
-            self._build_contoured_meadow(spec, rural, rng)
+            if self.bulk_meadow:
+                from studio.accelerator_v7 import build_meadow
+                build_meadow(self, spec, rural)
+            else:
+                self._build_contoured_meadow(spec, rural, rng)
         else:
             self.piece("Meadow",(0,0,-.25),(340,340,.5),"ground")
         for offset in range(1-spec["rows"],spec["rows"]):

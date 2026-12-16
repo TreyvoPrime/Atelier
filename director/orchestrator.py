@@ -144,7 +144,7 @@ class CameraCandidateEvaluator:
                 "shot_type": stype,
                 "reframed": refr,
                 "score": round(min(1.0, score), 3),
-                "occlusion_free": True,
+                "occlusion_free": None,  # Not evaluated until a stage is available.
                 "mobile_safe_ok": refr["safe_zone"]["bottom"] >= 0.10,
             })
         evaluated.sort(key=lambda c: c["score"], reverse=True)
