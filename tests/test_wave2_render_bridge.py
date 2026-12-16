@@ -1,0 +1,176 @@
+"""Mock-bpy verification tests for Wave 2 Render Bridge V5 integration."""
+import json
+import sys
+import tempfile
+import types
+import unittest
+from pathlib import Path
+
+from tests.test_wave2_bpy_adapters import _install_mock_blender
+
+
+class Wave2RenderBridgeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.bpy, cls.MockObject, cls.MockBone, cls.MockQuaternion = _install_mock_blender()
+        scene = cls.bpy.context.scene
+
+        # Extend mock bpy for Render Bridge V5 (build_scene.py + wave2_render_bridge.py)
+        scene.render = types.SimpleNamespace(
+            engine="BLENDER_EEVEE_NEXT",
+            resolution_x=1920,
+            resolution_y=1080,
+            resolution_percentage=100,
+            fps=24,
+            fps_base=1.0,
+            use_compositing=True,
+        )
+        scene.frame_start = 1
+        scene.frame_end = 72
+        scene.camera = None
+
+        # Expose scene.objects as a list-like view over collection._objs
+        class _SceneObjectsProxy:
+            def __iter__(self):
+                return iter(scene.collection._objs)
+
+            def __len__(self):
+                return len(scene.collection._objs)
+
+            def __getitem__(self, key):
+                for o in scene.collection._objs:
+                    if o.name == key:
+                        return o
+                raise KeyError(key)
+
+        scene.objects = _SceneObjectsProxy()
+
+        def _save_as_mainfile(filepath="", compress=True):
+            p = Path(filepath)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"BLENDER-v405-MOCK" + b"\x00" * 128)
+
+        cls.bpy.ops = types.SimpleNamespace(
+            wm=types.SimpleNamespace(
+                read_factory_settings=lambda use_empty=True: None,
+                save_as_mainfile=_save_as_mainfile,
+            )
+        )
+        cls.bpy.data.armatures = types.SimpleNamespace(
+            new=lambda name: types.SimpleNamespace(name=name, edit_bones=types.SimpleNamespace(new=lambda b: types.SimpleNamespace(head=(0, 0, 0), tail=(0, 1, 0))))
+        )
+        cls.bpy.data.lights = types.SimpleNamespace(
+            new=lambda name, type="SUN": types.SimpleNamespace(name=name, type=type, energy=1.0)
+        )
+        cls.bpy.data.libraries = []
+        cls.bpy.data.images = []
+        cls.bpy.data.objects.get = lambda name: next((o for o in scene.collection._objs if o.name == name), None)
+
+        # Stub minimal dependencies if not unpacked in minimal test env
+        for mod_name, attrs in [
+            ("studio.art_direction", {"resolve_profile": lambda p: {}}),
+            ("terrain.materials", {"load_image_cached": lambda p: None}),
+            ("PIL.Image", {"fromarray": lambda *a, **k: types.SimpleNamespace(save=lambda *x, **y: None)}),
+            ("PIL.ImageDraw", {"Draw": lambda *a, **k: types.SimpleNamespace()}),
+            ("PIL", {}),
+            ("engine", {}),
+            ("engine.spec", {"ROOT": ".", "read": lambda p: {}, "asset_record": lambda n: {}}),
+            ("studio.architecture", {"Kit": object, "linear": lambda c: (1.0, 1.0, 1.0)}),
+            ("studio.direction", {"propose": lambda *a, **k: None, "validate": lambda *a, **k: None, "shot_camera": lambda *a, **k: {}, "shot_ranges": lambda *a, **k: []}),
+            ("studio.world", {"fingerprint": lambda *a, **k: "", "layout": lambda *a, **k: None, "check_locks": lambda *a, **k: None, "sample_references": lambda *a, **k: []}),
+        ]:
+            if mod_name not in sys.modules:
+                m = types.ModuleType(mod_name)
+                for k, v in attrs.items():
+                    setattr(m, k, v)
+                sys.modules[mod_name] = m
+
+        if "PIL" in sys.modules:
+            sys.modules["PIL"].Image = sys.modules.get("PIL.Image")
+            sys.modules["PIL"].ImageDraw = sys.modules.get("PIL.ImageDraw")
+
+        import terrain.decals as decals_mod
+        decals_mod.build_decal_material = lambda dtype, profile="cinematic_anime": types.SimpleNamespace(name=f"Mat_{dtype}")
+
+        # Stub Wave 1 EffectsForge & MultiLayer EXR configurator to verify wiring
+        cls.vfx_calls = []
+        cls.exr_calls = []
+
+        class MockEffectsForge:
+            def __init__(self, scene=None, visual_dna=None, vault=None):
+                self.scene = scene
+
+            def build_non_ribbon_sakuga_clash(self, center=(0, 0, 1.15), **kwargs):
+                cls.vfx_calls.append({"center": center, **kwargs})
+                return [cls.MockObject("SakugaClashFX")]
+
+        def mock_configure_exr_passes(scn, exr_dir):
+            cls.exr_calls.append(str(exr_dir))
+            return types.SimpleNamespace(name="AtelierEXROutput")
+
+        fx_mod = types.ModuleType("studio.effects_forge")
+        fx_mod.EffectsForge = MockEffectsForge
+        sys.modules["studio.effects_forge"] = fx_mod
+
+        er_mod = types.ModuleType("engine.render")
+        er_mod.configure_exr_passes = mock_configure_exr_passes
+        sys.modules["engine.render"] = er_mod
+
+    def setUp(self):
+        scene = self.bpy.context.scene
+        scene.collection._objs.clear()
+        scene.timeline_markers.clear()
+        scene.camera = None
+        self.vfx_calls.clear()
+        self.exr_calls.clear()
+
+    def test_build_scene_entry_point_contract(self):
+        import build_scene
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "rb_out"
+            qual = build_scene.main(["--", "--out", str(out_dir)])
+
+            blend_path = out_dir / "scene.blend"
+            qual_path = out_dir / "qualification.json"
+            self.assertTrue(blend_path.is_file())
+            self.assertGreaterEqual(blend_path.stat().st_size, 100)
+            self.assertTrue(qual_path.is_file())
+
+            loaded = json.loads(qual_path.read_text(encoding="utf-8"))
+            self.assertEqual(loaded["preset"], "wave2_action_showcase")
+            self.assertEqual(qual["shot_count"], 3)
+            self.assertTrue(loaded["exr_configured"])
+            self.assertEqual(loaded["sakuga_vfx_count"], 1)
+
+            # Mirror Render Bridge V5 SceneSync.ps1 reopen validation check
+            s = self.bpy.context.scene
+            self.assertIsNotNone(s.camera)
+            self.assertGreater(len(s.objects), 0)
+            self.assertGreaterEqual(s.frame_end, s.frame_start)
+            self.assertFalse(self.bpy.data.libraries)
+            self.assertEqual(len(s.timeline_markers), 3)
+            self.assertTrue(all(m.camera is not None for m in s.timeline_markers))
+
+    def test_vertical_reel_preset_and_vfx_exr_hooks(self):
+        from studio.wave2_render_bridge import build_wave2_showcase_scene
+
+        with tempfile.TemporaryDirectory() as tmp:
+            qual = build_wave2_showcase_scene(tmp, preset="wave2_vertical_reel", enable_exr=True)
+            self.assertEqual(qual["resolution"], [1080, 1920])
+            self.assertTrue(qual["depth_fog_enabled"])
+            self.assertEqual(qual["crater_decal_count"], 3)
+            self.assertGreater(qual["smear_frames"], 0)
+            self.assertEqual(len(self.vfx_calls), 1)
+            self.assertEqual(len(self.exr_calls), 1)
+            self.assertTrue(self.exr_calls[0].endswith("exr"))
+
+    def test_invalid_preset_raises_value_error(self):
+        from studio.wave2_render_bridge import build_wave2_showcase_scene
+
+        with self.assertRaises(ValueError):
+            build_wave2_showcase_scene(None, preset="nonexistent_preset")
+
+
+if __name__ == "__main__":
+    unittest.main()

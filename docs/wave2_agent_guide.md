@@ -37,8 +37,21 @@ Wave 2 extends `TreyvoPrime/Atelier` (`main` post-PR #27) with three pure-Python
    - `apply_smear_vectors_bpy(...)`: applies volume-preserving (`sx * sy * sz == 1.0`) squash-and-stretch along velocity vectors.
    - `production.performance.apply_combat_performance_pass(...)` evaluates `Performance` channels along stepped sakuga timing curves without altering `production/performance.py:main()`.
 
-## 5. Verification
-Run both the pure-Python and mock-`bpy` verification suites from repo root:
+## 5. Render Bridge V5 Showcase & One-Step Render Preset (`build_scene.py`, `studio/wave2_render_bridge.py`)
+- **Fixed Entry Point (`build_scene.py`)**: Implements the Render Bridge V5 (`atelier-python-v1`) contract:
+  ```bash
+  blender --background --factory-startup --disable-autoexec --python-exit-code 1 \
+    --python build_scene.py -- --out <output_dir> [--preset wave2_action_showcase|wave2_vertical_reel]
+  ```
+- **What `build_wave2_showcase_scene` Wires**:
+  1. Stylized low-to-mid poly battle arena, impact crater decals, and depth fog (`terrain/anime_battle_bpy.py`).
+  2. 3-shot action sequence (`whip_pan`, `crash_zoom` with `EmotionalBeat` dutch tilt + optional 9:16 `VerticalSafeZoneTracker`, `impact_shake`) dispatched via `studio.cinema.camera_for(...)` with `timeline_markers` bound for Render Bridge `render_scene.py`.
+  3. Stepped-twos combat motion, impact hitstop plateau, and volume-preserving smear vectors (`animation/combat_motion_bpy.py`).
+  4. Wave 1 sakuga VFX (`EffectsForge.build_non_ribbon_sakuga_clash`) + MultiLayer EXR compositor passes (`engine.render.configure_exr_passes`).
+  5. Writes `scene.blend` + `qualification.json` satisfying Render Bridge V5 reopen validation.
+
+## 6. Verification
+Run all pure-Python, mock-`bpy` adapter, and Render Bridge verification suites from repo root:
 ```bash
-python -m unittest tests/test_wave2_upgrades.py tests/test_wave2_bpy_adapters.py -v
+python -m unittest tests/test_wave2_upgrades.py tests/test_wave2_bpy_adapters.py tests/test_wave2_render_bridge.py -v
 ```
