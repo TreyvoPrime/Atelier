@@ -1,71 +1,31 @@
 {
   "schema": 1,
-  "version": "4.1.0",
+  "version": "5.1.0",
   "files": [
     {
       "name": "RenderBridge.ps1",
-      "bytes": 18258,
-      "sha256": "982f96d8e70cb9c79217f233d84097ccb3c0a8adbaa45d81985ccaddaac66ab6"
+      "bytes": 22955,
+      "sha256": "b26d339ce9f7520e51a7fab00a4f5577790a507e6426bd71ce76b677ba0e7384"
     },
     {
-      "name": "v3_controls.ps1",
-      "bytes": 8454,
-      "sha256": "bb7b502b1539bb45ccd827267b88ebc25efc0404e2d003183a0aa56527afc916"
-    },
-    {
-      "name": "v4_sync.ps1",
-      "bytes": 9773,
-      "sha256": "92165501c1bd2d5734c1ca56500c67a20151d63afae094a8321e4874929c05ee"
-    },
-    {
-      "name": "v41_jobs.ps1",
-      "bytes": 4737,
-      "sha256": "c8ddcd929c52db2f1eff01b5b80cf4d090cb0321f749d351c4b2e3ef07a6bb26"
+      "name": "SceneSync.ps1",
+      "bytes": 19292,
+      "sha256": "54fe42a1a84ab21644dc7cbe5ce8e061e4d1a77b60dea3fc117ac700afb98505"
     },
     {
       "name": "BridgeUpdate.ps1",
-      "bytes": 5631,
-      "sha256": "75876263333401f8ba9bf7c2997f7e9257ff5be7639d950a9ebc1de4bb0d24f5"
-    },
-    {
-      "name": "apply_patch.py",
-      "bytes": 6519,
-      "sha256": "17dbf4eea98d1f386b4a1ef94bbbc32102587f5b5d8fdbad6a5cc8c81c9a7e44"
-    },
-    {
-      "name": "render_scene.py",
-      "bytes": 9004,
-      "sha256": "49573a9a634193d0e135594aa11f94c16460de509b9dbdd13d53db77d932ce9c"
-    },
-    {
-      "name": "sync_render.py",
-      "bytes": 14232,
-      "sha256": "7cd992266bd6bbcee9784fa9f937e8f8e78f070b7ccab11e5d55a87c535b125e"
-    },
-    {
-      "name": "Start-Render-Bridge.bat",
-      "bytes": 159,
-      "sha256": "9cb0b2d697585c895d7ac354c3e59741a553d864161d3be6181b51f705eabc07"
+      "bytes": 5667,
+      "sha256": "c094598b5b9cebe849279dea45634ee6add1d468a350635dc261e64751d8575d"
     },
     {
       "name": "START-HERE.txt",
-      "bytes": 1439,
-      "sha256": "ce95913a41e1a339f3566f898bec5f6261abc3e683d2f6f818e9e1e80b7baef6"
-    },
-    {
-      "name": "PATCH-PROTOCOL.md",
-      "bytes": 2630,
-      "sha256": "046a97c70cbe7427140280057d8f5147e36a165fd4a61ee99dad109c1cf25f16"
-    },
-    {
-      "name": "REVIEW-WORKFLOW.md",
-      "bytes": 2143,
-      "sha256": "d04a24f06e2201307f75970d5ee2385facf7dfce33649786bb2867f371168f46"
+      "bytes": 3776,
+      "sha256": "6460668b215cb34e423b724ff986eb448e507f0040a56b78e3c936d939f43e5e"
     },
     {
       "name": "TEST-REPORT.txt",
-      "bytes": 1987,
-      "sha256": "1a9f75a20f727305ac337975aaf89671d737b30574f9d45edfedbdbc2a4ae527"
+      "bytes": 512,
+      "sha256": "34f727ad839b426dc7bbfb23d8e433df658812626c0e8144c4d3f3e81bca1051"
     }
   ]
 }

@@ -1,1 +1,16 @@
-{"schema":1,"status":"idle","release":null}
+{
+  "schema": 2,
+  "status": "ready",
+  "release": {
+    "project": "Even Roses Die",
+    "scene": "Phoenix",
+    "revision": "RC3-Review-2",
+    "source": "drive",
+    "kind": "source",
+    "builder": "atelier-python-v1",
+    "bundle": {
+      "bytes": 4258479,
+      "sha256": "ad9c05db755972d5dadfa6ebbca2c0d7d7daab5ae20810aa2bf251aa10a6deec"
+    }
+  }
+}
