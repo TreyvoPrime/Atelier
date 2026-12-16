@@ -48,7 +48,6 @@ def _ensure_proxy_rig_and_sword(bpy_mod, scene):
     if rig is None:
         arm_data = bpy_mod.data.armatures.new("Wave2CombatArmature") if hasattr(bpy_mod.data, "armatures") else None
         rig = bpy_mod.data.objects.new("Wave2CombatRig", arm_data)
-        rig.type = "ARMATURE"
         scene.collection.objects.link(rig)
         if hasattr(rig, "pose") and hasattr(rig.pose, "bones") and "upper_arm.R" not in rig.pose.bones:
             # Minimal bone-like placeholder if running under mock or headless factory scene

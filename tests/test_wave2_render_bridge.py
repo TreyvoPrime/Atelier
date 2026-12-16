@@ -64,6 +64,32 @@ class Wave2RenderBridgeTests(unittest.TestCase):
         )
         cls.bpy.data.libraries = []
         cls.bpy.data.images = []
+        class ReadOnlyTypeMockObject(cls.MockObject):
+            def __init__(self, name, data=None):
+                object.__setattr__(self, "_initializing_ro", True)
+                super().__init__(name, data)
+                object.__setattr__(self, "_initializing_ro", False)
+                if data is not None and hasattr(data, "edit_bones"):
+                    object.__setattr__(self, "_ro_type", "ARMATURE")
+                elif data is not None and hasattr(data, "lens"):
+                    object.__setattr__(self, "_ro_type", "CAMERA")
+                elif data is not None and hasattr(data, "energy"):
+                    object.__setattr__(self, "_ro_type", "LIGHT")
+                else:
+                    object.__setattr__(self, "_ro_type", "MESH")
+
+            @property
+            def type(self):
+                return self._ro_type
+
+            @type.setter
+            def type(self, _value):
+                if getattr(self, "_initializing_ro", False):
+                    return
+                raise AttributeError('bpy_struct: attribute "type" from "Object" is read-only')
+
+        cls.MockObject = ReadOnlyTypeMockObject
+        cls.bpy.data.objects.new = lambda name, data=None: ReadOnlyTypeMockObject(name, data)
         cls.bpy.data.objects.get = lambda name: next((o for o in scene.collection._objs if o.name == name), None)
 
         # Stub minimal dependencies if not unpacked in minimal test env
@@ -206,6 +232,16 @@ class Wave2RenderBridgeTests(unittest.TestCase):
             sys.modules.pop("PIL", None)
             sys.modules.update(saved_mods)
             sys.modules.update(saved_reloads)
+
+    def test_object_type_is_readonly_like_blender(self):
+        """Regression test: _ensure_proxy_rig_and_sword must not assign read-only Object.type."""
+        from studio.wave2_render_bridge import _ensure_proxy_rig_and_sword
+
+        rig, sword = _ensure_proxy_rig_and_sword(self.bpy, self.bpy.context.scene)
+        self.assertEqual(rig.type, "ARMATURE")
+        self.assertEqual(sword.type, "MESH")
+        with self.assertRaises(AttributeError):
+            rig.type = "ARMATURE"
 
 if __name__ == "__main__":
     unittest.main()
