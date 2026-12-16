@@ -1,0 +1,34 @@
+{
+  "schema": "atelier.art-baseline/0.1",
+  "approval_policy": "Creator approval and matched rendered evidence required; references are not production approval",
+  "entries": [
+    {
+      "id": "rc5-flamora-effects",
+      "status": "preferred_direction_by_creator",
+      "source_sha256": "6bb345391ecea809afbd30545b5ce042bfede2419ff4e41b64aa68e64d05723e",
+      "rendered_baseline": "missing"
+    },
+    {
+      "id": "fursona-v6-phoenix-art",
+      "status": "preferred_reference_by_creator",
+      "reference_sha256": "159cf7597730b49d8063f47941886558bb6a44414b35c10cd35c47c1cd0978c2",
+      "note": "visual target; not proof of mesh parity"
+    },
+    {
+      "id": "fursona-v8-phoenix",
+      "status": "technical_alpha",
+      "asset_revision": "8b828fdf90e2e0261c2b2b06491ddf5f836c888ea634745cb355c595be3b9e22",
+      "source_sha256": "f10b2eb3feeb846fa2f2570e70092fe364b15ae77570408fea2bc5402cf20d87"
+    },
+    {
+      "id": "rc6-technical",
+      "status": "unavailable",
+      "note": "source and footage missing"
+    },
+    {
+      "id": "rc7-component-candidate",
+      "status": "pending",
+      "native_render": "not run"
+    }
+  ]
+}
