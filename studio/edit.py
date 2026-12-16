@@ -7,6 +7,12 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from engine.spec import digest
+from studio.action_cinema import (
+    RAPID_CUT_MAX_SEC,
+    RAPID_CUT_MIN_SEC,
+    build_transition_descriptor,
+    sequence_beat_cuts,
+)
 from studio.direction import validate, shot_camera
 from studio.world import fingerprint
 from studio.execution import require_review, require_edit, edit_evidence, write_record
@@ -17,6 +23,29 @@ PRESETS = {"portable":(320,180,4), "animatic":(480,270,6), "draft":(768,432,12),
 
 EXR_MAGIC = b"\x76\x2f\x31\x01"
 REQUIRED_EXR_CHANNELS = ("Combined", "Depth", "Normal", "Albedo", "Emit")
+
+
+def plan_beat_cuts(plan, *, bpm=128.0, min_sec=RAPID_CUT_MIN_SEC, max_sec=RAPID_CUT_MAX_SEC, loop_match=True):
+    """Return a beat-locked copy of plan with 0.4s-1.5s rapid cuts, transition descriptors, and loop seam."""
+    fps = int(plan.get("fps", 24))
+    seq = sequence_beat_cuts(
+        plan.get("shots", []),
+        bpm=bpm,
+        min_sec=min_sec,
+        max_sec=max_sec,
+        fps=fps,
+        loop_match=loop_match,
+    )
+    updated = dict(plan)
+    updated["shots"] = seq["shots"]
+    updated["beat_sync"] = {
+        "bpm": seq["bpm"],
+        "beat_sec": seq["beat_sec"],
+        "total_frames": seq["total_frames"],
+        "total_seconds": seq["total_seconds"],
+        "loop_seam": seq["loop_seam"],
+    }
+    return updated
 
 
 def verify_exr_file(path, required_channels=REQUIRED_EXR_CHANNELS):
@@ -171,6 +200,8 @@ def timeline(out, plan, width, height):
     strips = stage.sequence_editor_create().strips
     cursor = 1
     starts = {}
+    wave3_transitions = []
+    fx_base_channel = len(plan["shots"]) + len(plan.get("audio", [])) + 2
     for i,shot in enumerate(plan["shots"]):
         key = shot["id"]
         count = round(shot["seconds"]*plan["fps"])
@@ -187,11 +218,55 @@ def timeline(out, plan, width, height):
             strip.keyframe_insert("blend_alpha",frame=cursor)
             strip.blend_alpha = 1
             strip.keyframe_insert("blend_alpha",frame=cursor+handle)
+        elif transition in ("whip_blur", "crimson_flash"):
+            desc = shot.get("transition_descriptor") or build_transition_descriptor(
+                transition,
+                duration_frames=shot.get("transition_frames", 2),
+                direction="right" if i % 2 else "left",
+            )
+            dur_f = max(1, min(2, int(desc.get("duration_frames", 2))))
+            if hasattr(strips, "new_effect"):
+                if transition == "whip_blur":
+                    fx = strips.new_effect(
+                        f"{key}_whip_blur",
+                        "GAUSSIAN_BLUR",
+                        channel=fx_base_channel + i,
+                        frame_start=cursor,
+                        frame_end=cursor + dur_f,
+                        seq1=strip,
+                    )
+                    fx.size_x = desc.get("blur_px", 48.0)
+                    fx.size_y = 0.0
+                    fx.keyframe_insert("size_x", frame=cursor)
+                    fx.size_x = 0.0
+                    fx.keyframe_insert("size_x", frame=cursor + dur_f)
+                else:
+                    fx = strips.new_effect(
+                        f"{key}_crimson_flash",
+                        "COLOR",
+                        channel=fx_base_channel + i,
+                        frame_start=cursor,
+                        frame_end=cursor + dur_f,
+                    )
+                    fx.color = tuple(desc.get("color", (0.88, 0.08, 0.18, 1.0))[:3])
+                    fx.blend_type = "ADD"
+                    fx.blend_alpha = float(desc.get("peak_alpha", 0.85))
+                    fx.keyframe_insert("blend_alpha", frame=cursor)
+                    fx.blend_alpha = 0.0
+                    fx.keyframe_insert("blend_alpha", frame=cursor + dur_f)
+            wave3_transitions.append({
+                "shot_id": key,
+                "frame_start": cursor,
+                "frame_end": cursor + dur_f,
+                "descriptor": desc,
+            })
         starts[key] = cursor
         stage.timeline_markers.new(key,frame=cursor)
         cursor += count
         previous_count = count
     stage.frame_end = cursor-1
+    if wave3_transitions:
+        stage["wave3_transitions"] = json.dumps(wave3_transitions)
     for i, cue in enumerate(plan.get("audio", [])):
         start = starts[cue["shot"]] + round(cue.get("offset",0)*plan["fps"])
         source = (out.parents[1]/"audio"/cue["file"]).resolve()
