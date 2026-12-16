@@ -3,14 +3,14 @@
   "status": "ready",
   "release": {
     "project": "Even Roses Die",
-    "scene": "CrimsonVanguard",
-    "revision": "RC1",
-    "source": "github",
+    "scene": "Phoenix",
+    "revision": "RC8-Review-2-60FPS",
+    "source": "drive",
     "kind": "source",
     "builder": "atelier-python-v1",
     "bundle": {
-      "bytes": 2739440,
-      "sha256": "60730f722f5f58fc8f23a1626f3269cd6287f0703b762c0b9aa34c7d1689c26b"
+      "bytes": 6130717,
+      "sha256": "45146b689dba99f89470c121ea30269f91cfa273834bd42560f71adea5c04b03"
     }
   }
 }
