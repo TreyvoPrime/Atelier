@@ -698,6 +698,143 @@ class EffectsForge:
 
         return {"objects": created, "center": [cx, cy, cz], "visual_dna_style": self.dna.style}
 
+    def _build_eroded_sakuga_sheet_material(self, name, color_rgba, emission_strength=2.2):
+        """Hard-edged cel-eroded energy sheet shader (no soft ribbon gradients)."""
+        existing = bpy.data.materials.get(name)
+        if existing is not None:
+            return existing
+        mat = bpy.data.materials.new(name)
+        mat.use_nodes = True
+        mat["atelier_skip_stylize"] = True
+        mat["atelier_custom_surface_shader"] = True
+        mat["atelier_effect_family"] = "sakuga_sheet"
+        nt = mat.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        mix_sh = nt.nodes.new("ShaderNodeMixShader")
+        transp = nt.nodes.new("ShaderNodeBsdfTransparent")
+        emit = nt.nodes.new("ShaderNodeEmission")
+        emit.inputs["Color"].default_value = (color_rgba[0], color_rgba[1], color_rgba[2], 1.0)
+        emit.inputs["Strength"].default_value = float(emission_strength)
+
+        tex = nt.nodes.new("ShaderNodeTexCoord")
+        vor = nt.nodes.new("ShaderNodeTexVoronoi")
+        vor.feature = "DISTANCE_TO_EDGE"
+        vor.inputs["Scale"].default_value = 5.5
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.interpolation = "CONSTANT"
+        ramp.color_ramp.elements[0].position = 0.0
+        ramp.color_ramp.elements[0].color = (1.0, 1.0, 1.0, 1.0)
+        ramp.color_ramp.elements[1].position = 0.28
+        ramp.color_ramp.elements[1].color = (0.0, 0.0, 0.0, 1.0)
+
+        nt.links.new(tex.outputs["Object"], vor.inputs["Vector"])
+        nt.links.new(vor.outputs["Distance"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], mix_sh.inputs["Fac"])
+        nt.links.new(transp.outputs[0], mix_sh.inputs[1])
+        nt.links.new(emit.outputs[0], mix_sh.inputs[2])
+        nt.links.new(mix_sh.outputs[0], out.inputs["Surface"])
+        if hasattr(mat, "blend_method"):
+            mat.blend_method = "CLIP"
+        return mat
+
+    def build_non_ribbon_sakuga_clash(
+        self,
+        center=(0.0, 0.0, 1.15),
+        *,
+        peak_frame=12,
+        step_frames=2,
+        duration_frames=10,
+        primary_color=(1.0, 0.86, 0.42, 1.0),
+        secondary_color=(0.88, 0.22, 0.28, 1.0),
+        scale=1.0,
+        seed=77,
+        emission_budget=10.0,
+    ):
+        """Non-ribbon sakuga clash: faceted impact shards, eroded cel sheets & stepped-twos animation."""
+        col = self._ensure_fx_col()
+        rng = Random(seed)
+        cx, cy, cz = float(center[0]), float(center[1]), float(center[2])
+        created = []
+
+        bm = bmesh.new()
+        shard_count = 14
+        for idx in range(shard_count):
+            theta = (2.0 * pi * idx / shard_count) + rng.uniform(-0.15, 0.15)
+            phi = rng.uniform(-0.45, 0.65)
+            length = rng.uniform(0.65, 1.45) * scale
+            width = rng.uniform(0.035, 0.085) * scale
+            dir_v = Vector((cos(theta) * cos(phi), sin(theta) * cos(phi), sin(phi))).normalized()
+            side_v = dir_v.cross(Vector((0.0, 0.0, 1.0)))
+            if side_v.length < 1e-4:
+                side_v = Vector((1.0, 0.0, 0.0))
+            side_v.normalize()
+            up_v = dir_v.cross(side_v).normalized()
+            base_dist = 0.18 * scale
+            p0 = dir_v * base_dist
+            p1 = dir_v * (base_dist + length * 0.35) + side_v * width
+            p2 = dir_v * (base_dist + length * 0.35) - side_v * width
+            p3 = dir_v * (base_dist + length * 0.35) + up_v * (width * 0.6)
+            tip = dir_v * (base_dist + length)
+            v0, v1, v2, v3, v4 = [bm.verts.new(p) for p in (p0, p1, p2, p3, tip)]
+            for tri in ((v0, v1, v3), (v0, v3, v2), (v1, v4, v3), (v3, v4, v2), (v0, v2, v1), (v2, v4, v1)):
+                bm.faces.new(tri)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        shard_mesh = bpy.data.meshes.new("SakugaImpactShards")
+        bm.to_mesh(shard_mesh)
+        bm.free()
+
+        shard_mat = self._build_eroded_sakuga_sheet_material(
+            "AtelierSakugaShardMat", primary_color, emission_strength=min(3.5, emission_budget * 0.35)
+        )
+        shard_mesh.materials.append(shard_mat)
+        shard_obj = bpy.data.objects.new("SakugaImpactShards", shard_mesh)
+        col.objects.link(shard_obj)
+        shard_obj.location = Vector((cx, cy, cz))
+        shard_obj["atelier_fx_id"] = "SakugaImpactShards"
+        shard_obj["atelier_fx_type"] = "sakuga_shards"
+        created.append(shard_obj)
+
+        for idx, (rot_deg, col_rgba) in enumerate((((90, 0, 12), primary_color), ((90, 0, -34), secondary_color))):
+            bpy.ops.mesh.primitive_plane_add(
+                size=2.1 * scale,
+                location=(cx, cy, cz),
+                rotation=[radians(a) for a in rot_deg],
+            )
+            sheet = bpy.context.active_object
+            sheet.name = f"SakugaErodedSheet_{idx}"
+            sheet_mat = self._build_eroded_sakuga_sheet_material(
+                f"AtelierSakugaSheetMat_{idx}", col_rgba, emission_strength=min(3.0, emission_budget * 0.3)
+            )
+            sheet.data.materials.append(sheet_mat)
+            sheet["atelier_fx_id"] = sheet.name
+            sheet["atelier_fx_type"] = "sakuga_sheet"
+            created.append(sheet)
+
+        start_f = max(1, int(peak_frame) - 1)
+        end_f = start_f + max(2, int(duration_frames))
+        step = max(1, int(step_frames))
+        for obj in created:
+            obj.hide_render = True
+            obj.keyframe_insert("hide_render", frame=max(1, start_f - 1))
+            for fr in range(start_f, end_f + 1, step):
+                prog = (fr - start_f) / max(1, end_f - start_f)
+                s = 0.55 + 0.85 * prog
+                obj.hide_render = False
+                obj.scale = (s, s, s)
+                obj.keyframe_insert("hide_render", frame=fr)
+                obj.keyframe_insert("scale", frame=fr)
+            obj.hide_render = True
+            obj.keyframe_insert("hide_render", frame=end_f + 1)
+            if obj.animation_data and obj.animation_data.action:
+                for fc in obj.animation_data.action.fcurves:
+                    for kp in fc.keyframe_points:
+                        kp.interpolation = "CONSTANT"
+
+        budget_report = enforce_emission_budget(self.scene, max_total_emission=emission_budget)
+        return {"objects": created, "peak_frame": peak_frame, "step_frames": step, "emission_budget": budget_report}
+
+
 
 def inspect_effects_stage(scene=None, *, quiet_scene=False):
     """Evaluate active Effects Forge objects for floating emitters, missing mats, or quiet-scene over-clutter (§38)."""
@@ -758,3 +895,52 @@ def repair_effects_stage(scene=None, *, visual_dna=None, quiet_scene=False):
                         repairs.append(f"Removed distracting particle burst {obj.name} from quiet scene")
     after = inspect_effects_stage(scene, quiet_scene=quiet_scene)
     return {"repaired": after["passed"], "repairs": repairs, "report": after}
+
+
+def enforce_emission_budget(scene=None, *, max_total_emission=12.0, per_material_cap=4.5):
+    """Clamp active Effects Forge emission strengths so stacked VFX stay within budget."""
+    scene = scene or bpy.context.scene
+    col = bpy.data.collections.get("Atelier EffectsForge")
+    fx_objs = list(col.objects) if col else [o for o in scene.objects if o.get("atelier_fx_id")]
+    fx_mats = []
+    seen = set()
+    for obj in fx_objs:
+        if obj.type != "MESH" or obj.hide_render:
+            continue
+        for mat in obj.data.materials:
+            if mat and mat.name not in seen and mat.use_nodes and mat.node_tree:
+                seen.add(mat.name)
+                fx_mats.append(mat)
+
+    entries = []
+    total = 0.0
+    for mat in fx_mats:
+        for node in mat.node_tree.nodes:
+            sock = None
+            if node.type == "BSDF_PRINCIPLED" and "Emission Strength" in node.inputs:
+                sock = node.inputs["Emission Strength"]
+            elif node.type == "EMISSION" and "Strength" in node.inputs:
+                sock = node.inputs["Strength"]
+            if sock is not None and not sock.is_linked:
+                val = min(float(per_material_cap), max(0.0, float(sock.default_value)))
+                sock.default_value = val
+                entries.append((mat.name, sock, val))
+                total += val
+
+    scale_factor = 1.0
+    final_total = total
+    if total > max_total_emission and total > 1e-6:
+        scale_factor = float(max_total_emission) / total
+        final_total = 0.0
+        for _, sock, val in entries:
+            clamped = round(val * scale_factor, 4)
+            sock.default_value = clamped
+            final_total += clamped
+
+    return {
+        "materials_checked": len(entries),
+        "raw_total_emission": round(total, 4),
+        "final_total_emission": round(final_total, 4),
+        "max_total_emission": float(max_total_emission),
+        "scale_factor": round(scale_factor, 4),
+    }

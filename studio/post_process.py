@@ -101,12 +101,43 @@ def apply_post_processing(scene, profile, overrides=None, camera=None):
         link(current, hs.inputs["Image"])
         current = hs.outputs["Image"]
 
-    # 4. Controlled Bloom / Glare
+    # 4. Face-Safe Cryptomatte Bloom / Glare
     bloom_strength = float(post.get("bloom_strength", 0.0))
     bloom_threshold = float(post.get("bloom_threshold", 1.25))
+    face_safe = bool(post.get("face_safe_bloom", True))
+    face_mats = [
+        m.name for m in bpy.data.materials
+        if m.get("atelier_character_material") in ("face", "eye", "skin", "ink")
+    ]
     if bloom_strength > 0.001:
+        glare_source = current
+        inv_matte = None
+        if face_safe and face_mats:
+            scene.view_layers[0].use_pass_cryptomatte_material = True
+            scene.view_layers[0].pass_cryptomatte_depth = max(6, scene.view_layers[0].pass_cryptomatte_depth)
+            crypto = nodes.new("CompositorNodeCryptomatteV2")
+            crypto.location = (380, -260)
+            crypto.layer_name = "ViewLayer.CryptoMaterial"
+            crypto.matte_id = ",".join(face_mats)
+            link(current, crypto.inputs["Image"])
+
+            inv_matte = nodes.new("CompositorNodeMath")
+            inv_matte.operation = "SUBTRACT"
+            inv_matte.use_clamp = True
+            inv_matte.location = (450, -260)
+            inv_matte.inputs[0].default_value = 1.0
+            link(crypto.outputs["Matte"], inv_matte.inputs[1])
+
+            isolate = nodes.new("CompositorNodeMixRGB")
+            isolate.blend_type = "MULTIPLY"
+            isolate.location = (490, -140)
+            isolate.inputs[1].default_value = (0.0, 0.0, 0.0, 1.0)
+            link(inv_matte.outputs["Value"], isolate.inputs["Fac"])
+            link(current, isolate.inputs[2])
+            glare_source = isolate.outputs["Image"]
+
         glare = nodes.new("CompositorNodeGlare")
-        glare.location = (520, 0)
+        glare.location = (540, 0)
         glare.glare_type = "BLOOM"
         if "Threshold" in glare.inputs:
             glare.inputs["Threshold"].default_value = max(0.6, bloom_threshold)
@@ -116,8 +147,18 @@ def apply_post_processing(scene, profile, overrides=None, camera=None):
             glare.inputs["Strength"].default_value = min(0.35, bloom_strength)
         else:
             glare.mix = -1.0 + min(0.35, bloom_strength) * 2.0
-        link(current, glare.inputs["Image"])
-        current = glare.outputs["Image"]
+        link(glare_source, glare.inputs["Image"])
+
+        if inv_matte is not None:
+            recombine = nodes.new("CompositorNodeMixRGB")
+            recombine.blend_type = "MIX"
+            recombine.location = (630, 0)
+            link(inv_matte.outputs["Value"], recombine.inputs["Fac"])
+            link(current, recombine.inputs[1])
+            link(glare.outputs["Image"], recombine.inputs[2])
+            current = recombine.outputs["Image"]
+        else:
+            current = glare.outputs["Image"]
 
     link(current, comp.inputs["Image"])
 
@@ -137,6 +178,8 @@ def apply_post_processing(scene, profile, overrides=None, camera=None):
         "contrast": contrast_val,
         "saturation": sat_val,
         "white_balance_temp": post.get("white_balance_temp", 6500),
+        "face_safe_bloom": face_safe,
+        "face_protected_materials": face_mats,
     }
     scene["atelier_post_processing"] = json.dumps(applied)
     return applied

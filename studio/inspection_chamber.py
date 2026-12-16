@@ -410,3 +410,57 @@ def validate_and_repair_environment(
         "repairs": repair_log,
         **report,
     }
+
+
+def _mean_luma_grid(image_path, size=(64, 36)):
+    with Image.open(image_path) as im:
+        rgb = im.convert("RGB").resize(size, Image.Resampling.BILINEAR)
+        return [0.2126 * r + 0.7152 * g + 0.0722 * b for r, g, b in rgb.getdata()]
+
+
+def inspect_temporal_flicker(
+    frame_paths,
+    *,
+    impact_frames=(),
+    max_luma_jump=0.18,
+    max_flicker_ratio=0.15,
+):
+    """Detect frame-to-frame luminance flicker across EEVEE or AI-styled sequences, exempting impact frames."""
+    paths = [Path(p) for p in frame_paths if Path(p).is_file()]
+    if len(paths) < 3:
+        return {"passed": True, "frames_checked": len(paths), "flicker_events": [], "flicker_ratio": 0.0}
+
+    exempt = set()
+    for fr in impact_frames:
+        exempt.update((int(fr) - 1, int(fr), int(fr) + 1, int(fr) + 2))
+
+    grids = [_mean_luma_grid(p) for p in paths]
+    deltas = []
+    for idx in range(1, len(grids)):
+        diff = sum(abs(a - b) for a, b in zip(grids[idx], grids[idx - 1])) / (255.0 * len(grids[idx]))
+        deltas.append(diff)
+
+    flicker_events = []
+    for idx in range(1, len(deltas)):
+        frame_num = idx + 1
+        if frame_num in exempt:
+            continue
+        reversal = abs(deltas[idx] - deltas[idx - 1])
+        if deltas[idx] > max_luma_jump or (reversal > max_luma_jump * 0.85 and max(deltas[idx], deltas[idx - 1]) > 0.08):
+            flicker_events.append({
+                "frame_index": frame_num,
+                "file": paths[idx].name,
+                "luma_delta": round(deltas[idx], 4),
+                "reversal_delta": round(reversal, 4),
+            })
+
+    ratio = len(flicker_events) / max(1, len(paths) - 1)
+    return {
+        "passed": ratio <= max_flicker_ratio and not any(e["luma_delta"] > max_luma_jump * 1.5 for e in flicker_events),
+        "frames_checked": len(paths),
+        "mean_luma_delta": round(sum(deltas) / max(1, len(deltas)), 4),
+        "max_luma_delta": round(max(deltas, default=0.0), 4),
+        "flicker_ratio": round(ratio, 4),
+        "exempt_impact_frames": sorted(exempt),
+        "flicker_events": flicker_events[:12],
+    }

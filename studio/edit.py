@@ -15,6 +15,25 @@ PRESETS = {"portable":(320,180,4), "animatic":(480,270,6), "draft":(768,432,12),
            "720p":(1280,720,16), "1080p":(1920,1080,32)}
 
 
+EXR_MAGIC = b"\x76\x2f\x31\x01"
+REQUIRED_EXR_CHANNELS = ("Combined", "Depth", "Normal", "Albedo", "Emit")
+
+
+def verify_exr_file(path, required_channels=REQUIRED_EXR_CHANNELS):
+    """Verify MultiLayer OpenEXR magic bytes, non-empty payload, and required pass names."""
+    exr_path = Path(path)
+    if not exr_path.is_file() or exr_path.stat().st_size < 1024:
+        raise ValueError(f"Missing or truncated EXR file: {exr_path}")
+    with exr_path.open("rb") as fh:
+        head = fh.read(65536)
+    if not head.startswith(EXR_MAGIC):
+        raise ValueError(f"Invalid OpenEXR magic header in {exr_path}")
+    missing = [ch for ch in required_channels if ch.encode("ascii") not in head]
+    if missing:
+        raise ValueError(f"EXR {exr_path.name} missing required passes: {missing}")
+    return True
+
+
 def stamp(folder, plan, mode):
     review = None
     if plan.get("shots"):
@@ -25,7 +44,7 @@ def stamp(folder, plan, mode):
                         "preset":PRESETS[mode]})
 
 
-def render(folder, mode, approval, selected=None, frames=None):
+def render(folder, mode, approval, selected=None, frames=None, export_exr=False):
     from PIL import Image
     import bpy
 
@@ -74,6 +93,11 @@ def render(folder, mode, approval, selected=None, frames=None):
             estimate = width*height*4*len(missing)
             if shutil.disk_usage(out).free < estimate+256*1024**2:
                 raise OSError(f"Allow {estimate} bytes for frames plus 256 MiB reserve")
+            exr_dir = out / key / "exr"
+            if export_exr:
+                from engine.render import configure_exr_passes
+                exr_dir.mkdir(exist_ok=True)
+                configure_exr_passes(scene, exr_dir)
             print(key, len(missing), "uncached frames", flush=True)
             with TemporaryDirectory(dir=out) as tmp:
                 for i, path in missing:
@@ -86,6 +110,8 @@ def render(folder, mode, approval, selected=None, frames=None):
                         if im.size != (width, height):
                             raise ValueError(f"Unexpected render dimensions for {key} frame {i}")
                         im.verify()
+                    if export_exr:
+                        verify_exr_file(exr_dir / f"{offset + i:04d}.exr")
                     temp.replace(path)
                 if frames is None:
                     clip = Path(tmp)/"clip.mp4"
@@ -194,6 +220,7 @@ if __name__ == "__main__":
     parser.add_argument("--export",action="store_true")
     parser.add_argument("--shot")
     parser.add_argument("--frames",type=int,nargs="+")
+    parser.add_argument("--exr",action="store_true")
     args = parser.parse_args()
     folder = args.folder.resolve()
     if args.export:
@@ -204,7 +231,7 @@ if __name__ == "__main__":
         out = folder/args.mode/args.approved
         print(export_cut(out))
     elif args.approved:
-        print(render(folder,args.mode,args.approved,args.shot,args.frames))
+        print(render(folder,args.mode,args.approved,args.shot,args.frames,export_exr=args.exr))
     else:
         plan = json.loads((folder/"plan.json").read_text())
         validate(plan)

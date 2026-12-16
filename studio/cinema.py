@@ -345,6 +345,72 @@ def panel(stage, shot, number, path):
     return result
 
 
+
+
+def build_ai_conditioning_manifest(stage, plan, output, *, scene_intent=None, intensity_plan=None, exr_root=None):
+    """Emit per-shot AI video conditioning manifest combining camera, characters, beats & EXR pass paths."""
+    fps = int(plan.get("fps", 24))
+    shots_out = []
+    intensity_effects = (intensity_plan or {}).get("layers", {}).get("effects", [])
+    beats = getattr(scene_intent, "emotional_beats", []) if scene_intent else []
+
+    for idx, (shot, start, end) in enumerate(shot_ranges(plan)):
+        cam = shot_camera(stage, shot["id"])
+        active_chars = [
+            obj.get("atelier_id")
+            for obj in stage.objects
+            if obj.type == "ARMATURE" and obj.get("atelier_id")
+        ]
+        face_mats = [
+            m.name for m in bpy.data.materials
+            if m.get("atelier_character_material") in ("face", "eye", "skin", "ink")
+        ]
+        peak_frames = [
+            int(fx["peak"]) for fx in intensity_effects
+            if start <= int(fx.get("peak", -1)) <= end
+        ]
+        beat_meta = None
+        if idx < len(beats):
+            b = beats[idx]
+            beat_meta = {
+                "beat_id": b.beat_id,
+                "purpose": b.purpose,
+                "emotion_arc": [b.start_emotion, b.end_emotion],
+                "camera_emphasis": b.camera_emphasis,
+            }
+
+        shots_out.append({
+            "shot_id": shot["id"],
+            "frame_range": [start, end],
+            "fps": fps,
+            "cadence_step": int(shot.get("step_frames", 2)),
+            "camera": {
+                "lens_mm": round(cam.data.lens, 2),
+                "sensor_mm": round(cam.data.sensor_width, 2),
+                "movement": shot.get("movement", "static"),
+                "dof_enabled": bool(cam.data.dof.use_dof),
+            },
+            "characters": active_chars,
+            "cryptomatte_face_materials": face_mats,
+            "impact_peak_frames": peak_frames,
+            "emotional_beat": beat_meta,
+            "conditioning_passes": {
+                "exr_dir": str(Path(exr_root) / shot["id"] / "exr") if exr_root else None,
+                "channels": ["Combined", "Depth", "Mist", "Normal", "Vector", "Albedo", "Emit", "CryptoMaterial00"],
+            },
+        })
+
+    manifest = {
+        "schema_version": "1.0",
+        "plan_revision": stage.get("plan_revision"),
+        "resolution": [stage.render.resolution_x, stage.render.resolution_y],
+        "fps": fps,
+        "shots": shots_out,
+    }
+    dest = Path(output) / "ai_manifest.json"
+    dest.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    return manifest
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("brief",type=Path)
@@ -402,6 +468,7 @@ def main():
     from studio.inspector import inspect_stage
     inspection = inspect_stage(stage, rendered_paths, quality=args.quality, profile=profile)
     (output/"inspection.json").write_text(json.dumps(inspection,indent=2))
+    build_ai_conditioning_manifest(stage, plan, output)
     from studio.execution import record_board
     record_board(output, plan, inspection, args.blockout)
     print("Draft",fingerprint(plan), "passed=" + str(inspection["passed"]))
