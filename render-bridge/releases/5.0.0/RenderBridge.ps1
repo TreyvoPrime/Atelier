@@ -6,7 +6,7 @@ Add-Type -AssemblyName System.Drawing
 $homeDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $statePath = Join-Path $homeDir 'local-settings.json'
 $channel = 'https://raw.githubusercontent.com/TreyvoPrime/Atelier/render-bridge-v2/render-bridge/channel.json'
-$state = @{ blender=''; scene=''; root=''; audio=''; subtitles=''; history=@(); lastOutput=''; autoCheck=$true; driveRoot=''; autoSync=$false; production='Even Roses Die'; sceneName='Departure'; syncProjectRoot=''; lastHandoff=$null }
+$state = @{ blender=''; scene=''; root=''; audio=''; subtitles=''; history=@(); lastOutput=''; autoCheck=$true; driveRoot=''; autoSync=$false; production='Even Roses Die'; sceneName='Departure'; syncProjectRoot=''; lastHandoff=$null; sceneRecords=@() }
 if (Test-Path -LiteralPath $statePath) { try { $loaded=Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json; foreach($p in $loaded.PSObject.Properties){if($state.ContainsKey($p.Name)){$state[$p.Name]=$p.Value}} } catch { [System.Windows.Forms.MessageBox]::Show('Settings could not be read. Please select your project again.') | Out-Null } }
 $script:job=$null; $script:pending=$null; $script:pendingHash=''; $script:pendingRelease=''; $script:nextScene=''; $script:jobType=''; $script:logFile=''
 function Save-State { $state | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $statePath -Encoding UTF8 }
@@ -22,6 +22,7 @@ function Find-Blender {
 }
 function Select-Project {
  $p=Pick-File 'Select an Atelier .blend file' 'Blender scene|*.blend' "$env:USERPROFILE\Downloads"; if(!$p){return}
+ V5-RememberCurrent
  $script:lastRender='';$script:notification='';$updateLabel.Text='Automatic update checks are on.';if($state.scene -ne $p){$state.autoSync=$false;$state.syncProjectRoot='';$state.lastHandoff=$null;$script:syncSummary=''};$state.scene=$p;$state.root=Split-Path -Parent $p;$state.history=@($p);$state.lastOutput='';$state.audio='';$state.subtitles='';$script:pending=$null
  $audio=Join-Path $state.root 'RC3-mix.wav';$subs=Join-Path $state.root 'Departure-RC3.srt';if(Exists $audio){$state.audio=$audio};if(Exists $subs){$state.subtitles=$subs}
  Save-State;Refresh-UI
@@ -86,7 +87,7 @@ function Rollback {
  if($script:job){return};$d=New-Object System.Windows.Forms.Form;$d.Text='Choose existing revision';$d.Size=New-Object Drawing.Size(680,300);$d.StartPosition='CenterParent'
  $list=New-Object System.Windows.Forms.ListBox;$list.Dock='Fill';foreach($p in @($state.history)){if(Exists $p){[void]$list.Items.Add($p)}}
  $ok=New-Object System.Windows.Forms.Button;$ok.Text='Switch to selected revision';$ok.Dock='Bottom';$ok.Height=42;$ok.Add_Click({if($list.SelectedItem){$d.DialogResult='OK';$d.Close()}}.GetNewClosure());$d.Controls.Add($list);$d.Controls.Add($ok)
- if($d.ShowDialog($form) -eq 'OK'){$script:lastRender='';$script:syncSummary='';$script:notification='';$updateLabel.Text='Scene changed. Check GitHub for compatible updates.';$state.scene=[string]$list.SelectedItem;$state.lastOutput='';$script:pending=$null;Save-State;Log 'Switched revision. No files deleted.';Refresh-UI}
+ if($d.ShowDialog($form) -eq 'OK'){$script:lastRender='';$script:syncSummary='';$script:notification='';$updateLabel.Text='Scene changed. Check GitHub for compatible updates.';V5-RestoreSelection ([string]$list.SelectedItem);$state.lastOutput='';$script:pending=$null;Save-State;Log 'Switched revision. No files deleted.';Refresh-UI}
 }
 function Refresh-UI {
  $sceneLabel.Text=if($state.scene){$state.scene}else{'Choose an existing Atelier .blend scene.'};$blenderLabel.Text=if($state.blender){$state.blender}else{'Blender not selected.'};$audioLabel.Text=if($state.audio){'Audio: '+$state.audio}else{'Audio: not selected'}
@@ -107,7 +108,7 @@ $importBtn=Button 'Import patch' 224 235 190 {try{Import-Patch}catch{Error-Dialo
 $reviewBtn=Button 'Review JSON' 428 235 190 {try{Start-Process notepad.exe -ArgumentList (Quote-Arg $script:pending)}catch{Error-Dialog $_.Exception.Message}}
 $applyBtn=Button 'Apply update' 632 235 194 {try{Apply-Update}catch{Error-Dialog $_.Exception.Message}}
 $previewBtn=Button 'Render previews' 20 285 190 {try{Render 'preview'}catch{Error-Dialog $_.Exception.Message}}
-$fullBtn=Button 'Render full' 224 285 190 {try{if([System.Windows.Forms.MessageBox]::Show('Render the complete selected scene locally?','Full render','YesNo','Question') -eq 'Yes'){Render 'full'}}catch{Error-Dialog $_.Exception.Message}}
+$fullBtn=Button 'Render local scene' 20 925 250 {try{if([System.Windows.Forms.MessageBox]::Show('Render the complete selected scene locally?','Full render','YesNo','Question') -eq 'Yes'){Render 'full'}}catch{Error-Dialog $_.Exception.Message}}
 $rollbackBtn=Button 'Revision history' 428 285 190 {try{Rollback}catch{Error-Dialog $_.Exception.Message}}
 $outBtn=Button 'Open output' 632 285 194 {try{Invoke-Item -LiteralPath $state.lastOutput}catch{Error-Dialog $_.Exception.Message}}
 $subBtn=Button 'Choose subtitles' 20 335 190 {try{Pick-Subs}catch{Error-Dialog $_.Exception.Message}}
@@ -137,7 +138,7 @@ $driveOpenBtn=Button 'Open Drive folder' 428 595 190 {try{Invoke-Item -LiteralPa
 $errBtn=Button 'Open error log' 632 595 194 {try{V41-ErrorLog}catch{Error-Dialog $_.Exception.Message}}
 $bridgeBtn=Button 'Check Bridge Updates' 20 875 250 {try{Bridge-Check}catch{Error-Dialog $_.Exception.Message}}
 $bridgeRollbackBtn=Button 'Rollback software' 284 875 220 {try{Bridge-Rollback}catch{Error-Dialog $_.Exception.Message}}
-$v5Btn=Button 'Render latest scene' 20 925 250 {try{V5-StartLatest}catch{Error-Dialog $_.Exception.Message}}
+$v5Btn=Button 'Render latest scene' 224 285 190 {try{V5-StartLatest}catch{Error-Dialog $_.Exception.Message}}
 $v5Label=Label 'Checking scene channel...' 284 925 542 64
 $actionButtons+=@($bridgeBtn,$bridgeRollbackBtn,$v5Btn)
 $syncLabel=Label 'Drive handoff not configured' 20 638 806 46

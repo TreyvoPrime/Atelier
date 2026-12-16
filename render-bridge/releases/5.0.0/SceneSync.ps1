@@ -88,10 +88,28 @@ function V5-Prepare($r,$drive,$cache) {
   if(Test-Path -LiteralPath $stage){Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue}
  }
 }
+function V5-RememberCurrent {
+ if(!$state.scene){return}
+ $rec=[pscustomobject]@{path=$state.scene;root=$state.root;audio=$state.audio;subtitles=$state.subtitles;production=$state.production;sceneName=$state.sceneName;syncProjectRoot=$state.syncProjectRoot;autoSync=[bool]$state.autoSync}
+ $state.sceneRecords=@(@($state.sceneRecords|Where-Object {$_.path -ne $state.scene})+@($rec))
+}
+function V5-RestoreSelection($path) {
+ V5-RememberCurrent
+ $rec=@($state.sceneRecords|Where-Object {$_.path -eq $path})|Select-Object -Last 1
+ $state.scene=$path
+ if($rec){
+  foreach($k in @('root','audio','subtitles','production','sceneName','syncProjectRoot','autoSync')){$state[$k]=$rec.$k}
+ }else{
+  $state.root=Split-Path -Parent $path;$state.audio='';$state.subtitles='';$state.autoSync=$false;$state.syncProjectRoot=''
+ }
+ $state.lastHandoff=$null
+}
 function V5-StartLatest {
  if($script:job -or $script:v5Stage){throw 'Finish the current job first.'}
  Find-Blender
  if(!(Exists $state.blender)){throw 'Choose a Blender 4.5 LTS executable first.'}
+ $version= & $state.blender --version | Select-Object -First 1
+ if($version -notmatch '^Blender 4\.5\.\d+\b'){throw ('Expected Blender 4.5 LTS, found '+$version)}
  if(!(V4-DriveExists) -or !$state.autoSync){throw 'One-time setup: choose your private Atelier Drive folder and enable automatic handoff.'}
  $cache=Join-Path $env:LOCALAPPDATA 'Atelier\RenderBridge\Scenes'
  $module=Join-Path $homeDir 'SceneSync.ps1'
@@ -119,6 +137,7 @@ function V5-Tick {
    $r=$res.release;$items=@(V5-Files $r)
    if(!(V5-VerifyFiles $res.root $items)){throw 'Scene changed after staging.'}
    $next=Join-Path $res.root ($r.revision+'.blend')
+   V5-RememberCurrent
    $state.scene=$next;$state.root=$res.root
    $state.history=@(@($state.history)+@($next)|Select-Object -Unique)
    $state.audio=if($r.audio){Join-Path $res.root 'mix.wav'}else{''}
