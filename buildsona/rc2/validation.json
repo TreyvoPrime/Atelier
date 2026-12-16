@@ -1,0 +1,388 @@
+{
+  "assets": {
+    "courtyard": {
+      "authoring_up": "Z",
+      "doors": [
+        {
+          "angle_deg": 88,
+          "clear_frame_height": 2.32,
+          "clear_frame_width": 1.12,
+          "hinge": [
+            -6.62,
+            -3.3,
+            0
+          ],
+          "id": "door_00",
+          "yaw": 0
+        },
+        {
+          "angle_deg": 88,
+          "clear_frame_height": 2.32,
+          "clear_frame_width": 1.12,
+          "hinge": [
+            -1.5000000000000002,
+            -2.2333333333333334,
+            0
+          ],
+          "id": "door_01",
+          "yaw": 1.5707963267948966
+        },
+        {
+          "angle_deg": 88,
+          "clear_frame_height": 2.32,
+          "clear_frame_width": 1.12,
+          "hinge": [
+            -0.1200000000000001,
+            4.15,
+            0
+          ],
+          "id": "door_02",
+          "yaw": 0
+        },
+        {
+          "angle_deg": 88,
+          "clear_frame_height": 2.32,
+          "clear_frame_width": 1.12,
+          "hinge": [
+            5.26,
+            -3.4,
+            0
+          ],
+          "id": "door_03",
+          "yaw": 0
+        },
+        {
+          "angle_deg": 88,
+          "clear_frame_height": 2.32,
+          "clear_frame_width": 1.12,
+          "hinge": [
+            4.3,
+            1.56,
+            0
+          ],
+          "id": "door_04",
+          "yaw": -1.5707963267948966
+        }
+      ],
+      "file_up": "Y",
+      "lods": [
+        {
+          "bytes": 4928668,
+          "file": "courtyard_lod0.glb",
+          "sha256": "a5e78ff53f6a4f67c9427bfaa2ee4cebc47a0ccadabcf0abc795a92cfd62c6b2",
+          "triangles": 208598
+        },
+        {
+          "bytes": 4513272,
+          "file": "courtyard_lod1.glb",
+          "sha256": "4536a06db412d379644ec20d8d381279240aea5c60ef51d99e3c896363334e5f",
+          "triangles": 189718
+        }
+      ],
+      "name": "courtyard",
+      "revision": "c545abb13f49b82dd8d227839596af87f0aa4ef4093aa413eb455c157fe08038",
+      "rooms": [
+        {
+          "center": [
+            -4.5,
+            1.2
+          ],
+          "levels": 2,
+          "name": "west house",
+          "size": [
+            6,
+            9
+          ],
+          "stairs": true
+        },
+        {
+          "center": [
+            2,
+            6.4
+          ],
+          "levels": 1,
+          "name": "north hall",
+          "size": [
+            6,
+            4.5
+          ],
+          "stairs": false
+        },
+        {
+          "center": [
+            5.8,
+            -0.4
+          ],
+          "levels": 1,
+          "name": "east shop",
+          "size": [
+            3,
+            6
+          ],
+          "stairs": false
+        }
+      ],
+      "units": "meters",
+      "watertight_tiles": 1442
+    },
+    "guild_inn": {
+      "authoring_up": "Z",
+      "doors": [
+        {
+          "angle_deg": 88,
+          "clear_frame_height": 2.32,
+          "clear_frame_width": 1.12,
+          "hinge": [
+            -0.54,
+            -4.5,
+            0
+          ],
+          "id": "door_00",
+          "yaw": 0
+        },
+        {
+          "angle_deg": 88,
+          "clear_frame_height": 2.32,
+          "clear_frame_width": 1.12,
+          "hinge": [
+            0.54,
+            4.5,
+            0
+          ],
+          "id": "door_01",
+          "yaw": 3.141592653589793
+        }
+      ],
+      "file_up": "Y",
+      "lods": [
+        {
+          "bytes": 4187096,
+          "file": "guild_inn_lod0.glb",
+          "sha256": "de4c06995c7b7f53447dbb38ffb030608ef6a64261f7183976d2a18d6a75fc01",
+          "triangles": 180764
+        },
+        {
+          "bytes": 3792844,
+          "file": "guild_inn_lod1.glb",
+          "sha256": "eb3ce7c93ba0fb82707540a1b07e73d849a7b88a2c5296dfa4bbb8687175ee3c",
+          "triangles": 162844
+        }
+      ],
+      "name": "guild_inn",
+      "revision": "c545abb13f49b82dd8d227839596af87f0aa4ef4093aa413eb455c157fe08038",
+      "rooms": [
+        {
+          "center": [
+            0,
+            0
+          ],
+          "levels": 2,
+          "name": "inn",
+          "size": [
+            9,
+            9
+          ],
+          "stairs": true
+        }
+      ],
+      "units": "meters",
+      "watertight_tiles": 896
+    },
+    "merchant_shop": {
+      "authoring_up": "Z",
+      "doors": [
+        {
+          "angle_deg": 88,
+          "clear_frame_height": 2.32,
+          "clear_frame_width": 1.12,
+          "hinge": [
+            -2.12,
+            -3,
+            0
+          ],
+          "id": "door_00",
+          "yaw": 0
+        }
+      ],
+      "file_up": "Y",
+      "lods": [
+        {
+          "bytes": 1374868,
+          "file": "merchant_shop_lod0.glb",
+          "sha256": "3aed7ea928547224b0d6e8af6ee07fbdd63503158e75a5d65395b9da7cee9f26",
+          "triangles": 54040
+        },
+        {
+          "bytes": 1168920,
+          "file": "merchant_shop_lod1.glb",
+          "sha256": "f1a82b081c57501883e9df0a9e5c34b6a736b747d64f789c408dfafaafe653a4",
+          "triangles": 44680
+        }
+      ],
+      "name": "merchant_shop",
+      "revision": "c545abb13f49b82dd8d227839596af87f0aa4ef4093aa413eb455c157fe08038",
+      "rooms": [
+        {
+          "center": [
+            0,
+            0
+          ],
+          "levels": 1,
+          "name": "merchant shop",
+          "size": [
+            6,
+            6
+          ],
+          "stairs": false
+        }
+      ],
+      "units": "meters",
+      "watertight_tiles": 468
+    },
+    "townhome": {
+      "authoring_up": "Z",
+      "doors": [
+        {
+          "angle_deg": 88,
+          "clear_frame_height": 2.32,
+          "clear_frame_width": 1.12,
+          "hinge": [
+            -2.12,
+            -4.5,
+            0
+          ],
+          "id": "door_00",
+          "yaw": 0
+        }
+      ],
+      "file_up": "Y",
+      "lods": [
+        {
+          "bytes": 3340260,
+          "file": "townhome_lod0.glb",
+          "sha256": "f876d98a6b353d29b95aa6b244d426de7fead328e29066366cf7e1ac6d062aff",
+          "triangles": 142812
+        },
+        {
+          "bytes": 3044564,
+          "file": "townhome_lod1.glb",
+          "sha256": "fe3c730dcd02df491499ef9b184ee78806fcd1908fdc15386eeaaa4ecef36916",
+          "triangles": 129372
+        }
+      ],
+      "name": "townhome",
+      "revision": "c545abb13f49b82dd8d227839596af87f0aa4ef4093aa413eb455c157fe08038",
+      "rooms": [
+        {
+          "center": [
+            0,
+            0
+          ],
+          "levels": 2,
+          "name": "townhome",
+          "size": [
+            6,
+            9
+          ],
+          "stairs": true
+        }
+      ],
+      "units": "meters",
+      "watertight_tiles": 672
+    }
+  },
+  "district": {
+    "district_hinges": 12,
+    "expanded_triangles": 897298,
+    "footprint_overlaps": 0,
+    "instances": 7,
+    "placements": [
+      [
+        "townhome",
+        -13,
+        -8,
+        0
+      ],
+      [
+        "merchant_shop",
+        -5,
+        -8,
+        0
+      ],
+      [
+        "guild_inn",
+        6,
+        -9,
+        0
+      ],
+      [
+        "courtyard",
+        -9,
+        12,
+        3.141592653589793
+      ],
+      [
+        "townhome",
+        7,
+        10,
+        3.141592653589793
+      ],
+      [
+        "merchant_shop",
+        16,
+        10,
+        3.141592653589793
+      ],
+      [
+        "merchant_shop",
+        17,
+        -8,
+        0
+      ]
+    ],
+    "sha256": "a59c473ecada11e37bd8c1a7afcfe0a258cfdeeac3d6079757381efba1f5ef45",
+    "unique_asset_types": 4,
+    "unique_triangles": 646406
+  },
+  "first_cache_hits": 0,
+  "repeat_cache_hits": 4,
+  "seconds": 19.87,
+  "unverified": [
+    "Blender/EEVEE runtime",
+    "actual Persona rig and motion",
+    "full physics and swept door clearance",
+    "100 distinct building stress test timed out",
+    "Accelerator integration"
+  ],
+  "version": "7.0.0-rc2",
+  "clearance": {
+    "guild_inn": {
+      "errors": [],
+      "doors": 2,
+      "stairs": 1,
+      "tiles": 896,
+      "triangles": 180764
+    },
+    "courtyard": {
+      "errors": [],
+      "doors": 5,
+      "stairs": 1,
+      "tiles": 1442,
+      "triangles": 208598
+    },
+    "merchant_shop": {
+      "errors": [],
+      "doors": 1,
+      "stairs": 0,
+      "tiles": 468,
+      "triangles": 54040
+    },
+    "townhome": {
+      "errors": [],
+      "doors": 1,
+      "stairs": 1,
+      "tiles": 672,
+      "triangles": 142812
+    }
+  }
+}
