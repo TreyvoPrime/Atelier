@@ -62,9 +62,10 @@ def validate(plan):
             raise ValueError("Unknown subject")
         if not .25 <= shot["seconds"] <= 60 or not 12 <= shot["lens"] <= 200:
             raise ValueError("Shot duration or lens outside supported range")
-        if shot["movement"] not in {"static","push","pull","crane","truck","orbit","pan","tilt","pedestal","track"}:
+        from studio.action_cinema import ACTION_CAMERA_MOVES, WAVE3_TRANSITIONS
+        if shot["movement"] not in ({"static","push","pull","crane","truck","orbit","pan","tilt","pedestal","track"} | set(ACTION_CAMERA_MOVES)):
             raise ValueError("Unsupported movement")
-        if shot["transition"] not in ("cut", "dissolve", "fade"):
+        if shot["transition"] not in ({"cut", "dissolve", "fade"} | set(WAVE3_TRANSITIONS)):
             raise ValueError("Unsupported transition")
         if shot.get("projection", "PERSP") not in ("PERSP", "ORTHO"):
             raise ValueError("Invalid projection")

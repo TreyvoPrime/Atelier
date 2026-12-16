@@ -1,4 +1,4 @@
-"""Wave 2 Blender (bpy) Adapter for studio.action_cinema -> studio.cinema."""
+"""Wave 2 & Wave 3 Blender (bpy) Adapter for studio.action_cinema -> studio.cinema."""
 from math import radians
 import bpy
 from mathutils import Vector
@@ -21,13 +21,14 @@ def apply_action_camera_rig_bpy(
     safe_zone_points=None,
     delivery_format="vertical_social",
 ):
-    """Build and keyframe a Blender camera rig driven by Wave 2 action camera grammar."""
+    """Build and keyframe a Blender camera rig driven by Wave 2/3 action camera grammar."""
     data = bpy.data.cameras.new(shot["id"])
     obj = bpy.data.objects.new(shot["id"], data)
     stage.collection.objects.link(obj)
     obj["shot_id"] = shot["id"]
     obj["revision"] = shot.get("revision", 1)
     obj["wave2_action_camera"] = True
+    obj["wave3_camera_move"] = shot.get("movement", "static")
 
     data.type = shot.get("projection", "PERSP")
     data.clip_start = shot.get("near", 0.1)
@@ -88,4 +89,10 @@ def apply_action_camera_rig_bpy(
     obj["wave2_safe_zone_adjustments"] = len(safe_adjustments)
     marker = stage.timeline_markers.new(shot["id"], frame=offset)
     marker.camera = obj
-    return {"camera": obj, "frames": count, "max_motion_blur_hint": max_blur_hint, "safe_adjustments": safe_adjustments}
+    return {
+        "camera": obj,
+        "frames": count,
+        "movement": shot.get("movement", "static"),
+        "max_motion_blur_hint": max_blur_hint,
+        "safe_adjustments": safe_adjustments,
+    }
