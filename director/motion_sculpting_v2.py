@@ -1,6 +1,7 @@
 """V2: bounded post-skin deformation in one consistent metre-space frame."""
 from dataclasses import dataclass
 import numpy as np
+import heapq
 
 
 def length(x):
@@ -25,7 +26,7 @@ class Material:
 
 class Field:
     """Cache topology, normalized sparse bone influences, and blended material maps."""
-    def __init__(self, vertices, faces, bone_ids, weights, materials, mix, protected, blend=4):
+    def __init__(self, vertices, faces, bone_ids, weights, materials, mix, protected, blend=4, falloff_m=.12):
         n = len(vertices)
         self.rest = finite(vertices, (n, 3)).copy()
         f = np.asarray(faces)
@@ -42,6 +43,8 @@ class Field:
         self.lock = np.asarray(protected, dtype=bool).copy()
         if self.lock.shape != (n,) or not isinstance(blend, int) or not 0 <= blend <= 32:
             raise ValueError('Invalid mask or blend')
+        if not np.isfinite(falloff_m) or falloff_m <= 0:
+            raise ValueError('Invalid falloff distance')
         values = finite([[m.lag,m.stretch,m.limit,m.recovery,m.flexibility] for m in materials], (len(materials),5))
         if not len(values) or np.any(values < 0) or np.any(values[:,3] <= 0) or np.any(values[:,4] > 1):
             raise ValueError('Invalid material')
@@ -55,16 +58,28 @@ class Field:
         i,j = self.edges.T
         self.i,self.j = np.r_[i,j],np.r_[j,i]
         self.degree = np.maximum(1,np.bincount(self.i,minlength=n))
-        # Topology-aware Jacobi blending. Hard lock never becomes flexible.
-        gate = (~self.lock).astype(float)
+        # Truncated multi-source geodesic distance on mesh edges, measured in metres.
+        # Fixed physical transition width avoids shrinking the lock falloff on dense meshes.
+        order=np.argsort(self.i,kind='stable'); src=self.i[order]; dst=self.j[order]
+        distances=length(self.rest[src]-self.rest[dst]); starts=np.r_[0,np.cumsum(np.bincount(src,minlength=n))]
+        dist=np.full(n,falloff_m); dist[self.lock]=0
+        queue=[(0.,int(k)) for k in np.flatnonzero(self.lock)]; heapq.heapify(queue)
+        while queue:
+            d,k=heapq.heappop(queue)
+            if d!=dist[k]: continue
+            for ix in range(starts[k],starts[k+1]):
+                j=int(dst[ix]); v=d+distances[ix]
+                if v<dist[j]: dist[j]=v; heapq.heappush(queue,(v,j))
+        u=np.clip(dist/falloff_m,0,1); gate=u*u*(3-2*u)
+        # Jacobi material mixing; preserve explicit lock and per-vertex cap.
+        original_cap=mix@values[:,2]
         for _ in range(blend):
-            avg = np.bincount(self.i,weights=gate[self.j],minlength=n)/self.degree
-            gate = np.minimum(gate,.5*gate+.5*avg); gate[self.lock]=0
             for k in range(mix.shape[1]):
                 avg = np.bincount(self.i,weights=mix[self.j,k],minlength=n)/self.degree
                 mix[:,k] = np.where(self.degree==1,mix[:,k],.5*mix[:,k]+.5*avg)
         self.params = mix@values
         self.params[:,4] *= gate
+        self.params[:,2] = np.minimum(self.params[:,2], original_cap)
         self.params[self.lock,2] = 0
         self._geometry(self.rest)  # reject degenerate reference
 
