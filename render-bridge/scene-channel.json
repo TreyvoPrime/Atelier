@@ -3,14 +3,14 @@
   "status": "ready",
   "release": {
     "project": "Even Roses Die",
-    "scene": "IntensityArtistic",
-    "revision": "Refinement-R1",
+    "scene": "Phoenix",
+    "revision": "RC8-Review-1-60FPS",
     "source": "drive",
     "kind": "source",
     "builder": "atelier-python-v1",
     "bundle": {
-      "bytes": 6129661,
-      "sha256": "df3f0228972a2f39753841a8e1fce763db2dee84a07b89ea15fce582e9b1c818"
+      "bytes": 6130617,
+      "sha256": "804da2a2a765e925a4883481a7001e83a68d115da875cbe5907c518eeedc987b"
     }
   }
 }
