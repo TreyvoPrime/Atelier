@@ -172,5 +172,40 @@ class Wave2RenderBridgeTests(unittest.TestCase):
             build_wave2_showcase_scene(None, preset="nonexistent_preset")
 
 
+    def test_no_pil_in_blender_runtime(self):
+        """Verify Render Bridge build & decal PNG generation work with PIL completely absent (Blender 4.5.17)."""
+        saved_mods = {k: v for k, v in sys.modules.items() if k == "PIL" or k.startswith("PIL.")}
+        for k in list(saved_mods):
+            del sys.modules[k]
+        sys.modules["PIL"] = None
+
+        # Force fresh re-import of modules that previously had top-level PIL imports
+        reload_targets = [
+            k for k in list(sys.modules)
+            if k in ("terrain.decals", "terrain.assets", "terrain.anime_battle_bpy", "studio.cinema", "studio.wave2_render_bridge")
+        ]
+        saved_reloads = {k: sys.modules.pop(k) for k in reload_targets}
+
+        try:
+            import terrain.decals as decals_mod
+            decals_mod.build_decal_material = lambda dtype, profile="cinematic_anime": types.SimpleNamespace(name=f"Mat_{dtype}")
+
+            with tempfile.TemporaryDirectory() as tmp:
+                tex = decals_mod.generate_decal_textures("cracks", out_dir=tmp)
+                col_bytes = Path(tex["BaseColor"]).read_bytes()
+                rgh_bytes = Path(tex["Roughness"]).read_bytes()
+                self.assertTrue(col_bytes.startswith(b"\x89PNG\r\n\x1a\n"))
+                self.assertTrue(rgh_bytes.startswith(b"\x89PNG\r\n\x1a\n"))
+
+                from studio.wave2_render_bridge import build_wave2_showcase_scene
+                qual = build_wave2_showcase_scene(tmp, preset="wave2_action_showcase", enable_exr=True)
+                self.assertEqual(qual["crater_decal_count"], 3)
+                self.assertTrue(qual["depth_fog_enabled"])
+                self.assertTrue((Path(tmp) / "scene.blend").is_file())
+        finally:
+            sys.modules.pop("PIL", None)
+            sys.modules.update(saved_mods)
+            sys.modules.update(saved_reloads)
+
 if __name__ == "__main__":
     unittest.main()

@@ -2,7 +2,13 @@
 from math import cos, pi, sin
 import random
 
-from PIL import Image, ImageDraw, ImageColor, ImageFilter
+try:
+    from PIL import Image, ImageDraw, ImageColor, ImageFilter
+except ImportError:
+    Image = None
+    ImageDraw = None
+    ImageColor = None
+    ImageFilter = None
 
 
 def composite(path, preset, name, contacts=()):

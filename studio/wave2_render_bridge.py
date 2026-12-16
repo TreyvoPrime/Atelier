@@ -323,6 +323,13 @@ def build_wave2_showcase_scene(
     if out_dir is not None:
         out_path = Path(out_dir).resolve()
         out_path.mkdir(parents=True, exist_ok=True)
+        if hasattr(bpy.data, "images"):
+            for img in bpy.data.images:
+                if getattr(img, "source", None) == "FILE" and not getattr(img, "packed_file", None):
+                    try:
+                        img.pack()
+                    except Exception:
+                        pass
         if save_blend and hasattr(bpy.ops, "wm") and hasattr(bpy.ops.wm, "save_as_mainfile"):
             bpy.ops.wm.save_as_mainfile(filepath=str(out_path / "scene.blend"), compress=True)
         (out_path / "qualification.json").write_text(

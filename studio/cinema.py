@@ -7,7 +7,11 @@ from pathlib import Path
 import bpy
 from mathutils import Vector, Euler
 from bpy_extras.object_utils import world_to_camera_view
-from PIL import Image, ImageDraw
+try:
+    from PIL import Image, ImageDraw
+except ImportError:
+    Image = None
+    ImageDraw = None
 
 from engine.spec import ROOT, read, asset_record
 from studio.architecture import Kit, linear
