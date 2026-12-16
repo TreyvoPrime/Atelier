@@ -3,14 +3,15 @@
   "status": "ready",
   "release": {
     "project": "Even Roses Die",
-    "scene": "Phoenix",
-    "revision": "RC7-Review-1-60FPS",
-    "source": "drive",
+    "scene": "Wave2Showcase",
+    "revision": "RC1",
+    "source": "github",
+    "commit": "475d090cbf11ce29beb1e2fda2f2755fb83ef334",
     "kind": "source",
     "builder": "atelier-python-v1",
     "bundle": {
-      "bytes": 13950245,
-      "sha256": "49d7da86fe01371ac9780478ea2f7482278c31f4539f06fc89093f8ccc64dd2a"
+      "bytes": 703422,
+      "sha256": "99d8996b04a7d9602223bc1fc7408b72e24ef49acfa634ffec99e286092cd475"
     }
   }
 }
