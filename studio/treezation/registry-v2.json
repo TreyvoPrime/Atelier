@@ -1,0 +1,517 @@
+{
+  "schema": "atelier.treezation/2",
+  "date": "2026-12-15",
+  "status": "creator_approved_organizational_consolidation",
+  "scope": "Ownership and roadmap only; no implementation merges or release approvals",
+  "domains": [
+    {
+      "id": "D01",
+      "name": "World & Asset Generation",
+      "systems": [
+        {
+          "id": "persona",
+          "name": "Persona",
+          "source_ref": "project-persona-v12",
+          "qualification": "review-only",
+          "subsystems": [
+            "Character Importer",
+            "Character modeling",
+            "Hair",
+            "Facial geometry"
+          ]
+        },
+        {
+          "id": "wardrobe",
+          "name": "Wardrobe",
+          "source_ref": "project-persona-v12",
+          "qualification": "native qualification pending",
+          "subsystems": [
+            "Garment generation",
+            "Cloth simulation (planned)"
+          ]
+        },
+        {
+          "id": "fursona",
+          "name": "Fursona",
+          "source_ref": "project-fursona-v8",
+          "qualification": "technical alpha",
+          "subsystems": [
+            "Creature modeling",
+            "Species-specific asset rigs"
+          ]
+        },
+        {
+          "id": "buildsona",
+          "name": "Buildsona",
+          "source_ref": "buildsona/v8-genesis",
+          "qualification": "experimental",
+          "subsystems": [
+            "Architecture Forge",
+            "SIACE",
+            "Architectural Generation Engine",
+            "Modular construction",
+            "Buildsona Genesis (architectural subproject)"
+          ]
+        },
+        {
+          "id": "interior-forge",
+          "name": "Interior Forge",
+          "source_ref": "main",
+          "qualification": "existing; qualification scope varies",
+          "subsystems": [
+            "Interior assembly",
+            "Furniture and props"
+          ]
+        },
+        {
+          "id": "areasona",
+          "name": "Areasona",
+          "source_ref": "areasona/v3",
+          "qualification": "standalone prototype",
+          "subsystems": [
+            "Environment Engine (assembly)",
+            "Settlement Engine",
+            "Urban Builder"
+          ]
+        },
+        {
+          "id": "vegasona",
+          "name": "Vegasona",
+          "source_ref": null,
+          "qualification": "source handoff unresolved",
+          "subsystems": [
+            "Vegetation generation"
+          ]
+        },
+        {
+          "id": "terrasona",
+          "name": "Terrasona",
+          "source_ref": null,
+          "qualification": "source handoff unresolved",
+          "subsystems": [
+            "Terrain generation",
+            "Landforms",
+            "Terrain surfaces"
+          ]
+        },
+        {
+          "id": "vault",
+          "name": "Studio Asset Vault",
+          "source_ref": "main",
+          "qualification": "existing; qualification scope varies",
+          "subsystems": [
+            "Production Reference Library",
+            "Asset Acquisition Engine",
+            "Asset Harmonization"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "name": "Animation & Performance",
+      "systems": [
+        {
+          "id": "actors",
+          "name": "Actors Guild",
+          "source_ref": "project-actors-guilde-v3",
+          "qualification": "native qualification pending",
+          "subsystems": [
+            "Animation Engine",
+            "Contact Motion",
+            "Performance Layers",
+            "Motion Timing",
+            "Motion Planning",
+            "Performance Score",
+            "Rigging Forge",
+            "Skeleton generation",
+            "Skinning",
+            "Retargeting",
+            "Acting",
+            "Gaze Controller",
+            "Facial Expression Engine",
+            "Creature locomotion",
+            "Secondary motion",
+            "Prop interaction",
+            "Crowd animation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "name": "Graphics & Visual Effects",
+      "systems": [
+        {
+          "id": "texture",
+          "name": "Texture Forge",
+          "source_ref": "texture-forge/v1",
+          "qualification": "integration pending",
+          "subsystems": [
+            "Material Studio",
+            "PBR Library",
+            "Surface Memory"
+          ]
+        },
+        {
+          "id": "graphics",
+          "name": "Graphics & Lighting Forge",
+          "source_ref": "project-accelerator-v2",
+          "qualification": "mixed maturity",
+          "subsystems": [
+            "Project AUREL",
+            "Visual DNA",
+            "Art Direction",
+            "Lighting Director",
+            "Graphics Engine",
+            "Anime Shading"
+          ]
+        },
+        {
+          "id": "effects",
+          "name": "Effects Forge",
+          "source_ref": "main",
+          "qualification": "mixed maturity",
+          "subsystems": [
+            "Sequence FX",
+            "Atmosphere Engine",
+            "Weather",
+            "Water",
+            "Particles",
+            "Volumetric effects"
+          ]
+        },
+        {
+          "id": "intensity",
+          "name": "Intensity Forge",
+          "source_ref": "intensity-forge/v2-cataclysm",
+          "qualification": "integration pending",
+          "subsystems": [
+            "Cross-domain intensity coordination"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "name": "Narrative & Cinematic Direction",
+      "systems": [
+        {
+          "id": "storyforge",
+          "name": "StoryForge",
+          "source_ref": "main",
+          "qualification": "mixed maturity",
+          "subsystems": [
+            "Script interpretation",
+            "Canon Registry",
+            "Narrative continuity"
+          ]
+        },
+        {
+          "id": "director",
+          "name": "Director Forge",
+          "source_ref": "main",
+          "qualification": "mixed maturity",
+          "subsystems": [
+            "Scene intent",
+            "Cinematic pacing",
+            "Emotional beat planning"
+          ]
+        },
+        {
+          "id": "cinema",
+          "name": "Cinema Engine",
+          "source_ref": "main",
+          "qualification": "mixed maturity",
+          "subsystems": [
+            "Camera planning",
+            "Shot composition",
+            "Storyboarding",
+            "Camera movement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "name": "Audio & Post-Production",
+      "systems": [
+        {
+          "id": "audio",
+          "name": "Audio Engine",
+          "source_ref": "main",
+          "qualification": "mixed maturity",
+          "subsystems": [
+            "Voice Engine",
+            "ElevenLabs integration",
+            "Voice casting",
+            "Speech alignment",
+            "Music Engine",
+            "Ambience Engine",
+            "Foley",
+            "Spatial Audio",
+            "Audio Mixer",
+            "Audio Mastering"
+          ]
+        },
+        {
+          "id": "delivery",
+          "name": "Editing & Delivery Engine",
+          "source_ref": "main",
+          "qualification": "organizational umbrella",
+          "subsystems": [
+            "Timeline Engine",
+            "Shot assembly",
+            "Transitions",
+            "Captioning",
+            "Post-processing",
+            "Video Export"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "name": "Quality Assurance",
+      "systems": [
+        {
+          "id": "quality",
+          "name": "Quality Forge",
+          "source_ref": "atelier-wires-v2",
+          "qualification": "proposed umbrella; existing and experimental components",
+          "subsystems": [
+            "Wires: DraftWire, GrowthWire, AnatomyWire, EcoWire, GeoWire",
+            "Atelier Inspect",
+            "Physical Validator",
+            "Asset Inspection Chamber",
+            "Performance Review",
+            "Native Animation Inspection (planned)",
+            "Cinematic inspection",
+            "Pacing analysis",
+            "Audio integrity",
+            "Continuity inspection",
+            "Final media inspection",
+            "Approval registry",
+            "Production Qualification",
+            "Root cause analysis (planned)",
+            "Automated defect correction (planned)",
+            "Independent revalidation (planned)",
+            "Regression Guardian (planned)",
+            "Atelier Proving Grounds (planned)",
+            "Adventorous-inspired QA adaptation (standalone, not pushed)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "name": "Core & Production Intelligence",
+      "systems": [
+        {
+          "id": "core",
+          "name": "Atelier Core",
+          "source_ref": "atelier-core-3",
+          "qualification": "mixed maturity",
+          "subsystems": [
+            "World Ledger",
+            "Production Compiler",
+            "Execution Runtime"
+          ]
+        },
+        {
+          "id": "genesis",
+          "name": "Genesis",
+          "source_ref": "project-genesis-v4",
+          "qualification": "integration pending",
+          "subsystems": [
+            "Ascension",
+            "Synapse",
+            "Virtuoso",
+            "Semantic World",
+            "Navigation",
+            "Genesis Performer",
+            "Universal Scene Compiler",
+            "Knowledge Library",
+            "Model Equalization"
+          ]
+        },
+        {
+          "id": "uss",
+          "name": "USS",
+          "source_ref": "project-uss-v8",
+          "qualification": "integration blocked",
+          "subsystems": [
+            "SonaLink",
+            "SonaAssist",
+            "SonaTrace"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "name": "Infrastructure & Optimization",
+      "systems": [
+        {
+          "id": "accelerator",
+          "name": "Accelerator",
+          "source_ref": "project-accelerator-v2",
+          "qualification": "mixed maturity",
+          "subsystems": [
+            "Compute optimization",
+            "Hardware acceleration",
+            "Asset caching",
+            "Incremental execution",
+            "Procedure Engine",
+            "Revision optimization"
+          ]
+        },
+        {
+          "id": "bridge",
+          "name": "Render Bridge",
+          "source_ref": "render-bridge-v4",
+          "qualification": "mixed maturity",
+          "subsystems": [
+            "Render Engine integration",
+            "Render Queue",
+            "Selective Rerendering",
+            "Review handoff"
+          ]
+        },
+        {
+          "id": "academy",
+          "name": "Atelier Academy",
+          "source_ref": null,
+          "qualification": "source pin unresolved",
+          "subsystems": [
+            "Benchmarking",
+            "Experiment management",
+            "Performance measurement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GOV",
+      "name": "Development Governance",
+      "systems": [
+        {
+          "id": "treezation",
+          "name": "Treezation",
+          "source_ref": "project-treezation-v2",
+          "qualification": "organizational baseline approved",
+          "subsystems": [
+            "Technology Registry",
+            "Domain classification",
+            "Dependency mapping",
+            "Maturity tracking",
+            "Development prioritization",
+            "Redundancy detection"
+          ]
+        },
+        {
+          "id": "unity",
+          "name": "Unity",
+          "source_ref": "atelier-unity-v1",
+          "qualification": "integration blocked",
+          "subsystems": [
+            "Coordinated cycles",
+            "Cross-system integration",
+            "Release management",
+            "Roadmap management"
+          ]
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "production_domains": 8,
+    "primary_production_systems": 26,
+    "governance_initiatives": 2,
+    "total_primary_entries": 28
+  },
+  "rules": [
+    "One primary owner per technology; cross-domain interfaces do not imply duplicate ownership.",
+    "Source refs are discovery anchors, not compatible release pins.",
+    "Preserve source branches and approved assets. No code removal or runtime migration without Unity qualification.",
+    "Do not treat planned or isolated research as integrated capability.",
+    "Keep existing subsystem names and import paths until adapters and regression checks qualify replacements."
+  ],
+  "cross_domain_interfaces": [
+    [
+      "quality",
+      "actors",
+      "evaluated motion evidence and repair requests"
+    ],
+    [
+      "quality",
+      "buildsona",
+      "foundation and geometry findings"
+    ],
+    [
+      "quality",
+      "genesis",
+      "path and scene findings"
+    ],
+    [
+      "quality",
+      "uss",
+      "diagnostic ownership and revalidation"
+    ],
+    [
+      "quality",
+      "audio",
+      "audio evidence"
+    ],
+    [
+      "quality",
+      "bridge",
+      "preview evidence"
+    ],
+    [
+      "genesis",
+      "core",
+      "typed job execution and canonical state"
+    ],
+    [
+      "genesis",
+      "director",
+      "creative intent and planning proposals"
+    ],
+    [
+      "uss",
+      "areasona",
+      "coordinated asset assembly"
+    ],
+    [
+      "uss",
+      "accelerator",
+      "validated dependency reuse"
+    ],
+    [
+      "graphics",
+      "texture",
+      "material contracts"
+    ],
+    [
+      "intensity",
+      "actors",
+      "performance intensity"
+    ],
+    [
+      "intensity",
+      "effects",
+      "effect intensity"
+    ],
+    [
+      "intensity",
+      "cinema",
+      "camera intensity"
+    ],
+    [
+      "intensity",
+      "audio",
+      "sound intensity"
+    ]
+  ]
+}
