@@ -113,3 +113,7 @@ V3 adds opt-in contact target and reach planning, a restricted walk-only adapter
 
 ## Motion Sculpting V1 (review-only)
 `director/motion_sculpting.py` adds an isolated NumPy local-quaternion enhancement pass with fixed offsets, per-bone permissions, genome settings, contact-chain protection and relative proxy-overlap backtracking. `director/motion_sculpting_blender.py` is an unqualified guarded action-copy adapter. Existing production paths are not modified. See [design and limits](docs/motion-sculpting-v1.md).
+
+
+## Motion Sculpting V2 — research
+`director/motion_sculpting_v2.py` is an independent NumPy post-skin field, with metric geodesic protection, material blending, velocity-driven vertex offsets, analytical temporal recovery and geometry integrity backtracking. V1 remains intact. See `docs/MOTION_SCULPTING_V2.md` for limits; native rig integration and actual collision checks remain pending.
