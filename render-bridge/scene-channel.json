@@ -4,13 +4,13 @@
   "release": {
     "project": "Even Roses Die",
     "scene": "Phoenix",
-    "revision": "RC3-Review-2",
+    "revision": "RC4-Review-1",
     "source": "drive",
     "kind": "source",
     "builder": "atelier-python-v1",
     "bundle": {
-      "bytes": 4258479,
-      "sha256": "ad9c05db755972d5dadfa6ebbca2c0d7d7daab5ae20810aa2bf251aa10a6deec"
+      "bytes": 4271479,
+      "sha256": "4713a9c0d929ab470913f803458a5d06e5211fdcfd66465ac98388a6af54098f"
     }
   }
 }
