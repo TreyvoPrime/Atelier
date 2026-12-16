@@ -6,12 +6,12 @@
     "scene": "Wave2Showcase",
     "revision": "RC1",
     "source": "github",
-    "commit": "c8d12337fa27a51f4ac75760d6f2f7b0d8e1d030",
+    "commit": "c1127e1e14431ccb550b8ae16b7cef5c7d806393",
     "kind": "source",
     "builder": "atelier-python-v1",
     "bundle": {
-      "bytes": 703413,
-      "sha256": "a6ade8987c825a3c8ba3b26201268f8378c0f250320a6f4d78c30bc57f758ab2"
+      "bytes": 703579,
+      "sha256": "612712f37c3d5118652af662b3130b56225fd1f9841bb4b314706f49fd87a0c5"
     }
   }
 }
