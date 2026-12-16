@@ -116,3 +116,6 @@ Implemented a standalone multi-actor beat compiler with bounded expression envel
 
 ### Actors Guilde V3 candidate
 44 V2/V3 focused tests passed (22 new). The 144-frame synthetic rehearsal reached 1.2 m with zero consecutive planted-target drift and 21 hand contact-intent frames. Native walk routing is mock-tested only; Blender, true mesh contact, hand execution, layered performance and visual approval remain pending. See [V3 results](docs/actors-guilde-v3.md).
+
+## Motion Sculpting V1 research checkpoint
+15 focused local numerical tests passed, including moving contact-chain locking and collision-proxy backtracking. Three synthetic profiles on 121 samples preserved detected foot contact with zero sampled drift. No Blender runtime or approved production rig was available; native save/reopen, mesh appearance, full repository regression, Draftwire/Accelerator integration and actual artistic approval are outstanding. See [reproduction and limitations](docs/motion-sculpting-v1.md).
