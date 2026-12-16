@@ -331,3 +331,22 @@ def place_ground_decals(decal_specs, *, coords=None, heightfield=None, scene=Non
         obj["atelier_ground_decal"] = dtype
         placed.append(obj)
     return placed
+
+
+def place_crater_decals(crater_result, *, coords=None, scene=None, collection=None, quality="production", profile="cinematic_anime"):
+    """Wave 2 hook: place terrain-conforming decals from an ImpactCraterResult."""
+    specs = []
+    for hook in getattr(crater_result, "decal_hooks", []):
+        d = dict(hook)
+        d.setdefault("size", round(float(hook.get("radius", crater_result.radius)) * 2.0, 3))
+        d.setdefault("yaw_deg", float(hook.get("rotation_deg", 0.0)))
+        specs.append(d)
+    return place_ground_decals(
+        specs,
+        coords=coords,
+        heightfield=crater_result.heightfield,
+        scene=scene,
+        collection=collection,
+        quality=quality,
+        profile=profile,
+    )

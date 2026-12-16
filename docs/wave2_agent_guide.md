@@ -22,8 +22,23 @@ Wave 2 extends `TreyvoPrime/Atelier` (`main` post-PR #27) with three pure-Python
   - Supports **stepped-twos** (`12fps` feel at `24fps`), **stepped-threes**, and **adaptive** (`on-ones` during high-velocity strikes, `on-twos` elsewhere) while preserving `hold_frames`.
   - `director.genesis.WAVE2_COMBAT_ACTIONS` and `director.genesis.expand_combat_intent(intent_row, fps)` expand high-level combat intents (`strike`, `dodge`, `clash`, `impact_hold`) into `UniversalCue` sequences without altering `GENESIS_ACTIONS`.
 
-## 4. Verification
-Run the pure-Python verification suite from repo root:
+## 4. Blender `bpy` Adapters (Non-Overlapping Pipeline Hooks)
+1. **Battle Terrain Adapter (`terrain/anime_battle_bpy.py` -> `terrain/engine.py`, `terrain/decals.py`)**:
+   - `build_anime_battle_mesh_bpy(scene, spec, ...)`: builds flat-faceted (`smooth=False`) cel-shaded battle arena meshes in Blender.
+   - `apply_crater_and_decals_bpy(...)`: deforms terrain vertices with `apply_impact_crater(...)` and places decals via `terrain.decals.place_crater_decals(...)`.
+   - `apply_depth_fog_to_scene_bpy(scene, ...)`: configures `world.mist_settings` and attaches `atelier_wave2_depth_fog` metadata + `atmosphere_recipe`.
+   - `TerrainForge.build_anime_battle_arena(...)` & `TerrainForge.apply_battle_crater(...)` expose these directly on `TerrainForge`.
+2. **Action Cinema Adapter (`studio/action_cinema_bpy.py` -> `studio/cinema.py`)**:
+   - `apply_action_camera_rig_bpy(stage, shot, offset, fps, ...)`: keyframes `location`, `rotation_euler` (with beat-driven dutch roll), `data.lens`, and `data.dof.focus_distance`, applies `VerticalSafeZoneTracker` pullback, and tags `wave2_motion_blur_hint`.
+   - `studio.cinema.camera_for(...)` automatically dispatches to `action_camera_for(...)` when `shot.get("movement") in ACTION_CAMERA_MOVES`, preserving all standard camera movements.
+3. **Combat Motion Adapter (`animation/combat_motion_bpy.py` -> `production/performance.py`)**:
+   - `apply_stepped_combat_curve_bpy(...)`: keyframes pose-bone quaternions with `CONSTANT` F-curve interpolation for stepped twos/threes.
+   - `apply_hitstop_plateau_bpy(...)`: locks bone transforms across `hold_frames` at impact.
+   - `apply_smear_vectors_bpy(...)`: applies volume-preserving (`sx * sy * sz == 1.0`) squash-and-stretch along velocity vectors.
+   - `production.performance.apply_combat_performance_pass(...)` evaluates `Performance` channels along stepped sakuga timing curves without altering `production/performance.py:main()`.
+
+## 5. Verification
+Run both the pure-Python and mock-`bpy` verification suites from repo root:
 ```bash
-python -m unittest tests/test_wave2_upgrades.py -v
+python -m unittest tests/test_wave2_upgrades.py tests/test_wave2_bpy_adapters.py -v
 ```

@@ -165,7 +165,25 @@ def pose(shot, stage, t, subject=None):
     return eye,aim
 
 
+def action_camera_for(stage, shot, offset, fps, *, beat=None, profile=None, safe_zone_points=None):
+    """Wave 2 hook: build Blender camera rig using studio.action_cinema_bpy."""
+    from studio.action_cinema_bpy import apply_action_camera_rig_bpy
+    return apply_action_camera_rig_bpy(
+        stage,
+        shot,
+        offset,
+        fps,
+        beat=beat,
+        profile=profile,
+        safe_zone_points=safe_zone_points,
+    )
+
+
 def camera_for(stage, shot, offset, fps):
+    from studio.action_cinema import ACTION_CAMERA_MOVES
+    if shot.get("movement") in ACTION_CAMERA_MOVES:
+        res = action_camera_for(stage, shot, offset, fps)
+        return res["frames"]
     data = bpy.data.cameras.new(shot["id"])
     obj = bpy.data.objects.new(shot["id"],data)
     stage.collection.objects.link(obj)

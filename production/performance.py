@@ -43,11 +43,42 @@ def main():
         performance.apply(channels)
         lens.lens = config["lens_mm"] * (1 + .045 * channels["camera"])
         bpy.context.view_layer.update()
-        write_frame(scene, args.output / f"frame-{index:04}.png", light, "sunset")
+        write_frame(scene, args.output / f"frame-{index:04d}.png", light, "sunset")
     subprocess.run(["ffmpeg", "-v", "error", "-framerate", str(fps), "-i",
                     str(args.output / "frame-%04d.png"), "-c:v", "libx264",
                     "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
                     str(args.output / "sunset.mp4")], check=True)
+
+
+def apply_combat_performance_pass(
+    scene,
+    performance,
+    base_channels,
+    *,
+    start_frame=1,
+    num_frames=24,
+    step_mode="twos",
+    spec=None,
+    hold_frames=None,
+    hitstop_bones=None,
+    hitstop_start_frame=None,
+    hitstop_hold_frames=0,
+):
+    """Wave 2 hook: evaluate Performance channels along a stepped sakuga combat timing curve."""
+    from animation.combat_motion import sample_combat_curve
+    from animation.combat_motion_bpy import apply_hitstop_plateau_bpy
+
+    sampled = sample_combat_curve(num_frames, spec=spec, step_mode=step_mode, hold_frames=hold_frames)
+    for i, val in enumerate(sampled["stepped_curve"]):
+        scene.frame_set(int(start_frame) + i)
+        scaled = {k: float(v) * float(val) for k, v in base_channels.items()}
+        performance.apply(scaled)
+
+    if hitstop_bones and hitstop_hold_frames > 0 and hitstop_start_frame is not None:
+        rig = next((obj for obj in scene.objects if obj.type == "ARMATURE"), None)
+        if rig is not None:
+            apply_hitstop_plateau_bpy(scene, rig, hitstop_bones, hitstop_start_frame, hitstop_hold_frames)
+    return sampled
 
 
 if __name__ == "__main__":
