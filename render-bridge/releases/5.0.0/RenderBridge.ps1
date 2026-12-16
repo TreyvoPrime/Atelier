@@ -144,6 +144,102 @@ $actionButtons+=@($bridgeBtn,$bridgeRollbackBtn,$v5Btn)
 $syncLabel=Label 'Drive handoff not configured' 20 638 806 46
 $status=Label 'Ready' 20 690 806 38;$status.ForeColor=[Drawing.Color]::FromArgb(25,87,103)
 $logBox=New-Object System.Windows.Forms.TextBox;$logBox.Multiline=$true;$logBox.ReadOnly=$true;$logBox.ScrollBars='Vertical';$logBox.Location=New-Object Drawing.Point(20,730);$logBox.Size=New-Object Drawing.Size(806,130);$logBox.Anchor='Top, Left, Right';$form.Controls.Add($logBox)
+# V5 dashboard: retain the existing event handlers, organize by task.
+$form.SuspendLayout()
+$form.Size=New-Object Drawing.Size(890,700)
+$form.MinimumSize=New-Object Drawing.Size(890,700)
+$form.AutoScroll=$false
+$form.AutoScrollMinSize=New-Object Drawing.Size(0,0)
+$form.BackColor=[Drawing.Color]::FromArgb(245,247,250)
+$title.Text='ATELIER   /   Render Bridge'
+$tabs=New-Object System.Windows.Forms.TabControl
+$tabs.Location=New-Object Drawing.Point(20,82)
+$tabs.Size=New-Object Drawing.Size(840,520)
+$tabs.Anchor='Top, Bottom, Left, Right'
+$form.Controls.Add($tabs)
+function V5-Page($name) {
+ $page=New-Object System.Windows.Forms.TabPage
+ $page.Text=$name;$page.BackColor=[Drawing.Color]::White
+ $page.AutoScroll=$true
+ [void]$tabs.TabPages.Add($page)
+ return $page
+}
+function V5-Place($page,$control,$x,$y,$w,$h) {
+ $control.Parent=$page
+ $control.Location=New-Object Drawing.Point($x,$y)
+ $control.Size=New-Object Drawing.Size($w,$h)
+ $control.Anchor='Top, Left'
+}
+function V5-Heading($page,$text,$x,$y) {
+ $l=New-Object System.Windows.Forms.Label
+ $l.Text=$text;$l.Font=New-Object Drawing.Font('Segoe UI',12,[Drawing.FontStyle]::Bold)
+ $l.ForeColor=[Drawing.Color]::FromArgb(26,44,60)
+ $l.Location=New-Object Drawing.Point($x,$y);$l.Size=New-Object Drawing.Size(780,26)
+ $page.Controls.Add($l)
+}
+$renderPage=V5-Page 'Render'
+$scenePage=V5-Page 'Scenes'
+$settingsPage=V5-Page 'Settings'
+$logsPage=V5-Page 'Diagnostics'
+V5-Heading $renderPage 'Production queue' 18 16
+V5-Place $renderPage $v5Label 18 49 780 52
+V5-Place $renderPage $v5Btn 18 110 390 58
+$v5Btn.Font=New-Object Drawing.Font('Segoe UI',12,[Drawing.FontStyle]::Bold)
+$v5Btn.FlatStyle='Flat';$v5Btn.BackColor=[Drawing.Color]::FromArgb(24,84,106);$v5Btn.ForeColor=[Drawing.Color]::White
+V5-Place $renderPage $outBtn 424 110 374 58
+$outBtn.Text='Open finished output'
+V5-Heading $renderPage 'Render progress' 18 194
+V5-Place $renderPage $progressLabel 18 229 780 30
+V5-Place $renderPage $bar 18 266 780 18
+V5-Place $renderPage $hardwareLabel 18 296 780 28
+V5-Place $renderPage $pauseBtn 18 335 250 38
+V5-Place $renderPage $resumeBtn 283 335 250 38
+V5-Place $renderPage $cancelBtn 548 335 250 38
+V5-Heading $renderPage 'Private review handoff' 18 391
+V5-Place $renderPage $syncLabel 18 423 780 42
+V5-Place $scenePage $sceneLabel 18 49 780 50
+V5-Heading $scenePage 'Local scene and revision history' 18 16
+V5-Place $scenePage $chooseBtn 18 108 250 38
+V5-Place $scenePage $rollbackBtn 283 108 250 38
+V5-Place $scenePage $hashBtn 548 108 250 38
+V5-Heading $scenePage 'Local rendering and shot tools' 18 161
+V5-Place $scenePage $fullBtn 18 195 250 38
+V5-Place $scenePage $previewBtn 283 195 250 38
+V5-Place $scenePage $compareBtn 548 195 250 38
+V5-Place $scenePage $readBtn 18 243 250 38
+V5-Place $scenePage $shotsBtn 283 243 250 38
+V5-Heading $scenePage 'Compatible data patches' 18 300
+V5-Place $scenePage $checkBtn 18 335 187 38
+V5-Place $scenePage $importBtn 216 335 187 38
+V5-Place $scenePage $reviewBtn 414 335 187 38
+V5-Place $scenePage $applyBtn 612 335 186 38
+V5-Place $scenePage $updateLabel 18 389 780 46
+V5-Heading $settingsPage 'Blender and media' 18 16
+V5-Place $settingsPage $blenderLabel 18 49 520 46
+V5-Place $settingsPage $blendBtn 548 49 250 38
+V5-Place $settingsPage $audioLabel 18 106 520 38
+V5-Place $settingsPage $audioBtn 548 106 250 38
+V5-Place $settingsPage $subBtn 548 154 250 38
+V5-Heading $settingsPage 'Google Drive' 18 205
+V5-Place $settingsPage $driveBtn 18 239 250 38
+V5-Place $settingsPage $driveOpenBtn 283 239 250 38
+V5-Place $settingsPage $syncBtn 548 239 250 38
+V5-Heading $settingsPage 'Updates and maintenance' 18 300
+V5-Place $settingsPage $autoCheck 18 335 370 30
+V5-Place $settingsPage $bridgeBtn 18 378 250 38
+V5-Place $settingsPage $bridgeRollbackBtn 283 378 250 38
+V5-Heading $logsPage 'Job activity and troubleshooting' 18 16
+V5-Place $logsPage $logBtn 18 54 250 38
+V5-Place $logsPage $errBtn 283 54 250 38
+V5-Place $logsPage $logBox 18 108 780 347
+$logBox.Anchor='Top, Bottom, Left, Right'
+$logBox.Font=New-Object Drawing.Font('Consolas',10)
+$status.Location=New-Object Drawing.Point(20,611)
+$status.Size=New-Object Drawing.Size(840,38)
+$status.Anchor='Bottom, Left, Right'
+$status.BringToFront()
+$form.ResumeLayout()
+
 $timer=New-Object System.Windows.Forms.Timer;$timer.Interval=1500;$timer.Add_Tick({
  try{V3-Tick;V4-Tick}catch{}
  try{V41-FinishJob}catch{Error-Dialog $_.Exception.Message;Refresh-UI}
