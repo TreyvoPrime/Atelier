@@ -276,20 +276,36 @@ def build_wave2_showcase_scene(
         start_frame=25,
     )
 
-    # 4. Wave 1 Sakuga VFX (EffectsForge.build_non_ribbon_sakuga_clash)
+    # 4. Wave 1 + Wave 2 Ground-Pound Sakuga VFX (EffectsForge)
     vfx_objects = []
-    try:
-        from studio.effects_forge import EffectsForge
+    from studio.effects_forge import EffectsForge
 
-        fx = EffectsForge(scene=scene)
-        vfx_objects = fx.build_non_ribbon_sakuga_clash(
-            center=(0.0, 0.0, 1.2),
+    fx = EffectsForge(scene=scene)
+    cx, cy = float(cfg["crater_xy"][0]), float(cfg["crater_xy"][1])
+    hf = crater_res["crater"].heightfield
+    cz = float(hf[hf.shape[0] // 2, hf.shape[1] // 2]) if hasattr(hf, "shape") else 0.0
+
+    if hasattr(fx, "build_ground_pound_sakuga_vfx"):
+        gp_res = fx.build_ground_pound_sakuga_vfx(
+            center=(cx, cy, cz),
+            crater_radius=cfg["crater_radius"],
             peak_frame=cfg["hitstop_frame"],
             step_frames=2,
-            duration_frames=12,
+            duration_frames=14,
         )
-    except Exception:
-        vfx_objects = []
+        vfx_objects.extend(gp_res.get("objects", []) if isinstance(gp_res, dict) else list(gp_res or []))
+
+    if hasattr(fx, "build_non_ribbon_sakuga_clash"):
+        try:
+            clash_res = fx.build_non_ribbon_sakuga_clash(
+                center=(cx, cy, cz + 1.2),
+                peak_frame=cfg["hitstop_frame"],
+                step_frames=2,
+                duration_frames=12,
+            )
+            vfx_objects.extend(clash_res.get("objects", []) if isinstance(clash_res, dict) else list(clash_res or []))
+        except Exception:
+            pass
 
     # 5. MultiLayer EXR Compositor Passes (engine.render.configure_exr_passes)
     exr_configured = False

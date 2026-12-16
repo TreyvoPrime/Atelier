@@ -836,6 +836,170 @@ class EffectsForge:
 
 
 
+
+    def build_ground_pound_sakuga_vfx(
+        self,
+        center=(0.0, 0.0, 0.0),
+        *,
+        crater_radius=4.0,
+        peak_frame=36,
+        step_frames=2,
+        duration_frames=14,
+        primary_color=(1.0, 0.82, 0.35, 1.0),
+        secondary_color=(0.92, 0.28, 0.18, 1.0),
+        seed=91,
+        emission_budget=10.0,
+    ):
+        """Ground-pound sakuga VFX: radial shockwave ring, Voronoi energy bursts & stepped-twos debris shards."""
+        col = self._ensure_fx_col()
+        rng = Random(seed)
+        cx, cy, cz = float(center[0]), float(center[1]), float(center[2])
+        created = []
+        start_f = max(1, int(peak_frame) - 1)
+        end_f = start_f + max(2, int(duration_frames))
+        step = max(1, int(step_frames))
+
+        def _set_constant_fcurves(obj):
+            anim = getattr(obj, "animation_data", None)
+            action = getattr(anim, "action", None) if anim else None
+            if action:
+                for fc in getattr(action, "fcurves", []):
+                    for kp in getattr(fc, "keyframe_points", []):
+                        kp.interpolation = "CONSTANT"
+
+        # 1. Radial ground-pound shockwave ring (bmesh annular ring)
+        bm_ring = bmesh.new()
+        segs = 20
+        r_in = max(0.35, float(crater_radius) * 0.42)
+        r_out = max(r_in + 0.35, float(crater_radius) * 0.95)
+        inner_v, outer_v = [], []
+        for i in range(segs):
+            ang = 2.0 * pi * i / segs
+            ca, sa = cos(ang), sin(ang)
+            inner_v.append(bm_ring.verts.new((ca * r_in, sa * r_in, 0.02)))
+            outer_v.append(bm_ring.verts.new((ca * r_out, sa * r_out, 0.12 + 0.06 * (i % 2))))
+        for i in range(segs):
+            j = (i + 1) % segs
+            bm_ring.faces.new((inner_v[i], outer_v[i], outer_v[j], inner_v[j]))
+        bmesh.ops.recalc_face_normals(bm_ring, faces=bm_ring.faces)
+        ring_mesh = bpy.data.meshes.new("SakugaShockwaveRing_Mesh")
+        bm_ring.to_mesh(ring_mesh)
+        bm_ring.free()
+        ring_mat = self._build_eroded_sakuga_sheet_material(
+            "AtelierSakugaShockwaveMat", primary_color, emission_strength=min(3.5, emission_budget * 0.35)
+        )
+        ring_mesh.materials.append(ring_mat)
+        ring_obj = bpy.data.objects.new("SakugaShockwaveRing", ring_mesh)
+        col.objects.link(ring_obj)
+        ring_obj.location = Vector((cx, cy, cz + 0.05))
+        ring_obj["atelier_fx_id"] = "SakugaShockwaveRing"
+        ring_obj["atelier_fx_type"] = "sakuga_ground_pound"
+        ring_obj["atelier_cryptomatte_group"] = "sakuga_vfx"
+        ring_obj["atelier_bloom_isolate"] = True
+        ring_obj.pass_index = 4
+        created.append(ring_obj)
+
+        # 2. Voronoi-eroded energy burst sheets (built via bmesh)
+        for idx, (yaw_deg, col_rgba) in enumerate(((15.0, primary_color), (-52.0, secondary_color))):
+            bm_sh = bmesh.new()
+            hw = max(0.8, float(crater_radius) * 0.45)
+            hh = max(0.9, float(crater_radius) * 0.55)
+            ya = radians(yaw_deg)
+            dx, dy = cos(ya) * hw, sin(ya) * hw
+            v0 = bm_sh.verts.new((-dx, -dy, 0.0))
+            v1 = bm_sh.verts.new((dx, dy, 0.0))
+            v2 = bm_sh.verts.new((dx, dy, hh))
+            v3 = bm_sh.verts.new((-dx, -dy, hh))
+            bm_sh.faces.new((v0, v1, v2, v3))
+            bmesh.ops.recalc_face_normals(bm_sh, faces=bm_sh.faces)
+            sh_mesh = bpy.data.meshes.new(f"SakugaEnergyBurst_{idx}_Mesh")
+            bm_sh.to_mesh(sh_mesh)
+            bm_sh.free()
+            sh_mat = self._build_eroded_sakuga_sheet_material(
+                f"AtelierSakugaBurstMat_{idx}", col_rgba, emission_strength=min(3.0, emission_budget * 0.30)
+            )
+            sh_mesh.materials.append(sh_mat)
+            sh_obj = bpy.data.objects.new(f"SakugaEnergyBurst_{idx}", sh_mesh)
+            col.objects.link(sh_obj)
+            sh_obj.location = Vector((cx, cy, cz))
+            sh_obj["atelier_fx_id"] = sh_obj.name
+            sh_obj["atelier_fx_type"] = "sakuga_ground_pound"
+            sh_obj["atelier_cryptomatte_group"] = "sakuga_vfx"
+            sh_obj["atelier_bloom_isolate"] = True
+            sh_obj.pass_index = 4
+            created.append(sh_obj)
+
+        for obj in created:
+            obj.hide_render = True
+            obj.keyframe_insert("hide_render", frame=max(1, start_f - 1))
+            for fr in range(start_f, end_f + 1, step):
+                prog = (fr - start_f) / max(1, end_f - start_f)
+                s = 0.4 + 1.45 * prog
+                obj.hide_render = False
+                obj.scale = (s, s, 0.65 + 0.7 * prog)
+                obj.keyframe_insert("hide_render", frame=fr)
+                obj.keyframe_insert("scale", frame=fr)
+            obj.hide_render = True
+            obj.keyframe_insert("hide_render", frame=end_f + 1)
+            _set_constant_fcurves(obj)
+
+        # 3. Flying low-poly rock/debris shard clusters timed to peak_frame on stepped-twos
+        debris_mat = bpy.data.materials.get("AtelierSakugaDebrisMat")
+        if debris_mat is None:
+            debris_mat = bpy.data.materials.new("AtelierSakugaDebrisMat")
+            debris_mat.use_nodes = True
+            debris_mat["atelier_effect_family"] = "sakuga_debris"
+
+        shard_count = 8
+        for idx in range(shard_count):
+            bm_deb = bmesh.new()
+            sz = rng.uniform(0.14, 0.34)
+            p0 = bm_deb.verts.new((sz, 0.0, 0.0))
+            p1 = bm_deb.verts.new((-sz * 0.6, sz * 0.8, 0.0))
+            p2 = bm_deb.verts.new((-sz * 0.6, -sz * 0.8, 0.0))
+            p3 = bm_deb.verts.new((0.0, 0.0, sz * 1.4))
+            for tri in ((p0, p1, p3), (p1, p2, p3), (p2, p0, p3), (p0, p2, p1)):
+                bm_deb.faces.new(tri)
+            bmesh.ops.recalc_face_normals(bm_deb, faces=bm_deb.faces)
+            deb_mesh = bpy.data.meshes.new(f"SakugaDebrisShard_{idx}_Mesh")
+            bm_deb.to_mesh(deb_mesh)
+            bm_deb.free()
+            deb_mesh.materials.append(debris_mat)
+
+            deb_obj = bpy.data.objects.new(f"SakugaDebrisShard_{idx}", deb_mesh)
+            col.objects.link(deb_obj)
+            deb_obj["atelier_fx_id"] = deb_obj.name
+            deb_obj["atelier_fx_type"] = "sakuga_debris"
+            deb_obj["atelier_cryptomatte_group"] = "sakuga_debris"
+            deb_obj.pass_index = 4
+
+            ang = (2.0 * pi * idx / shard_count) + rng.uniform(-0.2, 0.2)
+            launch_r = rng.uniform(0.35, 0.7) * crater_radius
+            flight_r = launch_r + rng.uniform(1.2, 2.8)
+            apex_z = rng.uniform(1.4, 3.2)
+            spin_rate = rng.uniform(2.5, 5.5)
+
+            deb_obj.hide_render = True
+            deb_obj.keyframe_insert("hide_render", frame=max(1, start_f - 1))
+            for fr in range(start_f, end_f + 1, step):
+                prog = (fr - start_f) / max(1, end_f - start_f)
+                rad = launch_r + (flight_r - launch_r) * prog
+                z_arc = cz + 4.0 * apex_z * prog * (1.0 - prog)
+                deb_obj.hide_render = False
+                deb_obj.location = Vector((cx + cos(ang) * rad, cy + sin(ang) * rad, max(cz, z_arc)))
+                deb_obj.rotation_euler = (prog * spin_rate, prog * spin_rate * 0.7, ang)
+                deb_obj.keyframe_insert("hide_render", frame=fr)
+                deb_obj.keyframe_insert("location", frame=fr)
+                deb_obj.keyframe_insert("rotation_euler", frame=fr)
+            deb_obj.hide_render = True
+            deb_obj.keyframe_insert("hide_render", frame=end_f + 1)
+            _set_constant_fcurves(deb_obj)
+            created.append(deb_obj)
+
+        budget_report = enforce_emission_budget(self.scene, max_total_emission=emission_budget)
+        return {"objects": created, "peak_frame": peak_frame, "step_frames": step, "emission_budget": budget_report}
+
+
 def inspect_effects_stage(scene=None, *, quiet_scene=False):
     """Evaluate active Effects Forge objects for floating emitters, missing mats, or quiet-scene over-clutter (§38)."""
     scene = scene or bpy.context.scene

@@ -127,8 +127,12 @@ class Wave2RenderBridgeTests(unittest.TestCase):
                 self.scene = scene
 
             def build_non_ribbon_sakuga_clash(self, center=(0, 0, 1.15), **kwargs):
-                cls.vfx_calls.append({"center": center, **kwargs})
-                return [cls.MockObject("SakugaClashFX")]
+                cls.vfx_calls.append({"fn": "clash", "center": center, **kwargs})
+                return {"objects": [cls.MockObject("SakugaClashFX")]}
+
+            def build_ground_pound_sakuga_vfx(self, center=(0, 0, 0.0), **kwargs):
+                cls.vfx_calls.append({"fn": "ground_pound", "center": center, **kwargs})
+                return {"objects": [cls.MockObject("SakugaShockwaveRing"), cls.MockObject("SakugaEnergyBurst_0"), cls.MockObject("SakugaDebrisShard_0")]}
 
         def mock_configure_exr_passes(scn, exr_dir):
             cls.exr_calls.append(str(exr_dir))
@@ -167,7 +171,8 @@ class Wave2RenderBridgeTests(unittest.TestCase):
             self.assertEqual(loaded["preset"], "wave2_action_showcase")
             self.assertEqual(qual["shot_count"], 3)
             self.assertTrue(loaded["exr_configured"])
-            self.assertEqual(loaded["sakuga_vfx_count"], 1)
+            self.assertGreater(loaded["sakuga_vfx_count"], 0)
+            self.assertEqual(loaded["sakuga_vfx_count"], 4)
 
             # Mirror Render Bridge V5 SceneSync.ps1 reopen validation check
             s = self.bpy.context.scene
@@ -187,7 +192,8 @@ class Wave2RenderBridgeTests(unittest.TestCase):
             self.assertTrue(qual["depth_fog_enabled"])
             self.assertEqual(qual["crater_decal_count"], 3)
             self.assertGreater(qual["smear_frames"], 0)
-            self.assertEqual(len(self.vfx_calls), 1)
+            self.assertGreater(qual["sakuga_vfx_count"], 0)
+            self.assertEqual(len(self.vfx_calls), 2)
             self.assertEqual(len(self.exr_calls), 1)
             self.assertTrue(self.exr_calls[0].endswith("exr"))
 
@@ -271,6 +277,90 @@ class Wave2RenderBridgeTests(unittest.TestCase):
                 )
         finally:
             self.bpy.data.objects.new = orig_new
+
+    def test_real_effects_forge_ground_pound_sakuga_vfx(self):
+        """Verify real EffectsForge.build_ground_pound_sakuga_vfx builds shockwave, bursts & stepped debris."""
+        saved_fx = sys.modules.pop("studio.effects_forge", None)
+        saved_vdna = sys.modules.pop("studio.visual_dna", None)
+        # Ensure mock bpy.data.materials.get and node_tree sockets support EffectsForge
+        mats = {}
+        orig_new_mat = self.bpy.data.materials.new
+
+        class _MockMat:
+            def __init__(self, name):
+                self.name = name
+                self.use_nodes = True
+                self._props = {}
+                self.node_tree = types.SimpleNamespace(
+                    nodes=self._NodeList(),
+                    links=types.SimpleNamespace(new=lambda a, b: None),
+                )
+
+            class _NodeList(list):
+                def clear(self):
+                    super().clear()
+
+                def new(self, t):
+                    nd = types.SimpleNamespace(
+                        type="EMISSION" if "Emission" in t else ("BSDF_PRINCIPLED" if "Principled" in t else t),
+                        location=(0, 0),
+                        feature="",
+                        color_ramp=types.SimpleNamespace(
+                            interpolation="LINEAR",
+                            elements=[types.SimpleNamespace(position=0.0, color=(0, 0, 0, 1)), types.SimpleNamespace(position=1.0, color=(1, 1, 1, 1))],
+                        ),
+                        inputs={"Color": types.SimpleNamespace(default_value=(1, 1, 1, 1), is_linked=False),
+                                "Strength": types.SimpleNamespace(default_value=2.0, is_linked=False),
+                                "Scale": types.SimpleNamespace(default_value=5.0, is_linked=False),
+                                "Vector": types.SimpleNamespace(is_linked=False),
+                                "Fac": types.SimpleNamespace(is_linked=False),
+                                "Surface": types.SimpleNamespace(is_linked=False),
+                                1: types.SimpleNamespace(is_linked=False),
+                                2: types.SimpleNamespace(is_linked=False)},
+                        outputs={"Color": object(), "Distance": object(), "Object": object(), 0: object()},
+                    )
+                    self.append(nd)
+                    return nd
+
+            def __setitem__(self, k, v):
+                self._props[k] = v
+
+            def __getitem__(self, k):
+                return self._props[k]
+
+        def _mat_new(name):
+            m = _MockMat(name)
+            mats[name] = m
+            return m
+
+        self.bpy.data.materials.new = _mat_new
+        self.bpy.data.materials.get = lambda name: mats.get(name)
+        self.bpy.data.collections.get = lambda name: None
+
+        # Stub studio.visual_dna cleanly
+        vdna_mod = types.ModuleType("studio.visual_dna")
+        vdna_mod.resolve_visual_dna = lambda v: types.SimpleNamespace(style="cinematic_anime")
+        sys.modules["studio.visual_dna"] = vdna_mod
+
+        sys.modules["mathutils"].Matrix = object
+        try:
+            from studio.effects_forge import EffectsForge
+            fx = EffectsForge(scene=self.bpy.context.scene)
+            res = fx.build_ground_pound_sakuga_vfx(center=(0.0, 0.0, -1.1), crater_radius=4.0, peak_frame=36, step_frames=2, duration_frames=14)
+            objs = res["objects"]
+            self.assertEqual(len(objs), 11)  # 1 ring + 2 bursts + 8 debris shards
+            self.assertTrue(all(o.pass_index == 4 for o in objs))
+            for o in objs:
+                for fc in o.animation_data.action.fcurves:
+                    self.assertTrue(all(kp.interpolation == "CONSTANT" for kp in fc.keyframe_points))
+        finally:
+            self.bpy.data.materials.new = orig_new_mat
+            if saved_fx is not None:
+                sys.modules["studio.effects_forge"] = saved_fx
+            if saved_vdna is not None:
+                sys.modules["studio.visual_dna"] = saved_vdna
+            else:
+                sys.modules.pop("studio.visual_dna", None)
 
 if __name__ == "__main__":
     unittest.main()
