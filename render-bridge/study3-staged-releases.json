@@ -1,7 +1,6 @@
 {
-  "status": "staged_not_active",
+  "status": "study3a_active_study3c_staged",
   "qualification": "native_pending",
-  "active_release_preserved": "CrimsonVanguard RC1",
   "releases": [
     {
       "schema": 2,
@@ -9,13 +8,13 @@
       "release": {
         "project": "Even Roses Die",
         "scene": "DynamicStudy3A",
-        "revision": "Qualification-R1",
+        "revision": "Qualification-R2",
         "source": "drive",
         "kind": "source",
         "builder": "atelier-python-v1",
         "bundle": {
-          "bytes": 3217258,
-          "sha256": "53cf385b4ecd5a19ddaf93392221deaac842881de034b911fba282d505261cd2"
+          "bytes": 3220817,
+          "sha256": "efc6a8d0f33828ecdf341cddc129fc5a730bb4b616c654958ef0f048121260b7"
         }
       }
     },
@@ -25,15 +24,16 @@
       "release": {
         "project": "Even Roses Die",
         "scene": "DynamicStudy3C",
-        "revision": "Wolf-Refinement-R1",
+        "revision": "Wolf-Refinement-R2",
         "source": "drive",
         "kind": "source",
         "builder": "atelier-python-v1",
         "bundle": {
-          "bytes": 14727,
-          "sha256": "f9834accf7de44dad93f23dbbe6404257d68c02beef651602e8013510219d046"
+          "bytes": 17938,
+          "sha256": "589e7c0cbc728e5d2b2e71ce25808d5d3fa23716478b19d44fced9a16452d225"
         }
       }
     }
-  ]
+  ],
+  "active_release": "DynamicStudy3A Qualification-R2"
 }
