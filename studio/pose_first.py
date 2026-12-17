@@ -23,13 +23,35 @@ WALK_KEYS=np.array([
  [.66,.20,.35,-.58,.07,.04], [.82,-.12,.28,.60,.04,-.02],
  [1.,-.33,.38,0.,.05,-.07]])
 
-def pose_at(phase,keys):
-    """C1 periodic piecewise interpolation with bounded channels, exact key values."""
-    if not np.isfinite(phase): raise ValueError('phase')
-    p=float(phase%1); i=min(len(keys)-2,int(np.searchsorted(keys[:,0],p,side='right')-1)); i=max(0,i)
-    a,b=keys[i:i+2]; u=float(smooth((p-a[0])/(b[0]-a[0])));return a[1:]*(1-u)+b[1:]*u
+def pose_at(phase, keys):
+    """Periodic monotone cubic interpolation; continuous through non-extreme keys."""
+    if not np.isfinite(phase):
+        raise ValueError('phase')
+    keys = np.asarray(keys, dtype=float)
+    if (keys.ndim != 2 or len(keys) < 3 or not np.isfinite(keys).all()
+            or keys[0, 0] != 0 or keys[-1, 0] != 1
+            or np.any(np.diff(keys[:, 0]) <= 0)
+            or not np.allclose(keys[0, 1:], keys[-1, 1:])):
+        raise ValueError('periodic pose keys')
+    p = float(phase % 1)
+    times, values = keys[:, 0], keys[:, 1:]
+    h = np.diff(times)
+    slopes = np.diff(values, axis=0) / h[:, None]
+    tangents = np.zeros_like(values)
+    for j in range(len(h)):
+        prev = (j - 1) % len(h)
+        left, right = slopes[prev], slopes[j]
+        same = left * right > 0
+        w1, w2 = 2*h[j] + h[prev], h[j] + 2*h[prev]
+        tangents[j, same] = (w1+w2)/(w1/left[same]+w2/right[same])
+    tangents[-1] = tangents[0]
+    i = min(len(h)-1, int(np.searchsorted(times, p, side='right')-1))
+    u = (p-times[i])/h[i]
+    return ((2*u**3-3*u**2+1)*values[i] + (u**3-2*u**2+u)*h[i]*tangents[i]
+            +(-2*u**3+3*u**2)*values[i+1]+(u**3-u**2)*h[i]*tangents[i+1])
 
-def authored_movement(t,track,style,carry=False):
+
+def authored_movement(t,track,style,carry=False,*,ground=None):
     d=movement(t,track,style,carry);p=d['distance']/style.gait.stride; activity=float(smooth(d['speed']/.65));run=style.gait.duty<.5;keys=RUN_KEYS if run else WALK_KEYS
     a=pose_at(p,keys); b=pose_at(p+.5,keys)
     d['bob']=style.gait.bob*float((a[2]+b[2])*.5)*activity
@@ -48,4 +70,11 @@ def authored_movement(t,track,style,carry=False):
             j=min(3,int(np.searchsorted(swing[:,0],w,side='right')-1)); j=max(0,j)
             x,y=swing[j:j+2];h=float(smooth((w-x[0])/(y[0]-x[0])));pose=x[1:]*(1-h)+y[1:]*h
             foot['target'][2]=style.gait.lift*pose[0];foot['pitch']=float(pose[1])
+    if ground is not None:
+        for foot in d['feet'].values():
+            x, y = foot['target'][:2]
+            z = float(ground(float(x), float(y)))
+            if not np.isfinite(z):
+                raise ValueError('non-finite terrain height')
+            foot['target'][2] += z
     return d
