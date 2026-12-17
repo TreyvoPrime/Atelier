@@ -3,15 +3,14 @@
   "status": "ready",
   "release": {
     "project": "Even Roses Die",
-    "scene": "CrimsonVanguard",
-    "revision": "RC1",
-    "source": "github",
-    "commit": "6bee64a31d81544dc1ebfb891f083fbf2bfe3a03",
+    "scene": "DynamicStudy3A",
+    "revision": "Qualification-R1",
+    "source": "drive",
     "kind": "source",
     "builder": "atelier-python-v1",
     "bundle": {
-      "bytes": 1001047,
-      "sha256": "7f8ae83a1cc69e6e8d8f9b73197b03946172834f9009f9a1247100b760b27b1c"
+      "bytes": 3217258,
+      "sha256": "53cf385b4ecd5a19ddaf93392221deaac842881de034b911fba282d505261cd2"
     }
   }
 }
