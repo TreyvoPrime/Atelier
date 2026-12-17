@@ -425,3 +425,85 @@ def director_workbench_snapshot(director: DirectorForge, direction_bundle, revie
         "learned_rules": director.memory.get_rules(director.profile.production_id),
         "decisions": director.workbench_decisions,
     }
+
+
+_CORE_PILLAR_MODULES = {
+    "sakuga_vfx": "studio.sakuga_vfx_budget",
+    "combat_animation": "studio.combat_timing",
+    "procedural_terrain": "studio.world_chunk_budget",
+    "dynamic_cinema": "studio.camera_framing",
+    "exr_ai_video": "studio.exr_render_plan",
+    "usc_scheduler": "studio.usc_scheduler",
+    "uss_virtosi_bridge": "studio.uss_virtosi_bridge",
+    "render_bridge_manifest": "studio.render_bridge_manifest",
+}
+
+
+def evaluate_production_readiness(
+    episode_id,
+    *,
+    exr_split_passes=True,
+    exr_data_codec="ZIP",
+    native_blender_verified=False,
+    virtosi_bundle_verified=False,
+    shot_count=0,
+    fps=24,
+    extra_blockers=(),
+):
+    """End-to-end episode readiness gate across all 5 pillars, EXR safety, and core subsystems.
+
+    Designed to be strictly additive and safe in both headless CI and native Blender 4.5+
+    environments: checks optional Run #3-#5 modules via importlib without duplicating logic.
+    """
+    import importlib.util
+
+    blockers = list(extra_blockers)
+    warnings = []
+    lossless_codecs = {"ZIP", "ZIPS", "PIZ", "RLE", "NONE", "ZSTD"}
+    data_codec_norm = str(exr_data_codec).strip().upper()
+
+    if fps <= 0:
+        blockers.append("fps must be positive.")
+    if shot_count <= 0:
+        blockers.append("episode contains no shots.")
+    if not exr_split_passes:
+        blockers.append(
+            "EXR split_passes=False mixes Depth/Normal/Vector/Cryptomatte into lossy 16-bit output."
+        )
+    elif data_codec_norm not in lossless_codecs:
+        blockers.append(
+            f"EXR data codec '{data_codec_norm}' is not lossless; use ZIP/PIZ for utility passes."
+        )
+
+    available_modules = {}
+    missing_modules = []
+    for key, mod_path in _CORE_PILLAR_MODULES.items():
+        try:
+            spec = importlib.util.find_spec(mod_path)
+        except (ImportError, ValueError, AttributeError):
+            spec = None
+        present = spec is not None
+        available_modules[key] = present
+        if not present:
+            missing_modules.append(mod_path)
+
+    if missing_modules:
+        warnings.append(
+            f"{len(missing_modules)} optional studio subsystem module(s) not on active branch path."
+        )
+    if not native_blender_verified:
+        blockers.append("Native Blender 4.5.3 EEVEE Next render qualification not yet verified.")
+    if not virtosi_bundle_verified:
+        blockers.append("Virtosi independent native evidence bundle not yet verified.")
+
+    return {
+        "episode_id": str(episode_id),
+        "ready_for_production": len(blockers) == 0,
+        "headless_exr_safe": bool(exr_split_passes and data_codec_norm in lossless_codecs),
+        "fps": fps,
+        "shot_count": shot_count,
+        "pillars_discovered": available_modules,
+        "missing_modules": tuple(missing_modules),
+        "warnings": tuple(warnings),
+        "blockers": tuple(blockers),
+    }
