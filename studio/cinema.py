@@ -352,7 +352,8 @@ def build_ai_conditioning_manifest(stage, plan, output, *, scene_intent=None, in
     fps = int(plan.get("fps", 24))
     shots_out = []
     intensity_effects = (intensity_plan or {}).get("layers", {}).get("effects", [])
-    beats = getattr(scene_intent, "emotional_beats", []) if scene_intent else []
+    beats = (scene_intent.get("emotional_beats", []) if isinstance(scene_intent, dict)
+             else getattr(scene_intent, "emotional_beats", []))
 
     for idx, (shot, start, end) in enumerate(shot_ranges(plan)):
         cam = shot_camera(stage, shot["id"])
@@ -372,11 +373,12 @@ def build_ai_conditioning_manifest(stage, plan, output, *, scene_intent=None, in
         beat_meta = None
         if idx < len(beats):
             b = beats[idx]
+            get = b.get if isinstance(b, dict) else lambda key: getattr(b, key, None)
             beat_meta = {
-                "beat_id": b.beat_id,
-                "purpose": b.purpose,
-                "emotion_arc": [b.start_emotion, b.end_emotion],
-                "camera_emphasis": b.camera_emphasis,
+                "beat_id": get("beat_id"),
+                "purpose": get("purpose"),
+                "emotion_arc": [get("start_emotion"), get("end_emotion")],
+                "camera_emphasis": get("camera_emphasis"),
             }
 
         shots_out.append({
@@ -395,8 +397,9 @@ def build_ai_conditioning_manifest(stage, plan, output, *, scene_intent=None, in
             "impact_peak_frames": peak_frames,
             "emotional_beat": beat_meta,
             "conditioning_passes": {
+                "status": "unverified" if exr_root else "not_exported",
                 "exr_dir": str(Path(exr_root) / shot["id"] / "exr") if exr_root else None,
-                "channels": ["Combined", "Depth", "Mist", "Normal", "Vector", "Albedo", "Emit", "CryptoMaterial00"],
+                "requested_channels": ["Combined", "Depth", "Mist", "Normal", "Vector", "Albedo", "Emit", "CryptoMaterial00"],
             },
         })
 
@@ -406,6 +409,9 @@ def build_ai_conditioning_manifest(stage, plan, output, *, scene_intent=None, in
         "resolution": [stage.render.resolution_x, stage.render.resolution_y],
         "fps": fps,
         "shots": shots_out,
+        "input_coverage": {"scene_intent": scene_intent is not None,
+                           "intensity_plan": intensity_plan is not None,
+                           "exr_root": exr_root is not None},
     }
     dest = Path(output) / "ai_manifest.json"
     dest.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -468,7 +474,9 @@ def main():
     from studio.inspector import inspect_stage
     inspection = inspect_stage(stage, rendered_paths, quality=args.quality, profile=profile)
     (output/"inspection.json").write_text(json.dumps(inspection,indent=2))
-    build_ai_conditioning_manifest(stage, plan, output)
+    build_ai_conditioning_manifest(stage, plan, output,
+                                   scene_intent=brief.get("scene_intent"),
+                                   intensity_plan=brief.get("intensity_plan"))
     from studio.execution import record_board
     record_board(output, plan, inspection, args.blockout)
     print("Draft",fingerprint(plan), "passed=" + str(inspection["passed"]))
