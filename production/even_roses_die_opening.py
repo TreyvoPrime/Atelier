@@ -33,7 +33,7 @@ from terrain.spec import TerrainSpec
 
 
 ASSET_ROOT = Path(r"C:\Users\trey2\Desktop\Even Roses Die")
-CHAR_ASSETS_DIR = ASSET_ROOT / "Character_Assets"
+CHAR_ASSETS_DIR = (ASSET_ROOT / "Character_Assets" if (ASSET_ROOT / "Character_Assets").is_dir() else ASSET_ROOT / "Meshy_Assets")
 AUDIO_MASTER = Path(r"C:\Users\trey2\Atelier\build\even-roses-die\audio\opening_master.wav")
 DIALOGUE_MANIFEST = ASSET_ROOT / "Audio" / "Dialogue" / "voice_casting.json"
 
