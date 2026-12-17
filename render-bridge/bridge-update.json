@@ -1,11 +1,16 @@
 {
   "schema": 1,
-  "version": "5.1.4",
+  "version": "5.2.0",
   "files": [
     {
       "name": "RenderBridge.ps1",
-      "bytes": 23006,
-      "sha256": "016c3be124ee81d6333acb7efde51e04675e36771be0029a142ff07d92a3a1e7"
+      "bytes": 24486,
+      "sha256": "d4034f8ba905ea264b80bc3b1fabe859fc7d8d946eece62f266675bb4386b604"
+    },
+    {
+      "name": "BridgeUpdate.ps1",
+      "bytes": 6918,
+      "sha256": "e4682885e45093936a7bbb48a25ac16011b994b7c230ba8541787178b4c75137"
     },
     {
       "name": "SceneSync.ps1",
@@ -13,14 +18,14 @@
       "sha256": "ae6ddafdc529ddfe27ec61be74ed7eb58f0a08930d10a5a34670bae97d11591c"
     },
     {
-      "name": "BridgeUpdate.ps1",
-      "bytes": 6918,
-      "sha256": "af36d986f9be32f986dfe8c757aa66938b16163d907a3e8f6c65680b564b62f9"
+      "name": "render_scene.py",
+      "bytes": 14907,
+      "sha256": "ee74b3928fe71e8b4f20aef5b318b5c310e0d35cd9e5410d2cbcab75d3d9e05d"
     },
     {
       "name": "TEST-REPORT.txt",
-      "bytes": 678,
-      "sha256": "e34182778a62a74a69a7b900293d5ba18d0e8b8b6aede077c41c0fb6fff1f289"
+      "bytes": 1222,
+      "sha256": "253c0f4182bb2fb29e39e0a4fd7cda3a91bd80f819cec84ad765c9f28b139488"
     }
   ]
 }
