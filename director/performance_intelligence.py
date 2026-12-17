@@ -15,7 +15,7 @@ from director.actors_guilde_v2 import (
 
 VERSION = 'atelier.performance-intelligence/1'
 INTENTS = ('rest', 'listen', 'speak', 'reflect', 'react', 'reassure', 'conceal')
-EXTRA = ('intensity', 'valence', 'arousal', 'uncertainty', 'anticipation', 'social_comfort')
+EXTRA = ('intensity', 'valence', 'arousal', 'uncertainty', 'anticipation', 'social_comfort', 'fatigue')
 SIGNED = {'valence'}
 BODY = {'gestureL', 'gestureR', 'finger_tension', 'shoulder_raise',
         'weight_shift', 'head_nod', 'head_tilt', 'posture', 'breath'}
@@ -195,7 +195,7 @@ def compile_graph(spec, previous=None):
             leak=dna.leakage*(1-restraint*.7)
             mix={k:visible[k]*(1-leak)+internal[k]*leak for k in internal}
             # Explicit expressive targets remain artistic, not a universal emotion classifier.
-            scale=dna.expressivity*(1-.65*restraint)
+            scale=dna.expressivity*(1-.65*restraint)*(.75+.25*mix['intensity'])
             controls={ch:sum(mix[k]*w for k,w in weights.items())*scale for ch,weights in MAP.items()}
             origin=_at(a['head'],frames[name],f)
             scores={}
@@ -210,13 +210,14 @@ def compile_graph(spec, previous=None):
                     sal+=.55*dna.conversational
                 if sal>0:
                     scores[target]=sal*(.7+.3*dna.gaze_habit)/(1+.08*math.dist(origin,p))
+                    if target in actors and math.dist(origin,p)<dna.social_space:
+                        scores[target]*=.8+.2*mix['social_comfort']
             target=_choose(scores,current,held,round(dna.gaze_hold*fps))
             switched=target!=current
             held=0 if switched else held+1; current=target
             desired=[0.]*6
             if current:
                 p=_at(tracks[current],frames[current],f)
-                head,_=gaze_solution(origin,p,a['heading'])
                 yaw,pitch=angles(origin,p,a['heading'])
                 desired[:2]=[clamp(yaw*dna.head_share,-55,55),clamp(pitch*dna.head_share,-25,25)]
                 for i,offset in enumerate(a['eyes']):
@@ -230,7 +231,7 @@ def compile_graph(spec, previous=None):
                 lim=32 if i%2==0 else 22
                 v=approach(gaze[i],clamp(desired[i]-gaze[i%2],-lim,lim),dt,.055)
                 gaze[i]+=clamp(v-gaze[i],-240*dt,240*dt)
-            arousal=clamp(.25+mix['arousal']*.55+internal['fear']*.25+internal['anticipation']*.15)
+            arousal=clamp(.25+mix['arousal']*.55+internal['fear']*.25+internal['anticipation']*.15-.15*internal['fatigue'])
             if switched and f-last_blink>fps and f<blink_at-round(.3*fps): blink_at=f+round(.10*fps)
             blink=smooth(1-abs(f-blink_at)/max(1,.12*fps))
             if f>blink_at+round(.12*fps):
@@ -252,7 +253,7 @@ def compile_graph(spec, previous=None):
                 'breath':(.05+.055*arousal)*math.sin(breath_phase),
                 'head_nod':controls['head_nod']+nod,
                 'head_tilt':controls['head_tilt']+dna.mannerism*.13*mix['uncertainty'],
-                'posture':controls['posture']+dna.posture*.25-.12*internal['fatigue' if 'fatigue' in internal else 'exhaustion'],
+                'posture':controls['posture']+dna.posture*.25-.12*max(internal['fatigue'],internal['exhaustion']),
                 'shoulder_raise':.18*internal['fear']+.15*internal['anticipation'],
                 'finger_tension':.24*internal['frustration']+.22*internal['fear'],
                 'weight_shift':(phase-.5)*.2+.16*gesture,
@@ -265,7 +266,7 @@ def compile_graph(spec, previous=None):
             samples.append({'frame':f,'controls':controls,'gaze_degrees':_round(dict(zip(GAZE_CHANNELS,gaze))),
                 'target':current,'secondary_target':max((k for k in scores if k!=current),key=lambda k:(scores[k],k),default=None),
                 'intent':intent,'intent_weights':dict(intents),'emotion':_round(internal),'visible':_round(visible),
-                'owners':owners,'locomotion_cues':{'energy':round(dna.energy*(1-.5*internal['exhaustion']),6),
+                'owners':owners,'locomotion_cues':{'energy':round(dna.energy*(1-.5*max(internal['exhaustion'],internal['fatigue'])),6),
                 'caution':round(clamp(internal['fear']*.6+internal['uncertainty']*.4),6)},
                 'vocal_cues':{'energy':round(arousal,6)},'speaking':talking})
         result[name]={'dependency':dep,'samples':samples,'speech_source':a['speech']['source'],'terminal':samples[-1]['emotion']}
