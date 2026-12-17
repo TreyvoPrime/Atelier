@@ -36,7 +36,7 @@ from studio.semantic_world import SemanticWorld
 
 
 ERD_ROOT = Path(r"C:\Users\trey2\Desktop\Even Roses Die")
-CHAR_ASSETS_DIR = ERD_ROOT / "Character_Assets"
+CHAR_ASSETS_DIR = (ERD_ROOT / "Character_Assets" if (ERD_ROOT / "Character_Assets").is_dir() else ERD_ROOT / "Meshy_Assets")
 OUT_DIR = Path(r"C:\Users\trey2\Atelier\build\genesis-benchmarks")
 
 
