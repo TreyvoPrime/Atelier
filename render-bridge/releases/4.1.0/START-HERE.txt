@@ -1,0 +1,9 @@
+ATELIER RENDER BRIDGE V4.1 HOTFIX
+1. Close Render Bridge V4. Do not close an active rendering job.
+2. Extract these files directly into the EXISTING folder containing RenderBridge.ps1 and Start-Render-Bridge.bat. Replace matching files. Do not extract into a new nested folder. Your local-settings.json is NOT included or changed.
+3. Open Start-Render-Bridge.bat as usual. Title should read Render Bridge V4.1.
+4. Recover RC4: click Sync / retry output, choose the original render-report.json in the preview output folder alongside all four MP4s, confirm the revision. No rerender needed. A manual import is marked as such.
+5. When Google Drive desktop reports uploaded, tell ChatGPT Review or Request.
+6. Future software releases: scroll down to Check Bridge Updates. Review and approve the update; restart after installation. The scene patch button Check GitHub remains separate. Rollback software restores the latest backup. If app cannot open after a later update, manually copy backed-up application files from BridgeBackups; backup.json lists files that did not previously exist.
+
+V4.1 requires Windows PowerShell 5.1 and your existing Blender 4.5.3. The updater contacts only the specified Atelier GitHub repository and verifies manifest-listed file sizes and SHA-256 hashes; this is not a digital signature. No unattended execution of downloaded scripts. No settings, private production data or credentials are uploaded to GitHub.

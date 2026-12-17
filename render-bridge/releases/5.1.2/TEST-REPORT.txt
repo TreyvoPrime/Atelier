@@ -1,0 +1,1 @@
+Render Bridge 5.1.2 updater hotfix. Scene and software channels now use GitHub contents API with revalidation. Software updater logs observed remote version; file hashes, syntax checks, user approval and rollback retained. Windows runtime not executed here. RC3 channel unchanged.

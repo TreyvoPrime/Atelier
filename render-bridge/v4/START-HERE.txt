@@ -1,0 +1,81 @@
+ATELIER / RENDER BRIDGE V4 — AUTOSYNC
+Windows PowerShell 5.1 + Blender 4.5.3 LTS
+
+ONE-TIME UPGRADE
+1. Finish any running V3 render before closing V3.
+2. Extract V4 into the existing Render Bridge application folder. Replace its
+   application files; keep local-settings.json. This ZIP does not contain that
+   file. Your Blender installation and existing production files stay in place.
+3. Launch Start-Render-Bridge.bat. Select your current .blend if not selected.
+4. Click Drive setup. Choose your EXISTING Atelier folder in Google Drive for
+   desktop, e.g. G:\My Drive\Atelier (drive letter may differ). If auto-detection
+   finds one candidate it is prefilled; otherwise Browse or enter the path.
+5. Confirm production = Even Roses Die, scene = Departure (or your actual
+   project), check Automatically hand off completed renders, then Save.
+   The selected folder should be private. No API keys or passwords are needed.
+6. Render previews, selected shots, or full. After a successful render, V4
+   validates and copies the review bundle. The app says the LOCAL handoff is
+   ready; check the Google Drive desktop icon for cloud upload completion.
+
+ALREADY RENDERED RC4 WITH V3?
+Use Sync / retry output. If no prior V4 job is available, select the existing
+render-report.json next to your MP4 files and confirm its revision. No rerender
+is required. Manual imports are marked as such, not certified complete scenes.
+
+EVERYDAY WORKFLOW
+ChatGPT -> GitHub patch -> Check GitHub / Review JSON / Apply update -> local
+render -> Drive handoff -> ask ChatGPT "review" or "request" in the same chat.
+The patch channel and approval requirements from V3 stay unchanged. The review
+manifest includes the SHA-256 of the source .blend for future compatible patches.
+Only the finished MP4s, contact sheets, validation and sanitized render reports
+are synchronized, not the large .blend, asset folders, raw JPEG frames, audio
+sources, hardware readings, private paths, or job logs. A revision is never
+silently applied and renders do not start without your action.
+
+NEW V4 BUTTONS
+Drive setup: choose folder, production and scene labels, enable auto-sync.
+Sync / retry output: hand off an existing report or retry the last completed
+job; unchanged verified files are reused without rendering again.
+Open Drive folder: open the selected local folder. Google Drive for desktop
+manages the actual network transfer. The app cannot confirm remote upload.
+When switching to a different scene manually, confirm Drive setup again to
+avoid mislabeling or inadvertently sharing another production.
+
+V3 FEATURES RETAINED
+- GitHub data-only updates, manual approval, separate revision files, rollback.
+- Scene-aware preview and selected shots, full render at native scene settings.
+- Live progress and render-only ETA, CPU/RAM/busiest GPU engine readings.
+- Frame-boundary pause/cancel/resume, cached frame reuse, still-frame comparisons.
+- Existing V3 renderer and patch engine unchanged; compatible output cache
+  remains reusable. No changes to the RC4 patch or current production files.
+
+REVIEW PACKAGE
+Atelier/Productions/<project>/<scene>/<revision>/<mode>-<bundle-id>/
+  review-manifest.json   (written last; lists every artifact and SHA-256)
+  render-report.json     (sanitized timings/frame ranges)
+  validation.json        (video metadata checks, warnings, exact JPEG matches)
+  *.mp4                  (original final or preview video files)
+  *-contact.jpg          (up to 12 sampled frames per preview; 24 for long full)
+A job that fails validation has no ready manifest. Retrying a completed job
+reuses files that match the recorded checksums. A Drive upload may arrive in a
+different order; a reviewer should verify every listed file is present before
+claiming that it is ready for review.
+
+LIMITS
+- V4 copies locally; no live Google Drive API or ChatGPT message injection.
+- Review is user-initiated. ChatGPT must retrieve available files via the
+  connected Drive; video download/decoding compatibility still requires an
+  end-to-end test. If video retrieval fails, contact sheets and reports allow
+  limited visual/technical review, not full temporal/audio assessment.
+- ffprobe on PATH (or ffprobe.exe next to the app) verifies MP4 metadata, not
+  every decoded frame. Without ffprobe, checks are limited to report sizes,
+  recognizable MP4 header, cached JPEG inspection and checksums; the manifest
+  marks metadata unverified. FFmpeg extracts contact sheets from encoded video;
+  without it Blender can assemble sheets from available cached JPEGs.
+- Exact duplicate cached JPEGs may represent deliberate holds; no automated
+  guarantee of artistic quality, correct lip sync, or collision-free motion.
+- Selected shots remain half-resolution. Compare frames is still-image only.
+- External asset changes are not fingerprinted by V3 renderer. Sequential
+  simulations and arbitrary linked-asset workflows are not qualified.
+- Windows GUI/Drive desktop behavior and full GPU performance require local
+  testing. See TEST-REPORT.txt for actual backend results.

@@ -1,0 +1,3 @@
+Render Bridge 5.1.1 channel-read hotfix
+RC3-Review-2 manifest confirmed ready through repository and contents API; Drive payload size confirmed. Replaced raw branch alias with GitHub contents API, cache-revalidation headers and explicit idle/network errors; background polling reduced to three minutes to conserve unauthenticated API quota. Source build, rendering and Drive handoff unchanged.
+Windows runtime and actual client cache behavior not verified. Existing updater verifies file hashes and parses PowerShell syntax before installation.

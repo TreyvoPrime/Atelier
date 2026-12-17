@@ -1,0 +1,4 @@
+Render Bridge 5.1 review candidate
+Static source transformations checked; manifest SHA-256 implementation checked against standard abc test vector.
+RC3 source package: 75 Python tests passed on Linux; no Blender build yet.
+Windows PowerShell 5.1 parser and runtime tests, native UI, Blender build/render and Drive desktop handoff are NOT executed in this environment. V5 updater parses scripts before install and retains local backup. Run Test-SceneSync.ps1 in Windows for protocol and archive validation tests.

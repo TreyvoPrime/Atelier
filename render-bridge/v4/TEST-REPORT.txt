@@ -1,0 +1,28 @@
+RENDER BRIDGE V4 — QUALIFICATION REPORT
+V4 extends V3; original render_scene.py and apply_patch.py unchanged.
+
+PASS Python syntax compilation for V4 handoff and inherited backends.
+PASS Actual four RC3 preview clips (156 + 185 + 327 + 222 = 890 frames)
+     validated with ffprobe: expected FPS, encoded frame counts, duration,
+     video stream and presence of audio. Metadata validation, not full decode.
+PASS Actual RC3 contact sheets: four JPEG grids extracted from encoded MP4.
+PASS Local Drive-shaped folder: original MP4s, four contact sheets, sanitized
+     render report, validation and ready manifest; all artifact SHA-256 hashes
+     verified. No production .blend, raw frames or source audio copied.
+PASS Identical retry detected and reused without duplicate bundle.
+PASS Deliberately corrupted destination video repaired on retry.
+PASS Incorrect expected frame count rejected; no ready manifest published.
+PASS Blender 4.5.3 LTS standalone background handoff with PATH excluding
+     external FFmpeg/ffprobe: generic scene clip and cached-JPEG contact sheet
+     successfully copied; metadata correctly marked unverified.
+PASS Actual Google Drive folder hierarchy visible through connected read tools:
+     Atelier / Productions / Even Roses Die / Departure (empty at test time).
+
+NOT TESTED: Windows PowerShell V4 UI, automatic callback after local GPU job,
+Google Drive desktop streaming/mirroring behavior, cloud upload completion,
+retrieving a real synchronized MP4 from Google Drive into ChatGPT, complete
+RC4 render, full-length GPU throughput. The local backend was tested against
+actual clips and Blender, not against the live Windows/Google Drive workflow.
+
+No production data was uploaded to Google Drive or GitHub by these local tests.
+The user controls the private folder selection and opt-in automatic handoff.

@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "status": "ready",
+  "release": {
+    "project": "Even Roses Die",
+    "scene": "BehindTheCrown",
+    "revision": "R01-Fix1-Animation-Review",
+    "source": "drive",
+    "kind": "source",
+    "builder": "atelier-python-v1",
+    "bundle": {
+      "bytes": 87755823,
+      "sha256": "579534fd37fd474eea36e305069b3bdbf4318e5de830e818c54bbc7ba4988d2b"
+    },
+    "audio": {
+      "bytes": 5292044,
+      "sha256": "6d339b734435fec4fe9f31c917aa80a24eea5e2764440c0bac4ab9dd90cd6def"
+    }
+  }
+}
