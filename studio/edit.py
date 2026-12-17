@@ -17,6 +17,8 @@ PRESETS = {"portable":(320,180,4), "animatic":(480,270,6), "draft":(768,432,12),
 
 EXR_MAGIC = b"\x76\x2f\x31\x01"
 REQUIRED_EXR_CHANNELS = ("Combined", "Depth", "Normal", "Albedo", "Emit")
+REQUIRED_EXR_COLOR_CHANNELS = ("Combined", "Albedo", "Emit")
+REQUIRED_EXR_DATA_CHANNELS = ("Depth", "Normal", "CryptoMaterial00", "CryptoObject00")
 
 
 def verify_exr_file(path, required_channels=REQUIRED_EXR_CHANNELS):
@@ -34,6 +36,65 @@ def verify_exr_file(path, required_channels=REQUIRED_EXR_CHANNELS):
     return True
 
 
+def verify_split_exr_frame(exr_dir, frame_index, *, split_passes=True):
+    """Verify split 16-bit color and 32-bit lossless data MultiLayer EXR files for a frame."""
+    root = Path(exr_dir)
+    name = f"{frame_index:04d}.exr"
+    if not split_passes:
+        verify_exr_file(root / name, required_channels=REQUIRED_EXR_CHANNELS)
+        return {"mode": "combined", "files": (str(root / name),)}
+    color_path = root / "color" / name
+    data_path = root / "data" / name
+    verify_exr_file(color_path, required_channels=REQUIRED_EXR_COLOR_CHANNELS)
+    verify_exr_file(data_path, required_channels=REQUIRED_EXR_DATA_CHANNELS)
+    return {"mode": "split", "files": (str(color_path), str(data_path))}
+
+
+def episode_readiness_report(plan):
+    """Validate an episode plan for end-to-end production readiness before rendering."""
+    issues = []
+    fps = plan.get("fps", 0)
+    shots = plan.get("shots", [])
+    if not isinstance(fps, (int, float)) or fps <= 0:
+        issues.append("fps must be positive")
+    if not shots:
+        issues.append("plan contains no shots")
+
+    shot_ids = set()
+    durations = []
+    for shot in shots:
+        sid = shot.get("id")
+        if not sid:
+            issues.append("shot missing id")
+        elif sid in shot_ids:
+            issues.append(f"duplicate shot id: {sid}")
+        else:
+            shot_ids.add(sid)
+        sec = shot.get("seconds", 0)
+        if not isinstance(sec, (int, float)) or sec <= 0:
+            issues.append(f"shot {sid or '?'} has non-positive duration")
+        else:
+            durations.append(float(sec))
+        trans = shot.get("transition", "cut")
+        if trans not in ("cut", "fade", "dissolve"):
+            issues.append(f"shot {sid or '?'} has unsupported transition: {trans}")
+
+    for cue in plan.get("audio", []):
+        if cue.get("shot") not in shot_ids:
+            issues.append(f"audio cue references unknown shot: {cue.get('shot')}")
+
+    total_sec = round(sum(durations), 3)
+    asl_sec = round(total_sec / len(durations), 3) if durations else 0.0
+    return {
+        "ready": len(issues) == 0,
+        "shot_count": len(shots),
+        "total_duration_sec": total_sec,
+        "asl_sec": asl_sec,
+        "exr_split_required": True,
+        "issues": tuple(issues),
+    }
+
+
 def stamp(folder, plan, mode):
     review = None
     if plan.get("shots"):
@@ -44,7 +105,7 @@ def stamp(folder, plan, mode):
                         "preset":PRESETS[mode]})
 
 
-def render(folder, mode, approval, selected=None, frames=None, export_exr=False):
+def render(folder, mode, approval, selected=None, frames=None, export_exr=False, split_exr_passes=True):
     from PIL import Image
     import bpy
 
@@ -97,7 +158,7 @@ def render(folder, mode, approval, selected=None, frames=None, export_exr=False)
             if export_exr:
                 from engine.render import configure_exr_passes
                 exr_dir.mkdir(exist_ok=True)
-                configure_exr_passes(scene, exr_dir)
+                configure_exr_passes(scene, exr_dir, split_passes=split_exr_passes)
             print(key, len(missing), "uncached frames", flush=True)
             with TemporaryDirectory(dir=out) as tmp:
                 for i, path in missing:
@@ -111,7 +172,7 @@ def render(folder, mode, approval, selected=None, frames=None, export_exr=False)
                             raise ValueError(f"Unexpected render dimensions for {key} frame {i}")
                         im.verify()
                     if export_exr:
-                        verify_exr_file(exr_dir / f"{offset + i:04d}.exr")
+                        verify_split_exr_frame(exr_dir, offset + i, split_passes=split_exr_passes)
                     temp.replace(path)
                 if frames is None:
                     clip = Path(tmp)/"clip.mp4"

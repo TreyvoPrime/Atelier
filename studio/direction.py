@@ -102,6 +102,25 @@ def validate(plan):
             raise ValueError("Invalid audio file or cue target")
         if not (0 <= cue.get("gain",1) <= 2 and -1 <= cue.get("pan",0) <= 1 and isfinite(cue.get("offset",0))):
             raise ValueError("Invalid audio mix")
+    # Optional Run #3/#5 Reels pacing, 9:16 safe-zone, and hit-stop checks
+    durations = [float(s["seconds"]) for s in plan["shots"]]
+    asl_sec = sum(durations) / len(durations)
+    if plan.get("pacing") == "action" and asl_sec > 2.2:
+        warnings.append(["episode", "Action ASL exceeds 2.2s; consider tighter cuts", round(asl_sec, 2)])
+    if plan.get("delivery_format") == "vertical_social":
+        for shot in plan["shots"]:
+            box = shot.get("subject_box")
+            if isinstance(box, (list, tuple)) and len(box) == 4:
+                x0, y0, x1, y1 = [float(v) for v in box]
+                if x0 < 0.05 or x1 > 0.85 or y0 < 0.10 or y1 > 0.70:
+                    warnings.append([shot["id"], "Subject outside 9:16 Reels UI safe zone", [x0, y0, x1, y1]])
+    for shot in plan["shots"]:
+        hs = shot.get("hitstop_frames")
+        if hs is not None:
+            if not isinstance(hs, int) or hs < 0:
+                raise ValueError(f"Invalid hitstop_frames on {shot['id']}")
+            if hs > 8:
+                warnings.append([shot["id"], "Hit-stop hold exceeds 8 frames at 24fps", hs])
     return warnings
 
 
