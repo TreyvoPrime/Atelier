@@ -1,0 +1,39 @@
+{
+  "status": "staged_not_active",
+  "qualification": "native_pending",
+  "active_release_preserved": "CrimsonVanguard RC1",
+  "releases": [
+    {
+      "schema": 2,
+      "status": "ready",
+      "release": {
+        "project": "Even Roses Die",
+        "scene": "DynamicStudy3A",
+        "revision": "Qualification-R1",
+        "source": "drive",
+        "kind": "source",
+        "builder": "atelier-python-v1",
+        "bundle": {
+          "bytes": 3217258,
+          "sha256": "53cf385b4ecd5a19ddaf93392221deaac842881de034b911fba282d505261cd2"
+        }
+      }
+    },
+    {
+      "schema": 2,
+      "status": "ready",
+      "release": {
+        "project": "Even Roses Die",
+        "scene": "DynamicStudy3C",
+        "revision": "Wolf-Refinement-R1",
+        "source": "drive",
+        "kind": "source",
+        "builder": "atelier-python-v1",
+        "bundle": {
+          "bytes": 14727,
+          "sha256": "f9834accf7de44dad93f23dbbe6404257d68c02beef651602e8013510219d046"
+        }
+      }
+    }
+  ]
+}
