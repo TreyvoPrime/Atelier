@@ -7,3 +7,4 @@ CPU reservation and below-normal CPU priority; foreground-aware bounded inter-fr
 No fixed GPU percentage or responsiveness guarantee; long individual frames may still contend with desktop.
 Separate accelerated output cache and backend/device resume guard.
 Offline source checks: exact anchors, original manifest byte/hash verification, version and unchanged scene-sync check. Windows PowerShell GUI, GPU, Blender and performance tests not run. Review candidate, not certified.
+15 Python helper tests passed (CPU reservation, delay bounds, EEVEE preservation, mocked HIP/CUDA discovery and fallback, existing GPU and OSL preservation). Tested helper SHA-256: 834fcc37f2d41aa64beebf1bdb739b66637e85701e91f2d3582bd17a2ac68fb9. Mocked tests do not exercise the actual Windows or Blender runtime.
