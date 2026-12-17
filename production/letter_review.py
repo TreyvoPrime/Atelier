@@ -52,6 +52,11 @@ def audit(s, plan):
             else "Character_Assets/" + rec["path"]
         )
     root = resolve_asset_root()
+    for rec in cast:
+        if rec["file"].startswith("Character_Assets/") and not (root / rec["file"]).is_file():
+            legacy = rec["file"].replace("Character_Assets/", "Meshy_Assets/", 1)
+            if (root / legacy).is_file():
+                rec["file"] = legacy
     source_faults = check_sources(root, sources + cast)
     from production.letter_audio import LINES, VOICES
 
