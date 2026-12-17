@@ -3,15 +3,14 @@
   "status": "ready",
   "release": {
     "project": "Even Roses Die",
-    "scene": "CinematicArtsUnity",
-    "revision": "V1-Architectural-Review",
-    "source": "github",
+    "scene": "RadawnAfterDark",
+    "revision": "R01-Lighting-Review",
+    "source": "drive",
     "kind": "source",
     "builder": "atelier-python-v1",
-    "commit": "ebada5ff4be2a7ba52674f921ac4b44a5f93de3d",
     "bundle": {
-      "bytes": 69628,
-      "sha256": "ebb44ef35ff56e9fe56277e12bd3bf9c680719af9a0556b43f37df1bc0eb2ab0"
+      "bytes": 66012778,
+      "sha256": "c67628a7c0cfb12c56a19d171a540fc19cc007ea09e1a822891945ad611e3715"
     }
   }
 }
