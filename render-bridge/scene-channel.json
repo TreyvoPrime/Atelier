@@ -4,13 +4,13 @@
   "release": {
     "project": "Even Roses Die",
     "scene": "RadawnAfterDark",
-    "revision": "R01-Lighting-Review",
+    "revision": "R01-Fix1-Lighting-Review",
     "source": "drive",
     "kind": "source",
     "builder": "atelier-python-v1",
     "bundle": {
-      "bytes": 66012778,
-      "sha256": "c67628a7c0cfb12c56a19d171a540fc19cc007ea09e1a822891945ad611e3715"
+      "bytes": 65999657,
+      "sha256": "bc6bdddfc3c644891c52c9f5d43762d53337c5987395e9eca1967cb3e44b6ef8"
     }
   }
 }
