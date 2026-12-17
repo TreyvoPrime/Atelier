@@ -86,7 +86,13 @@ def render(folder, mode, approval, selected=None, frames=None, export_exr=False)
                             size = im.size
                             im.verify()
                         if size == (width,height):
-                            continue
+                            if not export_exr:
+                                continue
+                            try:
+                                verify_exr_file(out / key / "exr" / f"{offset + i:04d}.exr")
+                                continue
+                            except ValueError:
+                                pass
                     except (OSError, SyntaxError):
                         pass
                 missing.append((i,path))
