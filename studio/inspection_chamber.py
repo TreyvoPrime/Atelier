@@ -419,48 +419,46 @@ def _mean_luma_grid(image_path, size=(64, 36)):
 
 
 def inspect_temporal_flicker(
-    frame_paths,
-    *,
-    impact_frames=(),
-    max_luma_jump=0.18,
-    max_flicker_ratio=0.15,
+    frame_paths, *, impact_frames=(), frame_numbers=None, cut_frames=(),
+    max_luma_jump=0.18, max_flicker_ratio=0.15,
 ):
-    """Detect frame-to-frame luminance flicker across EEVEE or AI-styled sequences, exempting impact frames."""
-    paths = [Path(p) for p in frame_paths if Path(p).is_file()]
-    if len(paths) < 3:
-        return {"passed": True, "frames_checked": len(paths), "flicker_events": [], "flicker_ratio": 0.0}
-
-    exempt = set()
-    for fr in impact_frames:
-        exempt.update((int(fr) - 1, int(fr), int(fr) + 1, int(fr) + 2))
-
-    grids = [_mean_luma_grid(p) for p in paths]
-    deltas = []
-    for idx in range(1, len(grids)):
-        diff = sum(abs(a - b) for a, b in zip(grids[idx], grids[idx - 1])) / (255.0 * len(grids[idx]))
-        deltas.append(diff)
-
-    flicker_events = []
-    for idx in range(1, len(deltas)):
-        frame_num = idx + 1
-        if frame_num in exempt:
+    """Screen for transient luminance changes within a shot; not motion-compensated."""
+    paths = [Path(p) for p in frame_paths]
+    numbers = list(range(1, len(paths) + 1)) if frame_numbers is None else list(frame_numbers)
+    if len(numbers) != len(paths) or any(b <= a for a, b in zip(numbers, numbers[1:])):
+        raise ValueError("Frame numbers must be strictly increasing and match paths")
+    missing = [str(p) for p in paths if not p.is_file()]
+    if missing or len(paths) < 3:
+        return {"passed": False, "status": "insufficient_evidence",
+                "frames_checked": 0, "missing_frames": missing,
+                "flicker_events": [], "flicker_ratio": 0.0}
+    exempt = {int(f) + d for f in impact_frames for d in (-1, 0, 1, 2)}
+    cuts = set(cut_frames)
+    try:
+        grids = [_mean_luma_grid(p) for p in paths]
+    except (OSError, ValueError) as exc:
+        return {"passed": False, "status": "unreadable_frame", "error": str(exc),
+                "frames_checked": 0, "flicker_events": [], "flicker_ratio": 0.0}
+    events, deltas = [], []
+    for i in range(1, len(grids) - 1):
+        if (numbers[i] in exempt or numbers[i] in cuts or numbers[i+1] in cuts
+                or numbers[i] - numbers[i-1] != numbers[i+1] - numbers[i]):
             continue
-        reversal = abs(deltas[idx] - deltas[idx - 1])
-        if deltas[idx] > max_luma_jump or (reversal > max_luma_jump * 0.85 and max(deltas[idx], deltas[idx - 1]) > 0.08):
-            flicker_events.append({
-                "frame_index": frame_num,
-                "file": paths[idx].name,
-                "luma_delta": round(deltas[idx], 4),
-                "reversal_delta": round(reversal, 4),
-            })
-
-    ratio = len(flicker_events) / max(1, len(paths) - 1)
-    return {
-        "passed": ratio <= max_flicker_ratio and not any(e["luma_delta"] > max_luma_jump * 1.5 for e in flicker_events),
-        "frames_checked": len(paths),
-        "mean_luma_delta": round(sum(deltas) / max(1, len(deltas)), 4),
-        "max_luma_delta": round(max(deltas, default=0.0), 4),
-        "flicker_ratio": round(ratio, 4),
-        "exempt_impact_frames": sorted(exempt),
-        "flicker_events": flicker_events[:12],
-    }
+        a, b, c = grids[i-1:i+2]
+        # A global brightness reversal distinguishes flashes from sustained changes.
+        before = (sum(b) - sum(a)) / (255.0 * len(b))
+        after = (sum(c) - sum(b)) / (255.0 * len(b))
+        delta = min(abs(before), abs(after)) if before * after < 0 else 0.0
+        deltas.append(delta)
+        if delta > max_luma_jump:
+            events.append({"frame_index": numbers[i], "file": paths[i].name,
+                           "luma_delta": round(delta, 4)})
+    ratio = len(events) / max(1, len(deltas))
+    passed = bool(deltas) and ratio <= max_flicker_ratio and not any(
+        e["luma_delta"] > max_luma_jump * 1.5 for e in events)
+    return {"passed": passed, "status": "screened" if deltas else "insufficient_evidence",
+            "frames_checked": len(paths), "eligible_frames": len(deltas),
+            "mean_luma_delta": round(sum(deltas)/max(1, len(deltas)), 4),
+            "max_luma_delta": round(max(deltas, default=0.0), 4),
+            "flicker_ratio": round(ratio, 4), "exempt_impact_frames": sorted(exempt),
+            "flicker_events": events[:12]}

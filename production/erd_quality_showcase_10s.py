@@ -47,7 +47,7 @@ from studio.shading import build_texture_index, relink_images, stylize_material
 
 
 ERD_ROOT = Path(r"C:\Users\trey2\Desktop\Even Roses Die")
-CHAR_ASSETS_DIR = ERD_ROOT / "Character_Assets"
+CHAR_ASSETS_DIR = (ERD_ROOT / "Character_Assets" if (ERD_ROOT / "Character_Assets").is_dir() else ERD_ROOT / "Meshy_Assets")
 RADAWN_ENV_BLEND = Path(r"C:\Users\trey2\Atelier\build\even-roses-die\radawn_environment.blend")
 BAKER_WAV = Path(r"C:\Users\trey2\Atelier\build\erd-ep01-part01\audio\dialogue_lines\p01_02_vendor_fresh.wav")
 MUSIC_MP3 = ERD_ROOT / "Audio" / "Beneath_The_Golden_Crown.mp3"

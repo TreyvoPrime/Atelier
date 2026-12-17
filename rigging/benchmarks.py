@@ -29,10 +29,10 @@ from rigging.validation import inspect_rig, repair_rig, roundtrip_export_verify
 
 
 ERD_ROOT = Path(r"C:\Users\trey2\Desktop\Even Roses Die")
-ROSERY_GLB = ERD_ROOT / "Character_Assets" / "rosery_rigged.glb"
-KORDIAN_GLB = ERD_ROOT / "KordianCharacter_20261212_image-to-3d-texture.glb"
-NOBLEMAN_GLB = ERD_ROOT / "Character_Assets" / "nobleman_rigged.glb"
-HORSE_GLB = ERD_ROOT / "Character_Assets" / "horse_rigged.glb"
+ROSERY_GLB = (ERD_ROOT / "Character_Assets" if (ERD_ROOT / "Character_Assets").is_dir() else ERD_ROOT / "Meshy_Assets") / "rosery_rigged.glb"
+KORDIAN_GLB = (ERD_ROOT / "KordianCharacter_20261212_image-to-3d-texture.glb" if (ERD_ROOT / "KordianCharacter_20261212_image-to-3d-texture.glb").is_file() else ERD_ROOT / "Meshy_AI_KordianCharacter_20261212_image-to-3d-texture.glb")
+NOBLEMAN_GLB = (ERD_ROOT / "Character_Assets" if (ERD_ROOT / "Character_Assets").is_dir() else ERD_ROOT / "Meshy_Assets") / "nobleman_rigged.glb"
+HORSE_GLB = (ERD_ROOT / "Character_Assets" if (ERD_ROOT / "Character_Assets").is_dir() else ERD_ROOT / "Meshy_Assets") / "horse_rigged.glb"
 
 
 def _setup_render_stage(cam_loc=(0.0, -3.2, 1.05), cam_rot=(82.0, 0.0, 0.0)):
