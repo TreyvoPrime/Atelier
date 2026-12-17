@@ -49,7 +49,7 @@ def audit(s, plan):
         rec["file"] = (
             rec["path"]
             if i < 2 or "/" in rec["path"]
-            else "Meshy_Assets/" + rec["path"]
+            else "Character_Assets/" + rec["path"]
         )
     root = resolve_asset_root()
     source_faults = check_sources(root, sources + cast)

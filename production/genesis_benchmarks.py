@@ -36,7 +36,7 @@ from studio.semantic_world import SemanticWorld
 
 
 ERD_ROOT = Path(r"C:\Users\trey2\Desktop\Even Roses Die")
-MESHY_DIR = ERD_ROOT / "Meshy_Assets"
+CHAR_ASSETS_DIR = ERD_ROOT / "Character_Assets"
 OUT_DIR = Path(r"C:\Users\trey2\Atelier\build\genesis-benchmarks")
 
 
@@ -116,7 +116,7 @@ def run_benchmark_01_enter_and_sit():
     scene = _setup_clean_stage(24, 72)
     _make_prop_box("RoomDividerWall", (0.0, 0.8, 0.0), (0.25, 3.2, 2.6), "Castle_Limestone", "architecture")
     chair = _make_prop_box("StudyChair", (1.6, 1.4, 0.0), (0.55, 0.55, 0.92), "Dark_Oak_Planks", "seat")
-    actor = import_rigged_glb(MESHY_DIR / "young_boy_rigged.glb", scene.collection, location=(-1.8, -0.8, 0.0), height_m=1.45, name="ActorA")
+    actor = import_rigged_glb(CHAR_ASSETS_DIR / "young_boy_rigged.glb", scene.collection, location=(-1.8, -0.8, 0.0), height_m=1.45, name="ActorA")
     world = SemanticWorld.from_blender_scene(scene)
     spec = {
         "version": VERSION_V2, "fps": 24, "frames": 72,
@@ -144,8 +144,8 @@ def run_benchmark_02_object_exchange():
     scene = _setup_clean_stage(24, 72)
     table = _make_prop_box("ExchangeTable", (-0.8, 1.2, 0.0), (1.4, 0.8, 0.78), "Dark_Oak_Planks", "table")
     ledger = _make_prop_box("UnheldLedger", (-0.8, 1.2, 0.78), (0.28, 0.20, 0.08), "Burgundy_Cloth", "prop")
-    a = import_rigged_glb(MESHY_DIR / "baker_rigged.glb", scene.collection, location=(-2.0, -0.4, 0.0), height_m=1.74, name="ActorA")
-    b = import_rigged_glb(MESHY_DIR / "elderly_merchant_rigged.glb", scene.collection, location=(1.4, 0.9, 0.0), rotation_deg=90.0, height_m=1.68, name="ActorB")
+    a = import_rigged_glb(CHAR_ASSETS_DIR / "baker_rigged.glb", scene.collection, location=(-2.0, -0.4, 0.0), height_m=1.74, name="ActorA")
+    b = import_rigged_glb(CHAR_ASSETS_DIR / "elderly_merchant_rigged.glb", scene.collection, location=(1.4, 0.9, 0.0), rotation_deg=90.0, height_m=1.68, name="ActorB")
     world = SemanticWorld.from_blender_scene(scene)
     spec = {
         "version": VERSION_V2, "fps": 24, "frames": 72,
@@ -193,8 +193,8 @@ def run_benchmark_03_outdoor_notice():
     ward_plan["landmarks"] = []
     instantiate_radawn_district(kit, scene.collection, ward_plan)
 
-    walker = import_rigged_glb(MESHY_DIR / "young_boy_walking.glb", scene.collection, location=(-1.4, -2.0, 0.0), height_m=1.45, name="WalkerA", anim_end_frame=60)
-    target_b = import_rigged_glb(MESHY_DIR / "noblewoman_rigged.glb", scene.collection, location=(2.2, 4.5, 0.0), rotation_deg=155.0, height_m=1.68, name="ObserverB", anim_end_frame=60)
+    walker = import_rigged_glb(CHAR_ASSETS_DIR / "young_boy_walking.glb", scene.collection, location=(-1.4, -2.0, 0.0), height_m=1.45, name="WalkerA", anim_end_frame=60)
+    target_b = import_rigged_glb(CHAR_ASSETS_DIR / "noblewoman_rigged.glb", scene.collection, location=(2.2, 4.5, 0.0), rotation_deg=155.0, height_m=1.68, name="ObserverB", anim_end_frame=60)
     world = SemanticWorld.from_blender_scene(scene)
     spec = {
         "version": VERSION_V2, "fps": 24, "frames": 60,
@@ -216,7 +216,7 @@ def run_benchmark_03_outdoor_notice():
 def run_benchmark_04_silent_reaction():
     """Benchmark 4: Silent emotional reaction with zero dialogue-driven animation."""
     scene = _setup_clean_stage(24, 48)
-    actor = import_rigged_glb(MESHY_DIR / "rosery_rigged.glb", scene.collection, location=(0.0, 0.0, 0.0), height_m=1.65, name="Rosery")
+    actor = import_rigged_glb(CHAR_ASSETS_DIR / "rosery_rigged.glb", scene.collection, location=(0.0, 0.0, 0.0), height_m=1.65, name="Rosery")
     rose_prop = _make_prop_box("SymbolicObject", (-0.6, 1.4, 0.0), (0.25, 0.25, 0.6), "Burgundy_Cloth", "prop")
     world = SemanticWorld.from_blender_scene(scene)
     spec = {
@@ -250,9 +250,9 @@ def run_benchmark_05_populated_market():
     ward_plan["landmarks"] = []
     instantiate_radawn_district(kit, scene.collection, ward_plan)
 
-    bg1 = import_rigged_glb(MESHY_DIR / "nobleman_walking_talk.glb", scene.collection, location=(-1.8, 3.0, 0.0), height_m=1.76, name="BgActor1", anim_end_frame=60)
-    bg2 = import_rigged_glb(MESHY_DIR / "noblewoman_walking_talk.glb", scene.collection, location=(2.1, 8.0, 0.0), height_m=1.68, name="BgActor2", anim_end_frame=60)
-    bg3 = import_rigged_glb(MESHY_DIR / "baker_walking.glb", scene.collection, location=(-0.5, 11.0, 0.0), height_m=1.74, name="BgActor3", anim_end_frame=60)
+    bg1 = import_rigged_glb(CHAR_ASSETS_DIR / "nobleman_walking_talk.glb", scene.collection, location=(-1.8, 3.0, 0.0), height_m=1.76, name="BgActor1", anim_end_frame=60)
+    bg2 = import_rigged_glb(CHAR_ASSETS_DIR / "noblewoman_walking_talk.glb", scene.collection, location=(2.1, 8.0, 0.0), height_m=1.68, name="BgActor2", anim_end_frame=60)
+    bg3 = import_rigged_glb(CHAR_ASSETS_DIR / "baker_walking.glb", scene.collection, location=(-0.5, 11.0, 0.0), height_m=1.74, name="BgActor3", anim_end_frame=60)
     world = SemanticWorld.from_blender_scene(scene)
     spec = {
         "version": VERSION_V2, "fps": 24, "frames": 60,

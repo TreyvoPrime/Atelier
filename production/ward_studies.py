@@ -27,7 +27,7 @@ STUDIES = {
 
 
 def extras(name, s, folder):
-    root = resolve_asset_root() / "Meshy_Assets"
+    root = resolve_asset_root() / "Character_Assets"
     records = []
     if name in ("market", "capital"):
         for i, (asset, x, y, a) in enumerate(

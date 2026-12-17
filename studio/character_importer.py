@@ -1,4 +1,4 @@
-"""Reusable Rigged Meshy/GLB Character Importer, NLA Action Looper, Crowd Instancer & Dialogue Head/Lip-Sync System."""
+"""Reusable Rigged GLB Character Importer, NLA Action Looper, Crowd Instancer & Dialogue Head/Lip-Sync System."""
 from math import radians, sin
 from pathlib import Path
 import subprocess
@@ -11,8 +11,8 @@ from studio.art_direction import resolve_profile
 from studio.material_studio import apply_material_profile
 
 
-def _strip_meshy_helpers(objs):
-    """Remove Meshy proxy Icosphere cages that lack material slots."""
+def _strip_proxy_helpers(objs):
+    """Remove proxy Icosphere cages that lack material slots."""
     kept = []
     for o in list(objs):
         if o.type == "MESH" and ("icosphere" in o.name.lower()) and len(o.data.materials) == 0:
@@ -23,7 +23,7 @@ def _strip_meshy_helpers(objs):
 
 
 def _stylize_character_materials(meshes, profile=None):
-    """Ensure Meshy character shaders preserve baked anime detail without wet/plastic gloss."""
+    """Ensure character shaders preserve baked anime detail without wet/plastic gloss."""
     prof = resolve_profile(profile)
     for m_obj in meshes:
         if m_obj.type != "MESH":
@@ -93,11 +93,11 @@ def import_rigged_glb(
     phase_offset_frames=0.0,
     hold_action_frame=None,
 ):
-    """Import a Meshy rigged/animated GLB character, strip helpers, ground feet flush at Z, and loop NLA."""
+    """Import a rigged/animated GLB character, strip helpers, ground feet flush at Z, and loop NLA."""
     fp = Path(filepath).resolve()
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(fp))
-    imported = _strip_meshy_helpers(set(bpy.data.objects) - before)
+    imported = _strip_proxy_helpers(set(bpy.data.objects) - before)
 
     arm = next((o for o in imported if o.type == "ARMATURE"), None)
     meshes = [o for o in imported if o.type == "MESH"]

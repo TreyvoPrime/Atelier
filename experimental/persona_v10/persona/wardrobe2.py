@@ -1,6 +1,6 @@
 """Reference-inspired modular garment construction on the V10 rig.
 Open panel geometry, matched seams/trim and inherited modal cloth motion.
-No Meshy or external services; no continuous collision solver.
+No external generation services; no continuous collision solver.
 """
 from dataclasses import dataclass, asdict
 from pathlib import Path
@@ -165,7 +165,7 @@ def check(parts,d,b,w,t,spec):
             for leg in ('trouser_L','trouser_R'):hits[k+'/'+leg]=int(inside(pts,posed[leg]).sum())
         rows.append({'frame':frame,'sampled_leg_penetrations':hits})
     invalid=[k for k,m in parts.items() if not np.isfinite(m.vertices).all() or np.any(m.area_faces<1e-12)]
-    return {'triangles':sum(len(m.faces) for m in parts.values()),'components':len(parts),'rest_error_m':base,'invalid_meshes':invalid,'cloth_samples':rows,'meshy_credits':0,'production_ready':False,'limitations':['sampled lower garment/leg checks only; not complete collision certification','modal spring motion only; no full cloth solver','not qualified in Blender or Atelier']}
+    return {'triangles':sum(len(m.faces) for m in parts.values()),'components':len(parts),'rest_error_m':base,'invalid_meshes':invalid,'cloth_samples':rows,'production_ready':False,'limitations':['sampled lower garment/leg checks only; not complete collision certification','modal spring motion only; no full cloth solver','not qualified in Blender or Atelier']}
 
 def generate(path,spec,out):
     d,i=identity.load(json.loads(Path(path).read_text()));base,d,_,_=identity.generate(d,i);parts=wardrobe(base,d,spec);b,w,t=rc.bind(parts,d);report=check(parts,d,b,w,t,spec);report['pattern']=asdict(spec);out=Path(out);out.mkdir(parents=True,exist_ok=False);raw=rc.append_performance(p.export(parts,d,b,w,t,spec.material),rc.DEMO,1.8);(out/'character.glb').write_bytes(raw);report['clips']=len(motion.GLB(raw).g['animations']);report['sha256']=rc.digest(raw);(out/'report.json').write_text(json.dumps(report,indent=2));frame=(2.02*d.stature,.89*d.stature);sheet([(parts,a,frame,n) for a,n in [(0,'FRONT'),(40,'3/4'),(180,'BACK')]],out/'inspection.jpg',320);return parts,d,report

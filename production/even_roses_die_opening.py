@@ -33,7 +33,7 @@ from terrain.spec import TerrainSpec
 
 
 ASSET_ROOT = Path(r"C:\Users\trey2\Desktop\Even Roses Die")
-MESHY_DIR = ASSET_ROOT / "Meshy_Assets"
+CHAR_ASSETS_DIR = ASSET_ROOT / "Character_Assets"
 AUDIO_MASTER = Path(r"C:\Users\trey2\Atelier\build\even-roses-die\audio\opening_master.wav")
 DIALOGUE_MANIFEST = ASSET_ROOT / "Audio" / "Dialogue" / "voice_casting.json"
 
@@ -623,7 +623,7 @@ def build_radawn_environment(out_dir, *, profile=None):
 
 
 def build_full_opening_production(output_dir="build/even-roses-die"):
-    """Assemble Reusable Radawn World + Meshy Hero Cast + Hero Props + 10-Shot Camera & Title Pipeline."""
+    """Assemble Reusable Radawn World + Hero Cast + Hero Props + 10-Shot Camera & Title Pipeline."""
     out = Path(output_dir).resolve()
     out.mkdir(parents=True, exist_ok=True)
     profile = resolve_profile("cinematic_anime")
@@ -650,7 +650,7 @@ def build_full_opening_production(output_dir="build/even-roses-die"):
     # 2. SHOT 03 BAKER & CROWD + CARRIAGE & HORSE (Market Square)
     z_baker = gz(-2.3, 30.8)
     baker = import_rigged_glb(
-        MESHY_DIR / "baker_walking.glb", cast_col,
+        CHAR_ASSETS_DIR / "baker_walking.glb", cast_col,
         location=(-2.3, 30.8, z_baker), rotation_deg=-90.0, height_m=1.76,
         profile=profile, name="Baker_Market", anim_start_frame=318, anim_end_frame=460, time_scale=0.65,
     )
@@ -663,7 +663,7 @@ def build_full_opening_production(output_dir="build/even-roses-die"):
     # Youth running joyfully across far Market Square in Shot 03
     z_kid_run = gz(3.0, 40.0)
     kid_run = import_rigged_glb(
-        MESHY_DIR / "young_boy_running.glb", cast_col,
+        CHAR_ASSETS_DIR / "young_boy_running.glb", cast_col,
         location=(3.0, 39.5, z_kid_run), rotation_deg=-45.0, height_m=1.32,
         profile=profile, name="SquareChildRunner", anim_start_frame=318, anim_end_frame=460,
     )
@@ -675,7 +675,7 @@ def build_full_opening_production(output_dir="build/even-roses-die"):
     # Horse + Enclosed Carriage in Shot 03 (driving South->North on right lane X=+1.8, Y=16..46)
     z_h3 = gz(1.8, 16.0)
     horse_s3 = import_rigged_glb(
-        MESHY_DIR / "horse_walking.glb", cast_col,
+        CHAR_ASSETS_DIR / "horse_walking.glb", cast_col,
         location=(1.8, 16.0, z_h3), rotation_deg=-90.0, height_m=1.62,
         profile=profile, name="Horse_Market_S3", anim_start_frame=318, anim_end_frame=460, time_scale=0.95,
     )
@@ -709,12 +709,12 @@ def build_full_opening_production(output_dir="build/even-roses-die"):
     # 3. SHOT 04 WEALTHY NOBLES & UPPER PROMENADE (X=33..39, Y=42..60, strolling South toward Camera!)
     z_nob = gz(35.0, 58.0)
     nobleman = import_rigged_glb(
-        MESHY_DIR / "nobleman_walking_talk.glb", cast_col,
+        CHAR_ASSETS_DIR / "nobleman_walking_talk.glb", cast_col,
         location=(35.0, 58.0, z_nob), rotation_deg=0.0, height_m=1.80,
         profile=profile, name="Nobleman_Upper", anim_start_frame=457, anim_end_frame=620,
     )
     noblewoman = import_rigged_glb(
-        MESHY_DIR / "noblewoman_walking_talk.glb", cast_col,
+        CHAR_ASSETS_DIR / "noblewoman_walking_talk.glb", cast_col,
         location=(36.1, 57.8, z_nob), rotation_deg=0.0, height_m=1.68,
         profile=profile, name="Noblewoman_Upper", anim_start_frame=457, anim_end_frame=620, phase_offset_frames=28.0,
     )
@@ -729,7 +729,7 @@ def build_full_opening_production(output_dir="build/even-roses-die"):
     # Government Official & Servant carrying expensive packages across Upper Promenade
     z_off_u = gz(38.0, 58.0)
     off_u_res = import_rigged_glb(
-        MESHY_DIR / "tax_collector_walking.glb", cast_col,
+        CHAR_ASSETS_DIR / "tax_collector_walking.glb", cast_col,
         location=(38.0, 58.0, z_off_u), rotation_deg=0.0, height_m=1.84,
         profile=profile, name="Official_Upper", anim_start_frame=457, anim_end_frame=620,
     )
@@ -780,7 +780,7 @@ def build_full_opening_production(output_dir="build/even-roses-die"):
     # 4. SHOT 05 MOTIVATED CARRIAGE WIPE TRANSITION (sweeps right across lens X=-19.0 along Y=44->24 at f=613..665)
     z_h5 = gz(-19.0, 44.0)
     horse_s5 = import_rigged_glb(
-        MESHY_DIR / "horse_walking.glb", cast_col,
+        CHAR_ASSETS_DIR / "horse_walking.glb", cast_col,
         location=(-19.0, 44.0, z_h5), rotation_deg=90.0, height_m=1.62,
         profile=profile, name="Horse_Wipe_S5", anim_start_frame=613, anim_end_frame=680, time_scale=1.15,
     )
@@ -803,7 +803,7 @@ def build_full_opening_production(output_dir="build/even-roses-die"):
     # 5. SHOT 06 ELDERLY MERCHANT & IMPERIAL TAX COLLECTOR (Dead-level Lower Alley X=-29..-26, Y=43..44)
     z_em = gz(-28.15, 43.15)
     merchant = import_rigged_glb(
-        MESHY_DIR / "elderly_merchant_sit.glb", cast_col,
+        CHAR_ASSETS_DIR / "elderly_merchant_sit.glb", cast_col,
         location=(-28.15, 43.15, z_em), rotation_deg=98.0, height_m=1.68,
         profile=profile, name="ElderlyMerchant", anim_start_frame=680, anim_end_frame=1150, time_scale=0.85,
     )
@@ -839,13 +839,13 @@ def build_full_opening_production(output_dir="build/even-roses-die"):
     # Tax Collector: walking approach (f=733..789), upright poised stand (f=790..1019), walks off (f=1020..1056)
     z_tc_w0 = gz(-24.2, 40.2)
     tc_walk = import_rigged_glb(
-        MESHY_DIR / "tax_collector_walking.glb", cast_col,
+        CHAR_ASSETS_DIR / "tax_collector_walking.glb", cast_col,
         location=(-24.2, 40.2, z_tc_w0), rotation_deg=45.0, height_m=1.84,
         profile=profile, name="TaxCollector_Walk", anim_start_frame=733, anim_end_frame=1056,
     )
     z_tc_stand = gz(-26.85, 43.05)
     tc_stand = import_rigged_glb(
-        MESHY_DIR / "tax_collector_rigged.glb", cast_col,
+        CHAR_ASSETS_DIR / "tax_collector_rigged.glb", cast_col,
         location=(-26.85, 43.05, z_tc_stand), rotation_deg=-74.0, height_m=1.84,
         profile=profile, name="TaxCollector_Stand", anim_start_frame=790, anim_end_frame=1025,
     )
@@ -928,7 +928,7 @@ def build_full_opening_production(output_dir="build/even-roses-die"):
     # 6. SHOTS 07-09 YOUNG BOY & HERO CRIMSON ROSE + DETACHING PETAL
     z_boy0 = gz(-26.2, 41.5)
     boy_walk = import_rigged_glb(
-        MESHY_DIR / "young_boy_walking.glb", cast_col,
+        CHAR_ASSETS_DIR / "young_boy_walking.glb", cast_col,
         location=(-26.2, 41.5, z_boy0), rotation_deg=180.0, height_m=1.38,
         profile=profile, name="YoungBoy_Walk", anim_start_frame=1057, anim_end_frame=1335, time_scale=0.92,
     )
@@ -974,7 +974,7 @@ def build_full_opening_production(output_dir="build/even-roses-die"):
     # Verified from Kneel_on_One_Knee_and_Stand: lowest single-knee pose occurs at action frame 8.0!
     z_fk = gz(-28.60, 71.10)
     boy_kneel = import_rigged_glb(
-        MESHY_DIR / "young_boy_kneel.glb", cast_col,
+        CHAR_ASSETS_DIR / "young_boy_kneel.glb", cast_col,
         location=(-28.60, 71.10, z_fk), rotation_deg=155.0, height_m=1.38,
         profile=profile, name="YoungBoy_Kneel", anim_start_frame=1330, anim_end_frame=1565,
         loop_action=False, hold_action_frame=8.0, time_scale=0.65,
@@ -1232,7 +1232,7 @@ def build_full_opening_production(output_dir="build/even-roses-die"):
     # Save Shot Config & Asset Provenance Manifest
     (out / "shots_config.json").write_text(json.dumps({"fps": 24, "total_frames": 1800, "shots": SHOT_DEFS}, indent=2) + "\n", encoding="utf-8")
     provenance = {
-        "meshy_assets": sorted(p.name for p in MESHY_DIR.glob("*.glb")),
+        "character_assets": sorted(p.name for p in CHAR_ASSETS_DIR.glob("*.glb")),
         "elevenlabs_voices": casting["cast"],
         "elevenlabs_music": r"C:\Users\trey2\Desktop\Even Roses Die\Audio\Beneath_The_Golden_Crown.mp3",
         "quaternius_packs": ["Medieval Village MegaKit[Standard]", "Fantasy Props MegaKit[Standard]", "Stylized Nature MegaKit[Standard]", "Ultimate Modular Ruins Pack"],

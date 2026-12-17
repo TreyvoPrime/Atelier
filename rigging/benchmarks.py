@@ -29,10 +29,10 @@ from rigging.validation import inspect_rig, repair_rig, roundtrip_export_verify
 
 
 ERD_ROOT = Path(r"C:\Users\trey2\Desktop\Even Roses Die")
-ROSERY_GLB = ERD_ROOT / "Meshy_Assets" / "rosery_rigged.glb"
-KORDIAN_GLB = ERD_ROOT / "Meshy_AI_KordianCharacter_20261212_image-to-3d-texture.glb"
-NOBLEMAN_GLB = ERD_ROOT / "Meshy_Assets" / "nobleman_rigged.glb"
-HORSE_GLB = ERD_ROOT / "Meshy_Assets" / "horse_rigged.glb"
+ROSERY_GLB = ERD_ROOT / "Character_Assets" / "rosery_rigged.glb"
+KORDIAN_GLB = ERD_ROOT / "KordianCharacter_20261212_image-to-3d-texture.glb"
+NOBLEMAN_GLB = ERD_ROOT / "Character_Assets" / "nobleman_rigged.glb"
+HORSE_GLB = ERD_ROOT / "Character_Assets" / "horse_rigged.glb"
 
 
 def _setup_render_stage(cam_loc=(0.0, -3.2, 1.05), cam_rot=(82.0, 0.0, 0.0)):
@@ -89,7 +89,7 @@ def run_all_benchmarks(out_dir=None, *, render_previews=True):
     out.mkdir(parents=True, exist_ok=True)
     results = {}
 
-    # Benchmark A + C: Rosery (layered female dress/skirt + long hair + existing Meshy rig repair)
+    # Benchmark A + C: Rosery (layered female dress/skirt + long hair + existing rig repair)
     if ROSERY_GLB.is_file():
         loaded = load_model_non_destructive(ROSERY_GLB, clear_scene=True)
         arm, meshes = loaded["armature"], loaded["meshes"]

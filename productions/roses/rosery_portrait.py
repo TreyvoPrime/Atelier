@@ -8,7 +8,7 @@ from mathutils import Vector, Matrix, geometry
 
 if __name__ != "__main__":
     raise RuntimeError("Run this study in a dedicated Blender Python process")
-src = Path("build/rosery-meshy/rosery-skirt-protected.blend").resolve()
+src = Path("build/rosery-rig/rosery-skirt-protected.blend").resolve()
 if (
     sha256(src.read_bytes()).hexdigest()
     != "c478969c00e6ad4a88ed3d0121dd3ee1d745879b4685b51b86a0b7bdf064f094"

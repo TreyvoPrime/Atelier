@@ -9,7 +9,7 @@ import bpy
 import bmesh
 from mathutils import Vector
 
-from studio.character_importer import _strip_meshy_helpers
+from studio.character_importer import _strip_proxy_helpers
 
 
 ANATOMY_TYPES = (
@@ -106,7 +106,7 @@ def load_model_non_destructive(
 
     imported = list(set(bpy.data.objects) - before)
     if strip_helpers:
-        imported = _strip_meshy_helpers(imported)
+        imported = _strip_proxy_helpers(imported)
 
     for obj in imported:
         if obj.name not in col.objects:
@@ -160,7 +160,7 @@ def _classify_anatomy(armature, meshes, height_m, width_x, depth_y):
     if any(k in btxt for k in ("spider", "leg_05", "leg_06", "tentacle")):
         return "multi_legged"
 
-    # Geometric aspect heuristic for unrigged meshes or generic Mixamo/Meshy names
+    # Geometric aspect heuristic for unrigged meshes or generic rig bone names
     if armature:
         has_arms = any(k in btxt for k in ("arm", "shoulder", "clavicle", "hand"))
         has_legs = any(k in btxt for k in ("thigh", "calf", "shin", "foot", "leg"))
@@ -345,7 +345,7 @@ def inspect_model(armature=None, meshes=None, *, objects=None, anatomy_hint=None
     if not actions:
         actions.append("ready")
 
-    # Detect existing Blender/Meshy environment capability
+    # Detect existing Blender rigging capability
     try:
         has_rigify = hasattr(bpy.ops, "pose") and hasattr(bpy.ops.pose, "rigify_generate")
     except Exception:
@@ -507,7 +507,7 @@ def classify_mesh_regions(
                     else:
                         reg = mat_reg
                 else:
-                    # Spatial anatomical + outer-garment classification for merged Meshy characters
+                    # Spatial anatomical + outer-garment classification for merged characters
                     if wp.z >= head_z + 0.02:
                         # Back/top crown likely hair vs face in front
                         reg = "hair" if dy > 0.03 else ("face" if dy < -0.05 else "head")

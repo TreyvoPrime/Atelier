@@ -63,37 +63,10 @@ APPROVED_SPDX_LICENSES = {
     "mit",
     "apache-2.0",
     "royalty-free",
-    "meshy-pro-commercial",
     "quaternius-cc0",
     "project-licensed",
 }
 
-
-def inspect_meshy_capabilities():
-    """Truthfully report what official Meshy integration supports vs manual community acquisition."""
-    return {
-        "official_mcp_tools": [
-            "get_account",
-            "get_balance",
-            "list_tasks",
-            "get_task",
-            "download_model",
-            "text_to_3d_preview",
-            "text_to_3d_refine",
-            "image_to_3d",
-            "texture_model",
-            "remesh_model",
-            "resize_model",
-            "rig_model",
-            "animate_model",
-        ],
-        "community_public_search_api_available": False,
-        "community_strategy": (
-            "Official Meshy API/MCP lists and downloads account-owned tasks only. Public Meshy community search "
-            "pages (e.g. https://www.meshy.ai/search/...) are routed through CommunityManualQueueProvider with "
-            "explicit license verification, preview scoring, and watched download auto-ingestion — never bypassing TOS."
-        ),
-    }
 
 
 def _evaluate_thumbnail_against_dna(thumbnail_path, visual_dna):
@@ -300,41 +273,9 @@ class LocalPackProvider(AssetProvider):
         return out
 
 
-class MeshyAccountProvider(AssetProvider):
-    """Reads user-owned Meshy API account task caches (never scrapes community or spends credits)."""
-
-    provider_id = "meshy_account"
-
-    def __init__(self, tasks_cache=()):
-        self.tasks = list(tasks_cache)
-
-    def load_tasks_json(self, json_path):
-        data = json.loads(Path(json_path).read_text(encoding="utf-8"))
-        self.tasks = data.get("tasks", data if isinstance(data, list) else [])
-
-    def search(self, query_spec, *, visual_dna=None):
-        q = str(query_spec.get("query") or "").lower()
-        out = []
-        for t in self.tasks:
-            blob = json.dumps(t).lower()
-            if q and q not in blob:
-                continue
-            out.append({
-                "id": t.get("task_id", ""),
-                "provider": self.provider_id,
-                "title": t.get("prompt") or t.get("task_id", ""),
-                "tags": [t.get("task_type", ""), t.get("animation_type", "")],
-                "formats": t.get("formats", ["glb"]),
-                "thumbnail_url": t.get("thumbnail_url"),
-                "preview_glb_url": t.get("preview_glb_url"),
-                "license": {"spdx": "meshy-pro-commercial", "commercial_ok": True, "authorized": True},
-                "acquisition_cost": 0.0,  # Already paid/generated task reuse
-            })
-        return out
-
 
 class CommunityManualQueueProvider(AssetProvider):
-    """Intelligent discovery & manual acquisition queue for external community libraries (e.g. Meshy Web)."""
+    """Intelligent discovery & manual acquisition queue for external community libraries."""
 
     provider_id = "community_queue"
 
@@ -353,13 +294,12 @@ class CommunityManualQueueProvider(AssetProvider):
                 )
 
     @staticmethod
-    def build_search_url(query, *, provider="meshy", kind="model"):
+    def build_search_url(query, *, provider="community", kind="model"):
         """Construct clean external browse links for curated operator download (no unapproved scraping)."""
         from urllib.parse import quote
         q = quote(str(query or "").strip())
-        if provider == "meshy":
-            return f"https://www.meshy.ai/search/{q}?kind={kind}"
-        return f"https://www.meshy.ai/search/{q}?kind={kind}"
+        host = "assets.example.org" if provider in ("community", "", None) else f"{provider}.example.org"
+        return f"https://{host}/search/{q}?kind={kind}"
 
     def parse_search_url(self, url):
         parsed = urlparse(url)

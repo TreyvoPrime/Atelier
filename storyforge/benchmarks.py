@@ -46,8 +46,8 @@ from storyforge.narrative import (
 
 
 ERD_ROOT = Path(r"C:\Users\trey2\Desktop\Even Roses Die")
-ROSERY_GLB = ERD_ROOT / "Meshy_Assets" / "rosery_rigged.glb"
-KORDIAN_GLB = ERD_ROOT / "Meshy_AI_KordianCharacter_20261212_image-to-3d-texture.glb"
+ROSERY_GLB = ERD_ROOT / "Character_Assets" / "rosery_rigged.glb"
+KORDIAN_GLB = ERD_ROOT / "KordianCharacter_20261212_image-to-3d-texture.glb"
 WAV_PATH = ERD_ROOT / "Audio" / "Dialogue" / "03_baker_bread.wav"
 
 

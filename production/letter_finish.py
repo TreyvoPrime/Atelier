@@ -105,7 +105,7 @@ def finish():
         ("nobleman_rigged", -4.53, 1.68, 168),
         ("noblewoman_rigged", -3.72, 1.44, 47),
     ]:
-        path = resolve_asset_root() / "Meshy_Assets" / (n + ".glb")
+        path = resolve_asset_root() / "Character_Assets" / (n + ".glb")
         actor = import_rigged_glb(
             path,
             s.collection,

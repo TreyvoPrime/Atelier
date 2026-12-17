@@ -13,7 +13,6 @@ from studio.acquisition import (
     CommunityManualQueueProvider,
     GenerationBudgetManager,
     calibrate_scorer_against_references,
-    inspect_meshy_capabilities,
     score_asset_candidate,
 )
 from studio.harmonizer import harmonize_imported_asset, standardize_asset_geometry
@@ -72,9 +71,6 @@ class MasterDirectiveTests(unittest.TestCase):
 
     def test_acquisition_scoring_queue_and_credit_protection(self):
         dna = build_visual_dna("acq_unit", base_style="stylized_fantasy")
-        caps = inspect_meshy_capabilities()
-        self.assertFalse(caps["community_public_search_api_available"])
-
         good = score_asset_candidate(
             {"title": "Modular Timber Wall", "tags": ["medieval", "stylized", "modular", "wall"], "style": "stylized_fantasy", "license": {"spdx": "cc0", "authorized": True, "commercial_ok": True}, "is_modular": True, "poly_count": 3200},
             dna,
@@ -100,7 +96,7 @@ class MasterDirectiveTests(unittest.TestCase):
 
             queue = CommunityManualQueueProvider(td_p / "queue.db")
             q_res = queue.enqueue_candidate(
-                {"title": "Medieval Modular Gate", "tags": ["medieval", "modular"], "source_url": "https://www.meshy.ai/search/medieval%20assets?kind=model", "license": {"spdx": "cc0", "authorized": True, "commercial_ok": True}},
+                {"title": "Medieval Modular Gate", "tags": ["medieval", "modular"], "source_url": "https://assets.example.org/search/medieval%20assets?kind=model", "license": {"spdx": "cc0", "authorized": True, "commercial_ok": True}},
                 visual_dna=dna,
             )
             self.assertEqual(q_res["status"], "queued_for_manual_download")

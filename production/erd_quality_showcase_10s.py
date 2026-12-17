@@ -47,7 +47,7 @@ from studio.shading import build_texture_index, relink_images, stylize_material
 
 
 ERD_ROOT = Path(r"C:\Users\trey2\Desktop\Even Roses Die")
-MESHY_DIR = ERD_ROOT / "Meshy_Assets"
+CHAR_ASSETS_DIR = ERD_ROOT / "Character_Assets"
 RADAWN_ENV_BLEND = Path(r"C:\Users\trey2\Atelier\build\even-roses-die\radawn_environment.blend")
 BAKER_WAV = Path(r"C:\Users\trey2\Atelier\build\erd-ep01-part01\audio\dialogue_lines\p01_02_vendor_fresh.wav")
 MUSIC_MP3 = ERD_ROOT / "Audio" / "Beneath_The_Golden_Crown.mp3"
@@ -428,7 +428,7 @@ def build_quality_showcase_10s(*, tier="final_1080p"):
         scale=1.10, district_mode="market", name="HeroBakeryStall",
     )
     baker = import_rigged_glb(
-        MESHY_DIR / "baker_rigged.glb", plaza_col,
+        CHAR_ASSETS_DIR / "baker_rigged.glb", plaza_col,
         location=(-3.85, 39.2, z_stall), rotation_deg=-90.0, height_m=1.76,
         profile=prof, name="Char_Baker", anim_end_frame=240,
     )
@@ -456,7 +456,7 @@ def build_quality_showcase_10s(*, tier="final_1080p"):
     # Hero Doyle walking smoothly along the cobbled promenade (genuine skeletal walk loop!)
     z_d0 = gz(-1.1, 33.8)
     doyle = import_rigged_glb(
-        MESHY_DIR / "young_boy_walking.glb", plaza_col,
+        CHAR_ASSETS_DIR / "young_boy_walking.glb", plaza_col,
         location=(-1.1, 33.8, z_d0), rotation_deg=-90.0, height_m=1.44,
         profile=prof, name="Char_Doyle", anim_start_frame=1, anim_end_frame=166,
         time_scale=0.88, hold_action_frame=38,
@@ -474,7 +474,7 @@ def build_quality_showcase_10s(*, tier="final_1080p"):
     # Strolling Nobles & Sitting Merchant filling midground plaza naturally
     z_nw = gz(1.6, 44.0)
     noble_w = import_rigged_glb(
-        MESHY_DIR / "noblewoman_walking_talk.glb", plaza_col,
+        CHAR_ASSETS_DIR / "noblewoman_walking_talk.glb", plaza_col,
         location=(1.6, 44.0, z_nw), rotation_deg=-90.0, height_m=1.68,
         profile=prof, name="Char_Noblewoman", anim_start_frame=1, anim_end_frame=240, time_scale=0.82,
     )
@@ -485,7 +485,7 @@ def build_quality_showcase_10s(*, tier="final_1080p"):
     )
     z_nm = gz(2.4, 43.8)
     noble_m = import_rigged_glb(
-        MESHY_DIR / "nobleman_walking_talk.glb", plaza_col,
+        CHAR_ASSETS_DIR / "nobleman_walking_talk.glb", plaza_col,
         location=(2.4, 43.8, z_nm), rotation_deg=-90.0, height_m=1.78,
         profile=prof, name="Char_Nobleman", anim_start_frame=1, anim_end_frame=240, phase_offset_frames=18.0, time_scale=0.82,
     )
@@ -499,7 +499,7 @@ def build_quality_showcase_10s(*, tier="final_1080p"):
     z_em = gz(-2.6, 45.8)
     kit.spawn_grounded("Bench.fbx", plaza_col, (-2.8, 45.8, z_em), rotation_deg=72.0, scale=1.0, district_mode="market", name="PlazaElderBench")
     elder = import_rigged_glb(
-        MESHY_DIR / "elderly_merchant_sit.glb", plaza_col,
+        CHAR_ASSETS_DIR / "elderly_merchant_sit.glb", plaza_col,
         location=(-2.65, 45.8, z_em), rotation_deg=-108.0, height_m=1.68,
         profile=prof, name="Char_Elder", anim_start_frame=1, anim_end_frame=240, time_scale=0.75,
     )
@@ -509,7 +509,7 @@ def build_quality_showcase_10s(*, tier="final_1080p"):
     # Rigged Walking Horse drawing an ornate Carriage up the right boulevard lane
     z_h = gz(2.2, 24.0)
     horse = import_rigged_glb(
-        MESHY_DIR / "horse_walking.glb", plaza_col,
+        CHAR_ASSETS_DIR / "horse_walking.glb", plaza_col,
         location=(2.2, 24.0, z_h), rotation_deg=-90.0, height_m=1.62,
         profile=prof, name="ShowcaseHorse", anim_start_frame=1, anim_end_frame=240, time_scale=0.95,
     )

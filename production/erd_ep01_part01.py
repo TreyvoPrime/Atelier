@@ -41,7 +41,7 @@ from studio.shading import build_texture_index, relink_images, stylize_material
 
 ERD_ROOT = Path(r"C:\Users\trey2\Desktop\Even Roses Die")
 # Slavic World is permanently revoked as an active production asset pack (kept inactive on disk only).
-MESHY_DIR = ERD_ROOT / "Meshy_Assets"
+CHAR_ASSETS_DIR = ERD_ROOT / "Character_Assets"
 BUILD_DIR = Path(r"C:\Users\trey2\Atelier\build\erd-ep01-part01")
 VOICE_MANIFEST_PATH = BUILD_DIR / "audio" / "part01_voice_manifest.json"
 AUDIO_TIMELINE_PATH = BUILD_DIR / "audio" / "part01_audio_timeline.json"
@@ -419,7 +419,7 @@ def build_radawn_environment(style="production"):
         ("carriage.glb", 7.8, 1.5, -18.0, 2.1),
         ("horse_rigged.glb", 7.8, -1.6, -18.0, 1.65),
     ):
-        gp = MESHY_DIR / gname
+        gp = CHAR_ASSETS_DIR / gname
         if gp.is_file():
             import_rigged_glb(gp, mkt_col, location=(gx, gy, 0.0), rotation_deg=grot, height_m=gh, name=f"Plaza_{gp.stem}")
 
@@ -437,7 +437,7 @@ def build_radawn_environment(style="production"):
             _import_fbx_harmonized(tfbx, for_col, slavic_tex, location=(tx, ty, 0.0), rot_deg=rng.uniform(0, 360), scale=rng.uniform(1.1, 1.55), name=f"ForestTree_{ti}")
 
     _build_forest_soil_patch("ForestRoseMossSoil", for_col, location=(-20.8, -28.8, 0.008), radius=2.8)
-    rose_glb = MESHY_DIR / "crimson_rose.glb"
+    rose_glb = CHAR_ASSETS_DIR / "crimson_rose.glb"
     rose_anchor = import_rigged_glb(rose_glb, for_col, location=(-21.0, -29.0, 0.025), height_m=0.38, name="FinalCrimsonRose") if rose_glb.is_file() else None
 
     # Animated 3D falling petal separating from crimson rose at frame 2592 (108s) -> ground 2784 (116s)
@@ -525,17 +525,17 @@ def assemble_cast_and_animate(world_assets, voice_manifest, total_dur, fps=24):
     end_f = int(round(total_dur * fps))
 
     # 1. Primary Speaking Cast (Baker stands behind oak counter at y=2.15 facing Customer & Doyle across counter)
-    doyle = import_rigged_glb(MESHY_DIR / "young_boy_rigged.glb", cast_col, location=(-3.3, 0.15, 0.0), rotation_deg=-155.0, height_m=1.42, name="Char_Doyle", anim_end_frame=end_f)
+    doyle = import_rigged_glb(CHAR_ASSETS_DIR / "young_boy_rigged.glb", cast_col, location=(-3.3, 0.15, 0.0), rotation_deg=-155.0, height_m=1.42, name="Char_Doyle", anim_end_frame=end_f)
     _darken_doyle_materials(doyle["meshes"])
     _relax_t_pose(doyle["armature"])
-    vendor = import_rigged_glb(MESHY_DIR / "baker_rigged.glb", cast_col, location=(-1.8, 2.15, 0.0), rotation_deg=0.0, height_m=1.74, name="Char_Vendor", anim_end_frame=end_f)
+    vendor = import_rigged_glb(CHAR_ASSETS_DIR / "baker_rigged.glb", cast_col, location=(-1.8, 2.15, 0.0), rotation_deg=0.0, height_m=1.74, name="Char_Vendor", anim_end_frame=end_f)
     _relax_t_pose(vendor["armature"], elbow_deg=24.0)
-    customer = import_rigged_glb(MESHY_DIR / "elderly_merchant_rigged.glb", cast_col, location=(-0.75, 0.55, 0.0), rotation_deg=155.0, height_m=1.68, name="Char_Customer", anim_end_frame=end_f)
+    customer = import_rigged_glb(CHAR_ASSETS_DIR / "elderly_merchant_rigged.glb", cast_col, location=(-0.75, 0.55, 0.0), rotation_deg=155.0, height_m=1.68, name="Char_Customer", anim_end_frame=end_f)
     _relax_t_pose(customer["armature"])
 
     # 2. Imperial Secret Police Officers (with darker charcoal/burgundy presence + subtle dark aura on lead)
-    lead_officer_glb = ERD_ROOT / "Meshy_AI_SecretPoliceOfficer_20261213_image-to-3d-texture.glb"
-    sec_officer_glb = ERD_ROOT / "Meshy_AI_RedStreakOfficer_20261213_image-to-3d-texture.glb"
+    lead_officer_glb = ERD_ROOT / "SecretPoliceOfficer_20261213_image-to-3d-texture.glb"
+    sec_officer_glb = ERD_ROOT / "RedStreakOfficer_20261213_image-to-3d-texture.glb"
     officer1 = import_rigged_glb(lead_officer_glb, cast_col, location=(4.2, -1.8, 0.0), rotation_deg=65.0, height_m=1.84, name="Char_SecretPolice1", anim_end_frame=end_f)
     officer2 = import_rigged_glb(sec_officer_glb, cast_col, location=(5.2, -2.6, 0.0), rotation_deg=65.0, height_m=1.80, name="Char_SecretPolice2", anim_end_frame=end_f)
 
@@ -561,8 +561,8 @@ def assemble_cast_and_animate(world_assets, voice_manifest, total_dur, fps=24):
     shadow_obj.location = Vector((0.0, 0.0, 1.0))
 
     # 3. Staggered Marketplace Civilians via Life Forge / Crowd Instancer (§4.1)
-    noble_w = import_rigged_glb(MESHY_DIR / "noblewoman_walking_talk.glb", cast_col, location=(3.0, 6.2, 0.0), rotation_deg=-45.0, height_m=1.68, name="Civ_Noblewoman", anim_end_frame=end_f, phase_offset_frames=12)
-    noble_m = import_rigged_glb(MESHY_DIR / "nobleman_walking_talk.glb", cast_col, location=(-5.0, 6.8, 0.0), rotation_deg=35.0, height_m=1.78, name="Civ_Nobleman", anim_end_frame=end_f, phase_offset_frames=28)
+    noble_w = import_rigged_glb(CHAR_ASSETS_DIR / "noblewoman_walking_talk.glb", cast_col, location=(3.0, 6.2, 0.0), rotation_deg=-45.0, height_m=1.68, name="Civ_Noblewoman", anim_end_frame=end_f, phase_offset_frames=12)
+    noble_m = import_rigged_glb(CHAR_ASSETS_DIR / "nobleman_walking_talk.glb", cast_col, location=(-5.0, 6.8, 0.0), rotation_deg=35.0, height_m=1.78, name="Civ_Nobleman", anim_end_frame=end_f, phase_offset_frames=28)
     spawn_crowd_variant(noble_w, cast_col, name="Civ_StrollerA", location=(5.5, 4.2, 0.0), rotation_deg=110.0, phase_offset_frames=47, start_frame=1, end_frame=end_f)
     spawn_crowd_variant(noble_m, cast_col, name="Civ_StrollerB", location=(-6.5, -2.5, 0.0), rotation_deg=-60.0, phase_offset_frames=71, start_frame=1, end_frame=end_f)
 

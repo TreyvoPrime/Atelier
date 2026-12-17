@@ -200,8 +200,7 @@ def _peak_rss_mb():
 
 
 def _spawn_anime_standin_character(name, collection, loc_xyz, yaw_deg=0.0):
-    """Spawn a clean stylized cel-shaded humanoid character proxy (uses rigged Meshy GLB if available)."""
-    meshy_cand = Path(__file__).resolve().parent.parent / "assets" / "characters"
+    """Spawn a clean stylized cel-shaded humanoid character proxy."""
     root = bpy.data.objects.new(name, None)
     collection.objects.link(root)
     root.location = loc_xyz

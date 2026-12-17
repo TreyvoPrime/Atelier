@@ -33,7 +33,7 @@ def evaluate(parts,d,bones,weights,targets,ward):
     expressions={}
     for n,control in p.EXPRESSIONS.items():
         m=p.deform(parts,bones,weights,targets,control);expressions[n]={'finite':all(np.isfinite(x.vertices).all() for x in m.values()),'max_displacement_m':{k:float(np.linalg.norm(m[k].vertices-parts[k].vertices,axis=1).max()) for k in ('face','brow_L','brow_R','lip_lower')}}
-    return {'rest_error_m':err,'wardrobe':asdict(ward),'triangles':sum(len(m.faces) for m in parts.values()),'expression_controls':sorted(set(n for t in targets.values() for n in t if not n.startswith('cloth_'))),'expression_presets':expressions,'speech_shapes':list(p.VISEMES),'cloth_peak_modal_response':float(np.linalg.norm(r,axis=1).max()),'cloth_final_modal_response':float(np.linalg.norm(r[-1])),'cloth_samples':poses,'meshy_credits':0,'geometry_approval':False}
+    return {'rest_error_m':err,'wardrobe':asdict(ward),'triangles':sum(len(m.faces) for m in parts.values()),'expression_controls':sorted(set(n for t in targets.values() for n in t if not n.startswith('cloth_'))),'expression_presets':expressions,'speech_shapes':list(p.VISEMES),'cloth_peak_modal_response':float(np.linalg.norm(r,axis=1).max()),'cloth_final_modal_response':float(np.linalg.norm(r[-1])),'cloth_samples':poses,'geometry_approval':False}
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,required=True);a=parser.parse_args();a.out.mkdir(parents=True,exist_ok=False)
