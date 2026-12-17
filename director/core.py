@@ -104,6 +104,16 @@ def discover_studio_forges():
         "quality_inspector": "studio.inspector",
         "asset_vault": "studio.vault",
         "visual_dna": "studio.visual_dna",
+        "genesis_usc": "director.genesis",
+        "genesis_performer": "studio.genesis_performer",
+        "contact_motion": "studio.contact_motion",
+        "temporal_sculpting": "studio.temporal_sculpting",
+        "render_bridge": "engine.render",
+        "cel_shading": "materials.cel",
+        "pipeline_integration": "studio.pipeline_integration",
+        "inspection_chamber": "studio.inspection_chamber",
+        "edit_sequencer": "studio.edit",
+        "cinema_ai_manifest": "studio.cinema",
         # Explicitly verify nonexistent/planned systems are NOT faked as available
         "lore_forge_standalone": "lore.engine",
         "life_forge_standalone": "life.engine",
@@ -333,4 +343,24 @@ def resolve_creative_conflict(category, description, *, preferred_option, fallba
         "resolution": chosen,
         "priority_driver": driver,
         "compromise_logged": chosen != preferred_option,
+    }
+
+
+def get_subsystem_manifest():
+    """Return a structured capability manifest across all Atelier pillars and subsystems."""
+    forges = discover_studio_forges()
+    return {
+        "pillars": {
+            "sakuga_vfx_shaders": ["effects_forge", "intensity_forge", "cel_shading"],
+            "combat_temporal_motion": ["contact_motion", "temporal_sculpting", "genesis_performer"],
+            "procedural_terrain_world": ["terrain_forge", "architecture_forge", "pipeline_integration"],
+            "dynamic_cinema_cameras": ["camera_forge", "storyforge", "continuity_forge"],
+            "multilayer_exr_ai_video": ["render_bridge", "post_forge", "edit_sequencer", "cinema_ai_manifest", "inspection_chamber"],
+        },
+        "subsystems": {
+            "orchestration_usc": ["genesis_usc", "genesis_performer", "storyforge", "pipeline_integration"],
+            "genesis_genome": ["visual_dna", "genesis_usc"],
+            "virtosi_qualification": ["quality_inspector", "inspection_chamber", "edit_sequencer"],
+        },
+        "discovered": forges,
     }

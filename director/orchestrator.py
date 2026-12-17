@@ -114,11 +114,35 @@ def direct_scene_acting(
     return {"directions": directions, "conflicts": conflicts}
 
 
+def evaluate_camera_terrain_clearance(eye, aim, *, terrain_height_fn=None, samples=16, min_clearance_m=0.35):
+    """Ray-march sightline from camera eye to aim against a terrain heightfield."""
+    ex, ey, ez = [float(v) for v in eye]
+    ax, ay, az = [float(v) for v in aim]
+    h_fn = terrain_height_fn or (lambda _x, _y: 0.0)
+    n = max(2, int(samples))
+    min_clr = float("inf")
+    for i in range(n + 1):
+        t = i / n
+        px = ex + (ax - ex) * t
+        py = ey + (ay - ey) * t
+        pz = ez + (az - ez) * t
+        clr = pz - float(h_fn(px, py))
+        if clr < min_clr:
+            min_clr = clr
+    eye_ground = float(h_fn(ex, ey))
+    adjusted_eye = [ex, ey, round(max(ez, eye_ground + float(min_clearance_m)), 4)]
+    return {
+        "occlusion_free": min_clr >= float(min_clearance_m),
+        "min_ray_clearance_m": round(min_clr, 4),
+        "adjusted_eye": adjusted_eye,
+    }
+
+
 class CameraCandidateEvaluator:
     """Generates and scores low-cost camera candidates for key dramatic beats (§9, §10, §11)."""
 
     @staticmethod
-    def generate_candidates(beat, *, subject_pos=(0.0, 0.0, 0.0), institutional_scale=False, delivery_format="vertical_social"):
+    def generate_candidates(beat, *, subject_pos=(0.0, 0.0, 0.0), institutional_scale=False, delivery_format="vertical_social", terrain_height_fn=None):
         sx, sy, sz = [float(v) for v in subject_pos]
         target_aspect = 9 / 16 if "vertical" in delivery_format else 16 / 9
         specs = [
@@ -128,23 +152,40 @@ class CameraCandidateEvaluator:
         ]
         if institutional_scale:
             specs.append(("candidate_small_in_hall", "wide", [sx, sy - 8.5, sz + 3.2], [sx, sy, sz + 1.6], 26.0, "institutional_power"))
+        is_kinetic = (
+            getattr(beat, "beat_type", "") in ("combat", "climax", "supernatural_climax")
+            or getattr(beat, "start_emotion", "") in ("combat", "supernatural_climax", "fierce")
+            or getattr(beat, "end_emotion", "") in ("combat", "supernatural_climax", "fierce")
+        )
+        if is_kinetic:
+            specs.append(("candidate_sakuga_low_dutch", "medium", [sx - 1.35, sy - 3.1, sz + 0.72], [sx, sy, sz + 1.35], 35.0, "sakuga_kinetic"))
+            specs.append(("candidate_impact_snap", "close_up", [sx + 0.18, sy - 1.28, sz + 1.48], [sx, sy, sz + 1.45], 65.0, "sakuga_impact"))
 
         evaluated = []
         for cid, stype, eye, aim, lens, tone_fit in specs:
             refr = reframe_camera_for_aspect(eye, aim, lens, target_aspect)
+            clearance = evaluate_camera_terrain_clearance(refr["eye"], refr["aim"], terrain_height_fn=terrain_height_fn)
             score = 0.65
             if beat.camera_emphasis == stype:
                 score += 0.18
             if institutional_scale and tone_fit == "institutional_power":
                 score += 0.24
+            elif is_kinetic and tone_fit in ("sakuga_kinetic", "sakuga_impact"):
+                score += 0.22
             elif beat.start_emotion != beat.end_emotion and stype == "close_up":
                 score += 0.14
+            if not clearance["occlusion_free"]:
+                score -= 0.35
+            movement = "dutch_push" if cid == "candidate_sakuga_low_dutch" else ("impact_snap" if cid == "candidate_impact_snap" else None)
             evaluated.append({
                 "candidate_id": cid,
                 "shot_type": stype,
                 "reframed": refr,
-                "score": round(min(1.0, score), 3),
-                "occlusion_free": True,
+                "score": round(max(0.0, min(1.0, score)), 3),
+                "occlusion_free": clearance["occlusion_free"],
+                "min_ray_clearance_m": clearance["min_ray_clearance_m"],
+                "camera_movement": movement,
+                "roll_deg": 11.0 if cid == "candidate_sakuga_low_dutch" else 0.0,
                 "mobile_safe_ok": refr["safe_zone"]["bottom"] >= 0.10,
             })
         evaluated.sort(key=lambda c: c["score"], reverse=True)
@@ -178,7 +219,7 @@ def plan_shots_with_direction(
             purpose=beat.purpose,
             duration_sec=beat.duration_sec,
             shot_type=best["shot_type"],
-            camera_movement="static" if profile.allow_stillness and beat.silence_after_sec >= 0.3 else ("push" if beat.start_emotion != beat.end_emotion else "static"),
+            camera_movement=best.get("camera_movement") or ("static" if profile.allow_stillness and beat.silence_after_sec >= 0.3 else ("push" if beat.start_emotion != beat.end_emotion else "static")),
             subject_id=beat.subject_id,
             listener_id=beat.listener_id,
             location_id=manifest.location_id,
