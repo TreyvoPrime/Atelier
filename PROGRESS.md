@@ -107,3 +107,19 @@ Built the non-canonical 480-frame review cut with private actor revisions, the t
 ## Performance score v1 checkpoint
 
 33 targeted tests passed. Executed a two-actor plan on a pinned copy, rendered five matched samples, a 34-frame nonverbal clip and a 96-frame reference-guided Radawn market study. No new voice requests. Mesh contact, phonetic timing, world continuity and real cross-model studies remain open. See docs/performance-score.md.
+
+### Actors Guilde V1 candidate
+Implemented a standalone multi-actor beat compiler with bounded expression envelopes, actor-specific idle/blinks, authored jaw curves, semantic gaze, intentional stillness and deterministic fingerprints. Nine isolated Python tests passed; committed code and test blob hashes matched local tested files. Added a synthetic Lakstin rehearsal recipe. Blender execution, full regression, real audio alignment and visual approval remain unverified. See [Actors Guilde V1](docs/actors-guilde-v1.md).
+
+### Actors Guilde V2 — Living Expression candidate
+22 new standalone tests passed; 12-second silent Lakstin rehearsal compiled 864 actor-frame samples with 26 channels in 0.0589 seconds. After gaze velocity refinement, configured data bounds and gaze-step flags were clear. Astrea-only data revision affected frames 193–288. Blender unavailable: native execution, visual quality, actual audio alignment and full regression are unverified. See [V2 evidence](docs/actors-guilde-v2.md).
+
+### Actors Guilde V3 candidate
+44 V2/V3 focused tests passed (22 new). The 144-frame synthetic rehearsal reached 1.2 m with zero consecutive planted-target drift and 21 hand contact-intent frames. Native walk routing is mock-tested only; Blender, true mesh contact, hand execution, layered performance and visual approval remain pending. See [V3 results](docs/actors-guilde-v3.md).
+
+## Motion Sculpting V1 research checkpoint
+15 focused local numerical tests passed, including moving contact-chain locking and collision-proxy backtracking. Three synthetic profiles on 121 samples preserved detected foot contact with zero sampled drift. No Blender runtime or approved production rig was available; native save/reopen, mesh appearance, full repository regression, Draftwire/Accelerator integration and actual artistic approval are outstanding. See [reproduction and limitations](docs/motion-sculpting-v1.md).
+
+
+## Motion Sculpting V2 — research prototype
+32 focused tests passed locally (15 V1 + 17 V2). Synthetic CPU scaling validated through 100,002 vertices after metric falloff correction. No Blender runtime or real production character verification; no claim of production readiness, GPU acceleration or cinematic approval.
