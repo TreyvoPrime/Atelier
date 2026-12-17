@@ -3,14 +3,15 @@
   "status": "ready",
   "release": {
     "project": "Even Roses Die",
-    "scene": "DynamicStudy3A",
-    "revision": "Qualification-R3",
-    "source": "drive",
+    "scene": "CinematicArtsUnity",
+    "revision": "V1-Architectural-Review",
+    "source": "github",
     "kind": "source",
     "builder": "atelier-python-v1",
+    "commit": "ebada5ff4be2a7ba52674f921ac4b44a5f93de3d",
     "bundle": {
-      "bytes": 3413005,
-      "sha256": "0fde23c68a10d7c857acd23349ca819e1353595f06cd23948c9b73a1e98cf996"
+      "bytes": 69628,
+      "sha256": "ebb44ef35ff56e9fe56277e12bd3bf9c680719af9a0556b43f37df1bc0eb2ab0"
     }
   }
 }
