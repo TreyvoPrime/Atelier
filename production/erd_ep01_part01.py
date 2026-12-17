@@ -41,7 +41,7 @@ from studio.shading import build_texture_index, relink_images, stylize_material
 
 ERD_ROOT = Path(r"C:\Users\trey2\Desktop\Even Roses Die")
 # Slavic World is permanently revoked as an active production asset pack (kept inactive on disk only).
-CHAR_ASSETS_DIR = ERD_ROOT / "Character_Assets"
+CHAR_ASSETS_DIR = (ERD_ROOT / "Character_Assets" if (ERD_ROOT / "Character_Assets").is_dir() else ERD_ROOT / "Meshy_Assets")
 BUILD_DIR = Path(r"C:\Users\trey2\Atelier\build\erd-ep01-part01")
 VOICE_MANIFEST_PATH = BUILD_DIR / "audio" / "part01_voice_manifest.json"
 AUDIO_TIMELINE_PATH = BUILD_DIR / "audio" / "part01_audio_timeline.json"
@@ -534,8 +534,8 @@ def assemble_cast_and_animate(world_assets, voice_manifest, total_dur, fps=24):
     _relax_t_pose(customer["armature"])
 
     # 2. Imperial Secret Police Officers (with darker charcoal/burgundy presence + subtle dark aura on lead)
-    lead_officer_glb = ERD_ROOT / "SecretPoliceOfficer_20261213_image-to-3d-texture.glb"
-    sec_officer_glb = ERD_ROOT / "RedStreakOfficer_20261213_image-to-3d-texture.glb"
+    lead_officer_glb = (ERD_ROOT / "SecretPoliceOfficer_20261213_image-to-3d-texture.glb" if (ERD_ROOT / "SecretPoliceOfficer_20261213_image-to-3d-texture.glb").is_file() else ERD_ROOT / "Meshy_AI_SecretPoliceOfficer_20261213_image-to-3d-texture.glb")
+    sec_officer_glb = (ERD_ROOT / "RedStreakOfficer_20261213_image-to-3d-texture.glb" if (ERD_ROOT / "RedStreakOfficer_20261213_image-to-3d-texture.glb").is_file() else ERD_ROOT / "Meshy_AI_RedStreakOfficer_20261213_image-to-3d-texture.glb")
     officer1 = import_rigged_glb(lead_officer_glb, cast_col, location=(4.2, -1.8, 0.0), rotation_deg=65.0, height_m=1.84, name="Char_SecretPolice1", anim_end_frame=end_f)
     officer2 = import_rigged_glb(sec_officer_glb, cast_col, location=(5.2, -2.6, 0.0), rotation_deg=65.0, height_m=1.80, name="Char_SecretPolice2", anim_end_frame=end_f)
 
