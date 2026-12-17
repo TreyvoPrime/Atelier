@@ -4,13 +4,13 @@
   "release": {
     "project": "Even Roses Die",
     "scene": "DynamicStudy3A",
-    "revision": "Qualification-R1",
+    "revision": "Qualification-R2",
     "source": "drive",
     "kind": "source",
     "builder": "atelier-python-v1",
     "bundle": {
-      "bytes": 3217258,
-      "sha256": "53cf385b4ecd5a19ddaf93392221deaac842881de034b911fba282d505261cd2"
+      "bytes": 3220817,
+      "sha256": "efc6a8d0f33828ecdf341cddc129fc5a730bb4b616c654958ef0f048121260b7"
     }
   }
 }
