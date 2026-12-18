@@ -75,9 +75,23 @@ def require_review(folder, plan, mode):
     return fingerprint(record)
 
 
-def edit_evidence(out, plan):
+def edit_evidence(out, plan, *, include_exr=False):
     files = ["edit.blend"] + [shot["id"] + ".mp4" for shot in plan["shots"]]
-    return {name: digest(out / name) for name in files}
+    hashes = {name: digest(out / name) for name in files}
+    if include_exr:
+        for shot in plan["shots"]:
+            sid = shot["id"]
+            color_dir = out / sid / "exr" / "color"
+            data_dir = out / sid / "exr" / "data"
+            color_files = sorted(p for p in color_dir.glob("*.exr") if p.is_file()) if color_dir.is_dir() else []
+            data_files = sorted(p for p in data_dir.glob("*.exr") if p.is_file()) if data_dir.is_dir() else []
+            if [p.name for p in color_files] != [p.name for p in data_files]:
+                raise ValueError(f"Split EXR color/data mismatch for shot {sid}")
+            for p in color_files:
+                hashes[f"{sid}/exr/color/{p.name}"] = digest(p)
+            for p in data_files:
+                hashes[f"{sid}/exr/data/{p.name}"] = digest(p)
+    return hashes
 
 
 def require_edit(out, plan, approval):
