@@ -32,6 +32,12 @@ GENESIS_ACTIONS = {
     "express": {"layer": "face", "requires": (), "updates_world": False},
     "react": {"layer": "face", "requires": (), "updates_world": False},
     "background_walk": {"layer": "crowd", "requires": ("armature",), "updates_world": True},
+    "dash": {"layer": "combat_locomotion", "requires": ("armature",), "updates_world": True},
+    "strike": {"layer": "combat", "requires": ("armature", "hands"), "updates_world": False},
+    "parry": {"layer": "combat", "requires": ("armature", "hands"), "updates_world": False},
+    "clash": {"layer": "combat", "requires": ("armature", "hands"), "updates_world": True},
+    "recoil": {"layer": "combat_motion", "requires": ("armature",), "updates_world": True},
+    "hit_stop": {"layer": "temporal", "requires": (), "updates_world": False},
 }
 
 
@@ -106,6 +112,21 @@ def _expand_high_level_intent(intent_row, world: SemanticWorld, fps: int, max_fr
     if kind == "background_stroll":
         return [
             {"actor": actor_id, "action": "background_walk", "start": start, "end": end, "target": target, "params": {"destination": intent_row.get("destination")}},
+        ]
+    if kind == "sakuga_clash":
+        defender = intent_row.get("defender") or target
+        t_dash = start + max(3, int((end - start) * 0.25))
+        t_strike = t_dash + max(2, int((end - start) * 0.15))
+        hold_frames = int(intent_row.get("hit_stop_frames", 4))
+        t_hold_end = min(end - 2, t_strike + hold_frames)
+        return [
+            {"actor": actor_id, "action": "dash", "start": start, "end": t_dash, "target": defender, "params": {"destination": intent_row.get("destination")}},
+            {"actor": actor_id, "action": "look", "start": start, "end": end, "target": defender, "strength": 0.95},
+            {"actor": actor_id, "action": "strike", "start": t_dash + 1, "end": t_strike, "target": defender, "strength": 1.0},
+            {"actor": defender, "action": "parry", "start": max(start + 1, t_dash), "end": t_strike, "target": actor_id, "strength": 0.95},
+            {"actor": actor_id, "action": "hit_stop", "start": t_strike, "end": t_hold_end, "target": defender, "params": {"hit_stop_frames": hold_frames, "stepped_cadence": int(intent_row.get("stepped_cadence", 2))}},
+            {"actor": actor_id, "action": "clash", "start": t_strike, "end": t_hold_end, "target": defender, "strength": 1.0},
+            {"actor": defender, "action": "recoil", "start": t_hold_end + 1, "end": end, "target": actor_id, "strength": 0.85, "params": {"impulse": intent_row.get("impulse", [0.0, 1.4, 0.2])}},
         ]
     raise Invalid("unsupported", "intent", f"Unknown high-level intent: {kind}")
 
@@ -188,7 +209,7 @@ def compile_universal_scene(spec, world: SemanticWorld | None = None, *, binding
 
     for cue in cues:
         char = sim_world.characters[cue.actor]
-        if cue.action in ("walk", "carry", "background_walk"):
+        if cue.action in ("walk", "carry", "background_walk", "dash"):
             dest = cue.params.get("destination")
             if dest is None:
                 if cue.target in sim_world.objects:
@@ -271,6 +292,16 @@ def compile_universal_scene(spec, world: SemanticWorld | None = None, *, binding
             g = sim_world.solve_gaze_angles(cue.actor, cue.target)
             if g is not None:
                 resolved_gaze[f"{cue.actor}:{cue.action}:{cue.start}"] = g
+
+        elif cue.action in ("clash", "hit_stop", "recoil", "strike", "parry"):
+            transitions.append({
+                "frame": cue.start,
+                "end_frame": cue.end,
+                "actor": cue.actor,
+                "event": cue.action,
+                "target": cue.target,
+                "params": cue.params,
+            })
 
     fp_payload = {
         "version": VERSION_V2,
