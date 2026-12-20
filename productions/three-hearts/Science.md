@@ -1,0 +1,9 @@
+# Engineered by Nature · 01
+## Three Hearts, One Weakness
+
+**Animal** — Common octopus (*Octopus vulgaris*). The educational views are diagrams in a 3D animal. They are not reconstructions of a specimen.
+
+* **00–15 s** — The paired branchial hearts drive blood through the gills. Oxygenated blood returns via the auricles to the systemic ventricle, which supplies the body. See the [cephalopod anatomy handbook, Fig. 3.9](https://phlconnect.ched.gov.ph/admin/uploads/add217938e07bb1fd8796e0315b88c10/2019BookHandbookOfPathogensAndDiseases.pdf#page=34). The cutaway separates overlapping structures for readability. Filaments, vessels and auricles are schematic. White rings represent oxygen exchange and blue traces show oxygenated routes. This omits capillary beds, valves, small branches and most other organs.
+* **Color key s** — [Protein Data Bank in Europe](https://www.ebi.ac.uk/pdbe/articles/what-do-snails-spiders-octopods-and-queen-england-have-common) describes the copper chemistry of oxygenated hemocyanin. Blue marks oxygenated flow. The molecular view is omitted in this edit.
+* **17–29 s** — [Wells and colleagues, Journal of Experimental Biology 131, 175–187](https://www.researchgate.net/profile/Dominic-Houlihan-2/publication/237463482_Blood_flow_and_pressure_changes_in_exercising_Octopuses_Octopus_Vulgaris/links/00463526ad43db12f4000000/Blood-Flow-and-Pressure-Changes-in-Exercising-Octopuses-Octopus-Vulgaris.pdf) reported cardiac arrest during jetting and proposed that mantle pressure impedes venous return. Ordinary exercise can instead increase stroke volume. The trace is an illustration, not a recorded ECG. [Smithsonian](https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/) discusses the swimming cost. Crawling is a general comparison, not a universal metabolic rule.
+
