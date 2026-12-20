@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>Blemish · Orchid 02</title><style>body{background:#18131c;color:#f6eaea;max-width:1240px;margin:auto;padding:3vw;font:17px system-ui}h1,h2{font:normal 2em Georgia;color:#f2b5bf}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}img,video{width:100%;display:block}a{color:inherit;text-decoration:none}small{letter-spacing:3px}</style>
+<small>EVEN ROSES DIE &nbsp; / &nbsp; BLACKTHORN</small><h1>Blemish · Orchid 02</h1>
+<video controls muted loop src="Performance.mp4" poster="CinemaPair.png"></video>
+<p>Walk · 0s &emsp; Turn and secondary motion · 4s &emsp; Expressions · 8s &emsp; Gesture · 14s</p>
+<script>
+for(const [title,items] of Object.entries({"Silhouette":"Front Quarter Side Back","Construction":"Hair Costume Clasp","Lighting":"Face Warm Moon Cinema","Expression library":"Expression0 Expression1 Expression2 Expression3 Expression4 Expression5","Comparisons":"NeutralPair CinemaPair","Blackthorn":"Blackthorn"})){
+document.write('<h2>'+title+'</h2><section>')
+for(let id of items.split(' ')){let label=id.startsWith('Expression')?['Composure','Amusement','Focus','Concern','Surprise','Resolve'][+id.slice(-1)]:id;document.write('<a href="'+id+'.png"><img src="'+id+'.png">'+label+'</a>')}
+document.write('</section>')}
+</script>

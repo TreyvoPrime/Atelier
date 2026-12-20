@@ -1,0 +1,10 @@
+*.log
+*.blend1
+bridge-output/
+bridge-test/
+Studio/.godot/
+Studio/flamora*
+Studio/mystery*
+Studio/rosery*
+Review/*.jpg
+local_cast.py
