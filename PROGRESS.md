@@ -107,3 +107,5 @@ Built the non-canonical 480-frame review cut with private actor revisions, the t
 ## Performance score v1 checkpoint
 
 33 targeted tests passed. Executed a two-actor plan on a pinned copy, rendered five matched samples, a 34-frame nonverbal clip and a 96-frame reference-guided Radawn market study. No new voice requests. Mesh contact, phonetic timing, world continuity and real cross-model studies remain open. See docs/performance-score.md.
+
+Blemish Orchid 02 uses a standalone Blender rig and Godot review scene. [Review and limitations](productions/roses/blemish02/README.md) include the three-frame Bridge check and remaining deformation issues.

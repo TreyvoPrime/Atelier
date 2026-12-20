@@ -51,3 +51,5 @@ See [reproduction steps and limitations](docs/letter.md). The working copy uses 
 ## Performance score v1
 
 Use docs/performance-score.md for the cached-stage compiler, limitations, reproduction steps and latest checkpoint. The original movie is pinned and backed up. Keep the new clips review-only. The capital study is separate from the original Radawn draft.
+
+Blemish Orchid 02 uses a standalone Blender rig and Godot review scene. [Review and limitations](productions/roses/blemish02/README.md) include the three-frame Bridge check and remaining deformation issues.

@@ -1,0 +1,25 @@
+{
+  "schema": "atelier-render-bridge-v1",
+  "shot_id": "Blemish-Orchid-02",
+  "fps": 30,
+  "resolution": [
+    1280,
+    720
+  ],
+  "color_exr_codec": "DWAA",
+  "data_exr_codec": "ZIP",
+  "subsystems_used": [],
+  "metadata": {
+    "asset_id": "erd.blemish.orchid02",
+    "schema_version": "1",
+    "pillar": "character",
+    "source_owner": "Even Roses Die",
+    "license_status": "procedural_local",
+    "render_target": "Blender 4.5 / Godot 4.8",
+    "fps": 30,
+    "frames": 480,
+    "geometry": "4346fa351920432fb614156f9277282db6b55a59688bc2e5c12929f2261429ec",
+    "genome_fingerprint": "f46fea3e9e6f1c9d803baa6ab062be58727f5ca2c9d4bba3b2b467ce11472240"
+  },
+  "checksum_sha256": "3871b2ca293f5412c756165e6e0a5d28ee4e0edd700f006471119911228ae18b"
+}
